@@ -1,0 +1,70 @@
+# PR Analysis Toolkit Configuration
+
+# GitHub settings
+github:
+  repo: "duolingo/duolingo-android"
+  since_date: "2025-06-09"
+  pr_limit: 200
+
+# Filtering settings
+filters:
+  # Bot accounts to ignore
+  ignored_authors:
+    - duolingo
+    - duolingo-jenkins
+    - duolingo-wiz[bot]
+    - duolingo-wiz
+    - sentry
+    - emerge-tools
+    - app/duolingo-github-token-app-1
+    # Note: Copilot and copilot-pull-request-reviewer removed
+    # Use filter_copilot_summaries to filter only PR Overview summaries
+    # while keeping valuable inline technical feedback
+  
+  # Comment patterns to ignore
+  ignored_patterns:
+    - "seems legit"
+    - "seemslegit"
+    - "risk assessment changed"
+    - "no longer seems like you need my review"
+    - "removing myself"
+    - "i'll unassign"
+    - "perhaps you can reroll"
+    - "seems valid"
+    - "we are past the patch deadline"
+  
+  # AI reviewer settings
+  filter_all_ai: false              # Set to true to filter ALL AI reviewers
+  filter_empty_graphite: true       # Filter empty Graphite placeholders
+  filter_copilot_summaries: true    # Filter Copilot "PR Overview" summaries
+  filter_ai_on_deleted_commits: true  # Filter AI inline comments on force-pushed/deleted commits
+  
+  # Empty comment/review filtering
+  filter_empty_comments: true       # Filter comments/reviews with no body text
+  
+  # Self-comment filtering
+  filter_self_comments: true        # Filter comments from PR author
+
+# Jira settings
+jira:
+  base_url: "https://duolingo.atlassian.net"
+  max_results: 100
+
+# Output settings
+output:
+  directory: "output"
+  format: "html"                    # html, json, markdown
+  include_backups: true
+
+# Analysis settings
+analysis:
+  calculate_metrics: true
+  categorize_comments: true
+  generate_charts: false            # Requires plotly (optional)
+  
+# User settings (override via CLI arguments)
+# user:
+#   github_username: "your-username"
+#   name: "Your Name"
+#   email: "your.email@company.com"
+

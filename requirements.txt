@@ -1,0 +1,15 @@
+# Core dependencies
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# CLI interface
+click>=8.1.0
+
+# Configuration
+pyyaml>=6.0
+
+# Optional: for enhanced features
+# jinja2>=3.1.0  # For templating (if we migrate to templates)
+# pandas>=2.0.0  # For data analysis (if needed)
+# plotly>=5.18.0  # For interactive charts (future enhancement)
+

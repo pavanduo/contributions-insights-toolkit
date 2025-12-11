@@ -1,0 +1,139 @@
+# ============================================================================
+# Contributions Insights Toolkit - .gitignore
+# ============================================================================
+# This file specifies which files and folders should NOT be committed to Git
+# Keep user-specific data local, only share the toolkit code
+# ============================================================================
+
+# ============================================================================
+# USER DATA (NEVER COMMIT)
+# ============================================================================
+# All user-specific PR data, comments, and analysis results
+data/
+data_temp/
+output/
+staff_engineers_data.json
+
+# ============================================================================
+# PYTHON
+# ============================================================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# ============================================================================
+# IDE / EDITOR
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# ============================================================================
+# OS
+# ============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============================================================================
+# SECRETS & CREDENTIALS (CRITICAL)
+# ============================================================================
+.env
+.env.local
+.env.*.local
+tokens.json
+secrets.yaml
+credentials.json
+*.pem
+*.key
+
+# ============================================================================
+# TEMPORARY / BACKUP FILES
+# ============================================================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*_backup.*
+*_old.*
+*_temp.*
+*_test.*
+.~*
+
+# ============================================================================
+# LOGS
+# ============================================================================
+*.log
+logs/
+*.log.*
+
+# ============================================================================
+# PROJECT-SPECIFIC TEMPORARY FILES
+# ============================================================================
+master_detail_template.html
+master_detail_template_fixed.html
+comparison_hub_generator.py
+
+# ============================================================================
+# KEEP SAMPLE DATA (Optional - for demos)
+# ============================================================================
+# If you want to include sample data for demos, create a separate folder:
+# !sample_data/
+# And add minimal, anonymized sample data there
+# ============================================================================
+
