@@ -1,15 +1,86 @@
-# Core dependencies
-requests>=2.31.0
-beautifulsoup4>=4.12.0
+# ============================================================================
+# Contributions Insights Toolkit - Dependencies
+# ============================================================================
+# Python 3.9+ required
+# 
+# Install all dependencies: pip install -r requirements.txt
+# For development: pip install -e .
+# ============================================================================
 
-# CLI interface
+# ----------------------------------------------------------------------------
+# Core Dependencies (Required)
+# ----------------------------------------------------------------------------
+
+# HTTP requests for GitHub API
+requests>=2.31.0
+
+# HTML parsing for comment extraction and Jira data
+beautifulsoup4>=4.12.0
+lxml>=4.9.0  # Fast XML/HTML parser backend for BeautifulSoup
+
+# Command-line interface
 click>=8.1.0
 
-# Configuration
+# Configuration file parsing (YAML)
 pyyaml>=6.0
 
-# Optional: for enhanced features
-# jinja2>=3.1.0  # For templating (if we migrate to templates)
-# pandas>=2.0.0  # For data analysis (if needed)
-# plotly>=5.18.0  # For interactive charts (future enhancement)
+# JSON handling (built-in, listed for reference)
+# json - standard library
 
+# Date/time handling (built-in, listed for reference)
+# datetime - standard library
+
+# File system operations (built-in, listed for reference)
+# pathlib - standard library
+
+# ----------------------------------------------------------------------------
+# GitHub CLI (External Tool - Not a Python package)
+# ----------------------------------------------------------------------------
+# The toolkit uses GitHub CLI (gh) for efficient PR/comment fetching
+# Install separately:
+#   macOS: brew install gh
+#   Linux: https://github.com/cli/cli#installation
+#   Windows: https://github.com/cli/cli#installation
+# 
+# After installation: gh auth login
+# ============----------------------------------------------------------------
+
+# ----------------------------------------------------------------------------
+# Optional Dependencies (For Future Enhancements)
+# ----------------------------------------------------------------------------
+
+# Jinja2 templating (if migrating to template-based HTML generation)
+# jinja2>=3.1.0
+
+# Data analysis and visualization
+# pandas>=2.0.0
+# plotly>=5.18.0
+
+# Markdown rendering for comments
+# markdown>=3.5.0
+
+# Progress bars for long operations
+# tqdm>=4.66.0
+
+# Advanced text processing
+# nltk>=3.8.0
+
+# ============================================================================
+# Version Compatibility
+# ============================================================================
+# Tested with:
+#   - Python 3.9, 3.10, 3.11, 3.12
+#   - macOS, Linux
+#   - GitHub CLI (gh) version 2.0+
+# ============================================================================
+
+# ============================================================================
+# Development Dependencies (Optional)
+# ============================================================================
+# For testing and development (not required for normal usage):
+# pytest>=7.4.0
+# pytest-cov>=4.1.0
+# black>=23.0.0
+# flake8>=6.0.0
+# mypy>=1.5.0
+# ============================================================================
