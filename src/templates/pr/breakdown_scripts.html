@@ -1,0 +1,74 @@
+<script>
+let allPRsData = {{ prs_data_json|safe }};
+let currentFilter = 'all';
+
+function openModal(prNumber) {
+    const modal = document.getElementById('prModal');
+    const prData = allPRsData.find(pr => pr.number === prNumber);
+    
+    if (!prData) return;
+    
+    document.getElementById('modalPRNumber').textContent = prNumber;
+    document.getElementById('modalPRTitle').textContent = prData.title;
+    document.getElementById('modalOriginal').textContent = prData.original;
+    document.getElementById('modalValid').textContent = prData.valid;
+    document.getElementById('modalIgnored').textContent = prData.ignored;
+    document.getElementById('modalSelf').textContent = prData.self_comments;
+    document.getElementById('modalEmpty').textContent = prData.empty_reviews;
+    document.getElementById('modalDuplicates').textContent = prData.duplicates;
+    
+    modal.style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('prModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('prModal');
+    if (event.target === modal) {
+        closeModal();
+    }
+}
+
+function filterPRs(tier) {
+    currentFilter = tier;
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    const rows = document.querySelectorAll('.pr-table tbody tr');
+    rows.forEach(row => {
+        if (tier === 'all' || row.dataset.tier === tier) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+function searchPRs() {
+    const searchTerm = document.getElementById('prSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('.pr-table tbody tr');
+    
+    rows.forEach(row => {
+        const prNumber = row.querySelector('.pr-number').textContent.toLowerCase();
+        const title = row.cells[1].textContent.toLowerCase();
+        
+        if (prNumber.includes(searchTerm) || title.includes(searchTerm)) {
+            if (currentFilter === 'all' || row.dataset.tier === currentFilter) {
+                row.style.display = '';
+            }
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const searchBox = document.getElementById('prSearch');
+    if (searchBox) {
+        searchBox.addEventListener('input', searchPRs);
+    }
+});
+</script>
