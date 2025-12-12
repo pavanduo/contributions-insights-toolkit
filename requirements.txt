@@ -24,6 +24,9 @@ click>=8.1.0
 # Configuration file parsing (YAML)
 pyyaml>=6.0
 
+# HTML templating engine (for presentation layer)
+jinja2>=3.1.0
+
 # JSON handling (built-in, listed for reference)
 # json - standard library
 
@@ -48,9 +51,6 @@ pyyaml>=6.0
 # ----------------------------------------------------------------------------
 # Optional Dependencies (For Future Enhancements)
 # ----------------------------------------------------------------------------
-
-# Jinja2 templating (if migrating to template-based HTML generation)
-# jinja2>=3.1.0
 
 # Data analysis and visualization
 # pandas>=2.0.0
