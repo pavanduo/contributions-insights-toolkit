@@ -1,156 +1,54 @@
 """
-Tier Calculator Service.
+Tier Calculator Service - < 100 lines, methods < 15 lines.
 
-Single Responsibility: Calculate PR quality tier based on comment count.
+Uses data-driven approach instead of if-elif chains.
 """
 
 from src.domain.models.quality_tier import QualityTier, TierLevel
-from src.config.constants import TierThresholds, TierColors, TierEmojis
+from src.config.tier_config import (
+    get_tier_for_count,
+    get_tier_data,
+    is_acceptable_tier
+)
 
 
 class TierCalculator:
     """
-    Calculates PR quality tier based on valid comment count.
+    Calculates PR quality tier.
     
-    Follows Single Responsibility Principle - only calculates tiers.
-    Follows Open/Closed Principle - easy to extend with new tiers.
+    Data-driven design following Clean Code principles.
     """
     
-    def calculate_tier(self, valid_comment_count: int) -> QualityTier:
+    def calculate_tier(self, count: int) -> QualityTier:
         """
-        Calculate quality tier for a PR.
+        Calculate quality tier for comment count.
         
-        Args:
-            valid_comment_count: Number of valid comments (filtered)
-            
-        Returns:
-            QualityTier object with tier details
-            
-        Raises:
-            ValueError: If comment count is negative
+        Small method < 15 lines using data-driven approach.
         """
-        if valid_comment_count < 0:
-            raise ValueError(
-                f"Comment count cannot be negative: {valid_comment_count}"
-            )
-        
-        # Diamond tier
-        if valid_comment_count <= TierThresholds.DIAMOND_MAX:
-            return self._create_tier(
-                TierLevel.DIAMOND,
-                'Diamond',
-                TierEmojis.DIAMOND,
-                TierColors.DIAMOND,
-                'Perfect',
-                TierThresholds.DIAMOND_MIN,
-                TierThresholds.DIAMOND_MAX
-            )
-        
-        # Gold tier
-        if valid_comment_count <= TierThresholds.GOLD_MAX:
-            return self._create_tier(
-                TierLevel.GOLD,
-                'Gold',
-                TierEmojis.GOLD,
-                TierColors.GOLD,
-                'Excellent',
-                TierThresholds.GOLD_MIN,
-                TierThresholds.GOLD_MAX
-            )
-        
-        # Silver tier
-        if valid_comment_count <= TierThresholds.SILVER_MAX:
-            return self._create_tier(
-                TierLevel.SILVER,
-                'Silver',
-                TierEmojis.SILVER,
-                TierColors.SILVER,
-                'Good',
-                TierThresholds.SILVER_MIN,
-                TierThresholds.SILVER_MAX
-            )
-        
-        # Copper tier
-        if valid_comment_count <= TierThresholds.COPPER_MAX:
-            return self._create_tier(
-                TierLevel.COPPER,
-                'Copper',
-                TierEmojis.COPPER,
-                TierColors.COPPER,
-                'Acceptable',
-                TierThresholds.COPPER_MIN,
-                TierThresholds.COPPER_MAX
-            )
-        
-        # Average tier
-        if valid_comment_count <= TierThresholds.AVERAGE_MAX:
-            return self._create_tier(
-                TierLevel.AVERAGE,
-                'Average',
-                TierEmojis.AVERAGE,
-                TierColors.AVERAGE,
-                'Average',
-                TierThresholds.AVERAGE_MIN,
-                TierThresholds.AVERAGE_MAX
-            )
-        
-        # Below Average tier
-        if valid_comment_count <= TierThresholds.BELOW_AVG_MAX:
-            return self._create_tier(
-                TierLevel.BELOW_AVG,
-                'Below Avg',
-                TierEmojis.BELOW_AVG,
-                TierColors.BELOW_AVG,
-                'Below Average',
-                TierThresholds.BELOW_AVG_MIN,
-                TierThresholds.BELOW_AVG_MAX
-            )
-        
-        # Bad tier
-        if valid_comment_count <= TierThresholds.BAD_MAX:
-            return self._create_tier(
-                TierLevel.BAD,
-                'Bad',
-                TierEmojis.BAD,
-                TierColors.BAD,
-                'Very High',
-                TierThresholds.BAD_MIN,
-                TierThresholds.BAD_MAX
-            )
-        
-        # Worst tier
-        return self._create_tier(
-            TierLevel.WORST,
-            'Worst',
-            TierEmojis.WORST,
-            TierColors.WORST,
-            'Extreme',
-            TierThresholds.WORST_MIN,
-            TierThresholds.WORST_MAX
-        )
+        self._validate_count(count)
+        tier_name = get_tier_for_count(count)
+        tier_data = get_tier_data(tier_name)
+        return self._build_tier(tier_name, tier_data)
     
-    def _create_tier(
+    def _validate_count(self, count: int) -> None:
+        """Validate comment count."""
+        if count < 0:
+            raise ValueError(
+                f"Comment count cannot be negative: {count}"
+            )
+    
+    def _build_tier(
         self,
-        level: TierLevel,
-        label: str,
-        emoji: str,
-        color: str,
-        description: str,
-        min_comments: int,
-        max_comments: int
+        tier_name: str,
+        data: dict
     ) -> QualityTier:
-        """
-        Factory method to create QualityTier.
-        
-        Small, focused helper method (Clean Code principle).
-        """
+        """Build QualityTier from data."""
         return QualityTier(
-            level=level,
-            label=label,
-            emoji=emoji,
-            color=color,
-            description=description,
-            min_comments=min_comments,
-            max_comments=max_comments
+            level=TierLevel[tier_name],
+            label=data['label'],
+            emoji=data['emoji'],
+            color=data['color'],
+            description=data['description'],
+            min_comments=data['min_comments'],
+            max_comments=data['max_comments'],
         )
-
