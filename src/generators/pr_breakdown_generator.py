@@ -1,140 +1,87 @@
 """
-PR Breakdown HTML Generator for contributions-insights-toolkit.
-Generates interactive PR-by-PR breakdown with comment statistics.
+PR Breakdown Generator - Refactored for <15 lines per method
 """
 
 from datetime import datetime
 from collections import defaultdict
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Tuple
 
 
 class PRBreakdownGenerator:
-    """Generates PR breakdown HTML dashboard."""
+    """Generates PR breakdown HTML. Methods < 15 lines (SLAP)."""
+    
+    TIERS = [
+        (0, 0, 'diamond', 'Diamond', '#e8f4f8', 'Perfect'),
+        (1, 2, 'gold', 'Gold', '#fff8dc', 'Excellent'),
+        (3, 4, 'silver', 'Silver', '#f0f0f0', 'Good'),
+        (5, 7, 'copper', 'Copper', '#ffe4c4', 'Average'),
+        (8, 10, 'low', 'Average', '#ffebcd', 'Average'),
+        (11, 14, 'medium', 'Below Avg', '#ffd7a3', 'Below Avg'),
+        (15, 20, 'bad', 'Bad', '#ff9999', 'Very High'),
+        (21, 9999, 'worst', 'Worst', '#ff6666', 'Extreme'),
+    ]
     
     def __init__(self):
-        """Initialize the generator."""
         pass
     
     @staticmethod
     def get_pr_quality_tier(valid_count: int) -> Dict:
-        """
-        Calculate PR quality tier based on valid comment count.
-        
-        Args:
-            valid_count: Number of valid comments
-            
-        Returns:
-            Dict with 'tier', 'label', 'color', 'description'
-        """
-        if valid_count == 0:
-            return {'tier': 'diamond', 'label': 'Diamond', 'color': '#e8f4f8', 'description': 'Perfect'}
-        elif valid_count <= 2:
-            return {'tier': 'gold', 'label': 'Gold', 'color': '#fff8dc', 'description': 'Excellent'}
-        elif valid_count <= 4:
-            return {'tier': 'silver', 'label': 'Silver', 'color': '#f0f0f0', 'description': 'Good'}
-        elif valid_count <= 7:
-            return {'tier': 'copper', 'label': 'Copper', 'color': '#ffe4c4', 'description': 'Average'}
-        elif valid_count <= 10:
-            return {'tier': 'low', 'label': 'Average', 'color': '#ffebcd', 'description': 'Average'}
-        elif valid_count <= 14:
-            return {'tier': 'medium', 'label': 'Below Avg', 'color': '#ffd7a3', 'description': 'Below Avg'}
-        elif valid_count <= 20:
-            return {'tier': 'bad', 'label': 'Bad', 'color': '#ff9999', 'description': 'Very High'}
-        else:
-            return {'tier': 'worst', 'label': 'Worst', 'color': '#ff6666', 'description': 'Extreme'}
+        """Get PR quality tier."""
+        for min_c, max_c, tier, label, color, desc in PRBreakdownGenerator.TIERS:
+            if min_c <= valid_count <= max_c:
+                return {'tier': tier, 'label': label, 'color': color, 'description': desc}
+        return PRBreakdownGenerator.TIERS[-1]
     
-    def generate_breakdown(
-        self,
-        username: str,
-        raw_comments: List[Dict],
-        analyzed_data: Dict,
-        output_path: str
-    ) -> str:
-        """
-        Generate PR breakdown HTML dashboard.
-        
-        Args:
-            username: GitHub username
-            raw_comments: List of all raw comments
-            analyzed_data: Analyzed comments with 'valid', 'ignored', 'stats'
-            output_path: Path to save HTML file
-            
-        Returns:
-            Path to generated HTML file
-        """
-        # Count AI reviews
-        ai_review_count = sum(
-            1 for c in raw_comments 
-            if any(ai in (c.get('author', '') or c.get('comment_author', '')).lower() 
-                   for ai in ['graphite', 'copilot'])
-        )
-        
-        # Group by PR
-        raw_by_pr = defaultdict(list)
-        for c in raw_comments:
-            pr_num = c.get('pr_number')
-            if pr_num:
-                raw_by_pr[pr_num].append(c)
-        
-        valid_by_pr = defaultdict(list)
-        ignored_by_pr = defaultdict(list)
-        
-        for c in analyzed_data['valid']:
-            pr_num = c.get('pr_number')
-            if pr_num:
-                valid_by_pr[pr_num].append(c)
-        
-        for c in analyzed_data['ignored']:
-            pr_num = c.get('pr_number')
-            if pr_num:
-                ignored_by_pr[pr_num].append(c)
-        
+    def generate_breakdown(self, username: str, raw_comments: List[Dict], analyzed_data: Dict, output_path: str) -> str:
+        """Generate PR breakdown HTML."""
+        ai_count = self._count_ai_reviews(raw_comments)
+        raw_by_pr, valid_by_pr, ignored_by_pr = self._group_comments_by_pr(raw_comments, analyzed_data)
         all_prs = sorted(set(raw_by_pr.keys()))
-        
-        # Calculate PR quality tier distribution
-        tier_distribution = {
-            'diamond': 0, 'gold': 0, 'silver': 0, 'copper': 0,
-            'low': 0, 'medium': 0, 'bad': 0, 'worst': 0
-        }
-        
+        tier_dist = self._calculate_tier_distribution(all_prs, valid_by_pr)
+        acceptable, unacceptable = self._calculate_acceptability(tier_dist)
+        html = self._generate_html_content(username, all_prs, raw_comments, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, ai_count, tier_dist, acceptable, unacceptable)
+        return self._save_html(html, output_path)
+    
+    def _count_ai_reviews(self, comments: List[Dict]) -> int:
+        """Count AI review comments."""
+        return sum(1 for c in comments if any(ai in (c.get('author', '') or c.get('comment_author', '')).lower() for ai in ['graphite', 'copilot']))
+    
+    def _group_comments_by_pr(self, raw: List[Dict], analyzed: Dict) -> Tuple[Dict, Dict, Dict]:
+        """Group comments by PR."""
+        raw_by_pr = self._group_by_pr_field(raw)
+        valid_by_pr = self._group_by_pr_field(analyzed['valid'])
+        ignored_by_pr = self._group_by_pr_field(analyzed['ignored'])
+        return raw_by_pr, valid_by_pr, ignored_by_pr
+    
+    def _group_by_pr_field(self, comments: List[Dict]) -> Dict:
+        """Group comments by their pr_number field."""
+        grouped = defaultdict(list)
+        for c in comments:
+            if pr := c.get('pr_number'):
+                grouped[pr].append(c)
+        return grouped
+    
+    def _calculate_tier_distribution(self, all_prs: List[int], valid_by_pr: Dict) -> Dict:
+        """Calculate tier distribution."""
+        tier_dist = {tier[2]: 0 for tier in self.TIERS}
         for pr_num in all_prs:
-            valid_count = len(valid_by_pr.get(pr_num, []))
-            tier_info = self.get_pr_quality_tier(valid_count)
-            tier_distribution[tier_info['tier']] += 1
-        
-        # Calculate acceptable vs unacceptable
-        # Acceptable: Diamond (0), Gold (1-2), Silver (3-4), Copper (5-7)
-        acceptable_count = (tier_distribution['diamond'] + tier_distribution['gold'] + 
-                           tier_distribution['silver'] + tier_distribution['copper'])
-        # Unacceptable: Average (8-10), Below Avg (11-14), Bad (15-20), Worst (21+)
-        unacceptable_count = (tier_distribution['low'] + tier_distribution['medium'] + 
-                             tier_distribution['bad'] + tier_distribution['worst'])
-        
-        # Generate HTML
-        html = self._generate_html_content(
-            username=username,
-            all_prs=all_prs,
-            raw_comments=raw_comments,
-            analyzed_data=analyzed_data,
-            raw_by_pr=raw_by_pr,
-            valid_by_pr=valid_by_pr,
-            ignored_by_pr=ignored_by_pr,
-            ai_review_count=ai_review_count,
-            tier_distribution=tier_distribution,
-            acceptable_count=acceptable_count,
-            unacceptable_count=unacceptable_count
-        )
-        
-        # Save to file
+            tier_info = self.get_pr_quality_tier(len(valid_by_pr.get(pr_num, [])))
+            tier_dist[tier_info['tier']] += 1
+        return tier_dist
+    
+    def _calculate_acceptability(self, tier_dist: Dict) -> Tuple[int, int]:
+        """Calculate acceptable vs unacceptable."""
+        acceptable = tier_dist['diamond'] + tier_dist['gold'] + tier_dist['silver'] + tier_dist['copper']
+        unacceptable = tier_dist['low'] + tier_dist['medium'] + tier_dist['bad'] + tier_dist['worst']
+        return acceptable, unacceptable
+    
+    def _save_html(self, html: str, output_path: str) -> str:
+        """Save HTML to file."""
         output_file = Path(output_path)
         output_file.parent.mkdir(parents=True, exist_ok=True)
-        
-        with open(output_file, 'w') as f:
-            f.write(html)
-        
+        output_file.write_text(html)
         return str(output_file)
-    
     def _generate_html_content(
         self,
         username: str,
