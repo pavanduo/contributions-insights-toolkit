@@ -67,13 +67,13 @@ cit analyze --user alice
 
 Filters comments (bots, patterns) and saves to `data/alice/analyzed_comments.json`.
 
-### 3. Generate Coding Guide
+### 3. Generate Code Review Analysis
 
 ```bash
-cit coding-guide --user alice
+cit code-review-analysis --user alice
 ```
 
-Categorizes comments into 16 categories and saves to `data/alice/coding_guide_data.json`.
+Categorizes comments into 16 categories and saves to `data/alice/code_review_analysis_data.json`.
 
 ### 4. Generate Dashboard
 
@@ -214,12 +214,12 @@ All data is organized by user in dedicated folders:
 ```
 data/
 ├── alice/
-│   ├── raw_comments.json         # Fetched from GitHub
-│   ├── analyzed_comments.json    # Filtered (valid/invalid)
-│   ├── coding_guide_data.json    # Categorized comments
-│   ├── case_study.json           # Case study analysis
-│   ├── jira_tickets.json         # Jira data
-│   └── metadata.json             # Period, PR count, timestamps
+│   ├── raw_comments.json                # Fetched from GitHub
+│   ├── analyzed_comments.json           # Filtered (valid/invalid)
+│   ├── code_review_analysis_data.json   # Categorized comments
+│   ├── case_study.json                  # Case study analysis
+│   ├── jira_tickets.json                # Jira data
+│   └── metadata.json                    # Period, PR count, timestamps
 ├── bob/
 │   └── ...
 └── charlie/

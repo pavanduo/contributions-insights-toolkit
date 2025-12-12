@@ -80,7 +80,7 @@
 
 8. **comparison_analyzer.py** (253 → 133 lines)
 
-9. **coding_guide_generator.py** (200 → 102 lines)
+9. **code_review/generator.py** (200 → 102 lines)
 
 10. **jira_fetcher.py** (94 → 77 lines)
 

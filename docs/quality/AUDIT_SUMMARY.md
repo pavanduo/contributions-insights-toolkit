@@ -76,7 +76,7 @@
 6. `filters/comment_filter.py` - Clean abstraction
 7. `filters/filter_chain.py` - Perfect chain of responsibility
 8. `analyzers/comparison_analyzer.py` - Solid comparison logic
-9. `analyzers/coding_guide_generator.py` - Clean generation
+9. `generators/code_review/generator.py` - Clean generation
 10. `analyzers/comment_categorizer.py` - Perfect categorization
 
 ---
@@ -142,7 +142,7 @@
 - ✅ Each class has ONE reason to change
 - ✅ Clear separation: fetchers fetch, analyzers analyze, generators generate
 - ✅ No god classes
-- ⚠️ Minor: `coding_guide_generator.py` could split HTML generation
+- ⚠️ Minor: `code_review/generator.py` could split HTML generation
 
 ### Open/Closed Principle (OCP)
 **Score: 98%**
@@ -326,7 +326,7 @@ class MLCommentCategorizer:
 | metrics_calculator.py | 58 | 100% | ✅ Pure functions |
 | comparison_analyzer.py | 33 | 100% | ✅ Fair comparison |
 | comparison_helpers.py | 27 | 100% | ✅ Perfect helpers |
-| coding_guide_generator.py | 83 | 100% | ✅ Clean generation |
+| code_review/generator.py | 83 | 100% | ✅ Clean generation |
 
 **Key Strengths:**
 - Excellent use of design patterns

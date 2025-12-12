@@ -188,7 +188,7 @@ src/
 │   ├── html_generator.py (18 lines) - Facade
 │   ├── home_generator.py (27 lines) - Home page
 │   ├── staff_comparison_generator.py (59 lines) - Staff ranking
-│   ├── coding_guide_generator.py (97 lines) - Code standards
+│   ├── code_review/generator.py (97 lines) - Code review analysis
 │   ├── pr_breakdown/
 │   │   ├── generator.py (35 lines)
 │   │   ├── html_builder.py (66 lines)

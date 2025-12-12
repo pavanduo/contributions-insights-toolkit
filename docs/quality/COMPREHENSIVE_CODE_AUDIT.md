@@ -50,7 +50,7 @@ Each file is evaluated against:
 - github_fetcher.py, jira_fetcher.py
 
 **Analyzers (7 files):**
-- comment_analyzer.py, comment_filter.py, comment_categorizer.py, metrics_calculator.py, comparison_analyzer.py, comparison_helpers.py, coding_guide_generator.py
+- comment_analyzer.py, comment_filter.py, comment_categorizer.py, metrics_calculator.py, comparison_analyzer.py, comparison_helpers.py, code_review/generator.py
 
 **Generators (15 files):**
 - All files in generators/ directory
@@ -546,7 +546,7 @@ Each file is evaluated against:
 
 ---
 
-### 3.7 `analyzers/coding_guide_generator.py` (83 lines)
+### 3.7 `generators/code_review/generator.py` (83 lines)
 
 **Score: 100% | Status: ✅ PERFECT**
 
