@@ -1,56 +1,79 @@
-"""Orchestrator - All methods ≤ 15 lines"""
+"""Orchestrator - Dependency Injection Pattern"""
 from pathlib import Path
 from typing import Optional
-from src.fetchers.github_fetcher import GitHubFetcher
-from src.fetchers.jira_fetcher import JiraFetcher
-from src.analyzers.comment_analyzer import CommentAnalyzer
-from src.generators.pr_breakdown import PRBreakdownGenerator
-from src.generators.code_review import CodeReviewAnalysisGenerator
-from src.generators.comparison import ComparisonGenerator
-from src.generators.home_generator import HomeGenerator
-from src.storage.user_data_manager import UserDataManager
+from src.services.dependency_factory import DependencyFactory
 
 class Orchestrator:
-    """Orchestrates workflow."""
+    """Orchestrates workflow with injected dependencies."""
     
-    def __init__(self, repo: str, data_dir: str = 'data', output_dir: str = 'output'):
-        """Initialize with repository (required)."""
+    def __init__(self, repo: str, fetcher=None, analyzer=None, pr_gen=None,
+                 review_gen=None, comparison_gen=None, home_gen=None,
+                 data_dir: str = 'data', output_dir: str = 'output'):
+        """Initialize with dependencies (injected or default)."""
         self.repo = repo
         self.data_dir = Path(data_dir)
         self.output_dir = Path(output_dir)
+        self._init_data_manager(data_dir)
+        self._init_generators(fetcher, analyzer, pr_gen, review_gen, comparison_gen, home_gen, data_dir, output_dir)
+    
+    def _init_data_manager(self, data_dir):
+        """Initialize data manager."""
+        from src.storage.user_data_manager import UserDataManager
         self.data_manager = UserDataManager(data_dir)
-        self.fetcher = GitHubFetcher(repo)
-        self.analyzer = CommentAnalyzer()
-        self.pr_gen = PRBreakdownGenerator(repo)
-        self.review_gen = CodeReviewAnalysisGenerator()
-        self.comparison_gen = ComparisonGenerator(data_dir)
-        self.home_gen = HomeGenerator(output_dir)
     
-    def run_pr_analysis(self, username: str, start_date: Optional[str] = None, end_date: Optional[str] = None):
-        """Run PR analysis workflow - refactored."""
-        prs = self.fetcher.fetch_prs(username, start_date, end_date)
-        raw_comments = self._fetch_all_comments(prs)
-        self._save_and_analyze(username, raw_comments, len(prs))
-        self._generate_reports(username, raw_comments)
-        return {"success": True, "prs": len(prs), "comments": len(raw_comments)}
+    def _init_generators(self, fetcher, analyzer, pr_gen, review_gen, comparison_gen, home_gen, data_dir, output_dir):
+        """Initialize generators (injected or defaults)."""
+        factory = DependencyFactory()
+        self.fetcher = fetcher or factory.create_fetcher(self.repo)
+        self.analyzer = analyzer or factory.create_analyzer()
+        self.pr_gen = pr_gen or factory.create_pr_generator(self.repo)
+        self.review_gen = review_gen or factory.create_review_generator()
+        self.comparison_gen = comparison_gen or factory.create_comparison_generator(data_dir)
+        self.home_gen = home_gen or factory.create_home_generator(output_dir)
     
-    def _fetch_all_comments(self, prs):
-        """Fetch comments for all PRs."""
-        raw_comments = []
-        for pr in prs:
-            comments = self.fetcher.fetch_comments(pr.number)
-            raw_comments.extend([{'pr_number': pr.number, **c} for c in comments])
-        return raw_comments
+    def run_pr_analysis(self, username: str, start_date: Optional[str] = None,
+                       end_date: Optional[str] = None, from_pr: Optional[int] = None,
+                       to_pr: Optional[int] = None):
+        """Run PR analysis workflow."""
+        print(f"\n{'='*60}\nAnalyzing PRs for {username}...\n{'='*60}")
+        prs = self.fetcher.fetch_prs(username, start_date, end_date, from_pr, to_pr)
+        all_comments = self.fetcher.fetch_all_comments(prs)
+        self.data_manager.save_prs(username, prs)
+        self.data_manager.save_comments(username, all_comments)
+        return self.analyzer.analyze(all_comments)
     
-    def _save_and_analyze(self, username, raw_comments, pr_count):
-        """Save raw data and analyze."""
-        self.data_manager.save_raw_comments(username, raw_comments)
-        analyzed = self.analyzer.analyze_comments(raw_comments, pr_count)
-        self.data_manager.save_analyzed_comments(username, analyzed)
-        return analyzed
+    def run_jira_analysis(self, username: str, email: str, api_token: str, base_url: str):
+        """Run Jira analysis."""
+        print(f"\n{'='*60}\nFetching Jira tickets for {username}...\n{'='*60}")
+        jira_fetcher = DependencyFactory.create_jira_fetcher(email, api_token, base_url)
+        tickets = jira_fetcher.fetch_tickets(username)
+        self.data_manager.save_jira_tickets(username, tickets)
+        return tickets
     
-    def _generate_reports(self, username, raw_comments):
-        """Generate all reports."""
-        analyzed = self.data_manager.load_analyzed_comments(username)
-        pr_breakdown_path = f"{self.output_dir}/dashboards/pr_breakdown_{username}.html"
-        self.pr_gen.generate_breakdown(username, raw_comments, analyzed, pr_breakdown_path)
+    def generate_pr_breakdown(self, username: str):
+        """Generate PR breakdown dashboard."""
+        analysis = self.data_manager.load_analysis(username)
+        self.pr_gen.generate(username, analysis, str(self.output_dir))
+    
+    def generate_code_review_analysis(self, username: str):
+        """Generate code review analysis."""
+        analysis = self.data_manager.load_analysis(username)
+        self.review_gen.generate(username, analysis, str(self.output_dir))
+    
+    def generate_pr_comparison(self, usernames: list):
+        """Generate PR comparison dashboard."""
+        self.comparison_gen.generate_comparison(usernames, str(self.output_dir))
+    
+    def generate_jira_comparison(self, usernames: list):
+        """Generate Jira comparison dashboard."""
+        jira_gen = DependencyFactory.create_jira_comparison_generator(str(self.data_dir))
+        jira_gen.generate_comparison(usernames, str(self.output_dir))
+    
+    def generate_multi_engineer_ranking(self, usernames: list, role_groups: dict):
+        """Generate multi-engineer ranking."""
+        ranking_gen = DependencyFactory.create_multi_engineer_generator(str(self.data_dir))
+        ranking_gen.generate_comparison(usernames, role_groups, str(self.output_dir))
+    
+    def generate_home_page(self, primary_user: str):
+        """Generate home page."""
+        self.home_gen.generate(primary_user)

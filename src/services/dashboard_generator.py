@@ -1,0 +1,45 @@
+"""Dashboard generation helper - All methods ≤ 15 lines."""
+
+class DashboardGenerator:
+    """Generates all dashboards."""
+    
+    def __init__(self, orchestrator, config):
+        self.orch = orchestrator
+        self.config = config
+    
+    def generate_all(self):
+        """Generate all dashboards."""
+        self._generate_user_dashboards()
+        self._generate_comparisons()
+        self.orch.home_gen.generate_home_page()
+    
+    def _generate_user_dashboards(self):
+        """Generate dashboards for all users."""
+        for user_config in self.config['users']:
+            username = user_config['username']
+            self._generate_for_user(username)
+    
+    def _generate_for_user(self, username):
+        """Generate dashboards for single user."""
+        raw = self.orch.data_manager.load_raw_comments(username)
+        analyzed = self.orch.data_manager.load_analyzed_comments(username)
+        
+        pr_path = f"{self.orch.output_dir}/dashboards/pr_breakdown_{username}.html"
+        review_path = f"{self.orch.output_dir}/dashboards/code_review_{username}.html"
+        
+        self.orch.pr_gen.generate_breakdown(username, raw, analyzed, pr_path)
+        self.orch.review_gen.generate_analysis(username, raw, analyzed, review_path)
+    
+    def _generate_comparisons(self):
+        """Generate comparison dashboards."""
+        if self.config.get('pr_comparison'):
+            self.orch.comparison_gen.generate_comparison(self.config['pr_comparison'])
+        
+        if self.config.get('ranking_users'):
+            self._generate_ranking()
+    
+    def _generate_ranking(self):
+        """Generate ranking dashboard."""
+        from src.generators.multi_engineer_comparison_generator import MultiEngineerComparisonGenerator
+        ranking_gen = MultiEngineerComparisonGenerator(self.orch.output_dir)
+        ranking_gen.generate_comparison(self.config['ranking_users'])

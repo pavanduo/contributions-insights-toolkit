@@ -36,7 +36,7 @@ class MetricsCalculator:
         
         return {
             'unique_authors': len(author_counts),
-            'top_authors': sorted(author_counts.items(), key=lambda x: x[1], reverse=True)[:10]
+            'top_authors': sorted(author_counts.items(), key=lambda author_count: author_count[1], reverse=True)[:10]
         }
     
     @staticmethod

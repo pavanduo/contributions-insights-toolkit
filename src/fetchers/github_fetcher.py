@@ -6,6 +6,7 @@ import json
 import subprocess
 from datetime import datetime, timezone
 from typing import List, Dict, Optional
+from src.fetchers.pr_parser import parse_reviews, parse_inline_comments, parse_general_comments
 
 
 class GitHubFetcher:
@@ -30,9 +31,9 @@ class GitHubFetcher:
         pr_data = self._fetch_pr_data(pr_number)
         comments = {'reviews': [], 'inline': [], 'general': []}
         
-        comments['reviews'] = self._parse_reviews(pr_data.get('reviews', []))
-        comments['inline'] = self._parse_inline_comments(pr_data.get('reviewThreads', {}).get('nodes', []))
-        comments['general'] = self._parse_general_comments(pr_data.get('comments', {}).get('nodes', []))
+        comments['reviews'] = parse_reviews(pr_data.get('reviews', []))
+        comments['inline'] = parse_inline_comments(pr_data.get('reviewThreads', {}).get('nodes', []))
+        comments['general'] = parse_general_comments(pr_data.get('comments', {}).get('nodes', []))
         
         return comments
     
@@ -54,7 +55,7 @@ class GitHubFetcher:
             prs = [pr for pr in prs if pr['number'] >= from_pr]
         if to_pr:
             prs = [pr for pr in prs if pr['number'] <= to_pr]
-        return sorted(prs, key=lambda x: x['number'])
+        return sorted(prs, key=lambda pr: pr['number'])
     
     def _log_pr_count(self, prs: List[Dict], since_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int]) -> None:
         """Log PR count with filters."""
@@ -90,19 +91,4 @@ class GitHubFetcher:
           }}
         }}
         '''
-    
-    def _parse_reviews(self, reviews: List[Dict]) -> List[Dict]:
-        """Parse review comments."""
-        return [{'author': r['author']['login'], 'body': r.get('body', ''), 'created_at': r['createdAt'], 'commit_id': r.get('commit', {}).get('oid', '')} for r in reviews if r.get('body')]
-    
-    def _parse_inline_comments(self, threads: List[Dict]) -> List[Dict]:
-        """Parse inline comments."""
-        inline = []
-        for thread in threads:
-            for comment in thread.get('comments', {}).get('nodes', []):
-                inline.append({'author': comment['author']['login'], 'body': comment['body'], 'created_at': comment['createdAt'], 'path': comment.get('path', ''), 'line': comment.get('line'), 'original_commit_id': comment.get('originalCommit', {}).get('oid', '')})
-        return inline
-    
-    def _parse_general_comments(self, comments: List[Dict]) -> List[Dict]:
-        """Parse general PR comments."""
         return [{'author': c['author']['login'], 'body': c['body'], 'created_at': c['createdAt']} for c in comments]

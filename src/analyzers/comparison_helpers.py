@@ -8,15 +8,22 @@ def calculate_week_data(comments, start_date_str):
     weekly_data = defaultdict(lambda: {'prs': set(), 'comments': 0})
     
     for comment in comments:
-        comment_date = datetime.strptime(comment['created_at'][:10], '%Y-%m-%d')
-        weeks_diff = (comment_date - start_date).days // 7
-        week_num = weeks_diff + 1
-        
+        week_num = _get_week_number(comment, start_date)
         if week_num > 0:
-            weekly_data[week_num]['prs'].add(comment['pr_number'])
-            weekly_data[week_num]['comments'] += 1
+            _add_to_week(weekly_data, week_num, comment)
     
     return weekly_data
+
+def _get_week_number(comment, start_date):
+    """Extract week number from comment date."""
+    comment_date = datetime.strptime(comment['created_at'][:10], '%Y-%m-%d')
+    weeks_diff = (comment_date - start_date).days // 7
+    return weeks_diff + 1
+
+def _add_to_week(weekly_data, week_num, comment):
+    """Add comment to weekly data."""
+    weekly_data[week_num]['prs'].add(comment['pr_number'])
+    weekly_data[week_num]['comments'] += 1
 
 def calculate_score(pr_count, avg_comments):
     """Calculate engineer score."""
@@ -27,7 +34,20 @@ def calculate_milestones(weekly_data, total_weeks=26):
     milestones = {}
     for week in [4, 8, 12, 20, 26]:
         if week <= total_weeks:
-            cumulative_prs = sum(len(weekly_data.get(w, {}).get('prs', set())) for w in range(1, week + 1))
-            cumulative_comments = sum(weekly_data.get(w, {}).get('comments', 0) for w in range(1, week + 1))
-            milestones[f'W{week}'] = round(cumulative_comments / cumulative_prs, 2) if cumulative_prs > 0 else 0
+            avg = _calculate_cumulative_avg(weekly_data, week)
+            milestones[f'W{week}'] = avg
     return milestones
+
+def _calculate_cumulative_avg(weekly_data, week):
+    """Calculate cumulative average up to given week."""
+    cumulative_prs = _count_cumulative_prs(weekly_data, week)
+    cumulative_comments = _count_cumulative_comments(weekly_data, week)
+    return round(cumulative_comments / cumulative_prs, 2) if cumulative_prs > 0 else 0
+
+def _count_cumulative_prs(weekly_data, week):
+    """Count cumulative PRs up to week."""
+    return sum(len(weekly_data.get(w, {}).get('prs', set())) for w in range(1, week + 1))
+
+def _count_cumulative_comments(weekly_data, week):
+    """Count cumulative comments up to week."""
+    return sum(weekly_data.get(w, {}).get('comments', 0) for w in range(1, week + 1))

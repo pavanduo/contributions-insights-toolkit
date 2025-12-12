@@ -49,7 +49,7 @@ class CodeReviewAnalysisGenerator:
             if score > best_score:
                 best_score, best_category, best_confidence, best_patterns = score, category, confidence, patterns
         
-        all_matches.sort(key=lambda x: x['score'], reverse=True)
+        all_matches.sort(key=lambda match: match['score'], reverse=True)
         alternates = all_matches[1:3] if len(all_matches) > 1 else []
         return best_category, best_score, best_confidence, best_patterns, alternates
     

@@ -39,5 +39,5 @@ class TemplateRenderer:
     
     def _register_filters(self):
         """Register custom Jinja2 filters."""
-        self.env.filters['format_number'] = lambda x: f"{x:,}" if isinstance(x, (int, float)) else x
-        self.env.filters['format_percent'] = lambda x: f"{x:.1f}%" if isinstance(x, (int, float)) else x
+        self.env.filters['format_number'] = lambda num: f"{num:,}" if isinstance(x, (int, float)) else x
+        self.env.filters['format_percent'] = lambda num: f"{num:.1f}%" if isinstance(x, (int, float)) else x

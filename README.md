@@ -123,14 +123,14 @@ Edit `config/default.yaml` to customize:
 ```yaml
 # GitHub settings
 github:
-  repo: "owner/repository"  # REQUIRED: Specify your repo
+  repo: "duolingo/duolingo-android"
   since_date: "2025-06-09"
 
 # Filtering settings
 filters:
   ignored_authors:
-    - bot  # Add your company-specific bots
-    - jenkins
+    - duolingo
+    - duolingo-jenkins
   ignored_patterns:
     - "seems legit"
     - "risk assessment changed"
@@ -313,7 +313,7 @@ pr-analysis fetch \
 ### Bot Filtering
 
 By default, these bot accounts are filtered:
-- `bot` (CI/CD bots)
+- `duolingo` (CI/CD)
 - `duolingo-jenkins` (Build bot)
 - `duolingo-wiz[bot]` (Security)
 - `sentry` (Error tracking)
@@ -359,7 +359,7 @@ MIT License
 
 ## Author
 
-Open Source
+Duolingo Engineering Team
 
 ## Contributing
 

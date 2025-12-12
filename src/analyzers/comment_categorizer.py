@@ -37,4 +37,4 @@ class CommentCategorizer:
     
     def get_sorted_categories(self, categorized: Dict[str, List]) -> List[tuple]:
         """Sort categories by comment count."""
-        return sorted(categorized.items(), key=lambda x: len(x[1]), reverse=True)
+        return sorted(categorized.items(), key=lambda item: len(item[1]), reverse=True)

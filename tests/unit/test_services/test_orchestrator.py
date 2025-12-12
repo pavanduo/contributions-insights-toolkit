@@ -1,9 +1,9 @@
 """
-Tests for Orchestrator - Updated for new module structure
+Tests for Orchestrator - Dependency Injection Pattern
 """
 
 import pytest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock
 from src.services.orchestrator import Orchestrator
 
 
@@ -16,14 +16,14 @@ class TestOrchestrator:
         assert orch.data_dir.name == 'data'
         assert orch.output_dir.name == 'output'
     
-    @patch('src.services.orchestrator.GitHubFetcher')
-    def test_has_fetcher(self, mock_fetcher_class):
+    def test_has_fetcher(self):
         """Should have fetcher initialized."""
-        orch = Orchestrator("test/repo")
-        assert orch.fetcher is not None
+        mock_fetcher = Mock()
+        orch = Orchestrator("test/repo", fetcher=mock_fetcher)
+        assert orch.fetcher == mock_fetcher
     
-    @patch('src.services.orchestrator.CommentAnalyzer')
-    def test_has_analyzer(self, mock_analyzer_class):
+    def test_has_analyzer(self):
         """Should have analyzer initialized."""
-        orch = Orchestrator("test/repo")
-        assert orch.analyzer is not None
+        mock_analyzer = Mock()
+        orch = Orchestrator("test/repo", analyzer=mock_analyzer)
+        assert orch.analyzer == mock_analyzer

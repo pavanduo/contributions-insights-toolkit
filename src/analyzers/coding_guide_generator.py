@@ -33,7 +33,7 @@ class CodingGuideGenerator:
         """Categorize comment with confidence scores."""
         body_lower = comment_body.lower()
         scores = self._calculate_scores(body_lower)
-        return sorted(scores.items(), key=lambda x: x[1], reverse=True)
+        return sorted(scores.items(), key=lambda item: item[1], reverse=True)
     
     def _calculate_scores(self, body_lower: str) -> Dict[str, float]:
         """Calculate confidence scores for categories."""

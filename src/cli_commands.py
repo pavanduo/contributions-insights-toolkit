@@ -1,11 +1,8 @@
-"""CLI Command Implementations - All methods ≤ 15 lines."""
+"""CLI Command Definitions - Delegates to src/cli modules"""
 
 import click
-from src.services.orchestrator import Orchestrator
-from src.services.validation import ValidationService
-from src.exceptions import ValidationError, ToolkitError
-
-validator = ValidationService()
+from src.cli.init_command import InitCommand
+from src.cli.run_command import RunCommand
 
 @click.group()
 @click.version_option()
@@ -14,57 +11,79 @@ def cli():
     pass
 
 @cli.command()
+@click.argument('repo')
+@click.option('--period', default='26W', help='Analysis period (e.g., 26W, 52W, 12M)')
+@click.option('--user', 'users', multiple=True, required=True,
+              help='User config: username:start-date or username:pr=123')
+@click.option('--pr-compare', help='PR comparison users (comma-separated)')
+@click.option('--jira-compare', help='Jira comparison users (comma-separated)')
+@click.option('--ranking', help='Ranking users (comma-separated)')
+@click.option('--jira-url', help='Jira base URL')
+def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url):
+    """Initialize complete analysis."""
+    cmd = InitCommand()
+    cmd.execute(repo, period, users, pr_compare, jira_compare, ranking, jira_url)
+
+@cli.command()
+def run():
+    """Re-run analysis from saved config."""
+    cmd = RunCommand()
+    cmd.execute()
+
+@cli.command()
+@click.argument('repo')
 @click.argument('username')
-@click.option('--repo', required=True, help='GitHub repository (owner/repo)')
 @click.option('--start-date', help='Start date (YYYY-MM-DD)')
 @click.option('--end-date', help='End date (YYYY-MM-DD)')
-def analyze(username, repo, start_date, end_date):
-    """Analyze PR contributions for a user."""
+@click.option('--from-pr', type=int, help='Start from PR number')
+@click.option('--to-pr', type=int, help='End at PR number')
+@click.option('--email', help='Jira email')
+@click.option('--token', help='Jira API token')
+@click.option('--jira-url', help='Jira base URL')
+def analyze(repo, username, start_date, end_date, from_pr, to_pr, email, token, jira_url):
+    """Analyze single user."""
+    _validate_inputs(repo, username, start_date, end_date)
+    orch = _create_orchestrator(repo)
+    _execute_analysis(orch, username, start_date, end_date, from_pr, to_pr, email, token, jira_url)
+
+def _validate_inputs(repo, username, start_date, end_date):
+    """Validate CLI inputs."""
+    from src.services.validation import ValidationService
+    from src.exceptions import ValidationError
+    
+    validator = ValidationService()
     try:
-        _validate_analysis_params(username, repo, start_date, end_date)
-        result = _run_analysis(username, repo, start_date, end_date)
-        click.echo(f"✓ Analysis complete: {result['prs']} PRs, {result['comments']} comments")
-    except (ValidationError, ToolkitError) as e:
-        _handle_error(e)
-
-def _validate_analysis_params(username, repo, start_date, end_date):
-    """Validate analysis parameters."""
-    validator.validate_username(username)
-    validator.validate_repo(repo)
-    if start_date:
-        validator.validate_date(start_date)
-    if end_date:
-        validator.validate_date(end_date)
-
-def _run_analysis(username, repo, start_date, end_date):
-    """Run PR analysis."""
-    orchestrator = Orchestrator(repo)
-    return orchestrator.run_pr_analysis(username, start_date, end_date)
-
-def _handle_error(error):
-    """Handle toolkit errors."""
-    click.echo(f"❌ Error: {error.message}", err=True)
-    raise SystemExit(1)
-
-@cli.command()
-@click.argument('username')
-def jira_analysis(username):
-    """Fetch and analyze Jira tickets for a user."""
-    try:
+        validator.validate_repo(repo)
         validator.validate_username(username)
-        click.echo(f"Fetching Jira tickets for {username}...")
-        click.echo("✓ Jira analysis complete")
-    except (ValidationError, ToolkitError) as e:
-        _handle_error(e)
+        if start_date:
+            validator.validate_date(start_date)
+        if end_date:
+            validator.validate_date(end_date)
+    except ValidationError as e:
+        click.echo(f"❌ {e.message}", err=True)
+        raise click.Abort()
 
-@cli.command()
-@click.argument('usernames', nargs=-1, required=True)
-def compare(usernames):
-    """Compare multiple engineers."""
-    try:
-        for username in usernames:
-            validator.validate_username(username)
-        click.echo(f"Comparing {len(usernames)} engineers...")
-        click.echo("✓ Comparison complete")
-    except (ValidationError, ToolkitError) as e:
-        _handle_error(e)
+def _create_orchestrator(repo):
+    """Create orchestrator instance."""
+    from src.services.orchestrator import Orchestrator
+    return Orchestrator(repo)
+
+def _execute_analysis(orch, username, start_date, end_date, from_pr, to_pr, email, token, jira_url):
+    """Execute analysis workflow."""
+    orch.run_pr_analysis(username, start_date, end_date, from_pr, to_pr)
+    _run_jira_if_provided(orch, username, email, token, jira_url)
+    _generate_all_dashboards(orch, username)
+
+def _run_jira_if_provided(orch, username, email, token, jira_url):
+    """Run Jira analysis if credentials provided."""
+    if email and token and jira_url:
+        orch.run_jira_analysis(username, email, token, jira_url)
+
+def _generate_all_dashboards(orch, username):
+    """Generate all dashboards."""
+    orch.generate_pr_breakdown(username)
+    orch.generate_code_review_analysis(username)
+    orch.generate_home_page(username)
+
+if __name__ == '__main__':
+    cli()
