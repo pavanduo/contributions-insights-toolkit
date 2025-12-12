@@ -1,11 +1,11 @@
-"""PR Breakdown HTML Builder"""
+"""PR Breakdown HTML Builder - All methods ≤ 15 lines"""
 import json
 from .tier_config import get_tier
 from .styles import CSS_STYLES
 from .scripts import JAVASCRIPT
 
 class HTMLBuilder:
-    """Builds PR breakdown HTML. All methods < 15 lines."""
+    """Builds PR breakdown HTML."""
     
     def build(self, username, all_prs, raw_comments, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, ai_count, tier_dist, acceptable, unacceptable):
         """Build complete HTML."""
@@ -13,23 +13,23 @@ class HTMLBuilder:
         return self._assemble_html(context)
     
     def _prepare_context(self, username, all_prs, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, tier_dist, acceptable, unacceptable):
-        """Prepare template context."""
-        pr_count = len(all_prs)
-        valid_count = len(analyzed_data['valid'])
+        """Prepare template context - minimal."""
+        pr_count, valid_count = len(all_prs), len(analyzed_data['valid'])
+        avg_valid = valid_count / pr_count if pr_count > 0 else 0
         
         return {
-            'username': username,
-            'pr_count': pr_count,
-            'valid_count': valid_count,
-            'avg_valid': valid_count / pr_count if pr_count > 0 else 0,
-            'tier_emoji': self._get_tier_emoji(int(valid_count / pr_count) if pr_count > 0 else 0),
-            'prs_data_json': self._build_pr_data_json(all_prs, raw_by_pr, valid_by_pr, ignored_by_pr, analyzed_data),
-            'acceptable': acceptable,
-            'unacceptable': unacceptable,
-            'acceptable_pct': (acceptable / pr_count * 100) if pr_count > 0 else 0,
-            'unacceptable_pct': (unacceptable / pr_count * 100) if pr_count > 0 else 0,
+            'username': username, 'pr_count': pr_count, 'valid_count': valid_count, 'avg_valid': avg_valid,
+            'tier_emoji': self._get_tier_emoji(int(avg_valid)),
+            'prs_data_json': self._build_pr_data_json(all_prs, raw_by_pr, valid_by_pr, ignored_by_pr),
+            'acceptable': acceptable, 'unacceptable': unacceptable,
+            'acceptable_pct': self._calc_pct(acceptable, pr_count),
+            'unacceptable_pct': self._calc_pct(unacceptable, pr_count),
             'pr_rows': self._build_pr_rows(all_prs, valid_by_pr)
         }
+    
+    def _calc_pct(self, count, total):
+        """Calculate percentage."""
+        return (count / total * 100) if total > 0 else 0
     
     def _assemble_html(self, ctx):
         """Assemble final HTML."""
@@ -47,7 +47,7 @@ class HTMLBuilder:
         """Get tier emoji."""
         return get_tier(avg).get('emoji', '📊')
     
-    def _build_pr_data_json(self, all_prs, raw_by_pr, valid_by_pr, ignored_by_pr, analyzed) -> str:
+    def _build_pr_data_json(self, all_prs, raw_by_pr, valid_by_pr, ignored_by_pr) -> str:
         """Build PR data JSON."""
         data = [{'number': pr, 'title': f'PR #{pr}', 'original': len(raw_by_pr.get(pr, [])), 'valid': len(valid_by_pr.get(pr, [])), 'ignored': len(ignored_by_pr.get(pr, [])), 'self_comments': 0, 'empty_reviews': 0, 'duplicates': 0} for pr in all_prs]
         return json.dumps(data)
