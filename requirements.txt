@@ -75,11 +75,11 @@ pyyaml>=6.0
 # ============================================================================
 
 # ============================================================================
-# Development Dependencies (Optional)
+# Development Dependencies (Required for Testing)
 # ============================================================================
-# For testing and development (not required for normal usage):
-# pytest>=7.4.0
-# pytest-cov>=4.1.0
+# For testing and development:
+pytest>=7.4.0
+pytest-cov>=4.1.0
 # black>=23.0.0
 # flake8>=6.0.0
 # mypy>=1.5.0

@@ -137,3 +137,4 @@ comparison_hub_generator.py
 # And add minimal, anonymized sample data there
 # ============================================================================
 
+htmlcov/
