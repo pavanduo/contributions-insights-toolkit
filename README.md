@@ -22,6 +22,7 @@ A comprehensive Python toolkit for analyzing engineering contributions across Gi
 - **[Features Guide](docs/guides/FEATURES.md)** - Detailed feature documentation
 - **[Architecture](docs/guides/ARCHITECTURE.md)** - System design and structure
 - **[Patterns & Principles](docs/patterns/WHAT_THIS_DEMONSTRATES.md)** - 55+ patterns demonstrated at 100% compliance
+- **[Clean Code Adherence](docs/quality/CLEAN_CODE_ADHERENCE.md)** ⭐ - Chapter-by-chapter from Uncle Bob's book
 - **[Quality Reports](docs/quality/AUDIT_SUMMARY.md)** - 100% code quality metrics
 - **[Roadmap](docs/guides/ROADMAP.md)** - Future enhancements
 

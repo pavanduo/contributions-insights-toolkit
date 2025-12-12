@@ -19,6 +19,7 @@ Welcome to the comprehensive documentation for **Contributions Insights Toolkit*
 
 ### 🏆 Quality Reports
 - **[Audit Summary](quality/AUDIT_SUMMARY.md)** - Executive summary
+- **[Clean Code Adherence](quality/CLEAN_CODE_ADHERENCE.md)** ⭐ - Chapter-by-chapter analysis from Uncle Bob's book
 - **[100% Perfection](quality/100_PERCENT_PERFECTION.md)** - Complete journey (96% → 100%)
 - **[File/Method Compliance](quality/100_PERCENT_ACHIEVEMENT.md)** - Structural perfection
 - **[A+ Achievement](quality/A_PLUS_ACHIEVEMENT_REPORT.md)** - 93% milestone
