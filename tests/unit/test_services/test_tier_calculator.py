@@ -112,7 +112,7 @@ class TestTierCalculator:
     
     def test_negative_comment_count_raises_error(self):
         """Test negative comment count raises ValueError."""
-        with pytest.raises(ValueError, match="Comment count cannot be negative"):
+        with pytest.raises(ValueError, match="Count cannot be negative"):
             self.calculator.calculate_tier(-1)
     
     def test_all_acceptable_tiers_return_is_acceptable_true(self):

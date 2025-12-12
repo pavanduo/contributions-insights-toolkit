@@ -1,7 +1,7 @@
 """
-Pattern Filter - < 100 lines, methods < 15 lines.
+Pattern Filter - Maximum Cohesion, SLAP compliant.
 
-Filters comments by automated patterns.
+All methods directly use instance fields.
 """
 
 from typing import List
@@ -14,31 +14,45 @@ class PatternFilter(IFilter):
     """
     Filters by pattern matching.
     
-    SRP: Only filters patterns.
+    High Cohesion: Methods directly use fields.
+    SLAP: Single abstraction level per method.
     """
     
-    def __init__(self, patterns: List[str] = None):
-        """Initialize with patterns."""
+    def __init__(
+        self,
+        patterns: List[str] = None,
+        name: str = "PatternFilter"
+    ):
+        """Initialize filter."""
         self._patterns = (
             patterns if patterns
             else IGNORED_PATTERNS
         )
+        self._name = name
     
     def filter(self, comments: List[Comment]) -> List[Comment]:
-        """Filter out pattern matches."""
+        """
+        Filter patterns - uses _patterns directly.
+        
+        Single abstraction: list comprehension filtering.
+        """
         return [
             c for c in comments
-            if not self._matches(c)
+            if not self._body_has_pattern(c.body)
         ]
     
     def get_filter_name(self) -> str:
-        """Get filter name."""
-        return "PatternFilter"
+        """Get name - uses _name directly."""
+        return self._name
     
-    def _matches(self, comment: Comment) -> bool:
-        """Check if comment matches pattern."""
-        body = comment.body.lower()
+    def _body_has_pattern(self, body: str) -> bool:
+        """
+        Check for pattern - uses _patterns.
+        
+        Single abstraction: pattern matching.
+        """
+        body_lower = body.lower()
         return any(
-            p.lower() in body
+            p.lower() in body_lower
             for p in self._patterns
         )

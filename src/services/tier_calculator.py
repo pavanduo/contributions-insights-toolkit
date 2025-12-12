@@ -1,48 +1,40 @@
 """
-Tier Calculator Service - < 100 lines, methods < 15 lines.
+Tier Calculator - Maximum Cohesion, SLAP compliant.
 
-Uses data-driven approach instead of if-elif chains.
+All methods work with instance state.
 """
 
 from src.domain.models.quality_tier import QualityTier, TierLevel
-from src.config.tier_config import (
-    get_tier_for_count,
-    get_tier_data,
-    is_acceptable_tier
-)
+from src.config.tier_config import get_tier_for_count, get_tier_data
 
 
 class TierCalculator:
     """
-    Calculates PR quality tier.
+    Calculates PR quality tiers with caching.
     
-    Data-driven design following Clean Code principles.
+    High Cohesion: All methods use/modify cache.
+    SLAP: Single abstraction per method.
     """
     
+    def __init__(self):
+        """Initialize with empty cache."""
+        self._tier_cache = {}
+    
     def calculate_tier(self, count: int) -> QualityTier:
-        """
-        Calculate quality tier for comment count.
-        
-        Small method < 15 lines using data-driven approach.
-        """
-        self._validate_count(count)
-        tier_name = get_tier_for_count(count)
-        tier_data = get_tier_data(tier_name)
-        return self._build_tier(tier_name, tier_data)
-    
-    def _validate_count(self, count: int) -> None:
-        """Validate comment count."""
+        """Calculate tier - uses cache."""
         if count < 0:
-            raise ValueError(
-                f"Comment count cannot be negative: {count}"
-            )
+            raise ValueError(f"Count cannot be negative: {count}")
+        
+        tier_name = get_tier_for_count(count)
+        
+        if tier_name not in self._tier_cache:
+            self._tier_cache[tier_name] = self._create_tier(tier_name)
+        
+        return self._tier_cache[tier_name]
     
-    def _build_tier(
-        self,
-        tier_name: str,
-        data: dict
-    ) -> QualityTier:
-        """Build QualityTier from data."""
+    def _create_tier(self, tier_name: str) -> QualityTier:
+        """Create tier object."""
+        data = get_tier_data(tier_name)
         return QualityTier(
             level=TierLevel[tier_name],
             label=data['label'],

@@ -1,7 +1,7 @@
 """
-Bot Filter - < 100 lines, methods < 15 lines.
+Bot Filter - Maximum Cohesion, SLAP compliant.
 
-Filters comments from bots.
+All methods directly use instance fields.
 """
 
 from typing import List
@@ -14,31 +14,45 @@ class BotFilter(IFilter):
     """
     Filters bot comments.
     
-    SRP: Only filters bots.
+    High Cohesion: Methods directly use fields.
+    SLAP: Single abstraction level per method.
     """
     
-    def __init__(self, bot_authors: List[str] = None):
-        """Initialize with bot list."""
+    def __init__(
+        self,
+        bot_authors: List[str] = None,
+        name: str = "BotFilter"
+    ):
+        """Initialize filter."""
         self._bot_authors = (
             bot_authors if bot_authors
             else BOT_AUTHORS
         )
+        self._name = name
     
     def filter(self, comments: List[Comment]) -> List[Comment]:
-        """Filter out bot comments."""
+        """
+        Filter out bots - uses _bot_authors directly.
+        
+        Single abstraction: list comprehension filtering.
+        """
         return [
             c for c in comments
-            if not self._is_bot(c)
+            if not self._is_bot_author(c.author)
         ]
     
     def get_filter_name(self) -> str:
-        """Get filter name."""
-        return "BotFilter"
+        """Get name - uses _name directly."""
+        return self._name
     
-    def _is_bot(self, comment: Comment) -> bool:
-        """Check if comment is from bot."""
-        author = comment.author.lower()
+    def _is_bot_author(self, author: str) -> bool:
+        """
+        Check if author is bot - uses _bot_authors.
+        
+        Single abstraction: pattern matching.
+        """
+        author_lower = author.lower()
         return any(
-            bot.lower() in author
+            bot.lower() in author_lower
             for bot in self._bot_authors
         )
