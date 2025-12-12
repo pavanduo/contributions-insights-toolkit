@@ -1,12 +1,9 @@
-# src/generators/__init__.py
-from .pr_breakdown_generator import PRBreakdownGenerator
-from .html_generator import HTMLGenerator
-from .code_review_analysis_generator import CodeReviewAnalysisGenerator
-from .comparison_generator import ComparisonGenerator
+"""Generators Module - Updated"""
+from .pr_breakdown import PRBreakdownGenerator
+from .code_review import CodeReviewAnalysisGenerator
+from .comparison import ComparisonGenerator
 from .home_generator import HomeGenerator
-from .jira_dashboard_generator import JiraDashboardGenerator
-from .jira_comparison_generator import JiraComparisonGenerator
 from .staff_comparison_generator import StaffComparisonGenerator
+from .html_generator import HTMLGenerator
 
-__all__ = ['PRBreakdownGenerator', 'HTMLGenerator', 'CodeReviewAnalysisGenerator', 'ComparisonGenerator', 'HomeGenerator', 'JiraDashboardGenerator', 'JiraComparisonGenerator', 'StaffComparisonGenerator']
-
+__all__ = ['PRBreakdownGenerator', 'CodeReviewAnalysisGenerator', 'ComparisonGenerator', 'HomeGenerator', 'StaffComparisonGenerator', 'HTMLGenerator']
