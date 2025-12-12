@@ -114,6 +114,68 @@ This will install the `contributions-insights` command (alias: `cit`) globally.
 
 ## Quick Start
 
+### 🚀 One-Command Complete Setup (Recommended)
+
+The fastest way to analyze multiple engineers with comprehensive dashboards:
+
+```bash
+toolkit init owner/repo --period 26W \
+  --user alice:2025-06-09 \
+  --user bob:2024-08-15 \
+  --user charlie:pr=40000 \
+  --pr-compare alice,bob,charlie \
+  --jira-compare alice,bob \
+  --ranking alice,bob,charlie,david,eve \
+  --jira-url https://company.atlassian.net
+```
+
+**What this does:**
+- ✅ Analyzes each user for the specified period (26 weeks)
+- ✅ Generates PR breakdown for each user
+- ✅ Generates code review analysis for each user  
+- ✅ Creates PR comparison dashboard
+- ✅ Creates Jira comparison dashboard
+- ✅ Creates multi-engineer ranking
+- ✅ Generates home page with all links
+- ✅ Saves configuration to `.toolkit-config.yaml`
+
+**Period format:**
+- `26W` - 26 weeks from start date
+- `52W` - 52 weeks (1 year)  
+- `12M` - 12 months
+
+**User format:**
+- `username:2025-06-09` - Start from specific date
+- `username:pr=40000` - Start from PR number
+- `username:2025-06-09:52W` - Custom period per user (optional)
+
+**Example output:**
+```
+output/
+├── index.html                        # Home page with all links
+├── alice/
+│   ├── pr_breakdown.html            # Alice's PR analysis
+│   └── code_review_analysis.html    # Alice's code review
+├── bob/
+│   ├── pr_breakdown.html
+│   └── code_review_analysis.html
+├── pr_comparison.html               # Compare Alice, Bob, Charlie
+├── jira_comparison.html             # Compare Jira tickets
+└── multi_engineer_comparison.html   # Ranking dashboard
+```
+
+**Re-run analysis anytime:**
+```bash
+toolkit run  # Uses saved config from .toolkit-config.yaml
+```
+
+---
+
+### Step-by-Step Usage
+
+If you prefer to run commands individually:
+
+
 ### 1. Fetch PR Comments
 
 ```bash
