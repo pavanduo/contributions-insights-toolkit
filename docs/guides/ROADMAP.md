@@ -25,7 +25,7 @@ with Progress() as progress:
 $ toolkit setup
 ✓ GitHub token: ****
 ✓ Jira credentials: ****
-✓ Default repo: duolingo/duolingo-android
+✓ Default repo: owner/repository
 Configuration saved to config/user.yaml
 ```
 **Value:** Zero-friction onboarding
@@ -140,7 +140,7 @@ $ toolkit serve --port 8080
 **Value:** Democratize access
 
 ### 12. **Multi-Repo Support** 🏢
-**Problem:** Only works with duolingo-android  
+**Problem:** Works with any GitHub repository  
 **Solution:** Cross-repo analysis
 ```bash
 $ toolkit analyze pavanduo --repos duolingo-android,duolingo-ios

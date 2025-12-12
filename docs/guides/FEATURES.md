@@ -19,7 +19,7 @@
   - Inline code comments (with line numbers)
   - General PR comments
 - ✅ Multi-level comment filtering:
-  - Bot detection (duolingo, jenkins, sentry, emerge-tools)
+  - Bot detection (bot, jenkins, sentry, emerge-tools)
   - Self-comment filtering
   - Empty review filtering
   - Duplicate removal

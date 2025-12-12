@@ -1,25 +1,28 @@
-# PR Analysis Toolkit Configuration
+# Contributions Insights Toolkit Configuration
 
 # GitHub settings
 github:
-  repo: "duolingo/duolingo-android"
-  since_date: "2025-06-09"
-  pr_limit: 200
+  # REQUIRED: Specify your GitHub repository
+  # Example: "owner/repository" or "your-org/your-repo"
+  repo: ""  # Must be specified via CLI or config
+  
+  since_date: "2025-01-01"  # Default start date for PR analysis
+  pr_limit: 200             # Maximum PRs to fetch
 
 # Filtering settings
 filters:
-  # Bot accounts to ignore
+  # Bot accounts to ignore (add your company-specific bots)
   ignored_authors:
-    - duolingo
-    - duolingo-jenkins
-    - duolingo-wiz[bot]
-    - duolingo-wiz
+    - bot
+    - '[bot]'
+    - jenkins
     - sentry
     - emerge-tools
-    - app/duolingo-github-token-app-1
-    # Note: Copilot and copilot-pull-request-reviewer removed
-    # Use filter_copilot_summaries to filter only PR Overview summaries
-    # while keeping valuable inline technical feedback
+    # Example company-specific bots (commented out):
+    # - duolingo
+    # - duolingo-jenkins
+    # - duolingo-wiz[bot]
+    # - your-company-bot
   
   # Comment patterns to ignore
   ignored_patterns:
@@ -47,7 +50,10 @@ filters:
 
 # Jira settings
 jira:
-  base_url: "https://duolingo.atlassian.net"
+  # REQUIRED: Specify your Jira instance URL
+  # Example: "https://your-company.atlassian.net"
+  base_url: ""  # Must be specified via CLI or config
+  
   max_results: 100
 
 # Output settings

@@ -7,7 +7,9 @@ from .tier_config import get_tier, calculate_acceptability
 class PRBreakdownGenerator:
     """Generates PR breakdown HTML dashboard."""
     
-    def __init__(self):
+    def __init__(self, repo: str):
+        """Initialize with repository."""
+        self.repo = repo
         self.stats_calc = StatsCalculator()
     
     def generate_breakdown(self, username: str, raw_comments: List[Dict], analyzed_data: Dict, output_path: str) -> str:
@@ -31,5 +33,5 @@ class PRBreakdownGenerator:
     def _generate_html(self, username, all_prs, raw_comments, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, ai_count, tier_dist, acceptable, unacceptable):
         """Generate HTML - delegates to html_builder."""
         from .html_builder import HTMLBuilder
-        builder = HTMLBuilder()
+        builder = HTMLBuilder(self.repo)
         return builder.build(username, all_prs, raw_comments, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, ai_count, tier_dist, acceptable, unacceptable)

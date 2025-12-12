@@ -15,28 +15,30 @@ def cli():
 
 @cli.command()
 @click.argument('username')
+@click.option('--repo', required=True, help='GitHub repository (owner/repo)')
 @click.option('--start-date', help='Start date (YYYY-MM-DD)')
 @click.option('--end-date', help='End date (YYYY-MM-DD)')
-def analyze(username, start_date, end_date):
+def analyze(username, repo, start_date, end_date):
     """Analyze PR contributions for a user."""
     try:
-        _validate_analysis_params(username, start_date, end_date)
-        result = _run_analysis(username, start_date, end_date)
+        _validate_analysis_params(username, repo, start_date, end_date)
+        result = _run_analysis(username, repo, start_date, end_date)
         click.echo(f"✓ Analysis complete: {result['prs']} PRs, {result['comments']} comments")
     except (ValidationError, ToolkitError) as e:
         _handle_error(e)
 
-def _validate_analysis_params(username, start_date, end_date):
+def _validate_analysis_params(username, repo, start_date, end_date):
     """Validate analysis parameters."""
     validator.validate_username(username)
+    validator.validate_repo(repo)
     if start_date:
         validator.validate_date(start_date)
     if end_date:
         validator.validate_date(end_date)
 
-def _run_analysis(username, start_date, end_date):
+def _run_analysis(username, repo, start_date, end_date):
     """Run PR analysis."""
-    orchestrator = Orchestrator()
+    orchestrator = Orchestrator(repo)
     return orchestrator.run_pr_analysis(username, start_date, end_date)
 
 def _handle_error(error):

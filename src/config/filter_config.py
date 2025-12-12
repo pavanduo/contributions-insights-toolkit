@@ -1,40 +1,43 @@
-"""Filter configuration - < 100 lines."""
+"""Filter configuration for comment filtering."""
 
-from typing import List
-
-
-# Bot authors to ignore
-BOT_AUTHORS: List[str] = [
+# Bot account patterns to filter
+# These are common bot account names. Add your company-specific bots here.
+BOT_AUTHORS = [
+    'bot',
+    '[bot]',
+    'jenkins',
+    'sentry',
+    'emerge-tools',
+    # Example company-specific bots (included as examples, remove if not applicable):
     'duolingo',
     'duolingo-jenkins',
     'duolingo-wiz[bot]',
     'duolingo-wiz',
-    'sentry',
-    'emerge-tools',
+    # Add your company-specific bots below:
+    # 'your-company-bot',
 ]
 
-# AI reviewers (keep valuable feedback)
-AI_AUTHORS: List[str] = [
-    'graphite',
-    'copilot',
-]
-
-# Automated comment patterns to ignore
-IGNORED_PATTERNS: List[str] = [
+# Comment patterns to ignore (automated/non-actionable comments)
+IGNORED_PATTERNS = [
     'seems legit',
-    'Risk assessment changed',
+    'seemslegit',
+    'risk assessment changed',
+    'no longer seems like you need my review',
     'removing myself',
     "i'll unassign",
-    'No longer seems like you need my review',
-    'past the patch deadline',
-    'perhaps you can reroll?',
+    'perhaps you can reroll',
     'seems valid',
+    'we are past the patch deadline',
 ]
 
-# Copilot summary patterns (filter these AI comments)
-COPILOT_SUMMARY_PATTERNS: List[str] = [
-    'pr overview',
-    'summary of changes',
-    'this pr',
+# AI reviewer patterns
+AI_PATTERNS = [
+    'copilot',
+    'graphite',
 ]
 
+# AI reviewer account names (for AI-specific filtering)
+AI_AUTHORS = [
+    'copilot',
+    'graphite-app',
+]

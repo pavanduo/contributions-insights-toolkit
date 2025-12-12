@@ -7,6 +7,10 @@ from .scripts import JAVASCRIPT
 class HTMLBuilder:
     """Builds PR breakdown HTML."""
     
+    def __init__(self, repo: str):
+        """Initialize with repository."""
+        self.repo = repo
+    
     def build(self, username, all_prs, raw_comments, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, ai_count, tier_dist, acceptable, unacceptable):
         """Build complete HTML."""
         context = self._prepare_context(username, all_prs, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, tier_dist, acceptable, unacceptable)
@@ -58,5 +62,5 @@ class HTMLBuilder:
         for pr in all_prs:
             valid = len(valid_by_pr.get(pr, []))
             tier = get_tier(valid)
-            rows.append(f'<tr data-tier="{tier["tier"]}" onclick="openModal({pr})"><td><a href="https://github.com/duolingo/duolingo-android/pull/{pr}" class="pr-number" onclick="event.stopPropagation()">PR #{pr}</a></td><td>{valid}</td></tr>')
+            rows.append(f'<tr data-tier="{tier["tier"]}" onclick="openModal({pr})"><td><a href="https://github.com/{self.repo}/pull/{pr}" class="pr-number" onclick="event.stopPropagation()">PR #{pr}</a></td><td>{valid}</td></tr>')
         return ''.join(rows)

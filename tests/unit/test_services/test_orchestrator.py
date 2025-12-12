@@ -12,18 +12,18 @@ class TestOrchestrator:
     
     def test_initialization(self):
         """Should initialize with default paths."""
-        orch = Orchestrator()
+        orch = Orchestrator("test/repo")
         assert orch.data_dir.name == 'data'
         assert orch.output_dir.name == 'output'
     
     @patch('src.services.orchestrator.GitHubFetcher')
     def test_has_fetcher(self, mock_fetcher_class):
         """Should have fetcher initialized."""
-        orch = Orchestrator()
+        orch = Orchestrator("test/repo")
         assert orch.fetcher is not None
     
     @patch('src.services.orchestrator.CommentAnalyzer')
     def test_has_analyzer(self, mock_analyzer_class):
         """Should have analyzer initialized."""
-        orch = Orchestrator()
+        orch = Orchestrator("test/repo")
         assert orch.analyzer is not None

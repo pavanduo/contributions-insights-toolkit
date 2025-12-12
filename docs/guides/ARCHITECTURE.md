@@ -31,7 +31,7 @@ The toolkit maintains **three separate datasets** for different purposes:
   - ❌ Empty reviews
   - ❌ Duplicate comments
   - ❌ Self-comments (not external feedback)
-  - ❌ Meta-comment bots (duolingo, jenkins, etc.)
+  - ❌ Meta-comment bots (company-specific bots, jenkins, etc.)
   - ❌ Outdated AI comments (on deleted commits)
   - ❌ Automated patterns ("seems legit", "removing myself", etc.)
 - **Keeps**:

@@ -13,13 +13,15 @@ from src.storage.user_data_manager import UserDataManager
 class Orchestrator:
     """Orchestrates workflow."""
     
-    def __init__(self, data_dir: str = 'data', output_dir: str = 'output'):
+    def __init__(self, repo: str, data_dir: str = 'data', output_dir: str = 'output'):
+        """Initialize with repository (required)."""
+        self.repo = repo
         self.data_dir = Path(data_dir)
         self.output_dir = Path(output_dir)
         self.data_manager = UserDataManager(data_dir)
-        self.fetcher = GitHubFetcher()
+        self.fetcher = GitHubFetcher(repo)
         self.analyzer = CommentAnalyzer()
-        self.pr_gen = PRBreakdownGenerator()
+        self.pr_gen = PRBreakdownGenerator(repo)
         self.review_gen = CodeReviewAnalysisGenerator()
         self.comparison_gen = ComparisonGenerator(data_dir)
         self.home_gen = HomeGenerator(output_dir)
