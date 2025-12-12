@@ -60,10 +60,11 @@
                 </div>
             </div>
             
-            {% if platform_engineers %}
-            <div class="section-header">🔧 Platform Engineers</div>
+            {% for role_key, engineers in engineer_groups.items() %}
+            {% if engineers %}
+            <div class="section-header">{{ role_titles[role_key] }}</div>
             <div class="grid">
-                {% for engineer in platform_engineers %}
+                {% for engineer in engineers %}
                 <a href="{% if engineer.special %}dashboards/pr_breakdown_{{ engineer.github }}.html{% else %}#{% endif %}" class="user-card{% if engineer.special %} special{% endif %}">
                     {% if engineer.rank %}
                     <span class="rank-badge{% if engineer.rank <= 3 %} top{% endif %}">
@@ -94,76 +95,8 @@
                 {% endfor %}
             </div>
             {% endif %}
-            
-            {% if staff_engineers %}
-            <div class="section-header">👨‍💻 Staff Software Engineers</div>
-            <div class="grid">
-                {% for engineer in staff_engineers %}
-                <a href="{% if engineer.special %}dashboards/pr_breakdown_{{ engineer.github }}.html{% else %}#{% endif %}" class="user-card{% if engineer.special %} special{% endif %}">
-                    {% if engineer.rank %}
-                    <span class="rank-badge{% if engineer.rank <= 3 %} top{% endif %}">
-                        #{{ engineer.rank }} • {{ "%.2f"|format(engineer.avg) if engineer.avg is not integer else engineer.avg }} comments/PR
-                    </span>
-                    {% endif %}
-                    {% if engineer.special %}
-                    <span class="special-badge">{{ engineer.special_label }}</span>
-                    {% endif %}
-                    <div class="user-name">{{ engineer.name }}</div>
-                    <div class="user-github">@{{ engineer.github }}</div>
-                    <div style="font-size: 0.8em; color: #999; margin-bottom: 5px;">👤 Duo age: {{ engineer.duo_age }}</div>
-                    <div style="font-size: 0.85em; color: #888; margin-bottom: 10px;">📅 {{ engineer.period }}</div>
-                    <div class="user-stats">
-                        <div class="stat">
-                            <div class="stat-value">{{ engineer.prs }}</div>
-                            <div class="stat-label">PRs</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value">{{ engineer.valid_comments }}</div>
-                            <div class="stat-label">Valid</div>
-                        </div>
-                        <div class="stat">
-                            <div class="avg-highlight">{{ "%.2f"|format(engineer.avg) if engineer.avg is not integer else engineer.avg }}</div>
-                        </div>
-                    </div>
-                </a>
-                {% endfor %}
-            </div>
-            {% endif %}
-            
-            {% if senior_engineers %}
-            <div class="section-header">👨‍🎓 Senior Software Engineers - Growth</div>
-            <div class="grid">
-                {% for engineer in senior_engineers %}
-                <a href="{% if engineer.special %}dashboards/pr_breakdown_{{ engineer.github }}.html{% else %}#{% endif %}" class="user-card{% if engineer.special %} special{% endif %}">
-                    {% if engineer.rank %}
-                    <span class="rank-badge{% if engineer.rank <= 3 %} top{% endif %}">
-                        #{{ engineer.rank }} • {{ "%.2f"|format(engineer.avg) if engineer.avg is not integer else engineer.avg }} comments/PR
-                    </span>
-                    {% endif %}
-                    {% if engineer.special %}
-                    <span class="special-badge">{{ engineer.special_label }}</span>
-                    {% endif %}
-                    <div class="user-name">{{ engineer.name }}</div>
-                    <div class="user-github">@{{ engineer.github }}</div>
-                    <div style="font-size: 0.8em; color: #999; margin-bottom: 5px;">👤 Duo age: {{ engineer.duo_age }}</div>
-                    <div style="font-size: 0.85em; color: #888; margin-bottom: 10px;">📅 {{ engineer.period }}</div>
-                    <div class="user-stats">
-                        <div class="stat">
-                            <div class="stat-value">{{ engineer.prs }}</div>
-                            <div class="stat-label">PRs</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value">{{ engineer.valid_comments }}</div>
-                            <div class="stat-label">Valid</div>
-                        </div>
-                        <div class="stat">
-                            <div class="avg-highlight">{{ "%.2f"|format(engineer.avg) if engineer.avg is not integer else engineer.avg }}</div>
-                        </div>
-                    </div>
-                </a>
-                {% endfor %}
-            </div>
-            {% endif %}
+            {% endfor %}
+        </div>
         </div>
     </div>
 </body>

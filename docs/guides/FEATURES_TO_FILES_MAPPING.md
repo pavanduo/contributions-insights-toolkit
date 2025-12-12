@@ -223,26 +223,29 @@
 
 ---
 
-## 5️⃣ Staff/Senior Engineer Comparison
+## 5️⃣ Multi-Engineer Comparison & Ranking
 
-### Feature: Staff Engineer Performance Analysis
+### Feature: Engineer Performance Analysis & Ranking
 
 **What it does:**
-- Multi-year analysis
+- Multi-engineer analysis
 - Ranking by comments/PR
-- Cohort comparison
+- Cross-team comparison
+- Role-agnostic grouping
 
 **Implementation Files:**
 
 #### Core Logic
-- `src/generators/staff_comparison_generator.py` (99 lines)
-  - Staff-specific comparison logic
+- `src/generators/multi_engineer_comparison_generator.py` (99 lines)
+  - Dynamic role-based comparison logic
+  - Generic grouping by role
 
 #### Templates
-- `src/templates/staff/comparison.html`
-  - Staff comparison template
+- `src/templates/engineers/comparison.html`
+  - Engineer comparison template
+  - Dynamic role sections
 
-**Output:** `output/staff/staff_comparison.html`
+**Output:** `output/engineer_comparison.html`
 
 ---
 
@@ -371,8 +374,7 @@ output/
 │   └── code_review_analysis_<username>.html # Feature 2: Code Review
 ├── comparison/
 │   └── comparison_<users>.html            # Feature 4: Comparison
-├── staff/
-│   └── staff_comparison.html              # Feature 5: Staff
+├── engineer_comparison.html                # Feature 5: Multi-Engineer
 ├── jira/
 │   └── jira_dashboard_<username>.html     # Feature 3: Jira
 └── comments/

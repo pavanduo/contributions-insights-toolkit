@@ -205,7 +205,7 @@ output/comparison/index.html                # Main comparison hub
 
 #### Generated Output:
 ```
-output/staff_comparison.html
+output/engineer_comparison.html
 ```
 
 **Each Engineer Card Shows:**
@@ -509,7 +509,7 @@ cit home --user <username>
 - `data/` - All PR and comment data (14+ MB)
 - `output/` - Generated HTML dashboards
 - Build artifacts and cache files
-- Staff comparison compiled data
+- Engineer comparison compiled data
 - API tokens and credentials
 
 ### What Can Be Shared
@@ -524,7 +524,7 @@ cit home --user <username>
 
 ### Current Implementation Stats
 - **10+ engineers** analyzed
-- **684 PRs** processed in staff comparison
+- **684 PRs** processed in engineer comparison
 - **2,292 valid comments** extracted
 - **1,590 → 391** comment filtering accuracy
 - **8 quality tiers** for PR rating

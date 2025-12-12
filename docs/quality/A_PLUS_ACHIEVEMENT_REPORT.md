@@ -86,7 +86,7 @@
 
 11. **template_renderer.py** (78 → 45 lines)
 
-12. **staff_comparison_generator.py** (183 → 59 lines) + Jinja2
+12. **multi_engineer_comparison_generator.py** (183 → 59 lines) + Jinja2
 
 13. **home_generator.py** (284 → 27 lines) + Jinja2
 

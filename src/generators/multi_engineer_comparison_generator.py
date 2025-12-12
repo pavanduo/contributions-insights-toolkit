@@ -1,22 +1,22 @@
 """
-Staff Comparison Generator - Refactored to use Jinja2 templates
+Multi-Engineer Comparison Generator - Refactored to use Jinja2 templates
 """
 
 from pathlib import Path
 from src.services.template_renderer import TemplateRenderer
 
 
-class StaffComparisonGenerator:
-    """Generate staff engineers ranking. All methods < 15 lines (SLAP)."""
+class MultiEngineerComparisonGenerator:
+    """Generate multi-engineer comparison and ranking. All methods < 15 lines (SLAP)."""
     
     def __init__(self, output_dir: str = 'output'):
         self.output_dir = Path(output_dir)
         self.renderer = TemplateRenderer()
     
     def generate_comparison(self, engineers_data: list):
-        """Generate staff comparison HTML."""
+        """Generate multi-engineer comparison HTML."""
         context = self._prepare_context(engineers_data)
-        html = self.renderer.render('staff/comparison.html', context)
+        html = self.renderer.render('engineers/comparison.html', context)
         return self._save_html(html)
     
     def _prepare_context(self, engineers_data: list) -> dict:
@@ -28,11 +28,16 @@ class StaffComparisonGenerator:
     
     def _group_by_role(self, engineers: list) -> dict:
         """Group engineers by role."""
-        return {
-            'platform_engineers': [e for e in engineers if e['role'] == 'Platform Engineer'],
-            'staff_engineers': [e for e in engineers if e['role'] == 'Staff Software Engineer'],
-            'senior_engineers': [e for e in engineers if e['role'] == 'Senior Software Engineer - Growth']
-        }
+        # Get unique roles
+        roles = set(e['role'] for e in engineers)
+        # Create dynamic grouping
+        engineer_groups = {}
+        role_titles = {}
+        for role in roles:
+            key = role.lower().replace(' ', '_').replace('-', '_')
+            engineer_groups[key] = [e for e in engineers if e['role'] == role]
+            role_titles[key] = role
+        return {'engineer_groups': engineer_groups, 'role_titles': role_titles}
     
     def _calculate_totals(self, engineers: list) -> dict:
         """Calculate summary totals."""
@@ -50,6 +55,6 @@ class StaffComparisonGenerator:
     def _save_html(self, html: str) -> str:
         """Save HTML to file."""
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        output_file = self.output_dir / 'staff_comparison.html'
+        output_file = self.output_dir / 'engineer_comparison.html'
         output_file.write_text(html)
         return str(output_file)

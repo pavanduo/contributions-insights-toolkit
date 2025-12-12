@@ -22,7 +22,7 @@ class FilePatterns:
     CODE_REVIEW_PREFIX = 'code_review_analysis_'
     JIRA_DASHBOARD_PREFIX = 'jira_'
     COMPARISON_FILE = 'comparison.html'
-    STAFF_COMPARISON_FILE = 'staff_comparison.html'
+    ENGINEER_COMPARISON_FILE = 'engineer_comparison.html'
 
 
 class DateFormats:
