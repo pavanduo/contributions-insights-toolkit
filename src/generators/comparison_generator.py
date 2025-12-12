@@ -138,41 +138,33 @@ class ComparisonGenerator:
         }
     
     def generate_hub(self, engineers: list, output_dir: str):
-        """
-        Generate comparison hub page.
-        
-        Args:
-            engineers: List of dicts with 'name', 'username', 'start_date', 'period'
-            output_dir: Directory to save output files
-        """
-        # Load data for all engineers
+        """Generate comparison hub page."""
+        engineers_data = self._load_all_engineer_data(engineers)
+        html = self._generate_hub_html(engineers, engineers_data)
+        output_path = self._save_hub_html(html, output_dir)
+        self._generate_additional_pages(engineers, engineers_data, output_path)
+        return str(output_path / 'index.html')
+    
+    def _load_all_engineer_data(self, engineers: list) -> dict:
+        """Load data for all engineers."""
         engineers_data = {}
         for eng in engineers:
             data = self.load_engineer_data(eng['username'], eng.get('start_date'))
-            engineers_data[eng['name']] = {
-                **data,
-                'period': eng.get('period', 'N/A')
-            }
-        
-        # Generate hub HTML
-        html = self._generate_hub_html(engineers, engineers_data)
-        
-        # Save
+            engineers_data[eng['name']] = {**data, 'period': eng.get('period', 'N/A')}
+        return engineers_data
+    
+    def _save_hub_html(self, html: str, output_dir: str) -> Path:
+        """Save hub HTML and return path."""
         output_path = Path(output_dir)
         output_path.mkdir(parents=True, exist_ok=True)
-        hub_file = output_path / 'index.html'
-        
-        with open(hub_file, 'w') as f:
-            f.write(html)
-        
-        # Also generate detailed pages
+        (output_path / 'index.html').write_text(html)
+        return output_path
+    
+    def _generate_additional_pages(self, engineers: list, engineers_data: dict, output_path: Path):
+        """Generate detailed and weekly progression pages."""
         self._generate_detailed_comparison(engineers, engineers_data, output_path)
         self._generate_weekly_progression(engineers, engineers_data, output_path)
-        
-        return str(hub_file)
     
-    def _generate_hub_html(self, engineers, engineers_data):
-        """Generate the hub page HTML."""
         eng_names = [e['name'] for e in engineers]
         
         # Prepare chart data with PR counts for tooltips

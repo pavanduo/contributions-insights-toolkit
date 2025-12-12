@@ -31,49 +31,39 @@ class JiraDashboardGenerator:
         self.output_dir = Path(output_dir)
     
     def classify_ticket(self, ticket: dict) -> tuple:
-        """
-        Classify a ticket as Bug, Feature, or Invalid.
-        
-        Returns:
-            (type, is_invalid, feature_label)
-        """
+        """Classify ticket as Bug, Feature, or Invalid."""
         labels = ticket.get('labels', [])
         resolution = ticket.get('resolution', '')
         issue_type = ticket.get('issue_type', '')
         
-        # Check if invalid
-        is_invalid = False
-        if any(tag in resolution.lower() for tag in ['not a bug', 'duplicate']):
-            is_invalid = True
-        if any(any(invalid_tag in label.lower() for invalid_tag in self.INVALID_TAGS) for label in labels):
-            is_invalid = True
+        is_invalid = self._is_invalid(labels, resolution)
+        is_bug = self._is_bug(labels, issue_type)
+        feature_label = self._find_feature_label(labels)
         
-        # Check if bug
-        is_bug = False
-        if issue_type.lower() == 'bug':
-            is_bug = True
-        if any(any(bug_tag in label.lower() for bug_tag in self.BUG_TAGS) for label in labels):
-            is_bug = True
-        
-        # Find feature label (must be exact match with known feature projects)
-        feature_label = None
-        for label in labels:
-            label_lower = label.lower()
-            if label_lower in self.IGNORED_LABELS:
-                continue
-            # Check if this label is a known feature project
-            if label in self.FEATURE_LABELS or label_lower in self.FEATURE_LABELS:
-                feature_label = label
-                break
-        
-        # Determine type
-        if is_bug:
-            ticket_type = 'Bug'
-        else:
-            ticket_type = 'Feature'
-        
+        ticket_type = 'Bug' if is_bug else 'Feature'
         return ticket_type, is_invalid, feature_label
     
+    def _is_invalid(self, labels: list, resolution: str) -> bool:
+        """Check if ticket is invalid."""
+        if any(tag in resolution.lower() for tag in ['not a bug', 'duplicate']):
+            return True
+        return any(any(invalid_tag in label.lower() for invalid_tag in self.INVALID_TAGS) for label in labels)
+    
+    def _is_bug(self, labels: list, issue_type: str) -> bool:
+        """Check if ticket is a bug."""
+        if issue_type.lower() == 'bug':
+            return True
+        return any(any(bug_tag in label.lower() for bug_tag in self.BUG_TAGS) for label in labels)
+    
+    def _find_feature_label(self, labels: list) -> str:
+        """Find feature label from ticket labels."""
+        for label in labels:
+            if label.lower() in self.IGNORED_LABELS:
+                continue
+            if label in self.FEATURE_LABELS or label.lower() in self.FEATURE_LABELS:
+                return label
+        return None
+
     def map_status(self, status: str) -> str:
         """Map status to simplified version."""
         status_lower = status.lower()
