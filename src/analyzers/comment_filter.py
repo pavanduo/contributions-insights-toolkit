@@ -29,36 +29,30 @@ class CommentFilter:
     def filter_comments(self, comments: List[Dict]) -> Dict[str, List]:
         """Filter comments into valid and ignored."""
         valid, ignored = [], []
-        
         for c in comments:
             (ignored if self.is_ignored(c) else valid).append(c)
-        
         return {'valid': valid, 'ignored': ignored}
     
-    # Helper methods (each < 15 lines)
-    
     def _get_author(self, comment: Dict) -> str:
-        """Extract author from comment."""
+        """Extract author."""
         return comment.get('author') or comment.get('comment_author', '')
     
     def _get_body(self, comment: Dict) -> str:
-        """Extract body from comment."""
+        """Extract body."""
         return comment.get('body') or comment.get('comment_body', '')
     
     def _is_ignored_author(self, author: str) -> bool:
-        """Check if author is in ignored list."""
+        """Check if author ignored."""
         return any(ignored.lower() in author for ignored in self._ignored_authors)
     
     def _is_ai_reviewer(self, author: str) -> bool:
-        """Check if author is AI reviewer (when filtering enabled)."""
-        if not self._filter_ai_reviewers:
-            return False
-        return any(ai in author for ai in ['graphite', 'copilot'])
+        """Check if AI reviewer."""
+        return self._filter_ai_reviewers and any(ai in author for ai in ['graphite', 'copilot'])
     
     def _matches_pattern(self, body: str) -> bool:
-        """Check if body matches any ignored pattern."""
+        """Check if matches pattern."""
         return any(pattern.search(body) for pattern in self._compiled_patterns)
     
     def _is_empty(self, body: str) -> bool:
-        """Check if body is empty."""
+        """Check if empty."""
         return not body or not body.strip()

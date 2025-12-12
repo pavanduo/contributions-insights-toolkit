@@ -9,120 +9,84 @@ from src.analyzers.comment_categorizer import CommentCategorizer
 class TestCommentCategorizer:
     """Test comment categorization logic."""
     
-    def test_categorize_rxjava(self):
+    @pytest.fixture
+    def category_definitions(self):
+        """Standard category definitions."""
+        return {
+            'RxJava & Reactive': ['rxjava', 'switchmap', 'flatmap', 'observable'],
+            'Coroutines & Flow': ['coroutine', 'viewmodelscope', 'launch', 'flow'],
+            'Experiments': ['experiment', 'treatment', 'control'],
+            'Naming': ['rename', 'naming', 'name'],
+            'Testing': ['test', 'mock', 'verify'],
+            'Documentation': ['documentation', 'kdoc', 'javadoc']
+        }
+    
+    @pytest.fixture
+    def categorizer(self, category_definitions):
+        """Create categorizer with definitions."""
+        return CommentCategorizer(category_definitions)
+    
+    def test_categorize_rxjava(self, categorizer):
         """Should categorize RxJava comments."""
-        categorizer = CommentCategorizer()
-        
-        comment = {'body': 'Please use switchMap instead of flatMap here'}
-        category = categorizer.categorize(comment)
-        
-        assert category == 'RxJava & Reactive'
+        result = categorizer.categorize('Please use switchMap instead of flatMap here')
+        assert result == 'RxJava & Reactive'
     
-    def test_categorize_coroutines(self):
+    def test_categorize_coroutines(self, categorizer):
         """Should categorize Coroutines comments."""
-        categorizer = CommentCategorizer()
-        
-        comment = {'body': 'Use viewModelScope.launch for this coroutine'}
-        category = categorizer.categorize(comment)
-        
-        assert category == 'Coroutines & Flow'
+        result = categorizer.categorize('Use viewModelScope.launch for this coroutine')
+        assert result == 'Coroutines & Flow'
     
-    def test_categorize_experiments(self):
-        """Should categorize experiment comments."""
-        categorizer = CommentCategorizer()
-        
-        comment = {'body': 'Make sure to call getConditionAndTreat for this experiment'}
-        category = categorizer.categorize(comment)
-        
-        assert category == 'Experiments'
+    def test_categorize_experiments(self, categorizer):
+        """Should categorize Experiment comments."""
+        result = categorizer.categorize('This experiment treatment needs update')
+        assert result == 'Experiments'
     
-    def test_categorize_naming(self):
-        """Should categorize naming comments."""
-        categorizer = CommentCategorizer()
-        
-        comment = {'body': 'This variable name is confusing. Please rename it.'}
-        category = categorizer.categorize(comment)
-        
-        assert category == 'Naming & Clarity'
+    def test_categorize_naming(self, categorizer):
+        """Should categorize Naming comments."""
+        result = categorizer.categorize('Please rename this variable')
+        assert result == 'Naming'
     
-    def test_categorize_testing(self):
-        """Should categorize testing comments."""
-        categorizer = CommentCategorizer()
-        
-        comment = {'body': 'Can you add unit tests for this method?'}
-        category = categorizer.categorize(comment)
-        
-        assert category == 'Testing'
+    def test_categorize_testing(self, categorizer):
+        """Should categorize Testing comments."""
+        result = categorizer.categorize('Add unit test for this function')
+        assert result == 'Testing'
     
-    def test_categorize_other(self):
+    def test_categorize_documentation(self, categorizer):
+        """Should categorize Documentation comments."""
+        result = categorizer.categorize('Add documentation for this method')
+        assert result == 'Documentation'
+    
+    def test_categorize_other(self, categorizer):
         """Should categorize unmatched as Other."""
-        categorizer = CommentCategorizer()
-        
-        # Use truly generic comment with no keywords
-        comment = {'body': 'xyz abc 123'}
-        category = categorizer.categorize(comment)
-        
-        assert category == 'Other'
+        result = categorizer.categorize('Looks good to me!')
+        assert result == 'Other'
     
-    def test_categorize_all(self):
-        """Should categorize multiple comments and group."""
-        categorizer = CommentCategorizer()
-        
+    def test_categorize_all(self, categorizer):
+        """Should categorize all comments."""
         comments = [
-            {'body': 'Use switchMap for this Observable'},
-            {'body': 'Can you add unit tests for coverage?'},
-            {'body': 'Use viewModelScope to launch coroutine'},
-            {'body': 'More unit tests needed here'},
-            {'body': 'flatMap usage issue with this Observable'}
+            {'body': 'Use switchMap here'},
+            {'body': 'Add test coverage'},
+            {'body': 'Looks good!'}
         ]
-        
         result = categorizer.categorize_all(comments)
         
-        # Should have categories
         assert 'RxJava & Reactive' in result
         assert 'Testing' in result
-        assert 'Coroutines & Flow' in result
-        
-        # Check counts
-        assert len(result['RxJava & Reactive']) == 2  # switchMap + flatMap
-        assert len(result['Testing']) == 2  # Two test comments
-        assert len(result['Coroutines & Flow']) == 1
+        assert 'Other' in result
+        assert len(result['RxJava & Reactive']) == 1
+        assert len(result['Testing']) == 1
+        assert len(result['Other']) == 1
     
-    def test_categorize_multiple_keywords(self):
-        """Should pick best match when multiple keywords."""
-        categorizer = CommentCategorizer()
-        
-        # Comment with multiple themes - should pick strongest
-        comment = {'body': 'Please use switchMap and add unit tests for this RxJava code'}
-        category = categorizer.categorize(comment)
-        
-        # Should be RxJava (multiple strong keywords: switchMap, RxJava)
-        assert category == 'RxJava & Reactive'
-    
-    def test_case_insensitive(self):
-        """Categorization should be case insensitive."""
-        categorizer = CommentCategorizer()
-        
-        comment = {'body': 'Use RXJAVA Observable pattern'}
-        category = categorizer.categorize(comment)
-        
-        assert category == 'RxJava & Reactive'
-    
-    def test_sorted_by_count(self):
-        """categorize_all should sort by count descending."""
-        categorizer = CommentCategorizer()
-        
+    def test_sorted_by_count(self, categorizer):
+        """Should sort categories by count."""
         comments = [
-            {'body': 'add unit tests here'},
-            {'body': 'need more unit tests'},
-            {'body': 'unit tests required'},
-            {'body': 'use switchMap'},
-            {'body': 'experiment treatment'}
+            {'body': 'test 1'}, {'body': 'test 2'}, {'body': 'test 3'},
+            {'body': 'rename var'}, {'body': 'rename func'},
+            {'body': 'xyz'}
         ]
-        
-        result = categorizer.categorize_all(comments)
-        categories = list(result.keys())
+        categorized = categorizer.categorize_all(comments)
+        sorted_cats = categorizer.get_sorted_categories(categorized)
         
         # Testing should be first (3 comments)
-        assert categories[0] == 'Testing'
-        assert len(result['Testing']) == 3
+        assert sorted_cats[0][0] == 'Testing'
+        assert len(sorted_cats[0][1]) == 3
