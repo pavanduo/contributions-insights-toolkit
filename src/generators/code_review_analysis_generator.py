@@ -206,124 +206,92 @@ class CodeReviewAnalysisGenerator:
         pass
     
     @staticmethod
+    
+    @staticmethod
     def calculate_confidence_score(comment_body: str, category_def: Dict) -> tuple:
-        """Calculate confidence score for a comment against a category."""
+        """Calculate confidence score."""
         body_lower = comment_body.lower()
-        score = 0
-        matched_patterns = []
+        score, matched = 0, []
         
-        # Check strong indicators (weight: 15)
+        score, matched = PRBreakdownGenerator._score_patterns(body_lower, category_def, score, matched)
+        confidence = PRBreakdownGenerator._determine_confidence(score)
+        return score, confidence, matched
+    
+    @staticmethod
+    def _score_patterns(body_lower: str, category_def: Dict, score: int, matched: list) -> tuple:
+        """Score patterns against comment."""
         for pattern in category_def['strong']:
             if re.search(pattern, body_lower, re.IGNORECASE):
                 score += 15
-                matched_patterns.append((pattern, 15, 'strong'))
-        
-        # Check weak indicators (weight: 3)
+                matched.append((pattern, 15, 'strong'))
         for pattern in category_def['weak']:
             if re.search(pattern, body_lower, re.IGNORECASE):
                 score += 3
-                matched_patterns.append((pattern, 3, 'weak'))
-        
-        confidence = 'NONE'
-        if score >= 15:
-            confidence = 'HIGH'
-        elif score >= 8:
-            confidence = 'MEDIUM'
-        elif score > 0:
-            confidence = 'LOW'
-            
-        return score, confidence, matched_patterns
+                matched.append((pattern, 3, 'weak'))
+        return score, matched
     
-    def generate_analysis(
-        self,
-        username: str,
-        cleaned_comments: List[Dict],
-        output_dir: str
-    ) -> str:
-        """
-        Generate comprehensive code review analysis from cleaned comments.
-        
-        This uses ALL comments (including self-comments, bots, etc.) because
-        the goal is to learn from ALL feedback, not just measure PR quality.
-        
-        Args:
-            username: GitHub username
-            cleaned_comments: List of cleaned comments (includes self-comments, bots)
-            output_dir: Directory to save HTML files
-            
-        Returns:
-            Path to main index HTML file
-        """
-        output_path = Path(output_dir)
-        output_path.mkdir(parents=True, exist_ok=True)
-        
-        print(f"\n📊 Categorizing {len(cleaned_comments)} comments...")
-        print(f"   Note: Using cleaned comments (includes self-comments, bots) for learning")
-        
-        # Categorize all comments
+    @staticmethod
+    def _determine_confidence(score: int) -> str:
+        """Determine confidence level from score."""
+        if score >= 15:
+            return 'HIGH'
+        elif score >= 8:
+            return 'MEDIUM'
+        elif score > 0:
+            return 'LOW'
+        return 'NONE'
+    
+    def generate_analysis(self, username: str, cleaned_comments: List[Dict], output_dir: str) -> str:
+        """Generate code review analysis."""
+        output_path = self._create_output_dir(output_dir)
+        categorized, category_stats = self._categorize_comments(cleaned_comments)
+        html = self._generate_index_page(username, categorized, category_stats, len(cleaned_comments))
+        return self._save_html(html, output_path, username)
+    
+    def _create_output_dir(self, output_dir: str) -> Path:
+        """Create output directory."""
+        path = Path(output_dir)
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+    
+    def _categorize_comments(self, comments: List[Dict]) -> tuple:
+        """Categorize all comments."""
         categorized = defaultdict(list)
         category_stats = defaultdict(lambda: {'high': 0, 'medium': 0, 'low': 0, 'none': 0})
         
-        for comment in cleaned_comments:
+        for comment in comments:
             body = comment.get('body') or comment.get('comment_body', '')
-            
-            if not body or len(body.strip()) < 10:
-                continue
-            
-            # Calculate scores for all categories
-            best_category = 'Needs Manual Review'
-            best_score = 0
-            best_confidence = 'NONE'
-            best_patterns = []
-            all_matches = []
-            
-            for category, definition in self.CATEGORY_DEFINITIONS.items():
-                score, confidence, patterns = self.calculate_confidence_score(body, definition)
-                
-                if score > 0:
-                    all_matches.append({
-                        'category': category,
-                        'score': score,
-                        'confidence': confidence
-                    })
-                
-                if score > best_score:
-                    best_score = score
-                    best_category = category
-                    best_confidence = confidence
-                    best_patterns = patterns
-            
-            # Sort alternate matches
-            all_matches.sort(key=lambda x: x['score'], reverse=True)
-            alternate_matches = all_matches[1:3] if len(all_matches) > 1 else []
-            
-            categorized[best_category].append({
-                'comment': comment,
-                'score': best_score,
-                'confidence': best_confidence,
-                'patterns': best_patterns,
-                'alternates': alternate_matches
-            })
-            
-            category_stats[best_category][best_confidence.lower()] += 1
+            if body and len(body.strip()) >= 10:
+                self._categorize_single_comment(body, comment, categorized, category_stats)
         
-        # Generate index page
-        index_html = self._generate_index_page(
-            username,
-            categorized,
-            category_stats,
-            len(cleaned_comments)
-        )
+        return categorized, category_stats
+    
+    def _categorize_single_comment(self, body: str, comment: Dict, categorized: dict, category_stats: dict):
+        """Categorize single comment."""
+        category, score, confidence, patterns, alternates = self._find_best_category(body)
+        categorized[category].append({'comment': comment, 'score': score, 'confidence': confidence, 'patterns': patterns, 'alternates': alternates})
+        category_stats[category][confidence.lower()] += 1
+    
+    def _find_best_category(self, body: str) -> tuple:
+        """Find best category match."""
+        best_category, best_score, best_confidence, best_patterns = 'Needs Manual Review', 0, 'NONE', []
+        all_matches = []
         
+        for category, definition in self.CATEGORY_DEFINITIONS.items():
+            score, confidence, patterns = self.calculate_confidence_score(body, definition)
+            if score > 0:
+                all_matches.append({'category': category, 'score': score, 'confidence': confidence})
+            if score > best_score:
+                best_score, best_category, best_confidence, best_patterns = score, category, confidence, patterns
+        
+        all_matches.sort(key=lambda x: x['score'], reverse=True)
+        alternates = all_matches[1:3] if len(all_matches) > 1 else []
+        return best_category, best_score, best_confidence, best_patterns, alternates
+    
+    def _save_html(self, html: str, output_path: Path, username: str) -> str:
+        """Save HTML file."""
         index_file = output_path / f'{username}_code_review_analysis.html'
-        with open(index_file, 'w', encoding='utf-8') as f:
-            f.write(index_html)
-        
-        print(f"\n✅ Code review analysis generated:")
-        print(f"   Main file: {index_file}")
-        print(f"   Categories: {len(categorized)}")
-        print(f"   Total comments: {len(cleaned_comments)}")
-        
+        index_file.write_text(html, encoding='utf-8')
         return str(index_file)
     
     def _generate_index_page(
