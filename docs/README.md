@@ -27,6 +27,7 @@ Welcome to the comprehensive documentation for **Contributions Insights Toolkit*
 
 ### 📖 Guides
 - **[Features](guides/FEATURES.md)** - Complete feature list
+- **[Features → Files Mapping](guides/FEATURES_TO_FILES_MAPPING.md)** ⭐ - Feature implementation reference
 - **[Architecture](guides/ARCHITECTURE.md)** - System design
 - **[Roadmap](guides/ROADMAP.md)** - Future enhancements
 
