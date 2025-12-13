@@ -617,15 +617,6 @@ Works for any engineer, any repository, any company. Just configure and run.
 
 ---
 
-## 🏆 Success Metrics
-
-### Demonstrated Impact
-- **58% improvement** from peak (example: 11.43 → 4.77 avg comments/PR)
-- **53% improvement** achieved by another engineer
-- **Tier progression:** Engineers move from Bad → Good → Excellent over time
-- **Acceptable rate:** 78%+ achievable for best performers
-- **Learning curve:** Clear downward trend in comments/PR with experience
-
 ---
 
 ## 💡 Tips for Best Results
