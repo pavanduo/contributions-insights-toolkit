@@ -1,25 +1,60 @@
 # Getting Started
 
-Complete guide to installing and using the Contributions Insights Toolkit.
+Complete guide to setting up and using the Contributions Insights Toolkit.
 
 ---
 
-## Installation
+## Table of Contents
 
-### Prerequisites
+1. [Setup](#setup)
+2. [Quick Start](#quick-start)
+3. [Feature 1: PR Breakdown Analysis](#feature-1-pr-breakdown-analysis)
+4. [Feature 2: Code Review Analysis](#feature-2-code-review-analysis)
+5. [Feature 3: Engineer Comparisons](#feature-3-engineer-comparisons)
+6. [Feature 4: Multi-Engineer Ranking](#feature-4-multi-engineer-ranking)
+7. [Feature 5: Jira Integration](#feature-5-jira-integration)
+8. [Feature 6: Check Rules Generation](#feature-6-check-rules-generation)
+9. [Advanced: User & Period Formats](#advanced-user--period-formats)
+10. [Advanced: Configuration](#advanced-configuration)
+11. [Troubleshooting](#troubleshooting)
+12. [Next Steps](#next-steps)
 
-- **Python 3.9+**
-- **GitHub CLI** (`gh`) - [Install guide](https://cli.github.com/)
+---
 
-### Setup
+## Setup
+
+### 1. Install Prerequisites
+
+**GitHub CLI:**
 
 ```bash
-# 1. Install GitHub CLI and authenticate
-brew install gh  # macOS
-gh auth login
+# macOS
+brew install gh
 
-# 2. Install the toolkit
+# Linux
+sudo apt install gh
+
+# Windows
+winget install GitHub.cli
+```
+
+**Authenticate:**
+
+```bash
+gh auth login
+```
+
+### 2. Install Toolkit
+
+```bash
+cd contributions-insights-toolkit
 pip install -e .
+```
+
+**Verify installation:**
+
+```bash
+toolkit --help
 ```
 
 ---
@@ -28,77 +63,260 @@ pip install -e .
 
 ### One-Command Complete Analysis
 
+The fastest way to analyze your entire team:
+
 ```bash
 toolkit init owner/repo --period 26W \
-  --user alice:2025-06-09 \
-  --user bob:2024-08-15 \
-  --user charlie:pr=40000 \
-  --pr-compare alice,bob,charlie \
-  --ranking alice,bob,charlie
+  --user user1:2025-06-09 \
+  --user user2:2024-08-15 \
+  --user user3:pr=40000 \
+  ... \
+  --user userN:2023-01-01 \
+  --pr-compare user1,user2,user3 \
+  --jira-compare user1,user2 \
+  --ranking user1,user2,user3,...,userN
 ```
 
-**What this generates:**
-- PR breakdown for each user (quality tiers, metrics)
-- Code review analysis (categorized comments)
+**What you get:**
+- PR breakdown for each user
+- Code review analysis for each user
 - PR comparison dashboard
+- Jira comparison dashboard
 - Multi-engineer ranking
 - Home page with navigation
 
-**Output:** `output/index.html` (open in browser)
-
----
-
-## Step-by-Step Usage
-
-### 1. Fetch Comments
-
-```bash
-toolkit fetch --user alice --since 2025-06-09 --repo owner/repo
-```
-
-**Output:** `data/alice/raw_comments.json`
-
-### 2. Analyze
-
-```bash
-toolkit analyze --user alice
-```
-
-**Output:** `data/alice/cleaned_comments.json` (valid/invalid filtered)
-
-### 3. Generate Dashboards
-
-```bash
-toolkit pr-breakdown --user alice
-toolkit code-review-analysis --user alice
-```
-
-**Output:**
-- `output/alice/pr_breakdown.html`
-- `output/alice/code_review_analysis.html`
-
-### 4. Serve Locally
+**View results:**
 
 ```bash
 toolkit serve
 # Opens http://localhost:8000
 ```
 
+**Re-run anytime:**
+
+```bash
+toolkit run  # Uses saved config
+```
+
 ---
 
-## User & Period Formats
+## Feature 1: PR Breakdown Analysis
+
+**Analyze PR quality with tier-based scoring.**
+
+### What It Shows
+
+- Total PRs analyzed
+- Valid comments count
+- Quality tier distribution (Diamond/Gold/Silver/Bronze/Copper)
+- PR-by-PR breakdown with comment counts
+- Interactive filtering and sorting
+
+### How to Generate
+
+```bash
+# Fetch data
+toolkit fetch --user user1 --since 2025-06-09 --repo owner/repo
+
+# Generate breakdown
+toolkit pr-breakdown --user user1
+```
+
+**Output:** `output/user1/pr_breakdown.html`
+
+### Quality Tiers
+
+- **Diamond** (0 comments) - Perfect PR
+- **Gold** (1-2 comments) - Excellent
+- **Silver** (3-5 comments) - Good
+- **Bronze** (6-10 comments) - Acceptable
+- **Copper** (11+ comments) - Needs improvement
+
+**→ Deep dive:** [docs/guides/features.md#pr-breakdown](docs/guides/features.md)
+
+---
+
+## Feature 2: Code Review Analysis
+
+**Categorize comments to identify patterns and areas for improvement.**
+
+### What It Shows
+
+- Comments categorized into 16 categories:
+  - Testing, Naming, Code Style, Error Handling
+  - Performance, Security, Documentation, etc.
+- Master-detail view (click category to see comments)
+- Statistics per category
+- Reviewer breakdown
+
+### How to Generate
+
+```bash
+# Analyze comments
+toolkit analyze --user user1
+
+# Generate analysis
+toolkit code-review-analysis --user user1
+```
+
+**Output:** `output/user1/code_review_analysis.html`
+
+### Use Case
+
+Identify your most common review feedback to improve before committing.
+
+**→ Deep dive:** [docs/guides/features.md#code-review-analysis](docs/guides/features.md)
+
+---
+
+## Feature 3: Engineer Comparisons
+
+**Compare multiple engineers side-by-side.**
+
+### What It Shows
+
+- Average comments/PR for each engineer
+- Total PRs and valid comments
+- Period analyzed
+- Side-by-side comparison table
+- Visual indicators for best/worst performers
+
+### How to Generate
+
+```bash
+toolkit init owner/repo --period 26W \
+  --user user1:2025-06-09 \
+  --user user2:2024-08-15 \
+  --user user3:2023-01-01 \
+  --pr-compare user1,user2,user3
+```
+
+**Output:** `output/pr_comparison.html`
+
+### Use Case
+
+Benchmark performance across team members, identify coaching opportunities.
+
+**→ Deep dive:** [docs/guides/features.md#engineer-comparisons](docs/guides/features.md)
+
+---
+
+## Feature 4: Multi-Engineer Ranking
+
+**Rank engineers by code review quality.**
+
+### What It Shows
+
+- Ranked list of all engineers
+- Gradient badges (top performers highlighted)
+- Individual cards with:
+  - Rank and average comments/PR
+  - Total PRs analyzed
+  - Analysis period
+  - Links to individual dashboards
+
+### How to Generate
+
+```bash
+toolkit init owner/repo --period 26W \
+  --user user1:2025-06-09 \
+  --user user2:2024-08-15 \
+  ... \
+  --user userN:2023-01-01 \
+  --ranking user1,user2,...,userN
+```
+
+**Output:** `output/engineer_ranking.html`
+
+### Use Case
+
+Team-wide visibility, gamification, performance tracking.
+
+**→ Deep dive:** [docs/guides/features.md#multi-engineer-ranking](docs/guides/features.md)
+
+---
+
+## Feature 5: Jira Integration
+
+**Analyze Jira tickets alongside PR metrics.**
+
+### What It Shows
+
+- Open vs closed ticket counts
+- Bugs vs features breakdown
+- Priority distribution
+- Ticket age analysis
+- Comparative view across engineers
+
+### How to Generate
+
+```bash
+toolkit init owner/repo --period 26W \
+  --user user1:2025-06-09 \
+  --user user2:2024-08-15 \
+  --jira-compare user1,user2 \
+  --jira-url https://company.atlassian.net
+```
+
+**Jira API Token:** Generate at [Atlassian API Tokens](https://id.atlassian.com/manage-profile/security/api-tokens)
+
+**Output:** `output/jira_comparison.html`
+
+### Use Case
+
+Correlate PR quality with ticket load, identify bottlenecks.
+
+**→ Deep dive:** [docs/guides/features.md#jira-integration](docs/guides/features.md)
+
+---
+
+## Feature 6: Check Rules Generation
+
+**Generate personalized pre-commit checklists from real code review comments.**
+
+### What It Shows
+
+- Actionable check rules extracted from review patterns
+- Categorized by topic (Testing, Experiments, RxJava, etc.)
+- Occurrence counts and reviewer names
+- Example snippets from actual comments
+
+### How to Generate
+
+```bash
+# Automatically generated during toolkit init
+toolkit init owner/repo --user user1:2025-06-09
+
+# Or generate manually
+python3 scripts/generate_checklist.py user1
+```
+
+**Output:** `output/user1_precommit_checklist.md`
+
+### Use Case
+
+Apply lessons from past reviews as a pre-commit checklist for future work.
+
+**Example output:** 29 check rules across 9 categories based on 674 comments
+
+---
+
+## Advanced: User & Period Formats
 
 ### User Specifications
 
+**Date-based:**
+
 ```bash
-# From date
---user alice:2025-06-09              # 26W from June 9
+--user user1:2025-06-09              # Uses repo-level period
+--user user2:2025-05-13:52W          # Custom period (52 weeks)
+```
 
-# Custom period per user
---user bob:2025-05-13:52W            # 52W from May 13
+**PR-based:**
 
-# From PR number
---user charlie:pr=40000              # 26W from PR #40000
+```bash
+--user user3:pr=40000                # 26W starting from PR #40000
+--user user4:pr=35000:52W            # 52W from PR #35000
 ```
 
 ### Period Options
@@ -108,11 +326,21 @@ toolkit serve
 - `6M` - 6 months
 - `12M` - 12 months
 
+### Example: Mixed Formats
+
+```bash
+toolkit init owner/repo --period 26W \
+  --user alice:2025-06-09 \           # Date-based
+  --user bob:2024-08-15:52W \         # Custom period
+  --user charlie:pr=40000 \           # PR-based
+  --pr-compare alice,bob,charlie
+```
+
 ---
 
-## Configuration
+## Advanced: Configuration
 
-### Custom Filters
+### Custom Filtering
 
 Create `config/custom.yaml`:
 
@@ -124,63 +352,22 @@ filters:
   ignored_patterns:
     - "LGTM"
     - "seems legit"
+  filter_all_ai: false
 ```
 
-Use with:
+**Use:**
 
 ```bash
-toolkit fetch --user alice --config config/custom.yaml
+toolkit fetch --user user1 --config config/custom.yaml
 ```
 
----
+### Saved Configuration
 
-## CLI Commands
-
-### `init` - Complete Setup
+After running `toolkit init`, config is saved to `.toolkit-config.yaml`:
 
 ```bash
-toolkit init REPO --period PERIOD \
-  --user USER_SPEC [--user ...] \
-  --pr-compare USERS \
-  --ranking USERS \
-  [--jira-compare USERS] \
-  [--jira-url URL]
-```
-
-### `run` - Re-run from Config
-
-```bash
-toolkit run  # Uses .toolkit-config.yaml
-```
-
-### `fetch` - Fetch Comments
-
-```bash
-toolkit fetch --user USER --since DATE --repo REPO
-```
-
-### `analyze` - Filter Comments
-
-```bash
-toolkit analyze --user USER [--filter-ai]
-```
-
-### `pr-breakdown` - Generate PR Dashboard
-
-```bash
-toolkit pr-breakdown --user USER
-```
-
-### `code-review-analysis` - Generate Review Dashboard
-
-```bash
-toolkit code-review-analysis --user USER
-```
-
-### `serve` - Local Server
-
-```bash
-toolkit serve [--port 8000]
+# Re-run with fresh data
+toolkit run
 ```
 
 ---
@@ -193,12 +380,18 @@ toolkit serve [--port 8000]
 gh auth login
 ```
 
+Verify:
+
+```bash
+gh auth status
+```
+
 ### No data fetched
 
-Check:
-- GitHub CLI authenticated: `gh auth status`
-- Repository access: `gh repo view owner/repo`
-- Date range has PRs
+**Check:**
+1. GitHub CLI authenticated
+2. Repository access: `gh repo view owner/repo`
+3. Date range has PRs (not too recent)
 
 ### Import errors
 
@@ -206,14 +399,51 @@ Check:
 pip install -e .  # Reinstall in editable mode
 ```
 
+### Rate limiting
+
+GitHub API has limits. If you hit them:
+- Wait 1 hour for reset
+- Use personal access token
+- Reduce date range
+
 ---
 
 ## Next Steps
 
-- **[Features Guide](docs/guides/features.md)** - Detailed feature documentation
-- **[Architecture](docs/guides/architecture.md)** - System design
-- **[Quality Docs](docs/)** - SOLID, patterns, clean code
+### Deep Dive into Features
+
+**[docs/guides/features.md](docs/guides/features.md)** - Complete feature documentation with:
+- Detailed screenshots
+- Advanced use cases
+- Configuration options
+- Best practices
+
+### Understand the Architecture
+
+**[docs/guides/architecture.md](docs/guides/architecture.md)** - System design:
+- Layered architecture (CLI → Service → Domain → Data)
+- Module structure
+- Design patterns used
+- Data flow
+
+### Learn the Quality Standards
+
+**[docs/quality/](docs/quality/)** - Engineering excellence:
+
+1. **[100% Achievement](docs/quality/01_100_percent_achievement.md)** - Big picture
+2. **[Clean Code Adherence](docs/quality/02_clean_code_adherence.md)** - Foundation
+3. **[SOLID Principles](docs/quality/03_solid_principles_coverage.md)** - Core OOP
+4. **[Design Patterns](docs/quality/04_design_patterns_coverage.md)** - 11 GoF patterns
+5. **[Beyond SOLID](docs/quality/05_beyond_solid.md)** - Advanced techniques
+6. **[Pre-Commit Checklist](docs/quality/06_pre_commit_checklist.md)** - Enforcement
+
+### Explore Pattern Examples
+
+**[docs/patterns/](docs/patterns/)** - Real code examples:
+- 55+ patterns demonstrated
+- Pattern code examples
+- Visual pattern summary
 
 ---
 
-**For issues:** [Open a GitHub Issue](https://github.com/pavanduo/contributions-insights-toolkit/issues)
+**Need help?** [Open a GitHub Issue](https://github.com/pavanduo/contributions-insights-toolkit/issues)
