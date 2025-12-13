@@ -185,7 +185,7 @@ output/comparison/index.html                # Main comparison hub
 
 ---
 
-### 5. 👥 Staff & Senior Engineer Ranking
+### 5. 👥 Multi-Engineer Ranking
 
 **Ranked comparison across platform and feature teams**
 
@@ -193,8 +193,8 @@ output/comparison/index.html                # Main comparison hub
 - ✅ Multi-engineer ranking (10+ engineers)
 - ✅ Role-based grouping:
   - 🏗️ Platform Engineers
-  - 🚀 Staff Software Engineers
-  - 🌱 Senior Software Engineers - Growth
+  - 🚀 Engineers (Team A)
+  - 🌱 Engineers (Team B)
 - ✅ Summary statistics (total PRs, valid comments, overall avg)
 - ✅ Special highlighting for current user
 - ✅ Duo age tracking (tenure)
@@ -231,7 +231,7 @@ output/engineer_comparison.html
   - Pull Requests analysis
   - Jira Tickets dashboard
   - Case Study Comparison
-  - Staff, Sr Ranking
+  - Multi-Engineer Ranking
 - ✅ Responsive layout
 - ✅ Last updated timestamp
 
@@ -465,7 +465,7 @@ cit home --user <username>
    ├── Code review guide
    ├── Jira dashboards
    ├── Comparison charts
-   └── Staff ranking
+   └── Multi-engineer ranking
 ```
 
 ---
@@ -486,7 +486,7 @@ cit home --user <username>
 4. **Metrics:** Track team-wide code review quality
 5. **Reporting:** Generate executive summaries
 
-### For Staff/Senior Engineers
+### For Engineering Teams
 1. **Peer Comparison:** See how you rank among peers
 2. **Best Practices:** Learn from top performers
 3. **Trend Analysis:** Track improvement over time
@@ -620,11 +620,11 @@ Works for any engineer, any repository, any company. Just configure and run.
 ## 🏆 Success Metrics
 
 ### Demonstrated Impact
-- **58% improvement** from peak for Pavan (11.43 → 4.77 avg)
-- **53% improvement** from peak for Abhijit
-- **Tier progression:** Many engineers move from Bad → Good → Excellent
-- **Acceptable rate:** 78%+ for best performers
-- **Learning curve:** Clear downward trend in comments/PR over time
+- **58% improvement** from peak (example: 11.43 → 4.77 avg comments/PR)
+- **53% improvement** achieved by another engineer
+- **Tier progression:** Engineers move from Bad → Good → Excellent over time
+- **Acceptable rate:** 78%+ achievable for best performers
+- **Learning curve:** Clear downward trend in comments/PR with experience
 
 ---
 

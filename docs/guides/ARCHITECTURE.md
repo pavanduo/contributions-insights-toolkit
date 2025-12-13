@@ -4,13 +4,13 @@
 
 The toolkit maintains **three separate datasets** for different purposes:
 
-### 1. Raw Comments (1590 for pavanduo)
+### 1. Raw Comments (example: 1590 total)
 - **File**: `data/{username}/raw_comments.json`
 - **Purpose**: Complete unfiltered data from GitHub API
 - **Usage**: Internal - used by analyzers for filtering
 - **Includes**: Everything fetched from GitHub (all reviews, all comments)
 
-### 2. Cleaned Comments (674 for pavanduo)
+### 2. Cleaned Comments (example: 674 valid)
 - **File**: `data/{username}/cleaned_comments.json`
 - **Purpose**: Learning dataset for coding standards guide
 - **Usage**: `cit coding-standards --user {username}`
@@ -23,7 +23,7 @@ The toolkit maintains **three separate datasets** for different purposes:
   - ✅ All human feedback
 - **Rationale**: Learn from ALL feedback, including your own insights and AI suggestions
 
-### 3. Analyzed Valid Comments (391 for pavanduo)
+### 3. Analyzed Valid Comments (example: 391 categorized)
 - **File**: `data/{username}/analyzed_comments.json` → `valid` array
 - **Purpose**: PR quality metrics and rankings
 - **Usage**: `cit pr-breakdown --user {username}`

@@ -34,7 +34,7 @@ Configuration saved to config/user.yaml
 **Problem:** HTML reports aren't shareable in Slack/email  
 **Solution:** PDF generation with `weasyprint`
 ```bash
-$ toolkit analyze pavanduo --export pdf
+$ toolkit analyze <username> --export pdf
 ✓ Generated report.pdf (2.3MB)
 ```
 **Value:** Easy sharing with stakeholders
@@ -43,7 +43,7 @@ $ toolkit analyze pavanduo --export pdf
 **Problem:** Users don't know what will happen before running  
 **Solution:** Preview mode
 ```bash
-$ toolkit analyze pavanduo --dry-run
+$ toolkit analyze <username> --dry-run
 Would fetch: 82 PRs (Jun 9 - Dec 12)
 Would analyze: ~1500 comments
 Would generate: 3 dashboards
@@ -55,7 +55,7 @@ Estimated time: 45 seconds
 **Problem:** Network failure = start over  
 **Solution:** Resume from checkpoint
 ```bash
-$ toolkit analyze pavanduo --resume
+$ toolkit analyze <username> --resume
 Resuming from checkpoint (45/82 PRs fetched)
 ```
 **Value:** Reliability for large analyses
@@ -68,7 +68,7 @@ Resuming from checkpoint (45/82 PRs fetched)
 **Problem:** Only individual analysis exists  
 **Solution:** Team-level dashboard
 ```bash
-$ toolkit team-analysis --members pavanduo,abhijit,bhumik
+$ toolkit team-analysis --members <user1>,<user2>,<user3>
 ```
 **Output:**
 - Team velocity (PRs/week)
@@ -81,7 +81,7 @@ $ toolkit team-analysis --members pavanduo,abhijit,bhumik
 **Problem:** No trend visibility over time  
 **Solution:** Monthly/quarterly charts
 ```bash
-$ toolkit trends pavanduo --period 6months
+$ toolkit trends <username> --period 6months
 ```
 **Charts:**
 - PRs per month
@@ -105,9 +105,9 @@ $ toolkit trends pavanduo --period 6months
 ```yaml
 # config/schedule.yaml
 weekly_reports:
-  - user: pavanduo
+  - user: <username>
     schedule: "Monday 9am"
-    recipients: [pavan@duolingo.com]
+    recipients: [<email>]
 ```
 **Value:** Zero-touch insights
 
@@ -143,7 +143,7 @@ $ toolkit serve --port 8080
 **Problem:** Works with any GitHub repository  
 **Solution:** Cross-repo analysis
 ```bash
-$ toolkit analyze pavanduo --repos duolingo-android,duolingo-ios
+$ toolkit analyze <username> --repos duolingo-android,duolingo-ios
 ```
 **Value:** Full picture of contributions
 
@@ -151,7 +151,7 @@ $ toolkit analyze pavanduo --repos duolingo-android,duolingo-ios
 **Problem:** Raw data requires interpretation  
 **Solution:** GPT-4 analysis of patterns
 ```
-🤖 AI Insights for pavanduo:
+🤖 AI Insights for <username>:
 
 ✓ Strength: Exceptional at RxJava reviews (92% accuracy)
 ⚠️ Gap: Documentation comments decreased 40% this quarter
@@ -198,7 +198,7 @@ Review metrics in editor
 
 ### 20. **API Server** 🔌
 ```bash
-GET /api/v1/users/pavanduo/metrics
+GET /api/v1/users/<username>/metrics
 ```
 
 ---

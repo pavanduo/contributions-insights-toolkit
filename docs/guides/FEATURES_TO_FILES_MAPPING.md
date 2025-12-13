@@ -11,7 +11,7 @@
 - Code Review Analysis
 - Jira Ticket Analysis
 - Engineer Comparison
-- Staff/Senior Comparison
+- Multi-Engineer Comparison
 
 ### 2. Support Features (Internal)
 - Data Fetching
@@ -391,7 +391,7 @@ output/
 | **Code Review** | 4 | 2 | 3 | 9 |
 | **Jira Analysis** | 1 | 1 | 1 | 3 |
 | **Comparison** | 4 | 2 | 2 | 8 |
-| **Staff Comparison** | 1 | 1 | 1 | 3 |
+| **Multi-Engineer Comparison** | 1 | 1 | 1 | 3 |
 | **Comment Browser** | 2 | 1 | 0 | 3 |
 | **Home Dashboard** | 1 | 0 | 1 | 2 |
 | **Infrastructure** | 26 | - | - | 26 |
@@ -441,8 +441,8 @@ output/
 - Comparison Generator
 - User Data Manager
 
-### Feature 5 (Staff Comparison) depends on:
-- Staff Comparison Generator
+### Feature 5 (Multi-Engineer Comparison) depends on:
+- Multi-Engineer Comparison Generator
 - All data from Feature 1 & 4
 - User Data Manager
 
