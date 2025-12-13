@@ -1334,17 +1334,23 @@ python3 .pre-commit-checklist.py
 
 **✅ ACHIEVED:** All 28 tracked patterns at 100%!
 
-**Why 36.4% Coverage is Excellent:**
-- ✅ All **Python-applicable** core patterns implemented
-- ✅ All patterns **relevant to CLI tools** covered
-- ✅ Focus on **high-impact** quality improvements
-- ✅ 100% implementation of selected patterns
+**🎯 Why 36.4% is Excellent**
+
+We intentionally selected the 28 most impactful patterns because:
+
+1. ✅ **Python-Applicable** - Many of the 77 are Java/C++ specific
+2. ✅ **Architecture-Relevant** - CLI tool patterns, not web/GUI patterns
+3. ✅ **Non-Overlapping** - Some overlap with GoF patterns (covered separately)
+4. ✅ **Modern** - Excluded obsolete patterns (Debug Print)
+5. ✅ **High-Impact** - Focus on patterns that measurably improve quality
 
 **Not Implemented (49 patterns):**
 - Language-specific workarounds (Java/C++)
-- Framework-specific patterns (not applicable)
-- Overlap with GoF patterns (covered separately)
-- Context-specific patterns (web, GUI, etc.)
+- Framework-specific patterns (Spring, web frameworks)
+- Overlap with GoF patterns (already covered in separate doc)
+- Context-specific patterns (web, GUI, mobile)
+- Obsolete patterns (Debug Print Method)
+- Platform-specific patterns (JVM, CLR)
 
 ---
 
