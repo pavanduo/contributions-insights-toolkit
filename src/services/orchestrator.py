@@ -33,7 +33,7 @@ class Orchestrator:
     
     def run_pr_analysis(self, username: str, start_date: Optional[str] = None,
                        end_date: Optional[str] = None, from_pr: Optional[int] = None,
-                       to_pr: Optional[int] = None):
+                       to_pr: Optional[int] = None) -> None:
         """Run PR analysis workflow."""
         print(f"\n{'='*60}\nAnalyzing PRs for {username}...\n{'='*60}")
         prs = self.fetcher.fetch_prs(username, start_date, end_date, from_pr, to_pr)
