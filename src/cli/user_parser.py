@@ -2,11 +2,11 @@
 
 from src.exceptions import ValidationError
 
-def parse_users(user_strings, default_period):
+def parse_users(user_strings, default_period) -> list:
     """Parse multiple user configuration strings."""
     return [parse_user_config(u, default_period) for u in user_strings]
 
-def parse_user_config(user_str, default_period):
+def parse_user_config(user_str, default_period) -> dict:
     """Parse single user: username:start-date or username:pr=123."""
     parts = user_str.split(':')
     
@@ -42,7 +42,7 @@ def _parse_date_config(username, parts, default_period):
         'period': period
     }
 
-def parse_user_list(user_str):
+def parse_user_list(user_str) -> list:
     """Parse comma-separated user list."""
     if not user_str:
         return []

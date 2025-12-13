@@ -7,7 +7,7 @@ class DashboardGenerator:
         self.orch = orchestrator
         self.config = config
     
-    def generate_all(self):
+    def generate_all(self) -> None:
         """Generate all dashboards."""
         self._generate_user_dashboards()
         self._generate_comparisons()

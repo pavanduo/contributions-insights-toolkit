@@ -9,7 +9,7 @@ from src.exceptions import ValidationError, ToolkitError
 validator = ValidationService()
 
 @click.command()
-def run():
+def run() -> None:
     """Run analysis using saved configuration."""
     try:
         config = _load_config()

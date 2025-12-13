@@ -6,7 +6,7 @@ from src.cli.run_command import RunCommand
 
 @click.group()
 @click.version_option()
-def cli():
+def cli() -> None:
     """Contributions Insights Toolkit - PR & Code Review Analytics."""
     pass
 
@@ -19,13 +19,13 @@ def cli():
 @click.option('--jira-compare', help='Jira comparison users (comma-separated)')
 @click.option('--ranking', help='Ranking users (comma-separated)')
 @click.option('--jira-url', help='Jira base URL')
-def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url):
+def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url) -> None:
     """Initialize complete analysis."""
     cmd = InitCommand()
     cmd.execute(repo, period, users, pr_compare, jira_compare, ranking, jira_url)
 
 @cli.command()
-def run():
+def run() -> None:
     """Re-run analysis from saved config."""
     cmd = RunCommand()
     cmd.execute()
@@ -40,7 +40,7 @@ def run():
 @click.option('--email', help='Jira email')
 @click.option('--token', help='Jira API token')
 @click.option('--jira-url', help='Jira base URL')
-def analyze(repo, username, start_date, end_date, from_pr, to_pr, email, token, jira_url):
+def analyze(repo, username, start_date, end_date, from_pr, to_pr, email, token, jira_url) -> None:
     """Analyze single user."""
     _validate_inputs(repo, username, start_date, end_date)
     orch = _create_orchestrator(repo)

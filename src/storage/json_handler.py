@@ -12,7 +12,7 @@ class JSONHandler:
             return json.load(f)
     
     @staticmethod
-    def write(file_path: Path, data: dict):
+    def write(file_path: Path, data: dict) -> None:
         """Write JSON file."""
         file_path.parent.mkdir(parents=True, exist_ok=True)
         with open(file_path, 'w') as f:

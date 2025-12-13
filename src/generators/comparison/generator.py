@@ -8,7 +8,7 @@ class ComparisonGenerator:
     def __init__(self, data_dir: str = 'data'):
         self.loader = DataLoader(data_dir)
     
-    def generate_hub(self, engineers: list, output_dir: str):
+    def generate_hub(self, engineers: list, output_dir: str) -> None:
         """Generate comparison hub."""
         engineers_data = {}
         for eng in engineers:

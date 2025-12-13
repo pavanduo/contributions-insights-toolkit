@@ -17,7 +17,7 @@ validator = ValidationService()
 @click.option('--jira-compare', help='Users to compare Jira')
 @click.option('--ranking', help='Users for ranking')
 @click.option('--jira-url', help='Jira base URL')
-def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url):
+def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url) -> None:
     """Initialize complete analysis."""
     try:
         config = _build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url)

@@ -13,7 +13,7 @@ class HomeGenerator:
         self.output_dir = Path(output_dir)
         self.renderer = TemplateRenderer()
     
-    def generate_home(self, username: str, pr_count: int = 0, jira_count: int = 0):
+    def generate_home(self, username: str, pr_count: int = 0, jira_count: int = 0) -> None:
         """Generate home page dashboard."""
         context = {'username': username, 'pr_count': pr_count, 'jira_count': jira_count}
         html = self.renderer.render('home/index.html', context)

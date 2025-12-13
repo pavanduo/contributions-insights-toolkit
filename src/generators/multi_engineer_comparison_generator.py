@@ -13,7 +13,7 @@ class MultiEngineerComparisonGenerator:
         self.output_dir = Path(output_dir)
         self.renderer = TemplateRenderer()
     
-    def generate_comparison(self, engineers_data: list):
+    def generate_comparison(self, engineers_data: list) -> None:
         """Generate multi-engineer comparison HTML."""
         context = self._prepare_context(engineers_data)
         html = self.renderer.render('engineers/comparison.html', context)

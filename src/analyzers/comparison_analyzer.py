@@ -10,7 +10,7 @@ class ComparisonAnalyzer:
     def __init__(self, data_dir: str = 'data'):
         self.data_dir = Path(data_dir)
     
-    def analyze_engineer(self, username: str, start_date: str = None, weeks: int = 26):
+    def analyze_engineer(self, username: str, start_date: str = None, weeks: int = 26) -> dict:
         """Analyze engineer."""
         raw = self._load_comments(username)
         filtered = self._filter_by_date(raw, start_date, weeks) if start_date else raw
@@ -35,6 +35,6 @@ class ComparisonAnalyzer:
         end = start + timedelta(weeks=weeks)
         return [c for c in comments if start <= datetime.strptime(c['created_at'][:10], '%Y-%m-%d') < end]
     
-    def compare_engineers(self, engineer_configs: list):
+    def compare_engineers(self, engineer_configs: list) -> dict:
         """Compare engineers."""
         return {cfg['username']: self.analyze_engineer(cfg['username'], cfg.get('start_date'), cfg.get('weeks', 26)) for cfg in engineer_configs}

@@ -42,7 +42,7 @@ class Orchestrator:
         self.data_manager.save_comments(username, all_comments)
         return self.analyzer.analyze(all_comments)
     
-    def run_jira_analysis(self, username: str, email: str, api_token: str, base_url: str):
+    def run_jira_analysis(self, username: str, email: str, api_token: str, base_url: str) -> list:
         """Run Jira analysis."""
         print(f"\n{'='*60}\nFetching Jira tickets for {username}...\n{'='*60}")
         jira_fetcher = DependencyFactory.create_jira_fetcher(email, api_token, base_url)
@@ -50,30 +50,30 @@ class Orchestrator:
         self.data_manager.save_jira_tickets(username, tickets)
         return tickets
     
-    def generate_pr_breakdown(self, username: str):
+    def generate_pr_breakdown(self, username: str) -> None:
         """Generate PR breakdown dashboard."""
         analysis = self.data_manager.load_analysis(username)
         self.pr_gen.generate(username, analysis, str(self.output_dir))
     
-    def generate_code_review_analysis(self, username: str):
+    def generate_code_review_analysis(self, username: str) -> None:
         """Generate code review analysis."""
         analysis = self.data_manager.load_analysis(username)
         self.review_gen.generate(username, analysis, str(self.output_dir))
     
-    def generate_pr_comparison(self, usernames: list):
+    def generate_pr_comparison(self, usernames: list) -> None:
         """Generate PR comparison dashboard."""
         self.comparison_gen.generate_comparison(usernames, str(self.output_dir))
     
-    def generate_jira_comparison(self, usernames: list):
+    def generate_jira_comparison(self, usernames: list) -> None:
         """Generate Jira comparison dashboard."""
         jira_gen = DependencyFactory.create_jira_comparison_generator(str(self.data_dir))
         jira_gen.generate_comparison(usernames, str(self.output_dir))
     
-    def generate_multi_engineer_ranking(self, usernames: list, role_groups: dict):
+    def generate_multi_engineer_ranking(self, usernames: list, role_groups: dict) -> None:
         """Generate multi-engineer ranking."""
         ranking_gen = DependencyFactory.create_multi_engineer_generator(str(self.data_dir))
         ranking_gen.generate_comparison(usernames, role_groups, str(self.output_dir))
     
-    def generate_home_page(self, primary_user: str):
+    def generate_home_page(self, primary_user: str) -> None:
         """Generate home page."""
         self.home_gen.generate(primary_user)

@@ -10,7 +10,7 @@ class AnalysisRunner:
         self.orchestrator = orchestrator
         self.config = config
     
-    def run_complete_analysis(self):
+    def run_complete_analysis(self) -> dict:
         """Run complete analysis for all users."""
         click.echo(f"📅 Period: {self.config['default_period']}")
         
@@ -44,7 +44,7 @@ class AnalysisRunner:
         click.echo("\n📈 Generating dashboards...")
         self.orchestrator.generate_all_dashboards(self.config)
 
-def calculate_end_date(start_date, period):
+def calculate_end_date(start_date, period) -> str:
     """Calculate end date from start + period."""
     start = datetime.strptime(start_date, '%Y-%m-%d')
     

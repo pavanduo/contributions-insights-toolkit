@@ -13,14 +13,14 @@ class AnalysisRequest(BaseModel):
     end_date: Optional[datetime] = None
     
     @validator('username')
-    def validate_username(cls, v):
+    def validate_username(cls, v) -> str:
         """Validate GitHub username format."""
         if not v.replace('-', '').replace('_', '').isalnum():
             raise ValueError(f"Invalid username format: {v}")
         return v
     
     @validator('end_date')
-    def validate_date_range(cls, v, values):
+    def validate_date_range(cls, v, values) -> dict:
         """Ensure end_date is after start_date."""
         if v and 'start_date' in values and values['start_date']:
             if v < values['start_date']:
@@ -51,7 +51,7 @@ class ComparisonRequest(BaseModel):
     weeks: int = Field(default=26, ge=1, le=52)
     
     @validator('usernames')
-    def validate_unique_usernames(cls, v):
+    def validate_unique_usernames(cls, v) -> list:
         """Ensure usernames are unique."""
         if len(v) != len(set(v)):
             raise ValueError("Usernames must be unique")
