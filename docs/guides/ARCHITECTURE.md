@@ -100,12 +100,12 @@ contributions-insights-toolkit/
 │   │   ├── 02_clean_code_adherence.md
 │   │   ├── 03_solid_principles_coverage.md
 │   │   ├── 04_design_patterns_coverage.md
-│   │   ├── 05_beyond_solid.md
-│   │   └── 06_pre_commit_checklist.md
+│   │   ├── 05_implementation_patterns_coverage.md
+│   │   ├── 06_beyond_solid.md
+│   │   └── 07_pre_commit_checklist.md
 │   ├── patterns/               ← Pattern documentation
-│   │   ├── what_this_demonstrates.md
 │   │   ├── patterns_summary.md
-│   │   └── patterns_and_principles.md
+│   │   └── patterns_catalog.md
 │   └── guides/                 ← User guides
 │       ├── features.md
 │       ├── architecture.md (this file)
