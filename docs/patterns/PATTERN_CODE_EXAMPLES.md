@@ -291,8 +291,8 @@ class UserDataManager:
 
 # Usage - domain code doesn't know about JSON files
 repo = UserDataManager()
-repo.save_raw_comments('pavanduo', comments)  # Could be DB, could be JSON
-loaded = repo.load_raw_comments('pavanduo')  # Domain doesn't care
+repo.save_raw_comments('username', comments)  # Could be DB, could be JSON
+loaded = repo.load_raw_comments('username')  # Domain doesn't care
 ```
 
 **Benefits Demonstrated:**
@@ -348,7 +348,7 @@ class PullRequest:
 pr = PullRequest(
     number=123,
     title="Fix bug",
-    author="pavanduo",
+    author="reviewer",
     created_at="2024-01-01",
     url="https://github.com/..."
 )
@@ -467,7 +467,7 @@ class AnalysisRequest(BaseModel):
 
 # Usage - automatic validation
 request = AnalysisRequest(
-    username="pavanduo",
+    username="engineer1",
     start_date=datetime(2024, 1, 1)
 )  # ✅ Valid
 

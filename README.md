@@ -421,7 +421,7 @@ cit serve
 
 ```bash
 pr-analysis analyze \
-  --input data/pavanduo_comments.json \
+  --input data/<username>_comments.json \
   --filter-ai  # Remove Graphite, Copilot, etc.
 ```
 
@@ -429,7 +429,7 @@ pr-analysis analyze \
 
 ```bash
 pr-analysis fetch \
-  --user pavanduo \
+  --user <username> \
   --config my_config.yaml
 ```
 

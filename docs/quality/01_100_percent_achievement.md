@@ -312,7 +312,7 @@ class AnalysisRequest(BaseModel):
             raise ValueError(f"Invalid username: {v}")
         return v
 
-# Usage: request = AnalysisRequest(username="pavanduo", start_date=...)
+# Usage: request = AnalysisRequest(username="engineer1", start_date=...)
 ```
 
 **Benefits:** Validation at construction time, immutable after creation

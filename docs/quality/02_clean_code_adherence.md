@@ -426,7 +426,7 @@ result = (count / total * 100) if total > 0 else 0.0
 self.filter.filter_comments(comments)
 
 # ✅ Proper spacing in assignments
-username = 'pavanduo'
+username = 'engineer1'
 pr_count = 82
 ```
 

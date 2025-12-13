@@ -48,19 +48,19 @@
 
 ```bash
 toolkit init duolingo/duolingo-android --period 26W \
-  --user pavanduo:2025-06-09 \
-  --user Bhumik:2025-05-13 \
-  --user abhijit90-eng:2024-08-09 \
-  --user Yunze-Li:2022-06-02 \
-  --user LeonRa:2023-01-01 \
-  --user maxtower:2025-06-09 \
-  --user wbonnefond:2025-04-23 \
-  --user lvkun:2023-01-01 \
-  --user DavidDTA:2024-01-01 \
-  --user ming-zhang:2023-01-01 \
-  --pr-compare pavanduo,Bhumik,abhijit90-eng,Yunze-Li \
-  --jira-compare pavanduo,Bhumik,abhijit90-eng \
-  --ranking pavanduo,Bhumik,abhijit90-eng,Yunze-Li,LeonRa,maxtower,wbonnefond,lvkun,DavidDTA,ming-zhang
+  --user <username1>:2025-06-09 \
+  --user <username2>:2025-05-13 \
+  --user <username3>:2024-08-09 \
+  --user <username4>:2022-06-02 \
+  --user <username5>:2023-01-01 \
+  --user <username6>:2025-06-09 \
+  --user <username7>:2025-04-23 \
+  --user <username8>:2023-01-01 \
+  --user <username9>:2024-01-01 \
+  --user <username10>:2023-01-01 \
+  --pr-compare <user1>,<user2>,<user3>,<user4> \
+  --jira-compare <user1>,<user2>,<user3> \
+  --ranking <user1>,<user2>,<user3>,<user4>,<user5>,<user6>,<user7>,<user8>,<user9>,<user10>
 ```
 
 **What It Does**:
@@ -96,9 +96,9 @@ toolkit init duolingo/duolingo-android --period 26W \
 
 **Example**:
 ```bash
---user pavanduo:2025-06-09           # 26W from June 9
---user Bhumik:2025-05-13:52W         # 52W from May 13
---user abhijit90-eng:pr=30000        # 26W from PR #30000
+--user <username1>:2025-06-09           # 26W from June 9
+--user <username2>:2025-05-13:52W         # 52W from May 13
+--user <username>:pr=30000        # 26W from PR #30000
 ```
 
 ---

@@ -1,6 +1,6 @@
 # Android Pre-Commit Checklist (duolingo-android)
 
-**Generated from:** pavanduo's code review analysis (16 categories, 442 total patterns)
+**Generated from:** Code review analysis (16 categories, 442 total patterns)
 
 **Purpose:** Check your Android PR against common review patterns before committing
 
@@ -26,7 +26,7 @@ _No description_ • **176 patterns found**
 - [ ] This one feels funny though haha
   - _From PR #45396_
 
-- [ ] @pavanduo I think we also need to bump the ff for home message of YiR 2025 so we can enable it for new version.
+- [ ] Check feature flag versioning for new releases
   - _From PR #45342_
 
 - [ ] I think it's not good to exclude the new home message from the existing framework of handling home messages. Can we keep the logic untouched?
@@ -98,7 +98,7 @@ _Experiment setup, treatment/control groups, feature flags_ • **44 patterns fo
 - [ ] Similarly here we should not have a treatment record state variable but instead a `flow` from an eligibility repository that handles this logic ins...
   - _From PR #45266_
 
-- [ ] I agree with Pavan here that it seems in order to run the experiment on this class, we might need to set the treatment record. Ideally, we might re...
+- [ ] Verify experiment setup requires proper treatment record initialization
   - _From PR #45266_
 
 - [ ] +1. This is the intended way to observe an experiment where we want to still progress even when the user is logged out.
