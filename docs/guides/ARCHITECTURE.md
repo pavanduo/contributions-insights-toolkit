@@ -87,20 +87,66 @@ cit coding-standards --user {username}
 - PR Quality: 6 valid comments (measures external feedback quality)
 - Coding Guide: 8 cleaned comments (learns from all insights)
 
-## File Locations
+## Project Structure
 
 ```
 contributions-insights-toolkit/
-├── data/
+├── README.md                    ← Main entry point
+├── .toolkit-config.yaml         ← Saved configuration (from 'toolkit init')
+├── docs/                        ← Documentation
+│   ├── README.md               ← Documentation hub
+│   ├── quality/                ← Quality reports
+│   │   ├── 01_100_percent_achievement.md
+│   │   ├── 02_clean_code_adherence.md
+│   │   ├── 03_solid_principles_coverage.md
+│   │   ├── 04_design_patterns_coverage.md
+│   │   ├── 05_beyond_solid.md
+│   │   └── 06_pre_commit_checklist.md
+│   ├── patterns/               ← Pattern documentation
+│   │   ├── what_this_demonstrates.md
+│   │   ├── patterns_summary.md
+│   │   └── patterns_and_principles.md
+│   └── guides/                 ← User guides
+│       ├── features.md
+│       ├── architecture.md (this file)
+│       ├── features_to_files_mapping.md
+│       └── roadmap.md
+├── src/                        ← Source code (78 files, all ≤100 lines)
+│   ├── cli/                    ← CLI commands
+│   ├── services/               ← Business logic orchestration
+│   ├── fetchers/               ← GitHub/Jira data fetching
+│   ├── analyzers/              ← Comment analysis & categorization
+│   ├── generators/             ← HTML dashboard generation
+│   ├── filters/                ← Comment filtering (Chain of Responsibility)
+│   ├── storage/                ← Data persistence (Repository Pattern)
+│   ├── domain/models/          ← Value Objects (Pydantic)
+│   ├── config/                 ← Configuration & constants
+│   └── exceptions.py           ← Custom exception hierarchy
+├── tests/                      ← Tests (141 tests, 100% pass rate)
+│   ├── unit/                   ← Unit tests
+│   └── integration/            ← Integration tests
+├── scripts/                    ← Utility scripts
+│   ├── generate_checklist.py  ← Pre-commit checklist generation
+│   ├── extract_comments_data.py
+│   └── generate_review_interface.py
+├── config/                     ← YAML configurations
+│   └── default.yaml
+├── data/                       ← Per-user data storage
 │   └── {username}/
-│       ├── raw_comments.json        # All comments
-│       ├── cleaned_comments.json    # Valid comments
-│       └── analyzed_comments.json   # Categorized
-├── output/
-│   ├── dashboards/
-│   │   └── pr_breakdown_{username}.html
-│   └── guides/
-│       └── {username}_coding_standards_index.html
+│       ├── raw_comments.json        # All comments from GitHub
+│       ├── cleaned_comments.json    # Valid after basic filtering
+│       ├── analyzed_comments.json   # Categorized by topic
+│       └── extracted_check_rules.json  # Structured check rules
+└── output/                     ← Generated reports
+    ├── index.html              # Home dashboard
+    ├── dashboards/             # PR quality breakdowns
+    │   ├── pr_breakdown_{username}.html
+    │   ├── comparison_{user1}_vs_{user2}.html
+    │   ├── multi_engineer_comparison.html
+    │   └── ranking.html
+    ├── analysis/               # Code review analysis (master-detail)
+    │   └── {username}_code_review_analysis.html
+    └── {username}_precommit_checklist.md  # Generated check rules
 ```
 
 ## Key Principles

@@ -1,96 +1,227 @@
 # Documentation Hub
 
-Welcome to the complete documentation for the Contributions Insights Toolkit.
+Welcome to the comprehensive documentation for the Contributions Insights Toolkit.
 
 ---
 
-## 📖 Getting Started
+## 📚 Quick Navigation
 
-**New to the toolkit?**
+### Getting Started
+- [Main README](../README.md) - Project overview, installation, usage
+- [Features Guide](guides/features.md) - Complete feature list
+- [Architecture Overview](guides/architecture.md) - Data pipeline & project structure
+- [High Level Design (HLD)](guides/hld.md) - System architecture, components, data flow
+- [Low Level Design (LLD)](guides/lld.md) - Class diagrams, sequences, algorithms
 
-→ **[getting_started.md](../getting_started.md)** - Installation and usage guide
+### Quality & Standards
+*Ordered for progressive learning:*
 
----
-
-## 📚 Documentation Sections
-
-### 1. User Guides
-
-**How to use the toolkit:**
-
-- **[Features](guides/features.md)** - Complete feature list with examples
-- **[Architecture](guides/architecture.md)** - System design and structure
-- **[Features to Files Mapping](guides/features_to_files_mapping.md)** - Code navigation
-- **[Roadmap](guides/roadmap.md)** - Future enhancements
-
-### 2. Quality Documentation
-
-**Engineering excellence (100% quality):**
-
-1. **[100% Achievement](quality/01_100_percent_achievement.md)** - Architecture, techniques, perfection
-2. **[Clean Code Adherence](quality/02_clean_code_adherence.md)** - Uncle Bob's 17 chapters
-3. **[SOLID Principles Coverage](quality/03_solid_principles_coverage.md)** - All 5 principles
-4. **[Design Patterns Coverage](quality/04_design_patterns_coverage.md)** - All 11 GoF patterns
-5. **[Beyond SOLID](quality/05_beyond_solid.md)** - DRY, SLAP, Cohesion, Coupling
+1. **[100% Achievement](quality/01_100_percent_achievement.md)** - Architecture, techniques, and what makes this perfect
+2. **[Clean Code Adherence](quality/02_clean_code_adherence.md)** - Chapter-by-chapter analysis (Uncle Bob's book)
+3. **[SOLID Principles Coverage](quality/03_solid_principles_coverage.md)** - All 5 SOLID principles with examples
+4. **[Design Patterns Coverage](quality/04_design_patterns_coverage.md)** - All 11 GoF patterns explained
+5. **[Beyond SOLID](quality/05_beyond_solid.md)** - DRY, SLAP, Cohesion, Coupling, Meaningful Names
 6. **[Pre-Commit Checklist](quality/06_pre_commit_checklist.md)** - 16 automated checks
 
-### 3. Patterns & Examples
+### Patterns & Principles
+- [Patterns Summary](patterns/PATTERNS_SUMMARY.md) - Visual overview of 55+ patterns
+- [Pattern Examples](patterns/PATTERN_CODE_EXAMPLES.md) - Real code examples
+- [What This Demonstrates](patterns/WHAT_THIS_DEMONSTRATES.md) - Comprehensive showcase
 
-**Code examples and pattern implementations:**
-
-- **[What This Demonstrates](patterns/what_this_demonstrates.md)** - 55+ patterns showcase
-- **[Pattern Code Examples](patterns/pattern_code_examples.md)** - Real implementations
-- **[Patterns Summary](patterns/patterns_summary.md)** - Visual overview
-- **[Patterns and Principles](patterns/patterns_and_principles.md)** - Complete catalog
+### Development Guides
+- [Features to Files Mapping](guides/features_to_files_mapping.md) - Code navigation
+- [Roadmap](guides/roadmap.md) - Future enhancements
 
 ---
 
-## 🎯 Learning Paths
+## 🎯 Reading Paths
 
-### For New Users
-1. [getting_started.md](../getting_started.md) - Setup and first analysis
-2. [Features Guide](guides/features.md) - What you can do
-3. [Architecture](guides/architecture.md) - How it works
+### For New Contributors
+1. Start: [Main README](../README.md)
+2. Then: [Features Guide](guides/features.md)
+3. Then: [High Level Design (HLD)](guides/hld.md) - System overview
+4. Then: [Architecture Overview](guides/architecture.md) - Data pipeline
+5. Then: [Low Level Design (LLD)](guides/lld.md) - Detailed design
+6. Then: [Features to Files Mapping](guides/features_to_files_mapping.md)
 
 ### For Code Reviewers
-1. [100% Achievement](quality/01_100_percent_achievement.md) - Quality overview
-2. [Pre-Commit Checklist](quality/06_pre_commit_checklist.md) - What gets checked
-3. [SOLID Principles](quality/03_solid_principles_coverage.md) - Core principles
+*Follow the numbered quality docs in order:*
+
+1. **[100% Achievement](quality/01_100_percent_achievement.md)** - What makes this perfect
+2. **[Clean Code Adherence](quality/02_clean_code_adherence.md)** - Uncle Bob's principles
+3. **[SOLID Principles Coverage](quality/03_solid_principles_coverage.md)** - All 5 principles
+4. **[Design Patterns Coverage](quality/04_design_patterns_coverage.md)** - 11 patterns
+5. **[Beyond SOLID](quality/05_beyond_solid.md)** - Advanced quality metrics
+6. **[Pre-Commit Checklist](quality/06_pre_commit_checklist.md)** - All 16 checks
 
 ### For Learning Best Practices
-1. [100% Achievement](quality/01_100_percent_achievement.md) - Big picture
-2. [Clean Code Adherence](quality/02_clean_code_adherence.md) - Foundation
-3. [SOLID Principles](quality/03_solid_principles_coverage.md) - OOP principles
-4. [Design Patterns](quality/04_design_patterns_coverage.md) - Proven solutions
-5. [Beyond SOLID](quality/05_beyond_solid.md) - Advanced techniques
+*Follow the progressive learning path:*
+
+1. **[100% Achievement](quality/01_100_percent_achievement.md)** - Architecture & techniques
+2. **[Clean Code Adherence](quality/02_clean_code_adherence.md)** - Foundational principles
+3. **[SOLID Principles Coverage](quality/03_solid_principles_coverage.md)** - Core OOP principles
+4. **[Design Patterns Coverage](quality/04_design_patterns_coverage.md)** - Proven solutions
+5. **[Beyond SOLID](quality/05_beyond_solid.md)** - Advanced techniques
+6. **[Pre-Commit Checklist](quality/06_pre_commit_checklist.md)** - Practical enforcement
 
 ---
 
-## 🏆 Current Quality Status
+## 🔍 Quick Answers
 
-[![Code Quality](https://img.shields.io/badge/Code%20Quality-100%25-brightgreen?style=flat-square)](quality/01_100_percent_achievement.md)
-[![Tests](https://img.shields.io/badge/Tests-141%20passing-brightgreen?style=flat-square)]()
-[![SOLID](https://img.shields.io/badge/SOLID-5%2F5-brightgreen?style=flat-square)](quality/03_solid_principles_coverage.md)
-[![Patterns](https://img.shields.io/badge/GoF%20Patterns-11-blue?style=flat-square)](quality/04_design_patterns_coverage.md)
-
-**All metrics at 100%** - See [100% Achievement](quality/01_100_percent_achievement.md) for details
-
----
-
-## 🔧 Development
-
-### Run Quality Checks
-
+### How do I ensure my code meets quality standards?
+Run the pre-commit checklist before every commit:
 ```bash
 python3 .pre-commit-checklist.py
 ```
+See: [Pre-Commit Checklist](quality/06_pre_commit_checklist.md)
+
+### What architecture patterns are used?
+See: **[100% Achievement](quality/01_100_percent_achievement.md)** - Complete architecture breakdown with:
+- Layered architecture (CLI → Service → Domain → Data)
+- Module structure (all files ≤ 100 lines)
+- 11 GoF design patterns
+- SOLID principles throughout
+
+### How is SOLID enforced?
+All 5 SOLID principles are **automatically verified** in the pre-commit checklist:
+1. **SRP** - Max 1 class per file (with smart exceptions)
+2. **OCP** - Data-driven config, no long if/elif chains
+3. **LSP** - No improper inheritance
+4. **ISP** - Max 10 methods per interface
+5. **DIP** - Dependency injection, not direct instantiation
+
+See: [SOLID Principles Coverage](quality/03_solid_principles_coverage.md)
+
+### What quality metrics are checked?
+**16 automated checks** covering:
+- File/Method sizes (≤ 100/15 lines)
+- All 5 SOLID principles
+- SLAP (Single Level of Abstraction)
+- GoF Patterns (minimum 3)
+- Meaningful Names
+- DRY (No Duplication)
+- High Cohesion / Low Coupling
+- Architecture / Documentation / Tests
+
+See: [Pre-Commit Checklist](quality/06_pre_commit_checklist.md)
+
+### Where is feature X implemented?
+See: [Features to Files Mapping](guides/features_to_files_mapping.md)
+
+### What's the project structure?
+```
+src/
+  cli/              - Command-line interface
+  services/         - Business logic orchestration
+  fetchers/         - Data fetching (GitHub, Jira)
+  analyzers/        - Comment analysis & categorization
+  generators/       - HTML dashboard generation
+  filters/          - Comment filtering (Chain of Responsibility)
+  domain/           - Domain models (Value Objects)
+  storage/          - Data persistence (Repository Pattern)
+  config/           - Configuration & constants
+  exceptions.py     - Custom exception hierarchy
+```
+
+See: **[100% Achievement](quality/01_100_percent_achievement.md)** for complete details
+
+---
+
+## 📊 Quality Metrics
+
+### Current Status
+- **Overall Quality:** 100.0% ✅
+- **Files Compliant:** 78/78 (100%)
+- **Methods Compliant:** 230/230 (100%)
+- **Tests Passing:** 141/141 (100%)
+- **SOLID Principles:** 5/5 (100%)
+- **GoF Patterns:** 11 implemented
+- **Code Duplication:** 0%
+
+See: **[100% Achievement](quality/01_100_percent_achievement.md)**
+
+---
+
+## 🛠️ Tools & Scripts
+
+### Pre-Commit Checklist
+```bash
+python3 .pre-commit-checklist.py
+```
+Runs 16 automated quality checks. See: [Pre-Commit Checklist](quality/06_pre_commit_checklist.md)
 
 ### Run Tests
-
 ```bash
-pytest tests/ -v --cov=src
+pytest tests/ -v
+```
+
+### Generate Coverage Report
+```bash
+pytest tests/ --cov=src --cov-report=html
 ```
 
 ---
 
-**Back to:** [Main README](../README.md)
+## 📖 Complete Documentation Index
+
+### Quality Documentation (6 files, ordered for progressive learning)
+1. **[100% Achievement](quality/01_100_percent_achievement.md)** ⭐ Architecture, techniques, perfection
+2. **[Clean Code Adherence](quality/02_clean_code_adherence.md)** ⭐ Chapter-by-chapter (Uncle Bob)
+3. **[SOLID Principles Coverage](quality/03_solid_principles_coverage.md)** ⭐ All 5 principles
+4. **[Design Patterns Coverage](quality/04_design_patterns_coverage.md)** ⭐ All 11 GoF patterns
+5. **[Beyond SOLID](quality/05_beyond_solid.md)** ⭐ DRY, SLAP, Cohesion, Coupling, Meaningful Names
+6. **[Pre-Commit Checklist](quality/06_pre_commit_checklist.md)** ⭐ 16 automated checks
+
+### Pattern Documentation (4 files)
+- [Patterns and Principles](patterns/patterns_and_principles.md)
+- [Patterns Summary](patterns/patterns_summary.md)
+- [Pattern Code Examples](patterns/pattern_code_examples.md)
+- [What This Demonstrates](patterns/what_this_demonstrates.md)
+
+### Guide Documentation (6 files)
+- [Features](guides/features.md)
+- [High Level Design (HLD)](guides/hld.md) - System architecture
+- [Low Level Design (LLD)](guides/lld.md) - Detailed design
+- [Architecture](guides/architecture.md) - Data pipeline
+- [Features to Files Mapping](guides/features_to_files_mapping.md)
+- [Roadmap](guides/roadmap.md)
+
+---
+
+## 🎓 Learning Resources
+
+### For Understanding Architecture
+- **[High Level Design (HLD)](guides/hld.md)** - System overview, components, layers
+- **[Low Level Design (LLD)](guides/lld.md)** - Class diagrams, sequences, algorithms
+- **[100% Achievement](quality/01_100_percent_achievement.md)** - Architecture breakdown
+
+### For SOLID Principles
+- [SOLID Principles Coverage](quality/03_solid_principles_coverage.md) - All 5 with examples & verification
+
+### For Design Patterns
+- [Design Patterns Coverage](quality/04_design_patterns_coverage.md) - All 11 GoF patterns with code
+- [Pattern Code Examples](patterns/pattern_code_examples.md) - Real implementations
+
+### For Clean Code
+- [Clean Code Adherence](quality/02_clean_code_adherence.md) - Chapter-by-chapter
+- [Beyond SOLID](quality/05_beyond_solid.md) - DRY, SLAP, Cohesion, Coupling
+
+### For Best Practices
+- [What This Demonstrates](patterns/what_this_demonstrates.md) - 55+ patterns
+- [Patterns Summary](patterns/patterns_summary.md) - Visual overview
+
+---
+
+## 🤝 Contributing
+
+Before submitting code:
+1. Run pre-commit checklist: `python3 .pre-commit-checklist.py`
+2. Ensure all 16 checks pass
+3. Read: [Pre-Commit Checklist](quality/06_pre_commit_checklist.md)
+4. Follow: [SOLID Principles Coverage](quality/03_solid_principles_coverage.md)
+
+---
+
+## 📝 License
+
+MIT License - See [LICENSE](../LICENSE) for details
