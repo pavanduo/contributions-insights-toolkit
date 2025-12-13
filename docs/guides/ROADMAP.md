@@ -45,7 +45,7 @@ $ toolkit analyze <username> --export pdf
 ```bash
 $ toolkit analyze <username> --dry-run
 Would fetch: 82 PRs (Jun 9 - Dec 12)
-Would analyze: ~1500 comments
+Would analyze: All comments across repos
 Would generate: 3 dashboards
 Estimated time: 45 seconds
 ```

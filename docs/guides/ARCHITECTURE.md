@@ -4,13 +4,13 @@
 
 The toolkit maintains **three separate datasets** for different purposes:
 
-### 1. Raw Comments (example: 1590 total)
+### 1. Raw Comments (all fetched from GitHub)
 - **File**: `data/{username}/raw_comments.json`
 - **Purpose**: Complete unfiltered data from GitHub API
 - **Usage**: Internal - used by analyzers for filtering
 - **Includes**: Everything fetched from GitHub (all reviews, all comments)
 
-### 2. Cleaned Comments (example: 674 valid)
+### 2. Cleaned Comments (valid after filtering)
 - **File**: `data/{username}/cleaned_comments.json`
 - **Purpose**: Learning dataset for coding standards guide
 - **Usage**: `cit coding-standards --user {username}`
@@ -23,7 +23,7 @@ The toolkit maintains **three separate datasets** for different purposes:
   - ✅ All human feedback
 - **Rationale**: Learn from ALL feedback, including your own insights and AI suggestions
 
-### 3. Analyzed Valid Comments (example: 391 categorized)
+### 3. Analyzed Valid Comments (categorized by topic)
 - **File**: `data/{username}/analyzed_comments.json` → `valid` array
 - **Purpose**: PR quality metrics and rankings
 - **Usage**: `cit pr-breakdown --user {username}`
@@ -43,9 +43,9 @@ The toolkit maintains **three separate datasets** for different purposes:
 
 | Feature | Dataset | Count | Use Case |
 |---------|---------|-------|----------|
-| **PR Breakdown** | Analyzed Valid | 391 | Quality metrics, rankings, acceptable/unacceptable % |
-| **Coding Standards Guide** | Cleaned | 674 | Learning, categorization, improvement areas |
-| **Internal Processing** | Raw | 1590 | Analyzer input, filtering source |
+| **PR Breakdown** | Analyzed Valid | N | Quality metrics, rankings, acceptable/unacceptable % |
+| **Coding Standards Guide** | Cleaned | N | Learning, categorization, improvement areas |
+| **Internal Processing** | Raw | N | Analyzer input, filtering source |
 
 ## CLI Commands
 
@@ -56,16 +56,16 @@ cit fetch --user {username} --since 2025-06-09
 # Analyze and filter comments (creates analyzed_comments.json)
 cit analyze --user {username}
 
-# Generate PR quality breakdown (uses 391 filtered)
+# Generate PR quality breakdown (uses analyzed valid)
 cit pr-breakdown --user {username}
 
-# Generate coding standards guide (uses 674 cleaned)
+# Generate coding standards guide (uses cleaned)
 cit coding-standards --user {username}
 ```
 
 ## Why Three Datasets?
 
-**Scenario**: A PR has 10 comments:
+**Scenario**: A PR has multiple comments:
 - 1 from you (self-comment)
 - 2 from Graphite (1 on existing code, 1 on deleted commit)
 - 1 from Copilot (technical feedback)
@@ -75,7 +75,7 @@ cit coding-standards --user {username}
 
 **Raw (10)**: All 10 stored for internal processing
 
-**Cleaned (8)**: Remove empty (1) + duplicate (1) = 8 comments
+**Cleaned**: Remove empty + duplicate comments
 - Used for learning: Your self-reflection + AI + humans = comprehensive learning
 
 **Analyzed Valid (5)**: Additional filters:
@@ -93,14 +93,14 @@ cit coding-standards --user {username}
 contributions-insights-toolkit/
 ├── data/
 │   └── {username}/
-│       ├── raw_comments.json        # 1590 - everything
-│       ├── cleaned_comments.json    # 674 - for learning
-│       └── analyzed_comments.json   # 391 valid - for quality
+│       ├── raw_comments.json        # All comments
+│       ├── cleaned_comments.json    # Valid comments
+│       └── analyzed_comments.json   # Categorized
 ├── output/
 │   ├── dashboards/
-│   │   └── pr_breakdown_{username}.html      # Uses 391
+│   │   └── pr_breakdown_{username}.html
 │   └── guides/
-│       └── {username}_coding_standards_index.html  # Uses 674
+│       └── {username}_coding_standards_index.html
 ```
 
 ## Key Principles

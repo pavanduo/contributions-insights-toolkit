@@ -272,8 +272,8 @@ output/index.html
    - Outdated inline comments (commit no longer exists)
 
 #### Result:
-- **Before filtering:** ~1590 raw comments
-- **After filtering:** ~391 valid comments
+- **Before filtering:** All raw comments from GitHub
+- **After filtering:** Valid comments (bots/patterns removed)
 - **Accuracy:** 75%+ precision in comment relevance
 
 ---
@@ -526,7 +526,7 @@ cit home --user <username>
 - **10+ engineers** analyzed
 - **684 PRs** processed in engineer comparison
 - **2,292 valid comments** extracted
-- **1,590 → 391** comment filtering accuracy
+- **Intelligent filtering** removes bots and automated patterns
 - **8 quality tiers** for PR rating
 - **20+ categories** for code review classification
 - **26 weeks** of progression tracking

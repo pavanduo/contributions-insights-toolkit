@@ -297,7 +297,7 @@ python3 scripts/generate_checklist.py user1
 
 Apply lessons from past reviews as a pre-commit checklist for future work.
 
-**Example output:** 29 check rules across 9 categories based on 674 comments
+**Example output:** Actionable check rules categorized by topic (Testing, Experiments, RxJava, etc.)
 
 ---
 
