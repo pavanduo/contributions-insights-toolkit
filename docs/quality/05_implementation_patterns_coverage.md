@@ -24,10 +24,13 @@ We've implemented **28 core patterns** that are:
 - ✅ **28 patterns:** Fully implemented at 100%
 - These 28 represent the **most impactful** patterns for Python CLI tools
 
-**Notable Exclusions:**
-- ❌ **Debug Print Method** - Obsolete (modern Python uses `logging` module)
-- ❌ **Double Dispatch** - Not needed (Python has duck typing)
-- Many others not applicable to Python or our architecture
+**Notable Exclusions (49 patterns):**
+- Java/C++ language workarounds
+- Framework-specific patterns (Spring, etc.)
+- Platform-specific patterns (JVM, etc.)
+- Overlaps with GoF patterns
+- Obsolete patterns (Debug Print)
+- Context-specific (web, GUI, mobile)
 
 ---
 
