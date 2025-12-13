@@ -4,7 +4,7 @@
 [![CI/CD](https://github.com/pavanduo/contributions-insights-toolkit/workflows/Quality%20Check/badge.svg)](https://github.com/pavanduo/contributions-insights-toolkit/actions)
 [![Tests](https://img.shields.io/badge/Tests-141%20passing-brightgreen?style=flat-square)](tests/)
 [![SOLID](https://img.shields.io/badge/SOLID-5%2F5-brightgreen?style=flat-square)](docs/quality/03_solid_principles_coverage.md)
-[![GoF Patterns](https://img.shields.io/badge/GoF%20Patterns-11-blue?style=flat-square)](docs/quality/04_design_patterns_coverage.md)
+[![GoF Patterns](https://img.shields.io/badge/GoF%20Patterns-11%2F11-brightgreen?style=flat-square)](docs/quality/04_design_patterns_coverage.md)
 [![Implementation Patterns](https://img.shields.io/badge/Kent%20Beck-28%2F28%20Python-brightgreen?style=flat-square&logo=python)](docs/quality/05_implementation_patterns_coverage.md)
 [![File Compliance](https://img.shields.io/badge/Files-100%25%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/07_pre_commit_checklist.md)
 [![Method Compliance](https://img.shields.io/badge/Methods-100%25%20%E2%89%A415L-brightgreen?style=flat-square)](docs/quality/07_pre_commit_checklist.md)
@@ -53,7 +53,7 @@ toolkit init owner/repo --period 26W \
 ✨ 100% Code Quality • Zero Technical Debt • 141 Tests Passing • SOLID Throughout
 
 **Patterns & Principles:**  
-📐 11 GoF Design Patterns • 28/28 Kent Beck Patterns (Python) • Clean Code Adherence • Uncle Bob's 17 Chapters
+📐 11/11 GoF Design Patterns • 28/28 Kent Beck Patterns (Python) • Clean Code Adherence • Uncle Bob's 17 Chapters
 
 **Architecture & Structure:**  
 🏗️ Layered Architecture • All Files ≤100 Lines • All Methods ≤15 Lines • Type-Safe (Pydantic)
