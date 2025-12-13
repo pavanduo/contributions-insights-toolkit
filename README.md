@@ -22,12 +22,19 @@ Generate actionable insights with beautiful interactive dashboards. Perfect for 
 # Install
 pip install -e .
 
-# Analyze your team (one command)
+# Analyze your team (scales to any number of engineers)
 toolkit init owner/repo --period 26W \
-  --user alice:2025-06-09 \
-  --user bob:2024-08-15 \
-  --pr-compare alice,bob
+  --user user1:2025-06-09 \
+  --user user2:2024-08-15 \
+  --user user3:pr=40000 \
+  ... \
+  --user userN:2023-01-01 \
+  --pr-compare user1,user2,user3 \
+  --jira-compare user1,user2 \
+  --ranking user1,user2,user3,...,userN
 ```
+
+**Generates:** PR breakdowns, code review analysis, comparisons, ranking, home page
 
 
 ---
