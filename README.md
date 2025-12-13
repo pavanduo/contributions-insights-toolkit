@@ -4,6 +4,9 @@
 [![CI/CD](https://github.com/pavanduo/contributions-insights-toolkit/workflows/Quality%20Check/badge.svg)](https://github.com/pavanduo/contributions-insights-toolkit/actions)
 [![Tests](https://img.shields.io/badge/Tests-141%20passing-brightgreen?style=flat-square)](tests/)
 [![SOLID](https://img.shields.io/badge/SOLID-5%2F5-brightgreen?style=flat-square)](docs/quality/03_solid_principles_coverage.md)
+[![Patterns](https://img.shields.io/badge/GoF%20Patterns-11-blue?style=flat-square)](docs/quality/04_design_patterns_coverage.md)
+[![File Compliance](https://img.shields.io/badge/Files-100%25%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/06_pre_commit_checklist.md)
+[![Method Compliance](https://img.shields.io/badge/Methods-100%25%20%E2%89%A415L-brightgreen?style=flat-square)](docs/quality/06_pre_commit_checklist.md)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=flat-square)](requirements.txt)
 
