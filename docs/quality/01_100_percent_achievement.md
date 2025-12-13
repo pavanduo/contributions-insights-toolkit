@@ -269,64 +269,299 @@ class PRAnalysisResult(BaseModel):
 
 ### 3. Design Patterns (11 GoF Patterns)
 
-#### Factory Pattern
-**Location:** `src/filters/filter_factory.py`, `src/services/dependency_factory.py`
+**All patterns demonstrated with real code examples:**
+
+#### 1. Factory Pattern
+**Location:** `src/services/dependency_factory.py`, `src/filters/filter_factory.py`
+
+**Purpose:** Centralize object creation, decouple instantiation from usage
 
 ```python
 class DependencyFactory:
+    """Factory for creating dependencies."""
     @staticmethod
-    def create_fetcher(repo):
+    def create_fetcher(repo: str):
         from src.fetchers.github_fetcher import GitHubFetcher
         return GitHubFetcher(repo)
+    
+    @staticmethod
+    def create_analyzer():
+        from src.analyzers.comment_analyzer import CommentAnalyzer
+        return CommentAnalyzer()
 ```
 
-#### Facade Pattern
+**Benefits:** Lazy imports, testability, loose coupling
+
+---
+
+#### 2. Builder Pattern
+**Location:** `src/domain/models/analysis_request.py`
+
+**Purpose:** Construct complex objects step-by-step with validation
+
+```python
+class AnalysisRequest(BaseModel):
+    """Type-safe request builder using Pydantic."""
+    username: str = Field(..., min_length=1, max_length=39)
+    start_date: Optional[datetime] = None
+    end_date: Optional[datetime] = None
+    
+    @validator('username')
+    def validate_username(cls, v):
+        if not v.replace('-', '').replace('_', '').isalnum():
+            raise ValueError(f"Invalid username: {v}")
+        return v
+
+# Usage: request = AnalysisRequest(username="pavanduo", start_date=...)
+```
+
+**Benefits:** Validation at construction time, immutable after creation
+
+---
+
+#### 3. Facade Pattern
 **Location:** `src/analyzers/comment_analyzer.py`
+
+**Purpose:** Simple interface to complex subsystem (filtering, categorization, metrics)
 
 ```python
 class CommentAnalyzer:
-    """Simple interface to complex analysis subsystem."""
+    """Facade over complex analysis subsystem."""
     def analyze(self, comments):
+        # Hides complexity of filter → categorizer → calculator chain
         filtered = self.filter.filter_comments(comments)
         categorized = self.categorizer.categorize(filtered)
         metrics = self.calculator.calculate(filtered)
         return {'categorized': categorized, 'metrics': metrics}
 ```
 
-#### Strategy Pattern
-**Location:** `src/filters/*`
+**Benefits:** Single entry point, reduced complexity, easier testing
+
+---
+
+#### 4. Strategy Pattern
+**Location:** `src/filters/*` (bot_filter.py, pattern_filter.py)
+
+**Purpose:** Swap filtering algorithms at runtime
 
 ```python
 class IFilter(ABC):
+    """Strategy interface for filtering."""
     @abstractmethod
-    def filter(self, items: List) -> List: pass
+    def filter(self, items: List[Comment]) -> List[Comment]: pass
+    
+    @abstractmethod
+    def get_filter_name(self) -> str: pass
 
-class BotFilter(IFilter): ...
-class PatternFilter(IFilter): ...
+class BotFilter(IFilter):
+    """Concrete strategy: Filter bot comments."""
+    def filter(self, items):
+        return [c for c in items if not c.is_from_bot()]
+
+class PatternFilter(IFilter):
+    """Concrete strategy: Filter by patterns."""
+    def filter(self, items):
+        return [c for c in items if not self._matches_pattern(c.body)]
 ```
 
-#### Chain of Responsibility
+**Benefits:** Interchangeable algorithms, extensible without modifying code
+
+---
+
+#### 5. Chain of Responsibility
 **Location:** `src/filters/filter_chain.py`
 
+**Purpose:** Pass comments through multiple filters sequentially
+
 ```python
+class FilterChain:
+    """Chain of Responsibility for comment filtering."""
+    def __init__(self):
+        self._filters: List[IFilter] = []
+    
+    def add_filter(self, filter_instance: IFilter) -> 'FilterChain':
+        self._filters.append(filter_instance)
+        return self  # Fluent Interface
+    
+    def apply(self, comments: List[Comment]) -> List[Comment]:
+        """Apply all filters in sequence."""
+        result = comments
+        for filter_instance in self._filters:
+            result = filter_instance.filter(result)
+        return result
+
+# Usage:
 chain = FilterChain() \
     .add_filter(BotFilter()) \
     .add_filter(PatternFilter()) \
     .apply(comments)
 ```
 
-**All 11 Patterns:**
-1. Factory
-2. Builder
-3. Facade
-4. Strategy
-5. Chain of Responsibility
-6. Adapter
-7. Decorator
-8. Observer
-9. Template Method
-10. Dependency Injection
-11. Fluent Interface
+**Benefits:** Flexible processing pipeline, easy to add/remove filters
+
+---
+
+#### 6. Adapter Pattern
+**Location:** `src/fetchers/github_fetcher.py`, `src/fetchers/jira_fetcher.py`
+
+**Purpose:** Adapt external APIs (GitHub CLI, Jira REST) to internal interfaces
+
+```python
+class GitHubFetcher:
+    """Adapts GitHub CLI to internal interface."""
+    def fetch_user_prs(self, username: str, since_date: str) -> List[Dict]:
+        # Adapter: Converts GitHub CLI JSON → Internal PR format
+        raw_output = subprocess.run(['gh', 'pr', 'list', ...], capture_output=True)
+        github_json = json.loads(raw_output.stdout)
+        return self._adapt_to_internal_format(github_json)
+    
+    def _adapt_to_internal_format(self, github_data: List[Dict]) -> List[Dict]:
+        """Adapt GitHub format to internal PR model."""
+        return [{
+            'number': pr['number'],
+            'title': pr['title'],
+            'author': pr['author']['login'],
+            # ... more field mapping
+        } for pr in github_data]
+```
+
+**Benefits:** Isolates external API changes, consistent internal interface
+
+---
+
+#### 7. Decorator Pattern
+**Location:** `src/services/template_renderer.py`
+
+**Purpose:** Add functionality (custom filters) to Jinja2 templates dynamically
+
+```python
+class TemplateRenderer:
+    """Decorates Jinja2 with custom filters."""
+    def __init__(self, template_dir: str):
+        self.env = Environment(loader=FileSystemLoader(template_dir))
+        self._register_filters()  # Decorate with custom filters
+    
+    def _register_filters(self):
+        """Decorate templates with custom formatting filters."""
+        self.env.filters['format_number'] = lambda n: f"{n:,}"
+        self.env.filters['format_percent'] = lambda n: f"{n:.1f}%"
+        # Dynamically adds behavior without modifying Jinja2
+```
+
+**Benefits:** Extends behavior without subclassing, modular enhancements
+
+---
+
+#### 8. Observer Pattern
+**Location:** Implicit in workflow orchestration
+
+**Purpose:** Notify dependent components when data changes
+
+```python
+# Pattern used in orchestrator workflow:
+# When PR data changes → Notify analyzers → Notify generators
+class Orchestrator:
+    def run_pr_analysis(self, username):
+        # 1. Fetch data (observable event)
+        prs = self.fetcher.fetch_user_prs(username)
+        
+        # 2. Notify observers (data_manager, analyzer)
+        self.data_manager.save_prs(username, prs)  # Observer 1
+        analysis = self.analyzer.analyze(comments)   # Observer 2
+        
+        # 3. Trigger downstream generators (observers)
+        self.dashboard_gen.generate_all(username, analysis)  # Observer 3
+```
+
+**Benefits:** Loose coupling between data source and consumers
+
+---
+
+#### 9. Template Method Pattern
+**Location:** `src/generators/pr_breakdown/generator.py`
+
+**Purpose:** Define algorithm skeleton, let subclasses override steps
+
+```python
+class PRBreakdownGenerator:
+    """Template Method: Define generation workflow."""
+    def generate_breakdown(self, username, comments, output_path):
+        # Template Method: Fixed algorithm, customizable steps
+        stats = self._calculate_stats(comments)      # Step 1
+        html = self._generate_html(username, stats)  # Step 2
+        return self._save(html, output_path)         # Step 3
+    
+    def _calculate_stats(self, comments):
+        """Customizable step: Override in subclass."""
+        return self.stats_calc.calculate(comments)
+    
+    def _generate_html(self, username, stats):
+        """Customizable step: Override for different formats."""
+        return self.html_builder.build(username, stats)
+    
+    def _save(self, html, path):
+        """Common step: Same for all generators."""
+        Path(path).write_text(html)
+        return path
+```
+
+**Benefits:** Reusable workflow, customizable steps, DRY
+
+---
+
+#### 10. Dependency Injection Pattern
+**Location:** `src/services/orchestrator.py`
+
+**Purpose:** Inject dependencies instead of creating them (Inversion of Control)
+
+```python
+class Orchestrator:
+    """Dependencies injected, not created internally."""
+    def __init__(self, repo, fetcher=None, analyzer=None, data_manager=None):
+        # Depend on abstractions (DIP)
+        self.fetcher = fetcher or DependencyFactory.create_fetcher(repo)
+        self.analyzer = analyzer or DependencyFactory.create_analyzer()
+        self.data_manager = data_manager or UserDataManager()
+        
+        # Dependencies are INJECTED → Easy to mock in tests
+
+# Usage:
+orch = Orchestrator(repo="owner/repo")  # Production
+orch = Orchestrator(repo="test/repo", fetcher=MockFetcher())  # Testing
+```
+
+**Benefits:** Testability, flexibility, loose coupling
+
+---
+
+#### 11. Fluent Interface Pattern
+**Location:** `src/filters/filter_chain.py`
+
+**Purpose:** Method chaining for readable, expressive API
+
+```python
+class FilterChain:
+    """Fluent Interface: Method chaining."""
+    def add_filter(self, filter_instance: IFilter) -> 'FilterChain':
+        self._filters.append(filter_instance)
+        return self  # Return self for chaining
+    
+    def apply(self, comments: List[Comment]) -> List[Comment]:
+        """Terminal operation in fluent chain."""
+        result = comments
+        for f in self._filters:
+            result = f.filter(result)
+        return result
+
+# Fluent, readable API:
+filtered = FilterChain() \
+    .add_filter(BotFilter()) \
+    .add_filter(PatternFilter()) \
+    .add_filter(AIFilter()) \
+    .apply(raw_comments)
+```
+
+**Benefits:** Readable, expressive, less code
 
 ### 4. Value Objects (Immutable Domain Models)
 

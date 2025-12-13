@@ -29,6 +29,7 @@ class DashboardGenerator:
         
         self.orch.pr_gen.generate_breakdown(username, raw, analyzed, pr_path)
         self.orch.review_gen.generate_analysis(username, raw, analyzed, review_path)
+        self._generate_checklist(username)
     
     def _generate_comparisons(self):
         """Generate comparison dashboards."""
@@ -43,3 +44,14 @@ class DashboardGenerator:
         from src.generators.multi_engineer_comparison_generator import MultiEngineerComparisonGenerator
         ranking_gen = MultiEngineerComparisonGenerator(self.orch.output_dir)
         ranking_gen.generate_comparison(self.config['ranking_users'])
+    
+    def _generate_checklist(self, username):
+        """Generate pre-commit checklist with check rules."""
+        import subprocess
+        script_path = "scripts/generate_checklist.py"
+        result = subprocess.run(['python3', script_path, username], 
+                              capture_output=True, text=True)
+        if result.returncode == 0:
+            print(f"   ✓ Generated checklist for {username}")
+        else:
+            print(f"   ⚠ Checklist generation failed: {result.stderr}")

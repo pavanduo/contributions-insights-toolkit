@@ -186,8 +186,8 @@ class QualityChecker:
         required_docs = [
             'README.md',
             'docs/README.md',
-            'docs/quality/100_PERCENT_ACHIEVEMENT.md',
-            'docs/quality/PRE_COMMIT_CHECKLIST.md',
+        'docs/quality/01_100_percent_achievement.md',
+        'docs/quality/06_pre_commit_checklist.md',
         ]
         
         missing = [d for d in required_docs if not Path(d).exists()]
