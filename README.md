@@ -29,7 +29,6 @@ toolkit init owner/repo --period 26W \
   --pr-compare alice,bob
 ```
 
-**📖 [Complete Usage Guide →](getting_started.md)**
 
 ---
 
@@ -42,10 +41,9 @@ toolkit init owner/repo --period 26W \
 
 ## 💎 What Makes This Special
 
-✅ **100% Code Quality** - All metrics at perfection  
-✅ **11 Design Patterns** - Factory, Facade, Strategy, Builder, etc.  
-✅ **Zero Technical Debt** - Files ≤100 lines, methods ≤15 lines  
-✅ **Production Ready** - Battle-tested with 141 passing tests
+✨ **100% Quality** • **Zero Technical Debt** • **11 GoF Patterns** • **141 Tests Passing**  
+🏗️ **Layered Architecture** • **SOLID Throughout** • **Clean Code Adherence** • **Type-Safe (Pydantic)**  
+📦 **All Files ≤100 Lines** • **All Methods ≤15 Lines** • **Production Ready** • **Educational Reference**
 
 ---
 
