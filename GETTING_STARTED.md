@@ -1,6 +1,6 @@
-# Session Summary - Toolkit Usage Guide
+# Getting Started with Contributions Insights Toolkit
 
-**Purpose**: Quick reference for using the toolkit's main features
+**Quick start guide**: Learn the essential commands to analyze code review patterns
 
 ---
 
