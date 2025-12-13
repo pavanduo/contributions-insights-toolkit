@@ -8,8 +8,8 @@ Welcome to the comprehensive documentation for the Contributions Insights Toolki
 
 ### Getting Started
 - [Main README](../README.md) - Project overview, installation, usage
-- [Features Guide](guides/FEATURES.md) - Complete feature list
-- [Architecture Overview](guides/ARCHITECTURE.md) - System design
+- [Features Guide](guides/features.md) - Complete feature list
+- [Architecture Overview](guides/architecture.md) - System design
 
 ### Quality & Standards
 *Ordered for progressive learning:*
@@ -22,13 +22,13 @@ Welcome to the comprehensive documentation for the Contributions Insights Toolki
 6. **[Pre-Commit Checklist](quality/06_pre_commit_checklist.md)** - 16 automated checks
 
 ### Patterns & Principles
-- [Patterns Summary](patterns/PATTERNS_SUMMARY.md) - Visual overview of 55+ patterns
-- [Pattern Examples](patterns/PATTERN_CODE_EXAMPLES.md) - Real code examples
-- [What This Demonstrates](patterns/WHAT_THIS_DEMONSTRATES.md) - Comprehensive showcase
+- [Patterns Summary](patterns/patterns_summary.md) - Visual overview of 55+ patterns
+- [Pattern Examples](patterns/pattern_code_examples.md) - Real code examples
+- [What This Demonstrates](patterns/what_this_demonstrates.md) - Comprehensive showcase
 
 ### Development Guides
-- [Features to Files Mapping](guides/FEATURES_TO_FILES_MAPPING.md) - Code navigation
-- [Roadmap](guides/ROADMAP.md) - Future enhancements
+- [Features to Files Mapping](guides/features_to_files_mapping.md) - Code navigation
+- [Roadmap](guides/roadmap.md) - Future enhancements
 
 ---
 
@@ -36,9 +36,9 @@ Welcome to the comprehensive documentation for the Contributions Insights Toolki
 
 ### For New Contributors
 1. Start: [Main README](../README.md)
-2. Then: [Features Guide](guides/FEATURES.md)
-3. Then: [Architecture Overview](guides/ARCHITECTURE.md)
-4. Then: [Features to Files Mapping](guides/FEATURES_TO_FILES_MAPPING.md)
+2. Then: [Features Guide](guides/features.md)
+3. Then: [Architecture Overview](guides/architecture.md)
+4. Then: [Features to Files Mapping](guides/features_to_files_mapping.md)
 
 ### For Code Reviewers
 *Follow the numbered quality docs in order:*
@@ -102,7 +102,7 @@ See: [SOLID Principles Coverage](quality/03_solid_principles_coverage.md)
 See: [Pre-Commit Checklist](quality/06_pre_commit_checklist.md)
 
 ### Where is feature X implemented?
-See: [Features to Files Mapping](guides/FEATURES_TO_FILES_MAPPING.md)
+See: [Features to Files Mapping](guides/features_to_files_mapping.md)
 
 ### What's the project structure?
 ```
@@ -169,16 +169,16 @@ pytest tests/ --cov=src --cov-report=html
 6. **[Pre-Commit Checklist](quality/06_pre_commit_checklist.md)** ⭐ 16 automated checks
 
 ### Pattern Documentation (4 files)
-- [Patterns and Principles](patterns/PATTERNS_AND_PRINCIPLES.md)
-- [Patterns Summary](patterns/PATTERNS_SUMMARY.md)
-- [Pattern Code Examples](patterns/PATTERN_CODE_EXAMPLES.md)
-- [What This Demonstrates](patterns/WHAT_THIS_DEMONSTRATES.md)
+- [Patterns and Principles](patterns/patterns_and_principles.md)
+- [Patterns Summary](patterns/patterns_summary.md)
+- [Pattern Code Examples](patterns/pattern_code_examples.md)
+- [What This Demonstrates](patterns/what_this_demonstrates.md)
 
 ### Guide Documentation (4 files)
-- [Features](guides/FEATURES.md)
-- [Architecture](guides/ARCHITECTURE.md)
-- [Features to Files Mapping](guides/FEATURES_TO_FILES_MAPPING.md)
-- [Roadmap](guides/ROADMAP.md)
+- [Features](guides/features.md)
+- [Architecture](guides/architecture.md)
+- [Features to Files Mapping](guides/features_to_files_mapping.md)
+- [Roadmap](guides/roadmap.md)
 
 ---
 
@@ -192,15 +192,15 @@ pytest tests/ --cov=src --cov-report=html
 
 ### For Design Patterns
 - [Design Patterns Coverage](quality/04_design_patterns_coverage.md) - All 11 GoF patterns with code
-- [Pattern Code Examples](patterns/PATTERN_CODE_EXAMPLES.md) - Real implementations
+- [Pattern Code Examples](patterns/pattern_code_examples.md) - Real implementations
 
 ### For Clean Code
 - [Clean Code Adherence](quality/02_clean_code_adherence.md) - Chapter-by-chapter
 - [Beyond SOLID](quality/05_beyond_solid.md) - DRY, SLAP, Cohesion, Coupling
 
 ### For Best Practices
-- [What This Demonstrates](patterns/WHAT_THIS_DEMONSTRATES.md) - 55+ patterns
-- [Patterns Summary](patterns/PATTERNS_SUMMARY.md) - Visual overview
+- [What This Demonstrates](patterns/what_this_demonstrates.md) - 55+ patterns
+- [Patterns Summary](patterns/patterns_summary.md) - Visual overview
 
 ---
 

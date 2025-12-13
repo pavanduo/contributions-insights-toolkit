@@ -35,8 +35,8 @@ A comprehensive Python toolkit for analyzing engineering contributions across Gi
 - **[Code Quality Metrics](docs/quality/CODE_QUALITY_METRICS.md)** - DRY, SLAP, Cohesion, Coupling
 - **[Pre-Commit Checklist](docs/quality/PRE_COMMIT_CHECKLIST.md)** - 16 automated checks
 - **[Clean Code Adherence](docs/quality/CLEAN_CODE_ADHERENCE.md)** - Chapter-by-chapter analysis
-- **[Features Guide](docs/guides/FEATURES.md)** - Detailed feature documentation
-- **[Architecture](docs/guides/ARCHITECTURE.md)** - System design and structure
+- **[Features Guide](docs/guides/features.md)** - Detailed feature documentation
+- **[Architecture](docs/guides/architecture.md)** - System design and structure
 
 **What Makes This Special:**
 - ✅ **100% Code Quality** - All metrics at perfection

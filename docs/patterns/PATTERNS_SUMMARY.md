@@ -256,7 +256,7 @@ Not theoretical—practical, production-ready implementation.
 
 ### Design Patterns
 - **Book:** "Design Patterns" by Gang of Four
-- **In This Codebase:** See `PATTERNS_AND_PRINCIPLES.md`
+- **In This Codebase:** See `patterns_and_principles.md`
 
 ### Clean Code
 - **Book:** "Clean Code" by Robert C. Martin
@@ -312,5 +312,5 @@ Not theoretical—practical, production-ready implementation.
 
 **Summary:** This codebase demonstrates **55+ patterns, principles, and best practices** at **100% compliance**, making it a **world-class example** of modern software engineering.
 
-See `PATTERNS_AND_PRINCIPLES.md` for detailed explanations with code examples.
+See `patterns_and_principles.md` for detailed explanations with code examples.
 

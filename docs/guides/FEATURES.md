@@ -588,11 +588,11 @@ Works for any engineer, any repository, any company. Just configure and run.
 ### User Documentation
 - ✅ README.md - Installation and quickstart
 - ✅ SHARING_GUIDE.md - Security and distribution
-- ✅ FEATURES.md - This comprehensive feature list
+- ✅ features.md - This comprehensive feature list
 - ✅ CLI help text (`cit --help`)
 
 ### Developer Documentation
-- ✅ ARCHITECTURE.md - Code structure
+- ✅ architecture.md - Code structure
 - ✅ Inline code comments
 - ✅ Docstrings for all classes/methods
 - ✅ Type hints throughout

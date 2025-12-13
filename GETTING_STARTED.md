@@ -110,8 +110,8 @@ chmod +x setup_team.sh
 ## 📚 Additional Resources
 
 - **Full Documentation**: [docs/README.md](docs/README.md)
-- **Features Guide**: [docs/guides/FEATURES.md](docs/guides/FEATURES.md)
-- **Architecture**: [docs/guides/ARCHITECTURE.md](docs/guides/ARCHITECTURE.md)
+- **Features Guide**: [docs/guides/features.md](docs/guides/features.md)
+- **Architecture**: [docs/guides/architecture.md](docs/guides/architecture.md)
 - **Quality Standards**: [docs/quality/](docs/quality/)
 
 ---

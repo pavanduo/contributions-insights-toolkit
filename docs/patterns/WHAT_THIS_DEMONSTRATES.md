@@ -429,9 +429,9 @@ Not theoretical or toy examples—**production-ready**, real application.
 
 This demonstration is fully documented across 13 files (7,103 lines):
 
-1. **PATTERNS_AND_PRINCIPLES.md** - Complete deep-dive (1,909 lines)
-2. **PATTERNS_SUMMARY.md** - Quick reference (820 lines)
-3. **PATTERN_CODE_EXAMPLES.md** - Real implementations (820 lines)
+1. **patterns_and_principles.md** - Complete deep-dive (1,909 lines)
+2. **patterns_summary.md** - Quick reference (820 lines)
+3. **pattern_code_examples.md** - Real implementations (820 lines)
 4. **COMPREHENSIVE_CODE_AUDIT.md** - File-by-file analysis
 5. **AUDIT_SUMMARY.md** - Quality scores
 6. Plus 8 more guides covering features, architecture, roadmap
@@ -508,5 +508,5 @@ Not just good code—**textbook perfect** code with comprehensive documentation.
 *Patterns: 55+ at 100% Compliance*  
 *Documentation: Comprehensive*
 
-**See full technical details:** `docs/patterns/PATTERNS_AND_PRINCIPLES.md`
+**See full technical details:** `docs/patterns/patterns_and_principles.md`
 
