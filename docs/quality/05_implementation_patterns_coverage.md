@@ -449,6 +449,8 @@ def filter_for_quality(self, comments: List[Comment]) -> List[Comment]:
     return no_patterns
 ```
 
+**Location**: All modules (enforced across entire codebase)
+
 **Enforcement**: Pre-commit check #2 verifies all methods ≤ 15 lines.
 
 **Status**: ✅ 230/230 methods compliant (100%)
