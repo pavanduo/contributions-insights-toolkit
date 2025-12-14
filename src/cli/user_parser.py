@@ -7,17 +7,21 @@ def parse_users(user_strings, default_period) -> list:
     return [parse_user_config(u, default_period) for u in user_strings]
 
 def parse_user_config(user_str, default_period) -> dict:
-    """Parse single user: username:start-date or username:pr=123."""
+    """Parse single user. SLAP: split, validate, route."""
     parts = user_str.split(':')
-    
+    _validate_parts(parts, user_str)
+    return _route_to_parser(parts, default_period)
+
+def _validate_parts(parts, user_str):
+    """Validate parts count."""
     if len(parts) < 2:
         raise ValidationError(f"Invalid format: {user_str}")
-    
+
+def _route_to_parser(parts, default_period):
+    """Route to appropriate parser."""
     username = parts[0]
-    
     if parts[1].startswith('pr='):
         return _parse_pr_config(username, parts, default_period)
-    
     return _parse_date_config(username, parts, default_period)
 
 def _parse_pr_config(username, parts, default_period):

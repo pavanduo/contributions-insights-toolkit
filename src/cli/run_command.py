@@ -10,18 +10,31 @@ validator = ValidationService()
 
 @click.command()
 def run() -> None:
-    """Run analysis using saved configuration."""
+    """Run analysis using saved configuration. SLAP: load, validate, execute."""
     try:
-        config = _load_config()
-        _validate_config(config)
+        config = _load_and_validate_config()
         _execute_analysis(config)
         click.echo("\n✅ Complete! Open output/index.html")
     except FileNotFoundError:
-        click.echo("❌ No config found. Run 'toolkit init' first.", err=True)
-        raise SystemExit(1)
+        _handle_missing_config()
     except (ValidationError, ToolkitError) as e:
-        click.echo(f"❌ {e.message}", err=True)
-        raise SystemExit(1)
+        _handle_error(e)
+
+def _load_and_validate_config():
+    """Load and validate configuration."""
+    config = _load_config()
+    _validate_config(config)
+    return config
+
+def _handle_missing_config():
+    """Handle missing config file error."""
+    click.echo("❌ No config found. Run 'toolkit init' first.", err=True)
+    raise SystemExit(1)
+
+def _handle_error(e):
+    """Handle validation/toolkit errors."""
+    click.echo(f"❌ {e.message}", err=True)
+    raise SystemExit(1)
 
 def _load_config():
     """Load configuration from file."""
