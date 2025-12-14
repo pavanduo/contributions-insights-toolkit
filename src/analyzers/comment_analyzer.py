@@ -3,6 +3,7 @@ Comment Analyzer - Refactored for <15 lines per method
 """
 
 from typing import Dict, List, Optional
+from src.domain.models.analyzer_config import AnalyzerConfig
 from src.analyzers.comment_filter import CommentFilter
 from src.analyzers.comment_categorizer import CommentCategorizer
 from src.analyzers.metrics_calculator import MetricsCalculator
@@ -11,10 +12,10 @@ from src.analyzers.metrics_calculator import MetricsCalculator
 class CommentAnalyzer:
     """Analyzes comments. All methods ≤5 lines (SLAP)."""
     
-    def __init__(self, ignored_authors: List[str] = None, ignored_patterns: List[str] = None, 
-                 category_definitions: Dict = None, filter_ai_reviewers: bool = False):
-        """Initialize analyzer. SLAP: create components."""
-        self._create_components(ignored_authors, ignored_patterns, category_definitions, filter_ai_reviewers)
+    def __init__(self, config: AnalyzerConfig = None):
+        """Initialize analyzer. Uncle Bob: config object reduces 4 params to 1."""
+        cfg = config or AnalyzerConfig()
+        self._create_components(cfg)
     
     def analyze_comments(self, comments: List[Dict], pr_count: int = 0) -> Dict:
         """Analyze comments. SLAP: filter, categorize, calc metrics, build result."""
@@ -37,8 +38,8 @@ class CommentAnalyzer:
     
     # Private helper
     
-    def _create_components(self, ignored_authors: Optional[List[str]], ignored_patterns: Optional[List[str]], category_definitions: Optional[Dict], filter_ai: bool) -> None:
-        """Create filter, categorizer, and metrics calculator."""
-        self.filter = CommentFilter(ignored_authors, ignored_patterns, filter_ai)
-        self.categorizer = CommentCategorizer(category_definitions or {})
+    def _create_components(self, config: AnalyzerConfig) -> None:
+        """Create filter, categorizer, metrics. Uncle Bob: config object."""
+        self.filter = CommentFilter(config.ignored_authors, config.ignored_patterns, config.filter_ai_reviewers)
+        self.categorizer = CommentCategorizer(config.category_definitions)
         self.metrics_calc = MetricsCalculator()
