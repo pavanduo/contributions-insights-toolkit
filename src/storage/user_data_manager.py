@@ -1,59 +1,54 @@
-"""User Data Manager - Refactored"""
-from typing import Optional, Dict, List
-from .user_data_paths import UserDataPaths
-from .json_handler import JSONHandler
+"""User data manager - Repository pattern."""
+from pathlib import Path
+from typing import List, Dict
+from src.storage.json_handler import JSONHandler
+
 
 class UserDataManager:
-    """Manages user data storage. All methods < 15 lines."""
+    """Manages user data storage. All methods ≤5 lines."""
     
-    def __init__(self, data_dir: str = 'data'):
-        self.paths = UserDataPaths(data_dir)
-        self.json = JSONHandler()
+    def __init__(self, data_dir: str = "data") -> None:
+        """Initialize with data directory."""
+        self.data_dir = Path(data_dir)
+        self.json_handler = JSONHandler()
     
-    def save_raw_comments(self, username: str, comments: List[Dict]) -> str:
+    def save_raw_comments(self, username: str, comments: List) -> None:
         """Save raw comments."""
-        path = self.paths.get_raw_comments_path(username)
-        self.paths.ensure_user_dir(username)
-        self.json.write(path, comments)
-        return str(path)
+        path = self._get_path(username, "raw_comments.json")
+        self._write(path, comments)
     
-    def save_analyzed_comments(self, username: str, data: Dict) -> str:
+    def save_analyzed_comments(self, username: str, data: Dict) -> None:
         """Save analyzed comments."""
-        path = self.paths.get_analyzed_comments_path(username)
-        self.paths.ensure_user_dir(username)
-        self.json.write(path, data)
-        return str(path)
+        path = self._get_path(username, "analyzed_comments.json")
+        self._write(path, data)
     
-    def save_jira_tickets(self, username: str, tickets: List[Dict]) -> str:
+    def save_jira_tickets(self, username: str, tickets: List) -> None:
         """Save Jira tickets."""
-        path = self.paths.get_jira_tickets_path(username)
-        self.paths.ensure_user_dir(username)
-        self.json.write(path, tickets)
-        return str(path)
+        path = self._get_path(username, "jira_tickets.json")
+        self._write(path, tickets)
     
-    def load_raw_comments(self, username: str) -> Optional[List[Dict]]:
+    def load_raw_comments(self, username: str) -> List:
         """Load raw comments."""
-        path = self.paths.get_raw_comments_path(username)
-        return self.json.read(path) if self.json.exists(path) else None
+        path = self._get_path(username, "raw_comments.json")
+        return self._read(path)
     
-    def load_analyzed_comments(self, username: str) -> Optional[Dict]:
+    def load_analyzed_comments(self, username: str) -> Dict:
         """Load analyzed comments."""
-        path = self.paths.get_analyzed_comments_path(username)
-        return self.json.read(path) if self.json.exists(path) else None
+        path = self._get_path(username, "analyzed_comments.json")
+        return self._read(path)
     
-    def load_jira_tickets(self, username: str) -> Optional[List[Dict]]:
-        """Load Jira tickets."""
-        path = self.paths.get_jira_tickets_path(username)
-        return self.json.read(path) if self.json.exists(path) else None
+    # Private helpers
     
-    def has_raw_data(self, username: str) -> bool:
-        """Check if raw data exists."""
-        return self.json.exists(self.paths.get_raw_comments_path(username))
+    def _get_path(self, username: str, filename: str) -> Path:
+        """Get path for user file."""
+        user_dir = self.data_dir / username
+        user_dir.mkdir(parents=True, exist_ok=True)
+        return user_dir / filename
     
-    def has_analyzed_data(self, username: str) -> bool:
-        """Check if analyzed data exists."""
-        return self.json.exists(self.paths.get_analyzed_comments_path(username))
+    def _write(self, path: Path, data) -> None:
+        """Write data to file."""
+        self.json_handler.write(path, data)
     
-    def get_user_dir(self, username: str) -> str:
-        """Get user directory path."""
-        return str(self.paths.get_user_dir(username))
+    def _read(self, path: Path):
+        """Read data from file."""
+        return self.json_handler.read(path)

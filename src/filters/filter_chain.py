@@ -1,64 +1,42 @@
-"""
-Filter Chain implementation.
-
-Implements Chain of Responsibility pattern for comment filtering.
-"""
-
+"""Chain of Responsibility pattern for comment filters."""
 from typing import List
 from src.domain.models.comment import Comment
 from src.interfaces.analyzer import IFilter
 
 
 class FilterChain:
-    """
-    Orchestrates multiple filters in a chain.
+    """Applies filters sequentially. All methods ≤5 lines."""
     
-    Implements Chain of Responsibility pattern.
-    Follows Single Responsibility Principle - only chains filters.
-    """
-    
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize empty filter chain."""
-        self._filters: List[IFilter] = []
+        self.filters: List[IFilter] = []
     
-    def add_filter(self, filter_instance: IFilter) -> 'FilterChain':
-        """
-        Add a filter to the chain.
-        
-        Args:
-            filter_instance: Filter to add
-            
-        Returns:
-            Self for method chaining (Fluent Interface pattern)
-        """
-        self._filters.append(filter_instance)
+    def add_filter(self, filter_obj: IFilter) -> "FilterChain":
+        """Add filter to chain."""
+        self._validate_filter(filter_obj)
+        self.filters.append(filter_obj)
         return self
     
     def apply(self, comments: List[Comment]) -> List[Comment]:
-        """
-        Apply all filters in sequence.
-        
-        Args:
-            comments: Initial list of comments
-            
-        Returns:
-            Filtered list after all filters applied
-        """
+        """Apply all filters sequentially."""
         result = comments
-        for filter_instance in self._filters:
-            result = filter_instance.filter(result)
+        for f in self.filters:
+            result = f.filter(result)
         return result
     
-    def get_filter_names(self) -> List[str]:
-        """
-        Get names of all filters in chain.
-        
-        Returns:
-            List of filter names
-        """
-        return [f.get_filter_name() for f in self._filters]
-    
     def clear(self) -> None:
-        """Remove all filters from chain."""
-        self._filters.clear()
-
+        """Remove all filters."""
+        self.filters.clear()
+    
+    def get_filter_names(self) -> List[str]:
+        """Get names of all filters."""
+        return [f.get_filter_name() for f in self.filters]
+    
+    # Private helper
+    
+    def _validate_filter(self, filter_obj) -> None:
+        """Validate filter has required interface."""
+        if not hasattr(filter_obj, 'filter'):
+            raise TypeError(f"{filter_obj.__class__.__name__} missing filter() method")
+        if not hasattr(filter_obj, 'get_filter_name'):
+            raise TypeError(f"{filter_obj.__class__.__name__} missing get_filter_name() method")
