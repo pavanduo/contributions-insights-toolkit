@@ -40,23 +40,26 @@ class Orchestrator:
         self.comparison_gen = config.comparison_gen or factory.create_comparison_generator(config.data_dir)
         self.home_gen = config.home_gen or factory.create_home_generator(config.output_dir)
     
-    def run_pr_analysis(self, username: str, start_date: Optional[str] = None,
-                       end_date: Optional[str] = None, from_pr: Optional[int] = None,
-                       to_pr: Optional[int] = None) -> None:
-        """Run PR analysis workflow."""
+    def run_pr_analysis(self, username: str, options: FetchOptions = None) -> None:
+        """Run PR analysis workflow. Uncle Bob: options object groups fetch params."""
         print(f"\n{'='*60}\nAnalyzing PRs for {username}...\n{'='*60}")
-        prs = self.fetcher.fetch_prs(username, start_date, end_date, from_pr, to_pr)
+        prs, all_comments = self._fetch_and_save(username, options)
+        return self.analyzer.analyze(all_comments)
+    
+    def _fetch_and_save(self, username: str, options: FetchOptions) -> tuple:
+        """Fetch PRs/comments and save data."""
+        prs = self.fetcher.fetch_user_prs(username, options)
         all_comments = self.fetcher.fetch_all_comments(prs)
         self.data_manager.save_prs(username, prs)
         self.data_manager.save_comments(username, all_comments)
-        return self.analyzer.analyze(all_comments)
+        return prs, all_comments
     
-    def run_jira_analysis(self, username: str, email: str, api_token: str, base_url: str) -> List[Dict]:
-        """Run Jira analysis."""
-        print(f"\n{'='*60}\nFetching Jira tickets for {username}...\n{'='*60}")
-        jira_fetcher = DependencyFactory.create_jira_fetcher(email, api_token, base_url)
-        tickets = jira_fetcher.fetch_tickets(username)
-        self.data_manager.save_jira_tickets(username, tickets)
+    def run_jira_analysis(self, credentials: JiraCredentials) -> List[Dict]:
+        """Run Jira analysis. Uncle Bob: credentials object reduces 4 params to 1."""
+        print(f"\n{'='*60}\nFetching Jira tickets for {credentials.username}...\n{'='*60}")
+        jira_fetcher = DependencyFactory.create_jira_fetcher(credentials.email, credentials.api_token, credentials.base_url)
+        tickets = jira_fetcher.fetch_tickets(credentials.username)
+        self.data_manager.save_jira_tickets(credentials.username, tickets)
         return tickets
     
     def generate_pr_breakdown(self, username: str) -> None:
