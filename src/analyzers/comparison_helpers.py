@@ -5,6 +5,11 @@ from collections import defaultdict
 def calculate_week_data(comments, start_date_str) -> dict:
     """Calculate weekly progression. SLAP: init, populate, return."""
     start_date = datetime.strptime(start_date_str, '%Y-%m-%d')
+    weekly_data = _create_and_populate(comments, start_date)
+    return weekly_data
+
+def _create_and_populate(comments, start_date):
+    """Create weekly data dict and populate it."""
     weekly_data = defaultdict(lambda: {'prs': set(), 'comments': 0})
     _populate_weekly_data(comments, start_date, weekly_data)
     return weekly_data
