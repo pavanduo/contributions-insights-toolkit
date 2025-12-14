@@ -4,6 +4,7 @@ import subprocess
 from datetime import datetime, timezone
 from typing import List, Dict, Optional
 from src.fetchers.pr_parser import parse_reviews, parse_inline_comments, parse_general_comments
+from src.fetchers.pr_filters import filter_prs, build_pr_count_message
 
 class GitHubFetcher:
     """Fetches GitHub data. All methods ≤5 lines (SLAP)."""
@@ -16,7 +17,7 @@ class GitHubFetcher:
     
     def fetch_user_prs(self, github_username: str, since_date: Optional[str] = None, from_pr: Optional[int] = None, to_pr: Optional[int] = None, limit: int = 200) -> List[Dict]:
         """Fetch user's PRs. SLAP: log, fetch, filter, return."""
-        self._log_fetch_start(github_username)
+        print(f"🔍 Fetching PRs for @{github_username}...")
         all_prs = self._fetch_all_prs_raw(github_username, limit)
         return self._filter_and_log(all_prs, since_date, from_pr, to_pr)
     
@@ -25,14 +26,10 @@ class GitHubFetcher:
         pr_data = self._fetch_pr_data(pr_number)
         return self._parse_all_comments(pr_data)
     
-    def _log_fetch_start(self, github_username: str) -> None:
-        """Log fetch start."""
-        print(f"🔍 Fetching PRs for @{github_username}...")
-    
     def _filter_and_log(self, all_prs, since_date, from_pr, to_pr):
         """Filter PRs and log results."""
-        filtered = self._apply_pr_filters(all_prs, since_date, from_pr, to_pr)
-        self._log_pr_count(filtered, since_date, from_pr, to_pr)
+        filtered = filter_prs(all_prs, since_date, from_pr, to_pr)
+        print(build_pr_count_message(len(filtered), since_date, from_pr, to_pr))
         return filtered
     
     def _parse_all_comments(self, pr_data: Dict) -> Dict:
@@ -52,25 +49,6 @@ class GitHubFetcher:
     def _build_gh_command(self, github_username: str, limit: int) -> str:
         """Build gh CLI command."""
         return f'gh pr list --repo {self.repo} --author {github_username} --limit {limit} --state all --json number,title,author,createdAt,mergedAt,url'
-    
-    def _apply_pr_filters(self, prs: List[Dict], since_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int]) -> List[Dict]:
-        """Apply PR filters."""
-        if since_date:
-            prs = [pr for pr in prs if pr['createdAt'] >= since_date]
-        if from_pr:
-            prs = [pr for pr in prs if pr['number'] >= from_pr]
-        if to_pr:
-            prs = [pr for pr in prs if pr['number'] <= to_pr]
-        return sorted(prs, key=lambda pr: pr['number'])
-    
-    def _log_pr_count(self, prs: List[Dict], since_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int]) -> None:
-        """Log PR count with filters."""
-        print(f"📊 Found {len(prs)} PRs", end="")
-        if since_date:
-            print(f" since {since_date}", end="")
-        if from_pr or to_pr:
-            print(f" (PR range: {from_pr or 'start'}-{to_pr or 'end'})", end="")
-        print()
     
     def _fetch_pr_data(self, pr_number: int) -> Dict:
         """Fetch PR data including comments."""

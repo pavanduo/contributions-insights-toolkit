@@ -40,16 +40,30 @@ class MultiEngineerComparisonGenerator:
         return {'engineer_groups': engineer_groups, 'role_titles': role_titles}
     
     def _calculate_totals(self, engineers: list) -> dict:
-        """Calculate summary totals."""
-        ranked = [e for e in engineers if e['rank'] is not None]
-        total_prs = sum(e['prs'] for e in ranked)
-        total_valid = sum(e['valid_comments'] for e in ranked)
-        
+        """Calculate summary totals. SLAP: filter, sum, build dict."""
+        ranked = self._filter_ranked(engineers)
+        totals = self._sum_pr_and_comment_counts(ranked)
+        return self._build_totals_dict(len(ranked), totals)
+    
+    def _filter_ranked(self, engineers: list) -> list:
+        """Filter engineers with rank."""
+        return [e for e in engineers if e['rank'] is not None]
+    
+    def _sum_pr_and_comment_counts(self, engineers: list) -> tuple:
+        """Sum PRs and comments."""
+        total_prs = sum(e['prs'] for e in engineers)
+        total_valid = sum(e['valid_comments'] for e in engineers)
+        return total_prs, total_valid
+    
+    def _build_totals_dict(self, count: int, totals: tuple) -> dict:
+        """Build totals dictionary."""
+        total_prs, total_valid = totals
+        avg = round(total_valid / total_prs, 2) if total_prs > 0 else 0
         return {
-            'total_ranked': len(ranked),
+            'total_ranked': count,
             'total_prs': total_prs,
             'total_valid': total_valid,
-            'overall_avg': round(total_valid / total_prs, 2) if total_prs > 0 else 0
+            'overall_avg': avg
         }
     
     def _save_html(self, html: str) -> str:

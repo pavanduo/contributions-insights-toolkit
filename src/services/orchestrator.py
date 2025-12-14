@@ -22,10 +22,18 @@ class Orchestrator:
         self.data_manager = UserDataManager(data_dir)
     
     def _init_generators(self, fetcher, analyzer, pr_gen, review_gen, comparison_gen, home_gen, data_dir, output_dir):
-        """Initialize generators (injected or defaults)."""
+        """Initialize generators. SLAP: create factory, init each type."""
         factory = DependencyFactory()
+        self._init_core_generators(factory, fetcher, analyzer)
+        self._init_output_generators(factory, pr_gen, review_gen, comparison_gen, home_gen, data_dir, output_dir)
+    
+    def _init_core_generators(self, factory, fetcher, analyzer):
+        """Initialize core generators (fetcher, analyzer)."""
         self.fetcher = fetcher or factory.create_fetcher(self.repo)
         self.analyzer = analyzer or factory.create_analyzer()
+    
+    def _init_output_generators(self, factory, pr_gen, review_gen, comparison_gen, home_gen, data_dir, output_dir):
+        """Initialize output generators."""
         self.pr_gen = pr_gen or factory.create_pr_generator(self.repo)
         self.review_gen = review_gen or factory.create_review_generator()
         self.comparison_gen = comparison_gen or factory.create_comparison_generator(data_dir)
