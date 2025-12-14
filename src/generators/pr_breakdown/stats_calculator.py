@@ -1,7 +1,7 @@
 """PR Statistics Calculator"""
 from collections import defaultdict
 from typing import Dict, List, Tuple
-from .tier_config import get_tier
+from .tier_config import get_tier, TIERS
 
 class StatsCalculator:
     """Calculates PR breakdown statistics. All methods ≤5 lines (SLAP)."""
@@ -30,9 +30,14 @@ class StatsCalculator:
     
     @staticmethod
     def calculate_tier_distribution(all_prs: List[int], valid_by_pr: Dict) -> Dict:
-        """Calculate tier distribution."""
-        tier_dist = {t[2]: 0 for t in __import__('tier_config', fromlist=['TIERS']).TIERS}
+        """Calculate tier distribution. SLAP: init then count."""
+        tier_dist = {t[2]: 0 for t in TIERS}
+        StatsCalculator._count_pr_tiers(all_prs, valid_by_pr, tier_dist)
+        return tier_dist
+    
+    @staticmethod
+    def _count_pr_tiers(all_prs: List[int], valid_by_pr: Dict, tier_dist: Dict) -> None:
+        """Count PRs by tier."""
         for pr_num in all_prs:
             tier_info = get_tier(len(valid_by_pr.get(pr_num, [])))
             tier_dist[tier_info['tier']] += 1
-        return tier_dist

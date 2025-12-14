@@ -45,9 +45,19 @@ def check_user_dir_exists(username: str, user_dir: Path) -> None:
         raise ValidationError(f"No data found for user: {username}. Run 'fetch' command first.")
 
 def check_data_file_exists(username: str, user_dir: Path, data_type: str) -> None:
-    """Check data file exists."""
+    """Check data file exists. SLAP: build path then validate."""
+    data_file = _build_data_file_path(user_dir, data_type)
+    _validate_data_file(data_file, username, data_type)
+
+
+def _build_data_file_path(user_dir: Path, data_type: str) -> Path:
+    """Build data file path."""
     filename = f"{data_type}.json"
-    data_file = user_dir / filename
+    return user_dir / filename
+
+
+def _validate_data_file(data_file: Path, username: str, data_type: str) -> None:
+    """Validate data file exists."""
     if not data_file.exists():
         cmd_hint = "fetch" if data_type == "raw_comments" else "analyze"
         raise ValidationError(f"No {data_type} found for {username}. Run '{cmd_hint}' command first.")
