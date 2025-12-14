@@ -138,3 +138,13 @@ comparison_hub_generator.py
 # ============================================================================
 
 htmlcov/
+
+# Documentation Strategy: Never commit progress/session tracking
+PROGRESS_*.md
+SESSION_*.md
+FINAL_*.md
+LIVE_PROGRESS.md
+*_PROGRESS_*.md
+*_MILESTONE_*.md
+*_REFACTORING_PLAN.md
+*_REFACTORING_GUIDE.md
