@@ -6,11 +6,11 @@ from src.exceptions import ValidationError
 
 
 class ValidationService:
-    """Validates inputs. All public ≤5 lines (SLAP compliant)."""
+    """Validates inputs. All public ≤5 lines (SLAP)."""
     
     @staticmethod
     def validate_username(username: str) -> None:
-        """Validate GitHub username."""
+        """Validate GitHub username. SLAP: 4 checks."""
         check_username_not_empty(username)
         check_username_length(username)
         check_username_format(username)
@@ -43,14 +43,19 @@ class ValidationService:
     
     @staticmethod
     def validate_data_exists(username: str, data_dir: str, data_type: str = "raw_comments") -> None:
-        """Validate user data exists."""
+        """Validate user data exists. SLAP: check dir then file."""
         from pathlib import Path
         user_dir = Path(data_dir) / username
-        check_user_dir_exists(username, user_dir)
-        check_data_file_exists(username, user_dir, data_type)
+        _check_user_data(username, user_dir, data_type)
     
     @staticmethod
     def validate_port(port: int) -> None:
         """Validate port number."""
         check_port_min(port)
         check_port_max(port)
+
+
+def _check_user_data(username: str, user_dir, data_type: str) -> None:
+    """Check user directory and data file exist."""
+    check_user_dir_exists(username, user_dir)
+    check_data_file_exists(username, user_dir, data_type)
