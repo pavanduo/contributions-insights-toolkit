@@ -17,21 +17,21 @@ class GitHubFetcher:
         self.repo = repo
     
     def fetch_user_prs(self, github_username: str, options: FetchOptions = None) -> List[Dict]:
-        """Fetch user's PRs. Uncle Bob: options object groups related params."""
+        """Fetch user's PRs. Uncle Bob: options object groups 4 params → 1."""
         opts = options or FetchOptions()
         print(f"🔍 Fetching PRs for @{github_username}...")
         all_prs = self._fetch_all_prs_raw(github_username, opts.limit)
-        return self._filter_and_log(all_prs, opts.since_date, opts.from_pr, opts.to_pr)
+        return self._filter_and_log(all_prs, opts)
     
     def fetch_pr_comments(self, pr_number: int) -> Dict:
         """Fetch all comment types. SLAP: fetch, parse, return."""
         pr_data = self._fetch_pr_data(pr_number)
         return self._parse_all_comments(pr_data)
     
-    def _filter_and_log(self, all_prs: List[Dict], since_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int]) -> List[Dict]:
-        """Filter PRs and log results."""
-        filtered = filter_prs(all_prs, since_date, from_pr, to_pr)
-        print(build_pr_count_message(len(filtered), since_date, from_pr, to_pr))
+    def _filter_and_log(self, all_prs: List[Dict], options) -> List[Dict]:
+        """Filter PRs and log results. Uncle Bob: options object."""
+        filtered = filter_prs(all_prs, options)
+        print(build_pr_count_message(len(filtered), options))
         return filtered
     
     def _parse_all_comments(self, pr_data: Dict) -> Dict:
