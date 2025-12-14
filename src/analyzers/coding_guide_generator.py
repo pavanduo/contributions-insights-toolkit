@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 
 
 class CodingGuideGenerator:
-    """Generates coding standards guide. All methods < 15 lines (SLAP)."""
+    """Generates coding standards guide. All methods ≤5 lines (SLAP)."""
     
     CATEGORIES = {
         'Testing & Test Coverage': ['test', 'unittest', 'mock', 'coverage', 'assert', 'testcase', 'junit', 'espresso', 'robolectric', '@test', 'verify', 'stub'],
@@ -45,11 +45,15 @@ class CodingGuideGenerator:
         return scores
     
     def categorize_all_comments(self, comments: List[Dict]) -> Dict:
-        """Categorize all comments."""
+        """Categorize all comments. SLAP: iterate then convert."""
         categorized = defaultdict(list)
+        self._categorize_each(comments, categorized)
+        return dict(categorized)
+    
+    def _categorize_each(self, comments: List[Dict], categorized: defaultdict):
+        """Categorize each comment in list."""
         for comment in comments:
             self._categorize_single(comment, categorized)
-        return dict(categorized)
     
     def _categorize_single(self, comment: Dict, categorized: defaultdict):
         """Categorize single comment."""
@@ -82,11 +86,9 @@ class CodingGuideGenerator:
         return filtered
     
     def generate_category_stats(self, categorized: Dict) -> Dict:
-        """Generate category statistics."""
-        stats = {}
-        for category, comments in categorized.items():
-            stats[category] = self._calculate_category_stats(comments)
-        return stats
+        """Generate category statistics. SLAP: map categories to stats."""
+        return {cat: self._calculate_category_stats(comments) 
+                for cat, comments in categorized.items()}
     
     def _calculate_category_stats(self, comments: List[Dict]) -> Dict:
         """Calculate stats for category."""
