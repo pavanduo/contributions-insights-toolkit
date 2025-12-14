@@ -14,9 +14,9 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=flat-square)](requirements.txt)
 
-Analyze engineering contributions across GitHub PRs, code reviews, and Jira tickets.  
-Generate interactive dashboards and intelligent pre-commit checklists derived from real review patterns.  
-Track quality, visualize growth, and enforce coding standards automatically.
+Analyze GitHub PRs, code reviews, and Jira tickets across your engineering team.  
+Generate personalized coding standards checklists from real review patterns.  
+Compare engineers, rank performance, and visualize quality trends.
 
 ---
 
