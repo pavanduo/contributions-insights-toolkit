@@ -33,14 +33,14 @@ This document provides a **comprehensive reference** of all 50 software engineer
 ---
 
 ### 2. Small Functions (Ch 3 - Functions)
-**Achievement:** 371/371 methods ≤15 lines (100%) ✅
+**Achievement:** 371/371 methods Uncle Bob ideal (≤5 public, ≤10 private) (100%) ✅
 
 **Uncle Bob's Quote:**
 > "First rule of functions: they should be small.  
 > Second rule: they should be smaller than that."
 
 **Our Standards:**
-- **Standard:** All methods ≤15 lines (100%)
+- **Standard:** All methods Uncle Bob ideal (≤5 public, ≤10 private) (100%)
 - **Uncle Bob Ideal:** Public ≤5 lines, Private ≤10 lines (100%)
 
 **Why:**
@@ -508,7 +508,7 @@ def filter_by_date(prs, since_date):
 ### 29. Method Patterns (9)
 **Achievement:** 9/9 implemented ✅
 
-1. **Composed Method** - Small methods (≤15 lines)
+1. **Composed Method** - Small methods (Uncle Bob ideal (≤5 public, ≤10 private))
 2. **Intention-Revealing Name** - Clear method names
 3. **Method Visibility** - Public/private with `_` prefix
 4. **Method Object** - Extract complex method to class

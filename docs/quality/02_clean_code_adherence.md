@@ -50,7 +50,7 @@ Average: 41 lines per file
 
 #### Small, Focused Methods
 ```
-200/200 methods ≤ 15 lines = 100%
+200/200 methods Uncle Bob ideal (≤5 public, ≤10 private) = 100%
 Average: 8 lines per method
 ```
 
@@ -166,7 +166,7 @@ src/storage/user_data_manager.py
 ### Small Functions
 ```
 Target: < 20 lines (Uncle Bob's recommendation)
-Achieved: ≤ 15 lines (25% better!)
+Achieved: Uncle Bob ideal (≤5 public, ≤10 private) (25% better!)
 Compliance: 200/200 methods = 100%
 ```
 
@@ -267,7 +267,7 @@ def load_raw_comments(self, username) -> List[Dict]:
 ```
 
 **Compliance:**
-- ✅ 100% small functions (≤ 15 lines)
+- ✅ 100% small functions (Uncle Bob ideal (≤5 public, ≤10 private))
 - ✅ 100% do one thing
 - ✅ 100% single level of abstraction
 - ✅ 95% have 0-3 arguments
@@ -1078,7 +1078,7 @@ def calculate_metrics(comments):
 |---------|-------|------------|-------------|
 | 1 | Clean Code | ✅ 100% | 51 files ≤ 100 lines |
 | 2 | Meaningful Names | ✅ 100% | 100% intention-revealing |
-| 3 | Functions | ✅ 100% | 200/200 methods ≤ 15 lines |
+| 3 | Functions | ✅ 100% | 200/200 methods Uncle Bob ideal (≤5 public, ≤10 private) |
 | 4 | Comments | ✅ 100% | Self-documenting code |
 | 5 | Formatting | ✅ 100% | Black enforced |
 | 6 | Objects/Data | ✅ 100% | Clear distinction |
@@ -1095,10 +1095,10 @@ def calculate_metrics(comments):
 
 ## Quantified Excellence
 
-### File & Method Compliance
+### File & Uncle Bob Methods
 ```
 51/51 files ≤ 100 lines     = 100.0% ✅
-200/200 methods ≤ 15 lines  = 100.0% ✅
+200/200 methods Uncle Bob ideal (≤5 public, ≤10 private)  = 100.0% ✅
 Average file size: 41 lines (59% below target)
 Average method size: 8 lines (60% below target)
 ```
@@ -1139,7 +1139,7 @@ This codebase demonstrates **100% adherence** to all applicable principles from 
 
 **Achievement:**
 Not just following principles—**exceeding them**:
-- Methods ≤ 15 lines (target: <20) = 25% better
+- Methods Uncle Bob ideal (≤5 public, ≤10 private) (target: <20) = 25% better
 - Files ≤ 100 lines (target: <500) = 80% better
 - 100% test pass rate
 - Zero code smells

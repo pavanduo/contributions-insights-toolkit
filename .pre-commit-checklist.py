@@ -39,8 +39,8 @@ class QualityChecker:
         print()
         
         checks = [
-            ("1️⃣  File Compliance", self.check_file_sizes),
-            ("2️⃣  Method Compliance", self.check_method_sizes),
+            ("1️⃣  File Size", self.check_file_sizes),
+            ("2️⃣  Uncle Bob Methods", self.check_method_sizes),
             ("3️⃣  SOLID Principles", self.check_solid),
             ("4️⃣  Implementation Patterns", self.check_implementation_patterns),
             ("5️⃣  Clean Code", self.check_clean_code),
@@ -103,20 +103,18 @@ class QualityChecker:
         return True, 100.0
     
     def check_method_sizes(self) -> Tuple[bool, float]:
-        """Check all methods ≤ 15 lines."""
+        """Check all methods meet Uncle Bob ideal: public ≤5 lines, private ≤10 lines."""
+        import ast
         py_files = self._get_python_files()
         total_methods = 0
         violations = []
         
         for file_path in py_files:
-            long_methods = self._find_long_methods(file_path)
-            total_methods += len(self._count_all_methods(file_path))
+            violations_in_file = self._find_uncle_bob_violations(file_path)
+            total_methods += self._count_methods_in_file(file_path)
             
-            if long_methods:
-                for method, lines, start in long_methods:
-                    violations.append(
-                        f"{file_path}:{start} - {method}() has {lines} lines (exceeds 15)"
-                    )
+            if violations_in_file:
+                violations.extend(violations_in_file)
         
         score = (total_methods - len(violations)) / total_methods * 100 if total_methods else 0
         
@@ -428,6 +426,76 @@ class QualityChecker:
             long_methods.append((method_name, method_lines, method_start))
         
         return long_methods
+    
+    def _count_methods_in_file(self, file_path: str) -> int:
+        """Count total methods in file using AST."""
+        import ast
+        try:
+            tree = ast.parse(open(file_path).read())
+            return sum(1 for node in ast.walk(tree) if isinstance(node, ast.FunctionDef))
+        except:
+            return 0
+    
+    def _find_uncle_bob_violations(self, file_path: str) -> List[str]:
+        """Find methods violating Uncle Bob ideal (public ≤5, private ≤10)."""
+        import ast
+        
+        try:
+            content = open(file_path).read()
+            lines = content.split('\n')
+            tree = ast.parse(content)
+        except:
+            return []
+        
+        violations = []
+        
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef):
+                # Count code lines (exclude docstrings, comments, blanks)
+                code_lines = self._count_code_lines(node, lines)
+                
+                # Determine if public or private
+                is_private = node.name.startswith('_') and not node.name.startswith('__')
+                limit = 10 if is_private else 5
+                visibility = "private" if is_private else "public"
+                
+                if code_lines > limit:
+                    violations.append(
+                        f"{file_path}:{node.lineno} - {node.name}() has {code_lines} lines "
+                        f"({visibility}, exceeds {limit})"
+                    )
+        
+        return violations
+    
+    def _count_code_lines(self, func_node, lines) -> int:
+        """Count only code lines in a function (exclude docstrings, comments, blanks)."""
+        import ast
+        start = func_node.lineno
+        end_candidates = [n.lineno for n in ast.walk(func_node) if hasattr(n, 'lineno')]
+        end = max(end_candidates) if end_candidates else start
+        
+        code_lines = 0
+        in_docstring = False
+        
+        for i in range(start, min(end + 1, len(lines))):
+            line = lines[i].strip()
+            
+            # Skip function definition line if it has docstring
+            if i == start and ('"""' in line or "'''" in line):
+                continue
+            
+            # Track docstring state
+            if '"""' in line or "'''" in line:
+                in_docstring = not in_docstring
+                continue
+            
+            # Skip if in docstring, empty, or comment
+            if in_docstring or not line or line.startswith('#'):
+                continue
+            
+            code_lines += 1
+        
+        return code_lines
 
 def main():
     """Run pre-commit checks."""

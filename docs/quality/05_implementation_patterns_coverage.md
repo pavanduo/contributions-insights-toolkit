@@ -315,7 +315,7 @@ def calculate_trend(self, prs: List[PR]) -> str:
 
 ### 4.1 Composed Method
 
-**Pattern:** All methods ≤ 15 lines, doing one thing.
+**Pattern:** All methods Uncle Bob ideal (≤5 public, ≤10 private), doing one thing.
 
 **Implementation:**
 ```python
@@ -330,7 +330,7 @@ def filter_for_quality(self, comments: List[Comment]) -> List[Comment]:
 
 **Location:** All modules (enforced across entire codebase)
 
-**Verification:** Pre-commit check #2 verifies all methods ≤ 15 lines.
+**Verification:** Pre-commit check #2 verifies all methods Uncle Bob ideal (≤5 public, ≤10 private).
 
 **Status:** ✅ 230/230 methods compliant (100%)
 
@@ -722,7 +722,7 @@ Implementation Patterns automatically verified:
 
 | Pattern | Check | Verification |
 |---------|-------|--------------|
-| Composed Method | #2 Method Compliance | All methods ≤ 15 lines |
+| Composed Method | #2 Uncle Bob Methods | All methods Uncle Bob ideal (≤5 public, ≤10 private) |
 | Decomposing Message | #4 Clean Code | SLAP verification |
 | Intention-Revealing Names | #8 Clean Code | No vague names |
 | Method Comment | #11 Documentation | Docstrings present |

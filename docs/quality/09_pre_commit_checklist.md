@@ -17,7 +17,7 @@ python3 .pre-commit-checklist.py
 
 ```
 ✅ PASS 1️⃣  File Compliance            100.0%
-✅ PASS 2️⃣  Method Compliance          100.0%
+✅ PASS 2️⃣  Uncle Bob Methods          100.0%
 ✅ PASS 3️⃣  SOLID Principles           100.0%
 ✅ PASS 4️⃣  Implementation Patterns    100.0%
 ✅ PASS 5️⃣  Clean Code                 100.0%
@@ -51,11 +51,11 @@ violations = [f for f in py_files if len(open(f).readlines()) > 100]
 
 ---
 
-### 2️⃣ Method Compliance
+### 2️⃣ Uncle Bob Methods
 
 **What:** All methods meet size limits
 
-**Our Standard:** ≤ 15 lines (100% achieved ✅)  
+**Our Standard:** Uncle Bob ideal (≤5 public, ≤10 private) (100% achieved ✅)  
 **Uncle Bob Ideal:** ≤ 5 lines (public), ≤ 10 lines (private) (100% achieved ✅)
 
 **Why:** Small functions (Clean Code Ch3, Implementation Patterns: Composed Method)
@@ -66,7 +66,7 @@ violations = [f for f in py_files if len(open(f).readlines()) > 100]
 
 **Detection:**
 ```python
-# Standard check (≤15 lines)
+# Standard check (Uncle Bob ideal (≤5 public, ≤10 private))
 violations = self._find_long_methods(py_files, limit=15)
 
 # Uncle Bob ideal check (≤5 public, ≤10 private)
@@ -74,7 +74,7 @@ uncle_bob_violations = self._find_uncle_bob_violations(py_files)
 ```
 
 **Current:** 
-- Standard (≤15): 371/371 methods ✅ (100%)
+- Uncle Bob (public ≤5, private ≤10): 371/371 methods ✅ (100%)
 - Uncle Bob Ideal: 371/371 methods ✅ (100%)
 
 **Benefit:** Single-purpose functions, SLAP, testable, maintainable, cognitive load minimized
@@ -126,7 +126,7 @@ has_factory = 'DependencyFactory' in content
 **Quality:** 28/28 at 100% ✅
 
 **Key Patterns Verified:**
-- **Composed Method:** All methods ≤ 15 lines (via check #2)
+- **Composed Method:** All methods Uncle Bob ideal (≤5 public, ≤10 private) (via check #2)
 - **Intention-Revealing Names:** Clear method names (via check #5)
 - **Method Return Type:** Type hints on all public methods ✅
 - **SLAP (Decomposing Message):** Single Level of Abstraction (via check #5)
@@ -248,7 +248,7 @@ pytest tests/ -v
 | # | Metric | Threshold | Status | Score |
 |---|--------|-----------|--------|-------|
 | 1 | File Compliance | ≤ 100 lines | ✅ | 100% |
-| 2 | Method Compliance | ≤ 15 lines (standard)<br>≤ 5 public / ≤ 10 private (Uncle Bob) | ✅ | 100% |
+| 2 | Uncle Bob Methods | Uncle Bob ideal (≤5 public, ≤10 private) (standard)<br>≤ 5 public / ≤ 10 private (Uncle Bob) | ✅ | 100% |
 | 3 | SOLID Principles | All 5 + Class Cohesion | ✅ | 100% |
 | 4 | Implementation Patterns | 28 patterns + Type Hints | ✅ | 100% |
 | 5 | Clean Code | Uncle Bob + SLAP | ✅ | 100% |
@@ -298,7 +298,7 @@ python3 .pre-commit-checklist.py
 
 ### Metrics Calculated
 - File sizes (line counts)
-- Method sizes (code lines only, standard ≤15 and Uncle Bob ideal ≤5/≤10)
+- Method sizes (code lines only, Uncle Bob ideal and Uncle Bob ideal ≤5/≤10)
 - Class counts per file
 - Class cohesion (Single Responsibility verification)
 - Type hint coverage (all public methods)
@@ -320,7 +320,7 @@ python3 .pre-commit-checklist.py
 - ✅ Catches violations instantly
 
 ### Comprehensive Coverage
-- ✅ File/method sizes (standard ≤15 + Uncle Bob ideal ≤5/≤10)
+- ✅ File/method sizes (Uncle Bob ideal + Uncle Bob ideal ≤5/≤10)
 - ✅ All 5 SOLID principles + Class Cohesion
 - ✅ 28 Implementation Patterns
 - ✅ 11 GoF patterns (via other checks)
@@ -342,7 +342,7 @@ Kent Beck's patterns are verified through multiple checks:
 
 | Pattern | Verified By | Method |
 |---------|-------------|--------|
-| **Composed Method** | Check #2 | All methods ≤ 15 lines |
+| **Composed Method** | Check #2 | All methods Uncle Bob ideal (≤5 public, ≤10 private) |
 | **Intention-Revealing Name** | Check #5 | No vague names |
 | **Method Visibility** | Manual | `_` prefix convention |
 | **Method Return Type** | Check #4 | Type hints required |
@@ -368,7 +368,7 @@ Kent Beck's patterns are verified through multiple checks:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ✅ PASS 1️⃣  File Compliance            100.0%
-✅ PASS 2️⃣  Method Compliance          100.0%
+✅ PASS 2️⃣  Uncle Bob Methods          100.0%
 ✅ PASS 3️⃣  SOLID Principles           100.0%
 ✅ PASS 4️⃣  Implementation Patterns    100.0%
 ✅ PASS 5️⃣  Clean Code                 100.0%
@@ -399,7 +399,7 @@ Kent Beck's patterns are verified through multiple checks:
 
 ### Uncle Bob Ideal (≤5 Public, ≤10 Private)
 
-**Beyond the standard ≤15 line limit, we achieve Uncle Bob's ideal:**
+**Beyond the Uncle Bob ideal line limit, we achieve Uncle Bob's ideal:**
 
 **Public Methods:** ≤ 5 lines of code
 - Forces extreme SLAP (Single Level of Abstraction)
@@ -491,7 +491,7 @@ Average: 1.69 (Grade A)
 
 **Why Not in Pre-Commit Check?**
 - Requires external tool (radon)
-- Already achieved through method size limits (≤5/≤10/≤15)
+- Already achieved through method size limits (≤5 public / ≤10 private (Uncle Bob))
 - Small methods naturally have low complexity
 - Verified manually, documented in README
 

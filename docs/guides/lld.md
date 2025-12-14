@@ -879,7 +879,7 @@ Kent Beck's "Implementation Patterns" book covers:
 | | Reversing Message | ✅ | Inverse operations (save/load) |
 | | Inviting Message | ✅ | Fluent interfaces |
 | | Explaining Message | ✅ | Method extraction for clarity |
-| **Methods** | Composed Method | ✅ | All methods ≤ 15 lines |
+| **Methods** | Composed Method | ✅ | All methods Uncle Bob ideal (≤5 public, ≤10 private) |
 | | Intention-Revealing Name | ✅ | `calculate_tier`, `remove_duplicates` |
 | | Method Visibility | ✅ | `_private` prefix convention |
 | | Method Object | ✅ | `MetricsCalculator`, `CommentFilter` |
@@ -906,7 +906,7 @@ Kent Beck's "Implementation Patterns" book covers:
 
 ### Notable Implementations
 
-**1. Composed Method (All methods ≤ 15 lines)**
+**1. Composed Method (All methods Uncle Bob ideal (≤5 public, ≤10 private))**
 ```python
 def filter_comments(self, comments: List[Comment]) -> dict:
     """Each method does ONE thing"""
@@ -952,7 +952,7 @@ class MetricsCalculator:
 ### Quality Metrics
 
 - **78 files**, all ≤ 100 lines
-- **371 methods**, all ≤ 15 lines (Uncle Bob ideal: 178 public ≤5 lines, 193 private ≤10 lines)
+- **371 methods**, all Uncle Bob ideal (≤5 public, ≤10 private) (Uncle Bob ideal: 178 public ≤5 lines, 193 private ≤10 lines)
 - **141 tests**, 100% pass rate
 - **100% type hints** (Pydantic + native)
 

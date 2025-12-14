@@ -35,7 +35,7 @@ The pre-commit hook runs this automatically. It verifies 11 metrics (8 core + 3 
 | # | Metric | Standard | Current |
 |---|--------|----------|---------|
 | 1️⃣ | **File Compliance** | ≤100 lines | 100% |
-| 2️⃣ | **Method Compliance** | ≤15 lines | 100% |
+| 2️⃣ | **Uncle Bob Methods** | Uncle Bob ideal (≤5 public, ≤10 private) | 100% |
 | 3️⃣ | **SOLID Principles** | 5/5 principles | 100% |
 | 4️⃣ | **Implementation Patterns** | Kent Beck | 100% |
 | 5️⃣ | **Clean Code** | Uncle Bob | 100% |
@@ -96,7 +96,7 @@ Current badges reflect:
 - GoF Patterns: 11/11
 - Implementation Patterns: 28/28 (Python scope)
 - Files: 100% ≤100L
-- Methods: 100% ≤15L
+- Uncle Bob Methods: 100% (≤5/≤10)
 - Uncle Bob: 100% (≤5/≤10)
 - Complexity: 100% Grade A
 
