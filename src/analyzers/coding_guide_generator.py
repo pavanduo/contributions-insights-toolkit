@@ -66,14 +66,10 @@ class CodingGuideGenerator:
             categorized['Uncategorized'].append({**comment, 'primary_category': 'Uncategorized', 'confidence': 0.0, 'all_categories': []})
     
     def deduplicate_comments(self, categorized: Dict) -> Dict:
-        """Remove duplicates across categories."""
+        """Remove duplicates. SLAP: track seen, filter each category."""
         seen_urls = set()
-        deduped = {}
-        
-        for category, comments in categorized.items():
-            deduped[category] = self._filter_unseen(comments, seen_urls)
-        
-        return deduped
+        return {cat: self._filter_unseen(comments, seen_urls) 
+                for cat, comments in categorized.items()}
     
     def _filter_unseen(self, comments: List[Dict], seen_urls: set) -> List[Dict]:
         """Filter comments to only unseen."""

@@ -10,7 +10,7 @@ from src.fetchers.pr_parser import parse_reviews, parse_inline_comments, parse_g
 
 
 class GitHubFetcher:
-    """Fetches GitHub data. All methods < 15 lines (SLAP)."""
+    """Fetches GitHub data. All methods ≤5 lines (SLAP)."""
     
     def __init__(self, repo: str):
         """Initialize with repository (required)."""
@@ -19,7 +19,7 @@ class GitHubFetcher:
         self.repo = repo
     
     def fetch_user_prs(self, github_username: str, since_date: Optional[str] = None, from_pr: Optional[int] = None, to_pr: Optional[int] = None, limit: int = 200) -> List[Dict]:
-        """Fetch user's PRs."""
+        """Fetch user's PRs. SLAP: fetch, filter, log."""
         print(f"🔍 Fetching PRs for @{github_username}...")
         all_prs = self._fetch_all_prs_raw(github_username, limit)
         filtered = self._apply_pr_filters(all_prs, since_date, from_pr, to_pr)
@@ -78,8 +78,12 @@ class GitHubFetcher:
         return data['data']['repository']['pullRequest']
     
     def _build_graphql_query(self, pr_number: int) -> str:
-        """Build GraphQL query for PR."""
+        """Build GraphQL query for PR. SLAP: split repo, build query."""
         owner, repo_name = self.repo.split('/')
+        return self._create_query_string(owner, repo_name, pr_number)
+    
+    def _create_query_string(self, owner: str, repo_name: str, pr_number: int) -> str:
+        """Create GraphQL query string."""
         return f'''
         query {{
           repository(owner: "{owner}", name: "{repo_name}") {{
@@ -91,4 +95,3 @@ class GitHubFetcher:
           }}
         }}
         '''
-        return [{'author': c['author']['login'], 'body': c['body'], 'created_at': c['createdAt']} for c in comments]
