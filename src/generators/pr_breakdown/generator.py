@@ -1,6 +1,7 @@
 """PR Breakdown Generator - Main orchestrator"""
 from pathlib import Path
 from typing import Dict, List, Any
+from src.domain.models.breakdown_request import BreakdownRequest
 from .stats_calculator import StatsCalculator
 from .tier_config import get_tier, calculate_acceptability
 
@@ -12,11 +13,11 @@ class PRBreakdownGenerator:
         self.repo = repo
         self.stats_calc = StatsCalculator()
     
-    def generate_breakdown(self, username: str, raw_comments: List[Dict], analyzed_data: Dict, output_path: str) -> str:
-        """Generate PR breakdown HTML. SLAP: calc stats, generate, save."""
-        stats = self._calculate_all_stats(raw_comments, analyzed_data)
-        html = self._generate_html(username, stats, analyzed_data)
-        return self._save(html, output_path)
+    def generate_breakdown(self, request: BreakdownRequest) -> str:
+        """Generate PR breakdown. Uncle Bob: request object groups 4 params."""
+        stats = self._calculate_all_stats(request.raw_comments, request.analyzed_data)
+        html = self._generate_html(request.username, stats, request.analyzed_data)
+        return self._save(html, request.output_path)
     
     def _calculate_all_stats(self, raw_comments: List[Dict], analyzed_data: Dict) -> Dict[str, Any]:
         """Calculate all statistics."""

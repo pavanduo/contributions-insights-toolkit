@@ -3,14 +3,15 @@ from abc import ABC, abstractmethod
 from typing import List, Optional
 from src.domain.models.pr import PullRequest
 from src.domain.models.comment import Comment
+from src.domain.models.fetch_options import FetchOptions
 
 
 class IFetcher(ABC):
     """Abstract base class for data fetchers."""
     
     @abstractmethod
-    def fetch_prs(self, username: str, since: Optional[str] = None, until: Optional[str] = None, limit: Optional[int] = None) -> List[PullRequest]:
-        """Fetch pull requests for a user."""
+    def fetch_prs(self, username: str, options: FetchOptions = None) -> List[PullRequest]:
+        """Fetch pull requests. Uncle Bob: options object groups 3 params."""
         pass
     
     @abstractmethod
