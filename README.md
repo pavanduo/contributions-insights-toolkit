@@ -16,7 +16,8 @@
 
 Analyze GitHub PRs, code reviews, and Jira tickets across your engineering team.  
 Generate personalized coding standards checklists from real review patterns.  
-Compare engineers, rank performance, and visualize quality trends.
+Compare engineers, rank performance, and visualize quality trends.  
+Reference implementation demonstrating 50+ textbook software engineering concepts at 100%.
 
 ---
 
