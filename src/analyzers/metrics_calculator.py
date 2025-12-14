@@ -81,7 +81,10 @@ class MetricsCalculator:
     def calculate_quality_score(valid_count: int, ignored_count: int) -> Dict:
         """Calculate quality score. SLAP: compute then build dict."""
         total, valid_pct, ignored_pct = MetricsCalculator._compute_percentages(valid_count, ignored_count)
-        return MetricsCalculator._build_quality_dict(valid_count, ignored_count, total, valid_pct, ignored_pct)
+        return {
+            'valid_count': valid_count, 'ignored_count': ignored_count, 'total_count': total,
+            'valid_percentage': valid_pct, 'ignored_percentage': ignored_pct
+        }
     
     @staticmethod
     def _compute_percentages(valid_count: int, ignored_count: int) -> tuple:
@@ -90,11 +93,3 @@ class MetricsCalculator:
         valid_pct = round((valid_count / total * 100), 1) if total > 0 else 0
         ignored_pct = round((ignored_count / total * 100), 1) if total > 0 else 0
         return total, valid_pct, ignored_pct
-    
-    @staticmethod
-    def _build_quality_dict(valid_count: int, ignored_count: int, total: int, valid_pct: float, ignored_pct: float) -> Dict:
-        """Build quality metrics dict."""
-        return {
-            'valid_count': valid_count, 'ignored_count': ignored_count, 'total_count': total,
-            'valid_percentage': valid_pct, 'ignored_percentage': ignored_pct
-        }

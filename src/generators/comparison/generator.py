@@ -1,4 +1,5 @@
 """Comparison Generator"""
+from typing import Any, Dict, List, Optional, Tuple
 from pathlib import Path
 from .data_loader import DataLoader
 
@@ -14,7 +15,7 @@ class ComparisonGenerator:
         html = self._generate_html(engineers_data)
         return self._save_html(html, output_dir)
     
-    def _load_all_engineers(self, engineers):
+    def _load_all_engineers(self, engineers: List[str]) -> List[Dict]:
         """Load data for all engineers."""
         engineers_data = {}
         for eng in engineers:
@@ -22,11 +23,11 @@ class ComparisonGenerator:
             engineers_data[eng['name']] = {**data, 'period': eng.get('period', 'N/A')}
         return engineers_data
     
-    def _generate_html(self, engineers_data):
+    def _generate_html(self, engineers_data: List[Dict]) -> str:
         """Generate HTML for comparison."""
         return f"<html><body><h1>Comparison Hub</h1><p>{len(engineers_data)} engineers</p></body></html>"
     
-    def _save_html(self, html, output_dir):
+    def _save_html(self, html: str, output_dir: str) -> str:
         """Save HTML to file."""
         output_path = Path(output_dir)
         output_path.mkdir(parents=True, exist_ok=True)

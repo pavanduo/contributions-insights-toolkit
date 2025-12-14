@@ -16,19 +16,19 @@ class HTMLBuilder:
         context = self._prepare_context(username, all_prs, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, tier_dist, acceptable, unacceptable)
         return self._assemble_html(context)
     
-    def _prepare_context(self, username, all_prs, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, tier_dist, acceptable, unacceptable):
+    def _prepare_context(self, username: str, all_prs: List, analyzed_data: Dict, raw_by_pr: Dict, valid_by_pr: Dict, ignored_by_pr: Dict, tier_dist: Dict, acceptable: int, unacceptable: int) -> Dict:
         """Prepare template context. SLAP: calculate, build context."""
         pr_count, valid_count, avg_valid = self._calc_pr_metrics(all_prs, analyzed_data)
         return self._build_context_dict(username, pr_count, valid_count, avg_valid, all_prs, raw_by_pr, valid_by_pr, ignored_by_pr, acceptable, unacceptable)
     
-    def _calc_pr_metrics(self, all_prs, analyzed_data):
+    def _calc_pr_metrics(self, all_prs: List, analyzed_data: Dict) -> tuple:
         """Calculate PR metrics."""
         pr_count = len(all_prs)
         valid_count = len(analyzed_data['valid'])
         avg_valid = valid_count / pr_count if pr_count > 0 else 0
         return pr_count, valid_count, avg_valid
     
-    def _build_context_dict(self, username, pr_count, valid_count, avg_valid, all_prs, raw_by_pr, valid_by_pr, ignored_by_pr, acceptable, unacceptable):
+    def _build_context_dict(self, username: str, pr_count: int, valid_count: int, avg_valid: float, all_prs: List, raw_by_pr: Dict, valid_by_pr: Dict, ignored_by_pr: Dict, acceptable: int, unacceptable: int) -> Dict:
         """Build context dictionary."""
         return {
             'username': username, 'pr_count': pr_count, 'valid_count': valid_count, 'avg_valid': avg_valid,
@@ -40,11 +40,11 @@ class HTMLBuilder:
             'pr_rows': self._build_pr_rows(all_prs, valid_by_pr)
         }
     
-    def _calc_pct(self, count, total):
+    def _calc_pct(self, count: int, total: int) -> float:
         """Calculate percentage."""
         return (count / total * 100) if total > 0 else 0
     
-    def _assemble_html(self, ctx):
+    def _assemble_html(self, ctx: Dict) -> str:
         """Assemble final HTML."""
         return f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>PR Breakdown - {ctx['username']}</title>{CSS_STYLES}</head>

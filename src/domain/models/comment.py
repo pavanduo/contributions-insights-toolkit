@@ -54,7 +54,7 @@ class Comment:
         author_lower = self.author.lower()
         return any(p in author_lower for p in patterns)
     
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         """Validate fields."""
         self._validate_id()
         self._validate_author()

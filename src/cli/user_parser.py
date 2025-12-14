@@ -12,19 +12,19 @@ def parse_user_config(user_str, default_period) -> dict:
     _validate_parts(parts, user_str)
     return _route_to_parser(parts, default_period)
 
-def _validate_parts(parts, user_str):
+def _validate_parts(parts: List[str], user_str: str) -> None:
     """Validate parts count."""
     if len(parts) < 2:
         raise ValidationError(f"Invalid format: {user_str}")
 
-def _route_to_parser(parts, default_period):
+def _route_to_parser(parts: List[str], default_period: str) -> Dict:
     """Route to appropriate parser."""
     username = parts[0]
     if parts[1].startswith('pr='):
         return _parse_pr_config(username, parts, default_period)
     return _parse_date_config(username, parts, default_period)
 
-def _parse_pr_config(username, parts, default_period):
+def _parse_pr_config(username: str, parts: List[str], default_period: str) -> Dict[str, Any]:
     """Parse PR-based configuration."""
     pr_num = parts[1].replace('pr=', '')
     period = parts[2] if len(parts) > 2 else default_period
@@ -35,7 +35,7 @@ def _parse_pr_config(username, parts, default_period):
         'period': period
     }
 
-def _parse_date_config(username, parts, default_period):
+def _parse_date_config(username: str, parts: List[str], default_period: str) -> Dict[str, Any]:
     """Parse date-based configuration."""
     start_date = parts[1]
     period = parts[2] if len(parts) > 2 else default_period

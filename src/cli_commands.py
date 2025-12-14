@@ -1,4 +1,5 @@
 """CLI Command Definitions - Delegates to src/cli modules"""
+from typing import Any, Optional
 import click
 from src.cli.init_command import InitCommand
 from src.cli.run_command import RunCommand
@@ -25,7 +26,6 @@ def run() -> None:
     """Re-run analysis from saved config."""
     cmd = RunCommand()
     cmd.execute()
-
 @cli.command()
 @click.argument('repo')
 @click.argument('username')
@@ -48,19 +48,19 @@ def _handle_analyze_error(e) -> None:
     """Handle analyze command error."""
     click.echo(f"❌ {e.message}", err=True)
     raise click.Abort()
-def _validate_inputs(repo, username, start_date, end_date):
+def _validate_inputs(repo: str, username: str, start_date: Optional[str], end_date: Optional[str]) -> None:
     """Validate all inputs. SLAP: validate each field."""
     _validate_repo_and_username(repo, username)
     _validate_dates(start_date, end_date)
 
-def _validate_repo_and_username(repo, username):
+def _validate_repo_and_username(repo: str, username: str) -> None:
     """Validate repository and username."""
     from src.services.validation import ValidationService
     validator = ValidationService()
     validator.validate_repo(repo)
     validator.validate_username(username)
 
-def _validate_dates(start_date, end_date):
+def _validate_dates(start_date: Optional[str], end_date: Optional[str]) -> None:
     """Validate dates if provided."""
     from src.services.validation import ValidationService
     validator = ValidationService()
@@ -69,29 +69,29 @@ def _validate_dates(start_date, end_date):
     if end_date:
         validator.validate_date(end_date)
 
-def _create_orchestrator(repo):
+def _create_orchestrator(repo: str) -> Any:
     """Create orchestrator instance."""
     from src.services.orchestrator import Orchestrator
     return Orchestrator(repo)
 
-def _run_analysis(repo, username, start_date, end_date, from_pr, to_pr, email, token, jira_url):
+def _run_analysis(repo: str, username: str, start_date: Optional[str], end_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int], email: Optional[str], token: Optional[str], jira_url: Optional[str]) -> None:
     """Run analysis workflow."""
     orch = _create_orchestrator(repo)
     _execute_analysis(orch, username, start_date, end_date, from_pr, to_pr, email, token, jira_url)
     click.echo("\n✅ Complete! Check output directory.")
 
-def _execute_analysis(orch, username, start_date, end_date, from_pr, to_pr, email, token, jira_url):
+def _execute_analysis(orch: Any, username: str, start_date: Optional[str], end_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int], email: Optional[str], token: Optional[str], jira_url: Optional[str]) -> None:
     """Execute analysis workflow."""
     orch.run_pr_analysis(username, start_date, end_date, from_pr, to_pr)
     _run_jira_if_provided(orch, username, email, token, jira_url)
     _generate_all_dashboards(orch, username)
 
-def _run_jira_if_provided(orch, username, email, token, jira_url):
+def _run_jira_if_provided(orch: Any, username: str, email: Optional[str], token: Optional[str], jira_url: Optional[str]) -> None:
     """Run Jira analysis if credentials provided."""
     if email and token and jira_url:
         orch.run_jira_analysis(username, email, token, jira_url)
 
-def _generate_all_dashboards(orch, username):
+def _generate_all_dashboards(orch: Any, username: str) -> None:
     """Generate all dashboards."""
     orch.generate_pr_breakdown(username)
     orch.generate_code_review_analysis(username)

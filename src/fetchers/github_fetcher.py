@@ -26,7 +26,7 @@ class GitHubFetcher:
         pr_data = self._fetch_pr_data(pr_number)
         return self._parse_all_comments(pr_data)
     
-    def _filter_and_log(self, all_prs, since_date, from_pr, to_pr):
+    def _filter_and_log(self, all_prs: List[Dict], since_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int]) -> List[Dict]:
         """Filter PRs and log results."""
         filtered = filter_prs(all_prs, since_date, from_pr, to_pr)
         print(build_pr_count_message(len(filtered), since_date, from_pr, to_pr))

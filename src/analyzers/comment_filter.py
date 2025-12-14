@@ -2,7 +2,7 @@
 Comment Filter - Refactored for <15 lines per method
 """
 
-from typing import Dict, List
+from typing import Dict, List, Optional
 import re
 
 
@@ -26,7 +26,7 @@ class CommentFilter:
     
     # Private helpers
     
-    def _set_filter_config(self, ignored_authors, ignored_patterns, filter_ai):
+    def _set_filter_config(self, ignored_authors: Optional[List[str]], ignored_patterns: Optional[List[str]], filter_ai: bool) -> None:
         """Set filter configuration."""
         self._ignored_authors = ignored_authors or []
         self._ignored_patterns = ignored_patterns or []

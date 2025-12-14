@@ -1,5 +1,5 @@
 """Tier configuration - < 100 lines."""
-from typing import Dict, Tuple
+from typing import Dict, Tuple, Any
 
 # Tier boundaries: (min, max)
 TIER_RANGES: Dict[str, Tuple[int, int]] = {
@@ -39,19 +39,7 @@ def get_tier_data(tier: str) -> Dict[str, any]:
     """Get tier data dictionary. SLAP: extract, build dict."""
     emoji, label, color, desc = TIER_METADATA[tier]
     min_val, max_val = TIER_RANGES[tier]
-    return _build_tier_dict(tier, emoji, label, color, desc, min_val, max_val)
-
-def _build_tier_dict(tier, emoji, label, color, desc, min_val, max_val):
-    """Build tier dictionary with correct key names."""
-    return {
-        'tier': tier,
-        'emoji': emoji,
-        'label': label,
-        'color': color,
-        'description': desc,
-        'min_comments': min_val,
-        'max_comments': max_val
-    }
+    return {'tier': tier, 'emoji': emoji, 'label': label, 'color': color, 'description': desc, 'min_comments': min_val, 'max_comments': max_val}
 
 def get_tier(count: int) -> Dict[str, any]:
     """Get tier info for count."""

@@ -32,13 +32,13 @@ class FilterFactory:
         return FilterFactory._create_comment_filter(config)
     
     @staticmethod
-    def _validate_filter_type(filter_type):
+    def _validate_filter_type(filter_type: str) -> None:
         """Validate filter type exists."""
         if filter_type not in FILTER_CONFIGS:
             raise ValueError(f"Unknown filter: {filter_type}")
     
     @staticmethod
-    def _create_comment_filter(config):
+    def _create_comment_filter(config: Dict) -> IFilter:
         """Create CommentFilter from config."""
         return CommentFilter(
             name=config['name'],

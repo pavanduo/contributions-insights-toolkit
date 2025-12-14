@@ -1,6 +1,6 @@
 """Orchestrator - Dependency Injection Pattern"""
 from pathlib import Path
-from typing import Optional, List, Dict
+from typing import Optional, List, Dict, Any
 from src.services.dependency_factory import DependencyFactory
 
 class Orchestrator:
@@ -16,23 +16,23 @@ class Orchestrator:
         self._init_data_manager(data_dir)
         self._init_generators(fetcher, analyzer, pr_gen, review_gen, comparison_gen, home_gen, data_dir, output_dir)
     
-    def _init_data_manager(self, data_dir):
+    def _init_data_manager(self, data_dir: str) -> None:
         """Initialize data manager."""
         from src.storage.user_data_manager import UserDataManager
         self.data_manager = UserDataManager(data_dir)
     
-    def _init_generators(self, fetcher, analyzer, pr_gen, review_gen, comparison_gen, home_gen, data_dir, output_dir):
+    def _init_generators(self, fetcher: Any, analyzer: Any, pr_gen: Any, review_gen: Any, comparison_gen: Any, home_gen: Any, data_dir: str, output_dir: str) -> None:
         """Initialize generators. SLAP: create factory, init each type."""
         factory = DependencyFactory()
         self._init_core_generators(factory, fetcher, analyzer)
         self._init_output_generators(factory, pr_gen, review_gen, comparison_gen, home_gen, data_dir, output_dir)
     
-    def _init_core_generators(self, factory, fetcher, analyzer):
+    def _init_core_generators(self, factory: Any, fetcher: Any, analyzer: Any) -> None:
         """Initialize core generators (fetcher, analyzer)."""
         self.fetcher = fetcher or factory.create_fetcher(self.repo)
         self.analyzer = analyzer or factory.create_analyzer()
     
-    def _init_output_generators(self, factory, pr_gen, review_gen, comparison_gen, home_gen, data_dir, output_dir):
+    def _init_output_generators(self, factory: Any, pr_gen: Any, review_gen: Any, comparison_gen: Any, home_gen: Any, data_dir: str, output_dir: str) -> None:
         """Initialize output generators."""
         self.pr_gen = pr_gen or factory.create_pr_generator(self.repo)
         self.review_gen = review_gen or factory.create_review_generator()

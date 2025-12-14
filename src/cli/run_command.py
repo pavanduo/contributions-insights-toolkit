@@ -1,4 +1,5 @@
 """Run command - All methods ≤ 15 lines."""
+from typing import Any, Dict, List
 import click
 import yaml
 from pathlib import Path
@@ -23,46 +24,46 @@ def _run_with_error_handling() -> None:
     except (ValidationError, ToolkitError) as e:
         _handle_error(e)
 
-def _load_and_validate_config():
+def _load_and_validate_config() -> Dict[str, Any]:
     """Load and validate configuration."""
     config = _load_config()
     _validate_config(config)
     return config
 
-def _handle_missing_config():
+def _handle_missing_config() -> None:
     """Handle missing config file error."""
     click.echo("❌ No config found. Run 'toolkit init' first.", err=True)
     raise SystemExit(1)
 
-def _handle_error(e):
+def _handle_error(e: Exception) -> None:
     """Handle validation/toolkit errors."""
     click.echo(f"❌ {e.message}", err=True)
     raise SystemExit(1)
 
-def _load_config():
+def _load_config() -> Dict[str, Any]:
     """Load configuration from file."""
     config_path = Path('toolkit.yaml')
     with open(config_path, 'r') as f:
         return yaml.safe_load(f)
 
-def _validate_config(config):
+def _validate_config(config: Dict[str, Any]) -> None:
     """Validate configuration."""
     validator.validate_repo(config['repo'])
     for user in config['users']:
         validator.validate_username(user['username'])
 
-def _execute_analysis(config):
+def _execute_analysis(config: Dict[str, Any]) -> None:
     """Execute analysis workflow. SLAP: init, process users, finalize."""
     orch = _create_orchestrator(config['repo'])
     _process_all_users(orch, config['users'])
     _finalize_analysis(orch, config)
 
-def _create_orchestrator(repo):
+def _create_orchestrator(repo: str) -> Any:
     """Create orchestrator instance."""
     from src.services.orchestrator import Orchestrator
     return Orchestrator(repo)
 
-def _process_all_users(orch, users):
+def _process_all_users(orch: Any, users: List[Dict[str, Any]]) -> None:
     """Process all users."""
     for user_cfg in users:
         analysis = orch.run_pr_analysis(
@@ -72,7 +73,7 @@ def _process_all_users(orch, users):
         )
         orch.generate_pr_breakdown(user_cfg['username'])
 
-def _finalize_analysis(orch, config):
+def _finalize_analysis(orch: Any, config: Dict[str, Any]) -> None:
     """Finalize analysis with comparisons."""
     if config.get('pr_comparison'):
         orch.generate_pr_comparison(config['pr_comparison'])

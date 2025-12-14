@@ -2,7 +2,7 @@
 Comment Analyzer - Refactored for <15 lines per method
 """
 
-from typing import Dict, List
+from typing import Dict, List, Optional
 from src.analyzers.comment_filter import CommentFilter
 from src.analyzers.comment_categorizer import CommentCategorizer
 from src.analyzers.metrics_calculator import MetricsCalculator
@@ -37,7 +37,7 @@ class CommentAnalyzer:
     
     # Private helper
     
-    def _create_components(self, ignored_authors, ignored_patterns, category_definitions, filter_ai):
+    def _create_components(self, ignored_authors: Optional[List[str]], ignored_patterns: Optional[List[str]], category_definitions: Optional[Dict], filter_ai: bool) -> None:
         """Create filter, categorizer, and metrics calculator."""
         self.filter = CommentFilter(ignored_authors, ignored_patterns, filter_ai)
         self.categorizer = CommentCategorizer(category_definitions or {})

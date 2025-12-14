@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 class AnalysisRunner:
     """Runs complete analysis workflow. All methods ≤5 lines."""
     
-    def __init__(self, orchestrator, config):
+    def __init__(self, orchestrator: Any, config: Dict) -> None:
         self.orchestrator = orchestrator
         self.config = config
     
@@ -28,7 +28,7 @@ class AnalysisRunner:
         for user_config in self.config['users']:
             self._analyze_user(user_config)
     
-    def _analyze_user(self, user_config):
+    def _analyze_user(self, user_config: Dict) -> None:
         """Analyze single user."""
         username = user_config['username']
         period = user_config['period']
@@ -38,17 +38,17 @@ class AnalysisRunner:
         else:
             self._analyze_from_date(username, user_config['start_date'], period)
     
-    def _analyze_from_pr(self, username, start_pr, period):
+    def _analyze_from_pr(self, username: str, start_pr: int, period: str) -> None:
         """Analyze from PR number."""
         click.echo(f"\n📊 {username} (from PR #{start_pr}, {period})")
         self.orchestrator.run_pr_analysis_from_pr(username, start_pr, period)
     
-    def _analyze_from_date(self, username, start_date, period):
+    def _analyze_from_date(self, username: str, start_date: str, period: str) -> None:
         """Analyze from date."""
         click.echo(f"\n📊 {username} (from {start_date}, {period})")
         self.orchestrator.run_pr_analysis_with_period(username, start_date, period)
     
-    def _generate_dashboards(self):
+    def _generate_dashboards(self) -> None:
         """Generate all dashboards."""
         click.echo("\n📈 Generating dashboards...")
         self.orchestrator.generate_all_dashboards(self.config)

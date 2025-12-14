@@ -1,4 +1,5 @@
 """Domain model for PR Quality Tier."""
+from typing import Any, Dict, List, Optional, Tuple
 from dataclasses import dataclass
 from enum import Enum
 
@@ -30,23 +31,23 @@ class QualityTier:
         acceptable = [TierLevel.DIAMOND, TierLevel.GOLD, TierLevel.SILVER, TierLevel.COPPER]
         return self.level in acceptable
     
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         """Validate tier data. SLAP: validate fields."""
         self._validate_fields()
         if self.description is None:
             object.__setattr__(self, 'description', '')
 
-    def _validate_fields(self):
+    def _validate_fields(self) -> None:
         """Validate all tier fields."""
         self._validate_label()
         self._validate_comments()
 
-    def _validate_label(self):
+    def _validate_label(self) -> None:
         """Validate label is not empty."""
         if not self.label:
             raise ValueError("Tier label cannot be empty")
 
-    def _validate_comments(self):
+    def _validate_comments(self) -> None:
         """Validate comment thresholds."""
         if self.min_comments < 0:
             raise ValueError(f"Min comments cannot be negative: {self.min_comments}")

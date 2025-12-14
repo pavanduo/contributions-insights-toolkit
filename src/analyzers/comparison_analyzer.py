@@ -15,7 +15,7 @@ class ComparisonAnalyzer:
         raw, filtered, pr_count, avg = self._compute_metrics(username, start_date, weeks)
         return self._build_result(pr_count, filtered, avg, start_date, weeks)
     
-    def _compute_metrics(self, username, start_date, weeks):
+    def _compute_metrics(self, username: str, start_date: str, weeks: int) -> tuple:
         """Compute metrics from comments."""
         raw = self._load_comments(username)
         filtered = self._filter_by_date(raw, start_date, weeks) if start_date else raw
@@ -23,21 +23,13 @@ class ComparisonAnalyzer:
         avg = len(filtered) / pr_count if pr_count > 0 else 0
         return raw, filtered, pr_count, avg
     
-    def _build_result(self, pr_count, filtered, avg, start_date, weeks):
-        """Build result dictionary."""
-        return {
-            'pr_count': pr_count, 'total_comments': len(filtered), 'avg_per_pr': round(avg, 2),
-            'score': calculate_score(pr_count, avg),
-            'weekly_data': calculate_week_data(filtered, start_date),
-            'milestones': calculate_milestones(calculate_week_data(filtered, start_date), weeks)
-        }
     
-    def _load_comments(self, username):
+    def _load_comments(self, username: str) -> List[Dict]:
         """Load raw comments."""
         with open(self.data_dir / username / 'raw_comments.json') as f:
             return json.load(f)
     
-    def _filter_by_date(self, comments, start_date_str, weeks):
+    def _filter_by_date(self, comments: List[Dict], start_date_str: str, weeks: int) -> List[Dict]:
         """Filter by date range."""
         start = datetime.strptime(start_date_str, '%Y-%m-%d')
         end = start + timedelta(weeks=weeks)

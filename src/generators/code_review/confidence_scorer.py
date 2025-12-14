@@ -1,4 +1,5 @@
 """Confidence Scoring - All methods ≤ 15 lines"""
+from typing import Any, Dict, List, Optional, Tuple
 import re
 
 class ConfidenceScorer:
@@ -12,14 +13,14 @@ class ConfidenceScorer:
         return score, ConfidenceScorer._determine_confidence(score), matched
     
     @staticmethod
-    def _score_all_patterns(body_lower, category_def):
+    def _score_all_patterns(body_lower: str, category_def: Dict) -> tuple:
         """Score both strong and weak patterns."""
         score, matched = ConfidenceScorer._score_strong_patterns(body_lower, category_def)
         score, matched = ConfidenceScorer._score_weak_patterns(body_lower, category_def, score, matched)
         return score, matched
     
     @staticmethod
-    def _score_strong_patterns(body_lower, category_def):
+    def _score_strong_patterns(body_lower: str, category_def: Dict) -> tuple:
         """Score strong pattern matches."""
         score, matched = 0, []
         for pattern in category_def.get('strong', []):
@@ -29,7 +30,7 @@ class ConfidenceScorer:
         return score, matched
     
     @staticmethod
-    def _score_weak_patterns(body_lower, category_def, score, matched):
+    def _score_weak_patterns(body_lower: str, category_def: Dict, score: int, matched: List) -> tuple:
         """Score weak pattern matches."""
         for pattern in category_def.get('weak', []):
             if re.search(pattern, body_lower, re.IGNORECASE):
@@ -38,7 +39,7 @@ class ConfidenceScorer:
         return score, matched
     
     @staticmethod
-    def _determine_confidence(score):
+    def _determine_confidence(score: int) -> str:
         """Determine confidence level."""
         if score >= 15:
             return 'HIGH'
