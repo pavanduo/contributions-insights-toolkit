@@ -90,11 +90,11 @@ def _run_jira_if_provided(orch: Any, username: str, email: Optional[str], token:
     if email and token and jira_url:
         credentials = JiraCredentials(username=username, email=email, api_token=token, base_url=jira_url)
         orch.run_jira_analysis(credentials)
-
 def _generate_all_dashboards(orch: Any, username: str) -> None:
     """Generate all dashboards."""
     orch.generate_pr_breakdown(username)
     orch.generate_code_review_analysis(username)
-
 if __name__ == '__main__':
     cli()
+
+
