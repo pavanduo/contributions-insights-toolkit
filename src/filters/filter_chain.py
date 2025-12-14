@@ -5,7 +5,7 @@ from src.interfaces.analyzer import IFilter
 
 
 class FilterChain:
-    """Applies filters sequentially. All methods ≤5 lines."""
+    """Applies filters sequentially. All methods ≤5 lines (SLAP)."""
     
     def __init__(self) -> None:
         """Initialize empty filter chain."""
@@ -20,8 +20,7 @@ class FilterChain:
     def apply(self, comments: List[Comment]) -> List[Comment]:
         """Apply all filters sequentially."""
         result = comments
-        for f in self.filters:
-            result = f.filter(result)
+        result = self._apply_all_filters(result)
         return result
     
     def clear(self) -> None:
@@ -32,7 +31,14 @@ class FilterChain:
         """Get names of all filters."""
         return [f.get_filter_name() for f in self.filters]
     
-    # Private helper
+    # Private helpers
+    
+    def _apply_all_filters(self, comments: List[Comment]) -> List[Comment]:
+        """Apply each filter in sequence."""
+        result = comments
+        for filter_obj in self.filters:
+            result = filter_obj.filter(result)
+        return result
     
     def _validate_filter(self, filter_obj) -> None:
         """Validate filter has required interface."""

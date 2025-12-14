@@ -6,7 +6,7 @@ from src.exceptions import ValidationError
 
 
 class ValidationService:
-    """Validates inputs using custom exceptions. All public ≤5."""
+    """Validates inputs. All public ≤5 lines (SLAP compliant)."""
     
     @staticmethod
     def validate_username(username: str) -> None:
