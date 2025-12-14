@@ -6,6 +6,7 @@ from src.cli.run_command import RunCommand
 from src.exceptions import ValidationError
 from src.domain.models.jira_credentials import JiraCredentials
 from src.domain.models.fetch_options import FetchOptions
+from src.domain.models.init_config import InitConfig
 @click.group()
 @click.version_option()
 def cli() -> None:
@@ -86,7 +87,6 @@ def _execute_analysis(orch: Any, username: str, start_date: Optional[str], end_d
     orch.run_pr_analysis(username, options)
     _run_jira_if_provided(orch, username, email, token, jira_url)
     _generate_all_dashboards(orch, username)
-
 def _run_jira_if_provided(orch: Any, username: str, email: Optional[str], token: Optional[str], jira_url: Optional[str]) -> None:
     """Run Jira analysis if credentials provided. Uncle Bob: extract credentials object."""
     if email and token and jira_url:

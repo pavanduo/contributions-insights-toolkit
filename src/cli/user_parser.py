@@ -1,5 +1,6 @@
 """User configuration parsing - All methods ≤ 15 lines."""
 
+from typing import List, Dict, Tuple, Optional, Any
 from src.exceptions import ValidationError
 
 def parse_users(user_strings, default_period) -> list:
