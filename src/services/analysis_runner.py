@@ -1,10 +1,11 @@
-"""Analysis runner helper - All methods ≤ 15 lines."""
+"""Analysis runner helper - SLAP compliant."""
 
 import click
 from datetime import datetime, timedelta
 
+
 class AnalysisRunner:
-    """Runs complete analysis workflow."""
+    """Runs complete analysis workflow. All methods ≤5 lines."""
     
     def __init__(self, orchestrator, config):
         self.orchestrator = orchestrator
@@ -12,12 +13,20 @@ class AnalysisRunner:
     
     def run_complete_analysis(self) -> dict:
         """Run complete analysis for all users."""
+        self._log_period()
+        self._analyze_all_users()
+        self._generate_dashboards()
+    
+    # Private helpers
+    
+    def _log_period(self) -> None:
+        """Log analysis period."""
         click.echo(f"📅 Period: {self.config['default_period']}")
-        
+    
+    def _analyze_all_users(self) -> None:
+        """Analyze all configured users."""
         for user_config in self.config['users']:
             self._analyze_user(user_config)
-        
-        self._generate_dashboards()
     
     def _analyze_user(self, user_config):
         """Analyze single user."""
@@ -44,17 +53,31 @@ class AnalysisRunner:
         click.echo("\n📈 Generating dashboards...")
         self.orchestrator.generate_all_dashboards(self.config)
 
+
+# Module-level function
+
 def calculate_end_date(start_date, period) -> str:
     """Calculate end date from start + period."""
-    start = datetime.strptime(start_date, '%Y-%m-%d')
-    
+    start = _parse_date(start_date)
+    delta = _parse_period(period)
+    end = start + delta
+    return _format_date(end)
+
+
+# Private helpers for calculate_end_date
+
+def _parse_date(date_string: str) -> datetime:
+    """Parse date string."""
+    return datetime.strptime(date_string, '%Y-%m-%d')
+
+def _parse_period(period: str) -> timedelta:
+    """Parse period string to timedelta."""
     if period.endswith('W'):
-        weeks = int(period[:-1])
-        end = start + timedelta(weeks=weeks)
-    elif period.endswith('M'):
-        months = int(period[:-1])
-        end = start + timedelta(days=months * 30)
-    else:
-        raise ValueError(f"Invalid period: {period}")
-    
-    return end.strftime('%Y-%m-%d')
+        return timedelta(weeks=int(period[:-1]))
+    if period.endswith('M'):
+        return timedelta(days=int(period[:-1]) * 30)
+    raise ValueError(f"Invalid period: {period}")
+
+def _format_date(date: datetime) -> str:
+    """Format date as string."""
+    return date.strftime('%Y-%m-%d')
