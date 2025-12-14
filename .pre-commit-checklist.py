@@ -89,7 +89,9 @@ class QualityChecker:
         
         for file_path in py_files:
             with open(file_path) as f:
-                lines = len(f.readlines())
+                content = f.read()
+            # Count lines correctly: use splitlines() which handles trailing newlines properly
+            lines = len(content.splitlines()) if content else 0
             
             if lines > 100:
                 violations.append(f"{file_path}: {lines} lines (exceeds 100)")
