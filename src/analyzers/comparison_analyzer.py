@@ -5,18 +5,26 @@ from datetime import datetime, timedelta
 from .comparison_helpers import calculate_week_data, calculate_score, calculate_milestones
 
 class ComparisonAnalyzer:
-    """Analyzes and compares engineers."""
+    """Analyzes and compares engineers. All methods ≤5 lines (SLAP)."""
     
     def __init__(self, data_dir: str = 'data'):
         self.data_dir = Path(data_dir)
     
     def analyze_engineer(self, username: str, start_date: str = None, weeks: int = 26) -> dict:
-        """Analyze engineer."""
+        """Analyze engineer. SLAP: load, compute, build result."""
+        raw, filtered, pr_count, avg = self._compute_metrics(username, start_date, weeks)
+        return self._build_result(pr_count, filtered, avg, start_date, weeks)
+    
+    def _compute_metrics(self, username, start_date, weeks):
+        """Compute metrics from comments."""
         raw = self._load_comments(username)
         filtered = self._filter_by_date(raw, start_date, weeks) if start_date else raw
         pr_count = len(set(c['pr_number'] for c in filtered))
         avg = len(filtered) / pr_count if pr_count > 0 else 0
-        
+        return raw, filtered, pr_count, avg
+    
+    def _build_result(self, pr_count, filtered, avg, start_date, weeks):
+        """Build result dictionary."""
         return {
             'pr_count': pr_count, 'total_comments': len(filtered), 'avg_per_pr': round(avg, 2),
             'score': calculate_score(pr_count, avg),

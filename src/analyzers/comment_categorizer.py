@@ -20,16 +20,18 @@ class CommentCategorizer:
         return category or 'Other'
     
     def categorize_all(self, comments: List[Dict]) -> Dict[str, List]:
-        """Categorize all comments."""
+        """Categorize all comments. SLAP: init, categorize, return."""
         categorized = defaultdict(list)
-        
+        self._categorize_comments(comments, categorized)
+        return dict(categorized)
+    
+    def _categorize_comments(self, comments: List[Dict], categorized: defaultdict) -> None:
+        """Categorize each comment."""
         for comment in comments:
             body = comment.get('body') or comment.get('comment_body', '')
             if body:
                 category = self.categorize(body)
                 categorized[category].append(comment)
-        
-        return dict(categorized)
     
     def get_sorted_categories(self, categorized: Dict[str, List]) -> List[tuple]:
         """Sort categories by comment count."""
