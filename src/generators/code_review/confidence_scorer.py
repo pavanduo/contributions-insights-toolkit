@@ -2,16 +2,21 @@
 import re
 
 class ConfidenceScorer:
-    """Scores comment categorization confidence."""
+    """Scores comment categorization confidence. All methods ≤5 lines (SLAP)."""
     
     @staticmethod
     def calculate_score(comment_body: str, category_def: dict) -> tuple:
-        """Calculate confidence score - refactored."""
+        """Calculate confidence score. SLAP: lower, score, determine."""
         body_lower = comment_body.lower()
+        score, matched = ConfidenceScorer._score_all_patterns(body_lower, category_def)
+        return score, ConfidenceScorer._determine_confidence(score), matched
+    
+    @staticmethod
+    def _score_all_patterns(body_lower, category_def):
+        """Score both strong and weak patterns."""
         score, matched = ConfidenceScorer._score_strong_patterns(body_lower, category_def)
         score, matched = ConfidenceScorer._score_weak_patterns(body_lower, category_def, score, matched)
-        confidence = ConfidenceScorer._determine_confidence(score)
-        return score, confidence, matched
+        return score, matched
     
     @staticmethod
     def _score_strong_patterns(body_lower, category_def):

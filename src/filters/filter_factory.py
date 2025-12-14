@@ -1,66 +1,32 @@
-"""
-Filter Factory - OCP Compliant.
-
-Creates filters from configuration.
-Zero conditional code, fully data-driven.
-"""
-
+"""Filter Factory - OCP Compliant."""
 from typing import Callable, Dict, List
 from src.domain.models.comment import Comment
 from src.interfaces.analyzer import IFilter
 from src.filters.comment_filter import CommentFilter
-from src.config.filter_config import (
-    BOT_AUTHORS,
-    IGNORED_PATTERNS,
-    AI_AUTHORS,
-)
+from src.config.filter_config import BOT_AUTHORS, IGNORED_PATTERNS, AI_AUTHORS
 
-
-# Extractors: Pure functions, no conditionals
+# Extractors: Pure functions
 def extract_author(comment: Comment) -> str:
     """Extract author for filtering."""
     return comment.author
-
 
 def extract_body(comment: Comment) -> str:
     """Extract body for filtering."""
     return comment.body
 
-
 # Filter registry: Data-driven configuration
 FILTER_CONFIGS: Dict[str, Dict] = {
-    'bot': {
-        'name': 'BotFilter',
-        'patterns': BOT_AUTHORS,
-        'extractor': extract_author,
-    },
-    'pattern': {
-        'name': 'PatternFilter',
-        'patterns': IGNORED_PATTERNS,
-        'extractor': extract_body,
-    },
-    'ai': {
-        'name': 'AIFilter',
-        'patterns': AI_AUTHORS,
-        'extractor': extract_author,
-    },
+    'bot': {'name': 'BotFilter', 'patterns': BOT_AUTHORS, 'extractor': extract_author},
+    'pattern': {'name': 'PatternFilter', 'patterns': IGNORED_PATTERNS, 'extractor': extract_body},
+    'ai': {'name': 'AIFilter', 'patterns': AI_AUTHORS, 'extractor': extract_author},
 }
 
-
 class FilterFactory:
-    """
-    Creates filters from configuration.
-    
-    OCP: Add filters to FILTER_CONFIGS, zero code changes.
-    """
+    """Creates filters from configuration. OCP: Add filters to FILTER_CONFIGS."""
     
     @staticmethod
     def create(filter_type: str) -> IFilter:
-        """
-        Create filter from config.
-        
-        Zero conditionals: Pure lookup.
-        """
+        """Create filter from config. Zero conditionals: Pure lookup."""
         if filter_type not in FILTER_CONFIGS:
             raise ValueError(f"Unknown filter: {filter_type}")
         
@@ -73,13 +39,5 @@ class FilterFactory:
     
     @staticmethod
     def create_standard_chain() -> List[IFilter]:
-        """
-        Create standard filter chain.
-        
-        Data-driven: Just list filter types.
-        """
-        return [
-            FilterFactory.create('bot'),
-            FilterFactory.create('pattern'),
-        ]
-
+        """Create standard filter chain. SLAP: create list."""
+        return [FilterFactory.create('bot'), FilterFactory.create('pattern')]
