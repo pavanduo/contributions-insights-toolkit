@@ -98,7 +98,7 @@ Current badges reflect:
 - Files: 100% ≤100L
 - Uncle Bob Methods: 100% (≤5/≤10)
 - Uncle Bob: 100% (≤5/≤10)
-- Complexity: 100% Grade A
+- Cyclomatic Complexity: 100% Grade A
 
 ### 6. Commit Changes
 ```bash
