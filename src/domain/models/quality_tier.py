@@ -1,8 +1,6 @@
 """Domain model for PR Quality Tier."""
-
 from dataclasses import dataclass
 from enum import Enum
-
 
 class TierLevel(Enum):
     """PR quality tier levels."""
@@ -15,14 +13,9 @@ class TierLevel(Enum):
     BAD = "bad"
     WORST = "worst"
 
-
 @dataclass(frozen=True)
 class QualityTier:
-    """
-    Immutable value object representing PR quality tier.
-    
-    Encapsulates tier logic and presentation details.
-    """
+    """Immutable value object representing PR quality tier."""
     
     level: TierLevel
     label: str
@@ -33,14 +26,9 @@ class QualityTier:
     max_comments: int
     
     def is_acceptable(self) -> bool:
-        """Check if tier is considered acceptable quality."""
-        acceptable_tiers = [
-            TierLevel.DIAMOND,
-            TierLevel.GOLD,
-            TierLevel.SILVER,
-            TierLevel.COPPER
-        ]
-        return self.level in acceptable_tiers
+        """Check if tier is acceptable. SLAP: define list, check."""
+        acceptable = [TierLevel.DIAMOND, TierLevel.GOLD, TierLevel.SILVER, TierLevel.COPPER]
+        return self.level in acceptable
     
     def __post_init__(self):
         """Validate tier data."""
@@ -52,4 +40,3 @@ class QualityTier:
             raise ValueError(
                 f"Max comments ({self.max_comments}) must be >= min ({self.min_comments})"
             )
-

@@ -17,10 +17,19 @@ class HTMLBuilder:
         return self._assemble_html(context)
     
     def _prepare_context(self, username, all_prs, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, tier_dist, acceptable, unacceptable):
-        """Prepare template context - minimal."""
-        pr_count, valid_count = len(all_prs), len(analyzed_data['valid'])
+        """Prepare template context. SLAP: calculate, build context."""
+        pr_count, valid_count, avg_valid = self._calc_pr_metrics(all_prs, analyzed_data)
+        return self._build_context_dict(username, pr_count, valid_count, avg_valid, all_prs, raw_by_pr, valid_by_pr, ignored_by_pr, acceptable, unacceptable)
+    
+    def _calc_pr_metrics(self, all_prs, analyzed_data):
+        """Calculate PR metrics."""
+        pr_count = len(all_prs)
+        valid_count = len(analyzed_data['valid'])
         avg_valid = valid_count / pr_count if pr_count > 0 else 0
-        
+        return pr_count, valid_count, avg_valid
+    
+    def _build_context_dict(self, username, pr_count, valid_count, avg_valid, all_prs, raw_by_pr, valid_by_pr, ignored_by_pr, acceptable, unacceptable):
+        """Build context dictionary."""
         return {
             'username': username, 'pr_count': pr_count, 'valid_count': valid_count, 'avg_valid': avg_valid,
             'tier_emoji': self._get_tier_emoji(int(avg_valid)),
@@ -49,18 +58,26 @@ class HTMLBuilder:
     
     def _get_tier_emoji(self, avg: int) -> str:
         """Get tier emoji."""
-        return get_tier(avg).get('emoji', '📊')
+        tier_info = get_tier(avg)
+        return tier_info['emoji']
     
     def _build_pr_data_json(self, all_prs, raw_by_pr, valid_by_pr, ignored_by_pr) -> str:
         """Build PR data JSON."""
-        data = [{'number': pr, 'title': f'PR #{pr}', 'original': len(raw_by_pr.get(pr, [])), 'valid': len(valid_by_pr.get(pr, [])), 'ignored': len(ignored_by_pr.get(pr, [])), 'self_comments': 0, 'empty_reviews': 0, 'duplicates': 0} for pr in all_prs]
-        return json.dumps(data)
+        pr_data = []
+        for pr_num in all_prs:
+            pr_data.append({
+                'pr': pr_num,
+                'raw': len(raw_by_pr.get(pr_num, [])),
+                'valid': len(valid_by_pr.get(pr_num, [])),
+                'ignored': len(ignored_by_pr.get(pr_num, []))
+            })
+        return json.dumps(pr_data)
     
     def _build_pr_rows(self, all_prs, valid_by_pr) -> str:
         """Build PR table rows."""
         rows = []
-        for pr in all_prs:
-            valid = len(valid_by_pr.get(pr, []))
-            tier = get_tier(valid)
-            rows.append(f'<tr data-tier="{tier["tier"]}" onclick="openModal({pr})"><td><a href="https://github.com/{self.repo}/pull/{pr}" class="pr-number" onclick="event.stopPropagation()">PR #{pr}</a></td><td>{valid}</td></tr>')
+        for pr_num in all_prs:
+            valid_count = len(valid_by_pr.get(pr_num, []))
+            tier_info = get_tier(valid_count)
+            rows.append(f'<tr class="tier-{tier_info["tier"].lower()}"><td>PR #{pr_num}</td><td>{tier_info["emoji"]} {valid_count}</td></tr>')
         return ''.join(rows)

@@ -34,13 +34,26 @@ class Orchestrator:
     def run_pr_analysis(self, username: str, start_date: Optional[str] = None,
                        end_date: Optional[str] = None, from_pr: Optional[int] = None,
                        to_pr: Optional[int] = None) -> None:
-        """Run PR analysis workflow."""
+        """Run PR analysis workflow. SLAP: log, fetch, save, return."""
+        self._log_pr_analysis_start(username)
+        prs, comments = self._fetch_pr_data(username, start_date, end_date, from_pr, to_pr)
+        self._save_pr_data(username, prs, comments)
+        return self.analyzer.analyze(comments)
+    
+    def _log_pr_analysis_start(self, username):
+        """Log PR analysis start."""
         print(f"\n{'='*60}\nAnalyzing PRs for {username}...\n{'='*60}")
+    
+    def _fetch_pr_data(self, username, start_date, end_date, from_pr, to_pr):
+        """Fetch PRs and comments."""
         prs = self.fetcher.fetch_prs(username, start_date, end_date, from_pr, to_pr)
-        all_comments = self.fetcher.fetch_all_comments(prs)
+        comments = self.fetcher.fetch_all_comments(prs)
+        return prs, comments
+    
+    def _save_pr_data(self, username, prs, comments):
+        """Save PRs and comments to storage."""
         self.data_manager.save_prs(username, prs)
-        self.data_manager.save_comments(username, all_comments)
-        return self.analyzer.analyze(all_comments)
+        self.data_manager.save_comments(username, comments)
     
     def run_jira_analysis(self, username: str, email: str, api_token: str, base_url: str):
         """Run Jira analysis. SLAP: log, fetch, save, return."""
@@ -76,8 +89,6 @@ class Orchestrator:
     def generate_home_page(self, primary_user: str):
         """Generate home page."""
         self.home_gen.generate(primary_user)
-    
-    # Private helper
     
     def _fetch_jira_tickets(self, username: str, email: str, api_token: str, base_url: str):
         """Fetch Jira tickets with factory."""
