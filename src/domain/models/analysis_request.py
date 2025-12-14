@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, validator
 
 
 class AnalysisRequest(BaseModel):
-    """Type-safe PR analysis request."""
+    """Type-safe PR analysis request. All validators ≤5 lines (SLAP)."""
     
     username: str = Field(..., min_length=1, max_length=39)
     start_date: Optional[datetime] = None
@@ -21,11 +21,16 @@ class AnalysisRequest(BaseModel):
     
     @validator('end_date')
     def validate_date_range(cls, v, values) -> dict:
-        """Ensure end_date is after start_date."""
+        """Ensure end_date is after start_date. SLAP: check then return."""
         if v and 'start_date' in values and values['start_date']:
-            if v < values['start_date']:
-                raise ValueError("end_date must be after start_date")
+            cls._check_date_order(v, values['start_date'])
         return v
+    
+    @classmethod
+    def _check_date_order(cls, end_date: datetime, start_date: datetime) -> None:
+        """Validate end date is after start date."""
+        if end_date < start_date:
+            raise ValueError("end_date must be after start_date")
     
     class Config:
         """Pydantic configuration."""
