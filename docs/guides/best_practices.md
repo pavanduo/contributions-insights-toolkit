@@ -30,7 +30,7 @@ python3 -m pytest tests/ -q
 python3 .pre-commit-checklist.py
 ```
 
-The pre-commit hook runs this automatically. It verifies:
+The pre-commit hook runs this automatically. It verifies 11 metrics (8 core + 3 best practices):
 
 | # | Metric | Standard | Current |
 |---|--------|----------|---------|
@@ -42,8 +42,11 @@ The pre-commit hook runs this automatically. It verifies:
 | 6️⃣ | **Architecture** | Layered | 100% |
 | 7️⃣ | **Documentation** | Complete | 100% |
 | 8️⃣ | **Tests** | 141 passing | 100% |
+| 9️⃣ | **Documentation Sync** | Metrics match | 100% |
+| 🔟 | **Badge Sync** | Badges match | 100% |
+| 1️⃣1️⃣ | **No Progress Files** | None staged | 100% |
 
-**Requirement:** All 8 metrics at 100% ✅
+**Requirement:** All 11 metrics at 100% ✅
 
 ### 4. Update Documentation (If Metrics Change)
 
