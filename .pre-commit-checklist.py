@@ -100,7 +100,7 @@ class QualityChecker:
         return True, 100.0
     
     def check_method_sizes(self) -> Tuple[bool, float]:
-        """Check all methods ≤ 15 lines."""
+        """Check all methods ≤5 lines (public) or ≤10 lines (private)."""
         py_files = self._get_python_files()
         total_methods = 0
         violations = []
@@ -112,7 +112,7 @@ class QualityChecker:
             if long_methods:
                 for method, lines, start in long_methods:
                     violations.append(
-                        f"{file_path}:{start} - {method}() has {lines} lines (exceeds 15)"
+                        f"{file_path}:{start} - {method}() has {lines} lines (exceeds limit (public >5, private >10))"
                     )
         
         score = (total_methods - len(violations)) / total_methods * 100 if total_methods else 0
@@ -157,7 +157,7 @@ class QualityChecker:
         Check Implementation Patterns (Kent Beck).
         
         28/32 patterns are covered:
-        - Composed Method: All methods ≤ 15 lines (checked in Method Compliance)
+        - Composed Method: All methods ≤5 lines (public) or ≤10 lines (private) (checked in Method Compliance)
         - Intention-Revealing Names: Clear method names (checked in Clean Code)
         - Method Return Type: Type hints on methods
         - Method Visibility: Private methods use _ prefix
