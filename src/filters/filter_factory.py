@@ -26,11 +26,20 @@ class FilterFactory:
     
     @staticmethod
     def create(filter_type: str) -> IFilter:
-        """Create filter from config. Zero conditionals: Pure lookup."""
+        """Create filter from config. SLAP: validate, get config, create."""
+        FilterFactory._validate_filter_type(filter_type)
+        config = FILTER_CONFIGS[filter_type]
+        return FilterFactory._create_comment_filter(config)
+    
+    @staticmethod
+    def _validate_filter_type(filter_type):
+        """Validate filter type exists."""
         if filter_type not in FILTER_CONFIGS:
             raise ValueError(f"Unknown filter: {filter_type}")
-        
-        config = FILTER_CONFIGS[filter_type]
+    
+    @staticmethod
+    def _create_comment_filter(config):
+        """Create CommentFilter from config."""
         return CommentFilter(
             name=config['name'],
             patterns=config['patterns'],

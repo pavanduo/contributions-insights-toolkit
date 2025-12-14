@@ -48,16 +48,28 @@ def _validate_config(config):
         validator.validate_username(user['username'])
 
 def _execute_analysis(config):
-    """Execute analysis workflow."""
+    """Execute analysis workflow. SLAP: init, process users, finalize."""
+    orch = _create_orchestrator(config['repo'])
+    _process_all_users(orch, config['users'])
+    _finalize_analysis(orch, config)
+
+def _create_orchestrator(repo):
+    """Create orchestrator instance."""
     from src.services.orchestrator import Orchestrator
-    orch = Orchestrator(config['repo'])
-    for user_cfg in config['users']:
+    return Orchestrator(repo)
+
+def _process_all_users(orch, users):
+    """Process all users."""
+    for user_cfg in users:
         analysis = orch.run_pr_analysis(
             user_cfg['username'],
             user_cfg['start_date'],
             user_cfg.get('end_date')
         )
         orch.generate_pr_breakdown(user_cfg['username'])
+
+def _finalize_analysis(orch, config):
+    """Finalize analysis with comparisons."""
     if config.get('pr_comparison'):
         orch.generate_pr_comparison(config['pr_comparison'])
     orch.generate_home_page(config['users'][0]['username'])

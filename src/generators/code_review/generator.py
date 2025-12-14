@@ -12,11 +12,15 @@ class CodeReviewAnalysisGenerator:
         self.scorer = ConfidenceScorer()
     
     def generate_analysis(self, username: str, cleaned_comments: List[Dict], output_dir: str) -> str:
-        """Generate comprehensive code review analysis."""
+        """Generate comprehensive code review analysis. SLAP: prepare, generate, save."""
         output_path = Path(output_dir)
         output_path.mkdir(parents=True, exist_ok=True)
-        categorized, category_stats = self._categorize_all(cleaned_comments)
-        html = self._generate_html(username, categorized, category_stats, len(cleaned_comments))
+        categorized, stats = self._categorize_all(cleaned_comments)
+        return self._generate_and_save_html(username, categorized, stats, len(cleaned_comments), output_path)
+    
+    def _generate_and_save_html(self, username, categorized, stats, total, output_path):
+        """Generate and save HTML."""
+        html = self._generate_html(username, categorized, stats, total)
         index_file = output_path / f'{username}_code_review_analysis.html'
         index_file.write_text(html, encoding='utf-8')
         return str(index_file)
@@ -38,18 +42,31 @@ class CodeReviewAnalysisGenerator:
                 category_stats[category][confidence.lower()] += 1
     
     def _find_best_category(self, body: str) -> tuple:
-        """Find best category match."""
-        best_category, best_score, best_confidence, best_patterns = 'Needs Manual Review', 0, 'NONE', []
+        """Find best category match. SLAP: init, score all, extract best."""
+        best = self._init_best_match()
+        all_matches = self._score_all_categories(body, best)
+        return self._extract_best_with_alternates(best, all_matches)
+    
+    def _init_best_match(self):
+        """Initialize best match container."""
+        return {'category': 'Needs Manual Review', 'score': 0, 'confidence': 'NONE', 'patterns': []}
+    
+    def _score_all_categories(self, body, best):
+        """Score body against all categories."""
         all_matches = []
         for category, definition in CATEGORIES.items():
             score, confidence, patterns = self.scorer.calculate_score(body, definition)
             if score > 0:
                 all_matches.append({'category': category, 'score': score, 'confidence': confidence})
-            if score > best_score:
-                best_score, best_category, best_confidence, best_patterns = score, category, confidence, patterns
-        all_matches.sort(key=lambda match: match['score'], reverse=True)
+            if score > best['score']:
+                best.update({'score': score, 'category': category, 'confidence': confidence, 'patterns': patterns})
+        return all_matches
+    
+    def _extract_best_with_alternates(self, best, all_matches):
+        """Extract best match with alternates."""
+        all_matches.sort(key=lambda m: m['score'], reverse=True)
         alternates = all_matches[1:3] if len(all_matches) > 1 else []
-        return best_category, best_score, best_confidence, best_patterns, alternates
+        return best['category'], best['score'], best['confidence'], best['patterns'], alternates
     
     def _generate_html(self, username, categorized, category_stats, total_comments):
         """Generate HTML - placeholder for now."""

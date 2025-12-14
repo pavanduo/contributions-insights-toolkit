@@ -1,5 +1,4 @@
 """CLI Command Definitions - Delegates to src/cli modules"""
-
 import click
 from src.cli.init_command import InitCommand
 from src.cli.run_command import RunCommand
@@ -13,8 +12,7 @@ def cli() -> None:
 @cli.command()
 @click.argument('repo')
 @click.option('--period', default='26W', help='Analysis period (e.g., 26W, 52W, 12M)')
-@click.option('--user', 'users', multiple=True, required=True,
-              help='User config: username:start-date or username:pr=123')
+@click.option('--user', 'users', multiple=True, required=True, help='User config: username:start-date or username:pr=123')
 @click.option('--pr-compare', help='PR comparison users (comma-separated)')
 @click.option('--jira-compare', help='Jira comparison users (comma-separated)')
 @click.option('--ranking', help='Ranking users (comma-separated)')
@@ -41,32 +39,46 @@ def run() -> None:
 @click.option('--token', help='Jira API token')
 @click.option('--jira-url', help='Jira base URL')
 def analyze(repo, username, start_date, end_date, from_pr, to_pr, email, token, jira_url) -> None:
-    """Analyze single user."""
-    _validate_inputs(repo, username, start_date, end_date)
-    orch = _create_orchestrator(repo)
-    _execute_analysis(orch, username, start_date, end_date, from_pr, to_pr, email, token, jira_url)
-
-def _validate_inputs(repo, username, start_date, end_date):
-    """Validate CLI inputs."""
-    from src.services.validation import ValidationService
+    """Analyze single user's PRs."""
     from src.exceptions import ValidationError
-    
-    validator = ValidationService()
     try:
-        validator.validate_repo(repo)
-        validator.validate_username(username)
-        if start_date:
-            validator.validate_date(start_date)
-        if end_date:
-            validator.validate_date(end_date)
+        _validate_inputs(repo, username, start_date, end_date)
+        _run_analysis(repo, username, start_date, end_date, from_pr, to_pr, email, token, jira_url)
     except ValidationError as e:
         click.echo(f"❌ {e.message}", err=True)
         raise click.Abort()
+
+def _validate_inputs(repo, username, start_date, end_date):
+    """Validate all inputs. SLAP: validate each field."""
+    _validate_repo_and_username(repo, username)
+    _validate_dates(start_date, end_date)
+
+def _validate_repo_and_username(repo, username):
+    """Validate repository and username."""
+    from src.services.validation import ValidationService
+    validator = ValidationService()
+    validator.validate_repo(repo)
+    validator.validate_username(username)
+
+def _validate_dates(start_date, end_date):
+    """Validate dates if provided."""
+    from src.services.validation import ValidationService
+    validator = ValidationService()
+    if start_date:
+        validator.validate_date(start_date)
+    if end_date:
+        validator.validate_date(end_date)
 
 def _create_orchestrator(repo):
     """Create orchestrator instance."""
     from src.services.orchestrator import Orchestrator
     return Orchestrator(repo)
+
+def _run_analysis(repo, username, start_date, end_date, from_pr, to_pr, email, token, jira_url):
+    """Run analysis workflow."""
+    orch = _create_orchestrator(repo)
+    _execute_analysis(orch, username, start_date, end_date, from_pr, to_pr, email, token, jira_url)
+    click.echo("\n✅ Complete! Check output directory.")
 
 def _execute_analysis(orch, username, start_date, end_date, from_pr, to_pr, email, token, jira_url):
     """Execute analysis workflow."""
@@ -83,7 +95,6 @@ def _generate_all_dashboards(orch, username):
     """Generate all dashboards."""
     orch.generate_pr_breakdown(username)
     orch.generate_code_review_analysis(username)
-    orch.generate_home_page(username)
 
 if __name__ == '__main__':
     cli()

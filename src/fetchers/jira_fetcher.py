@@ -18,11 +18,15 @@ class JiraFetcher:
             raise ToolkitError(f"Failed to connect to Jira: {e}")
     
     def fetch_tickets(self, assignee_email: str) -> List[Dict]:
-        """Fetch tickets assigned to user."""
+        """Fetch tickets assigned to user. SLAP: search, parse, return."""
+        issues = self._search_jira_issues(assignee_email)
+        return [self._parse_ticket(issue.raw) for issue in issues]
+    
+    def _search_jira_issues(self, assignee_email):
+        """Search Jira issues for assignee."""
         try:
             jql = f'assignee = "{assignee_email}" AND statusCategory != Done'
-            issues = self.jira.search_issues(jql, maxResults=500, fields='*all')
-            return [self._parse_ticket(issue.raw) for issue in issues]
+            return self.jira.search_issues(jql, maxResults=500, fields='*all')
         except Exception as e:
             raise ToolkitError(f"Failed to fetch Jira tickets: {e}")
     
@@ -32,16 +36,27 @@ class JiraFetcher:
         return self._build_ticket_dict(ticket.get('key'), fields)
     
     def _build_ticket_dict(self, key, fields):
-        """Build ticket dictionary from fields."""
+        """Build ticket dictionary. SLAP: build basic, add complex."""
+        basic = self._build_basic_ticket_info(key, fields)
+        basic.update(self._build_ticket_metadata(fields))
+        return basic
+    
+    def _build_basic_ticket_info(self, key, fields):
+        """Build basic ticket information."""
         return {
             'key': key,
             'summary': fields.get('summary'),
             'status': fields.get('status', {}).get('name'),
+            'type': fields.get('issuetype', {}).get('name'),
+        }
+    
+    def _build_ticket_metadata(self, fields):
+        """Build ticket metadata."""
+        return {
             'assignee': fields.get('assignee', {}).get('emailAddress') if fields.get('assignee') else None,
             'reporter': fields.get('reporter', {}).get('emailAddress') if fields.get('reporter') else None,
             'created': fields.get('created'),
             'updated': fields.get('updated'),
             'labels': fields.get('labels', []),
-            'type': fields.get('issuetype', {}).get('name'),
             'priority': fields.get('priority', {}).get('name') if fields.get('priority') else None,
         }

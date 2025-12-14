@@ -44,22 +44,13 @@ def _build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_u
 
 def _parse_comparison_lists(pr_compare, jira_compare, ranking):
     """Parse all comparison lists."""
-    return {
-        'pr': parse_user_list(pr_compare),
-        'jira': parse_user_list(jira_compare),
-        'ranking': parse_user_list(ranking)
-    }
+    return {'pr': parse_user_list(pr_compare), 'jira': parse_user_list(jira_compare), 'ranking': parse_user_list(ranking)}
 
 def _create_config_dict(repo, period, parsed_users, comparison_lists, jira_url):
     """Create configuration dictionary."""
     return {
-        'repo': repo,
-        'period': period,
-        'users': parsed_users,
-        'pr_comparison': comparison_lists['pr'],
-        'jira_comparison': comparison_lists['jira'],
-        'ranking': comparison_lists['ranking'],
-        'jira_url': jira_url
+        'repo': repo, 'period': period, 'users': parsed_users, 'pr_comparison': comparison_lists['pr'],
+        'jira_comparison': comparison_lists['jira'], 'ranking': comparison_lists['ranking'], 'jira_url': jira_url
     }
 
 def _validate_and_save(config):
@@ -76,17 +67,25 @@ def _save_config(config):
     click.echo(f"✅ Config saved to toolkit.yaml")
 
 def _execute_analysis(config):
-    """Execute the analysis."""
+    """Execute the analysis. SLAP: init, process, finalize."""
+    orch = _create_orchestrator(config['repo'])
+    _process_all_users(orch, config['users'])
+    _finalize_analysis(orch, config)
+
+def _create_orchestrator(repo):
+    """Create orchestrator instance."""
     from src.services.orchestrator import Orchestrator
-    orch = Orchestrator(config['repo'])
-    for user_cfg in config['users']:
+    return Orchestrator(repo)
+
+def _process_all_users(orch, users):
+    """Process all users."""
+    for user_cfg in users:
         click.echo(f"\n{'='*60}\nProcessing {user_cfg['username']}...\n{'='*60}")
-        analysis = orch.run_pr_analysis(
-            user_cfg['username'],
-            user_cfg['start_date'],
-            user_cfg.get('end_date')
-        )
+        analysis = orch.run_pr_analysis(user_cfg['username'], user_cfg['start_date'], user_cfg.get('end_date'))
         orch.generate_pr_breakdown(user_cfg['username'])
+
+def _finalize_analysis(orch, config):
+    """Finalize analysis with comparisons."""
     if config.get('pr_comparison'):
         orch.generate_pr_comparison(config['pr_comparison'])
     orch.generate_home_page(config['users'][0]['username'])

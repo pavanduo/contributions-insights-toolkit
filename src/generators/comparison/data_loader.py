@@ -11,11 +11,18 @@ class DataLoader:
         self.data_dir = Path(data_dir)
     
     def load_engineer(self, username: str, start_date: str = None) -> dict:
-        """Load data for one engineer - refactored."""
-        user_dir = self.data_dir / username
-        raw, analyzed = self._load_json_files(user_dir)
+        """Load data for one engineer. SLAP: load, count, build."""
+        raw, analyzed = self._load_engineer_data(username)
         pr_count, valid_count = self._count_prs_and_comments(raw, analyzed)
-        
+        return self._build_engineer_dict(pr_count, valid_count)
+    
+    def _load_engineer_data(self, username):
+        """Load raw and analyzed data for engineer."""
+        user_dir = self.data_dir / username
+        return self._load_json_files(user_dir)
+    
+    def _build_engineer_dict(self, pr_count, valid_count):
+        """Build engineer data dictionary."""
         return {
             'pr_count': pr_count,
             'valid_count': valid_count,

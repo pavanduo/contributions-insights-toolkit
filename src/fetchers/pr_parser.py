@@ -16,19 +16,23 @@ def _build_review_dict(r: Dict) -> Dict:
     }
 
 def parse_inline_comments(threads: List[Dict]) -> List[Dict]:
-    """Parse inline comments."""
-    inline = []
-    for thread in threads:
-        for comment in thread.get('comments', {}).get('nodes', []):
-            inline.append({
-                'author': comment['author']['login'],
-                'body': comment['body'],
-                'created_at': comment['createdAt'],
-                'path': comment.get('path', ''),
-                'line': comment.get('line'),
-                'original_commit_id': comment.get('originalCommit', {}).get('oid', '')
-            })
-    return inline
+    """Parse inline comments. SLAP: extract all comments."""
+    return [comment for thread in threads for comment in _extract_thread_comments(thread)]
+
+def _extract_thread_comments(thread: Dict) -> List[Dict]:
+    """Extract all comments from thread."""
+    return [_build_inline_comment(c) for c in thread.get('comments', {}).get('nodes', [])]
+
+def _build_inline_comment(comment: Dict) -> Dict:
+    """Build inline comment dictionary."""
+    return {
+        'author': comment['author']['login'],
+        'body': comment['body'],
+        'created_at': comment['createdAt'],
+        'path': comment.get('path', ''),
+        'line': comment.get('line'),
+        'original_commit_id': comment.get('originalCommit', {}).get('oid', '')
+    }
 
 def parse_general_comments(comments: List[Dict]) -> List[Dict]:
     """Parse general PR comments. SLAP: map."""
