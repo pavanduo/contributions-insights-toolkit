@@ -1,8 +1,4 @@
-"""
-Pattern Filter - Maximum Cohesion, SLAP compliant.
-
-All methods directly use instance fields.
-"""
+"""Pattern Filter - Filters comments matching patterns."""
 
 from typing import List
 from src.domain.models.comment import Comment
@@ -11,48 +7,24 @@ from src.config.filter_config import IGNORED_PATTERNS
 
 
 class PatternFilter(IFilter):
-    """
-    Filters by pattern matching.
+    """Filters pattern comments. All methods ≤5 lines."""
     
-    High Cohesion: Methods directly use fields.
-    SLAP: Single abstraction level per method.
-    """
-    
-    def __init__(
-        self,
-        patterns: List[str] = None,
-        name: str = "PatternFilter"
-    ):
+    def __init__(self, patterns: List[str] = None, name: str = "PatternFilter"):
         """Initialize filter."""
-        self._patterns = (
-            patterns if patterns
-            else IGNORED_PATTERNS
-        )
+        self._patterns = patterns if patterns else IGNORED_PATTERNS
         self._name = name
     
     def filter(self, comments: List[Comment]) -> List[Comment]:
-        """
-        Filter patterns - uses _patterns directly.
-        
-        Single abstraction: list comprehension filtering.
-        """
-        return [
-            c for c in comments
-            if not self._body_has_pattern(c.body)
-        ]
+        """Filter out pattern matches."""
+        return [c for c in comments if not self._matches_pattern(c.body)]
     
     def get_filter_name(self) -> str:
-        """Get name - uses _name directly."""
+        """Get name."""
         return self._name
     
-    def _body_has_pattern(self, body: str) -> bool:
-        """
-        Check for pattern - uses _patterns.
-        
-        Single abstraction: pattern matching.
-        """
+    # Private helper
+    
+    def _matches_pattern(self, body: str) -> bool:
+        """Check if body matches pattern."""
         body_lower = body.lower()
-        return any(
-            p.lower() in body_lower
-            for p in self._patterns
-        )
+        return any(pattern.lower() in body_lower for pattern in self._patterns)
