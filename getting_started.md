@@ -410,6 +410,8 @@ GitHub API has limits. If you hit them:
 
 ## Next Steps
 
+📖 **Read [Best Practices](docs/guides/best_practices.md)** to understand how to maintain 100% quality when making changes.
+
 ### Deep Dive into Features
 
 **[docs/guides/features.md](docs/guides/features.md)** - Complete feature documentation with:

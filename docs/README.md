@@ -31,6 +31,7 @@ Welcome to the comprehensive documentation for the Contributions Insights Toolki
 
 ### Development Guides
 - [Features to Files Mapping](guides/features_to_files_mapping.md) - Code navigation
+- [Best Practices](guides/best_practices.md) - **How to maintain 100% quality**
 - [Roadmap](guides/roadmap.md) - Future enhancements
 
 ---
