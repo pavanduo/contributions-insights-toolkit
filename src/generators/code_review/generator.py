@@ -2,6 +2,8 @@
 from pathlib import Path
 from typing import List, Dict, Any, Tuple
 from collections import defaultdict
+from src.domain.models.review_generation_request import ReviewGenerationRequest
+from src.domain.models.categorized_results import CategorizedResults
 from .confidence_scorer import ConfidenceScorer
 from .category_config import CATEGORIES
 
@@ -16,12 +18,14 @@ class CodeReviewAnalysisGenerator:
         output_path = Path(output_dir)
         output_path.mkdir(parents=True, exist_ok=True)
         categorized, stats = self._categorize_all(cleaned_comments)
-        return self._generate_and_save_html(username, categorized, stats, len(cleaned_comments), output_path)
+        request = ReviewGenerationRequest(username, categorized, stats, len(cleaned_comments), str(output_path))
+        return self._generate_and_save_html(request)
     
-    def _generate_and_save_html(self, username: str, categorized: Dict[str, List[Dict[str, Any]]], stats: Dict[str, Dict[str, int]], total: int, output_path: Path) -> str:
-        """Generate and save HTML."""
-        html = self._generate_html(username, categorized, stats, total)
-        index_file = output_path / f'{username}_code_review_analysis.html'
+    def _generate_and_save_html(self, request: ReviewGenerationRequest) -> str:
+        """Generate and save HTML. Uncle Bob: request object groups 5 params."""
+        results = CategorizedResults(request.categorized, request.category_stats, request.total_comments)
+        html = self._generate_html(request.username, results)
+        index_file = Path(request.output_path) / f'{request.username}_code_review_analysis.html'
         index_file.write_text(html, encoding='utf-8')
         return str(index_file)
     
@@ -68,6 +72,6 @@ class CodeReviewAnalysisGenerator:
         alternates = all_matches[1:3] if len(all_matches) > 1 else []
         return best['category'], best['score'], best['confidence'], best['patterns'], alternates
     
-    def _generate_html(self, username: str, categorized: Dict[str, List[Dict[str, Any]]], category_stats: Dict[str, Dict[str, int]], total_comments: int) -> str:
-        """Generate HTML - placeholder for now."""
-        return f"<html><body><h1>Code Review Analysis for {username}</h1><p>{total_comments} comments categorized</p></body></html>"
+    def _generate_html(self, username: str, results: CategorizedResults) -> str:
+        """Generate HTML placeholder. Uncle Bob: ≤3 params (results object groups 3)."""
+        return f"<html><body><h1>Code Review Analysis for {username}</h1><p>{results.total_comments} comments categorized</p></body></html>"

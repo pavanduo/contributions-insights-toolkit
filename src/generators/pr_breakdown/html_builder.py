@@ -11,15 +11,14 @@ class HTMLBuilder:
         """Initialize with repository."""
         self.repo = repo
     
-    def build(self, username, all_prs, raw_comments, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, ai_count, tier_dist, acceptable, unacceptable) -> str:
-        """Build complete HTML."""
-        context = self._prepare_context(username, all_prs, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, tier_dist, acceptable, unacceptable)
-        return self._assemble_html(context)
+    def build(self, context: HTMLBuilderContext) -> str:
+        """Build HTML. Uncle Bob: context object groups 11 params → 1."""
+        ctx = self._prepare_context(context)
+        return self._assemble_html(ctx)
     
-    def _prepare_context(self, username: str, all_prs: List, analyzed_data: Dict, raw_by_pr: Dict, valid_by_pr: Dict, ignored_by_pr: Dict, tier_dist: Dict, acceptable: int, unacceptable: int) -> Dict:
-        """Prepare template context. SLAP: calculate, build context."""
-        pr_count, valid_count, avg_valid = self._calc_pr_metrics(all_prs, analyzed_data)
-        return self._build_context_dict(username, pr_count, valid_count, avg_valid, all_prs, raw_by_pr, valid_by_pr, ignored_by_pr, acceptable, unacceptable)
+    def _prepare_context(self, ctx: HTMLBuilderContext) -> Dict:
+        """Prepare context. Uncle Bob: context object."""
+        return self._build_context_dict(ctx)
     
     def _calc_pr_metrics(self, all_prs: List, analyzed_data: Dict) -> tuple:
         """Calculate PR metrics."""
@@ -28,16 +27,20 @@ class HTMLBuilder:
         avg_valid = valid_count / pr_count if pr_count > 0 else 0
         return pr_count, valid_count, avg_valid
     
-    def _build_context_dict(self, username: str, pr_count: int, valid_count: int, avg_valid: float, all_prs: List, raw_by_pr: Dict, valid_by_pr: Dict, ignored_by_pr: Dict, acceptable: int, unacceptable: int) -> Dict:
-        """Build context dictionary."""
+    def _build_context_dict(self, ctx: HTMLBuilderContext) -> Dict:
+        """Build context dict. Uncle Bob: ≤10 lines, SLAP: calc, build."""
+        pr_count, valid_count, avg_valid = self._calc_pr_metrics(ctx.all_prs, ctx.analyzed_data)
+        collections = PRDataCollections(ctx.all_prs, ctx.raw_by_pr, ctx.valid_by_pr, ctx.ignored_by_pr)
+        return self._assemble_dict(ctx, pr_count, valid_count, avg_valid, collections)
+    
+    def _assemble_dict(self, ctx: HTMLBuilderContext, pr_count: int, valid_count: int, avg_valid: float, collections: PRDataCollections) -> Dict:
+        """Assemble template dict from components."""
         return {
-            'username': username, 'pr_count': pr_count, 'valid_count': valid_count, 'avg_valid': avg_valid,
-            'tier_emoji': self._get_tier_emoji(int(avg_valid)),
-            'prs_data_json': self._build_pr_data_json(all_prs, raw_by_pr, valid_by_pr, ignored_by_pr),
-            'acceptable': acceptable, 'unacceptable': unacceptable,
-            'acceptable_pct': self._calc_pct(acceptable, pr_count),
-            'unacceptable_pct': self._calc_pct(unacceptable, pr_count),
-            'pr_rows': self._build_pr_rows(all_prs, valid_by_pr)
+            'username': ctx.username, 'pr_count': pr_count, 'valid_count': valid_count, 'avg_valid': avg_valid,
+            'tier_emoji': self._get_tier_emoji(int(avg_valid)), 'prs_data_json': self._build_pr_data_json(collections),
+            'tier_dist': ctx.tier_dist, 'acceptable': ctx.acceptable, 'unacceptable': ctx.unacceptable,
+            'acceptable_pct': self._calc_pct(ctx.acceptable, pr_count), 'unacceptable_pct': self._calc_pct(ctx.unacceptable, pr_count),
+            'pr_rows': self._build_pr_rows(ctx.all_prs, ctx.valid_by_pr)
         }
     
     def _calc_pct(self, count: int, total: int) -> float:
@@ -61,15 +64,15 @@ class HTMLBuilder:
         tier_info = get_tier(avg)
         return tier_info['emoji']
     
-    def _build_pr_data_json(self, all_prs, raw_by_pr, valid_by_pr, ignored_by_pr) -> str:
-        """Build PR data JSON."""
+    def _build_pr_data_json(self, collections: PRDataCollections) -> str:
+        """Build PR data JSON. Uncle Bob: collections object groups 4 params."""
         pr_data = []
-        for pr_num in all_prs:
+        for pr_num in collections.all_prs:
             pr_data.append({
                 'pr': pr_num,
-                'raw': len(raw_by_pr.get(pr_num, [])),
-                'valid': len(valid_by_pr.get(pr_num, [])),
-                'ignored': len(ignored_by_pr.get(pr_num, []))
+                'raw': len(collections.raw_by_pr.get(pr_num, [])),
+                'valid': len(collections.valid_by_pr.get(pr_num, [])),
+                'ignored': len(collections.ignored_by_pr.get(pr_num, []))
             })
         return json.dumps(pr_data)
     

@@ -2,6 +2,7 @@
 from pathlib import Path
 from typing import Dict, List, Any
 from src.domain.models.breakdown_request import BreakdownRequest
+from src.domain.models.html_builder_context import HTMLBuilderContext
 from .stats_calculator import StatsCalculator
 from .tier_config import get_tier, calculate_acceptability
 
@@ -33,14 +34,17 @@ class PRBreakdownGenerator:
         }
     
     def _generate_html(self, username: str, stats: Dict[str, Any], analyzed_data: Dict) -> str:
-        """Generate HTML using HTMLBuilder."""
+        """Generate HTML. Uncle Bob: context object groups 11 params."""
         from .html_builder import HTMLBuilder
-        builder = HTMLBuilder(self.repo)
-        return builder.build(
-            username, stats['all_prs'], [], analyzed_data, stats['raw_by_pr'],
-            stats['valid_by_pr'], stats['ignored_by_pr'], stats['ai_count'],
-            stats['tier_dist'], stats['acceptable'], stats['unacceptable']
+        context = HTMLBuilderContext(
+            username=username, analyzed_data=analyzed_data, all_prs=stats['all_prs'],
+            raw_comments=[], raw_by_pr=stats['raw_by_pr'], valid_by_pr=stats['valid_by_pr'],
+            ignored_by_pr=stats['ignored_by_pr'], ai_count=stats['ai_count'],
+            tier_dist=stats['tier_dist'], acceptable=stats['acceptable'],
+            unacceptable=stats['unacceptable']
         )
+        builder = HTMLBuilder(self.repo)
+        return builder.build(context)
     
     def _save(self, html: str, output_path: str) -> str:
         """Save HTML to file."""
