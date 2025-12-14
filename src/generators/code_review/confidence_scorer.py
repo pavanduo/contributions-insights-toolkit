@@ -30,13 +30,15 @@ class ConfidenceScorer:
         return score, matched
     
     @staticmethod
-    def _score_weak_patterns(body_lower: str, category_def: Dict, score: int, matched: List) -> tuple:
-        """Score weak pattern matches."""
+    def _score_weak_patterns(body_lower: str, category_def: Dict) -> tuple:
+        """Score weak patterns. Uncle Bob: pure function, 2 params."""
+        score_delta = 0
+        matches = []
         for pattern in category_def.get('weak', []):
             if re.search(pattern, body_lower, re.IGNORECASE):
-                score += 3
-                matched.append((pattern, 3, 'weak'))
-        return score, matched
+                score_delta += 3
+                matches.append((pattern, 3, 'weak'))
+        return score_delta, matches
     
     @staticmethod
     def _determine_confidence(score: int) -> str:
