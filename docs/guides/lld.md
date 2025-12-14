@@ -944,7 +944,7 @@ class MetricsCalculator:
 
 ### Key Design Principles Applied
 
-1. **SOLID Principles**: 100% adherence (see `docs/quality/03_solid_principles_coverage.md`)
+1. **SOLID Principles**: 100% adherence (see `docs/quality/01_solid_principles_coverage.md`)
 2. **Clean Code**: 100% adherence (see `docs/quality/02_clean_code_adherence.md`)
 3. **GoF Patterns**: 11 patterns (see `docs/quality/04_design_patterns_coverage.md`)
 4. **Implementation Patterns**: 28/32 patterns (87.5%)
@@ -952,7 +952,7 @@ class MetricsCalculator:
 ### Quality Metrics
 
 - **78 files**, all ≤ 100 lines
-- **230 methods**, all ≤ 15 lines
+- **293 methods**, all ≤ 15 lines (Uncle Bob ideal: 140 public ≤5 lines, 153 private ≤10 lines)
 - **141 tests**, 100% pass rate
 - **100% type hints** (Pydantic + native)
 
@@ -961,7 +961,7 @@ class MetricsCalculator:
 - **HLD**: [High Level Design](hld.md) (this file)
 - **LLD**: Low Level Design (this file)
 - **Architecture**: [Architecture Guide](architecture.md)
-- **Patterns**: [What This Demonstrates](../patterns/what_this_demonstrates.md)
+- **Patterns**: [All Concepts Achieved](quality/00_all_concepts_achieved.md)
 
 ---
 

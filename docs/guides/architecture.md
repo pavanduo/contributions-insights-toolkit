@@ -97,21 +97,22 @@ contributions-insights-toolkit/
 │   ├── README.md               ← Documentation hub
 │   ├── quality/                ← Quality reports
 │   │   ├── 01_100_percent_achievement.md
+│   │   ├── 00_all_concepts_achieved.md
+│   │   ├── 01_solid_principles_coverage.md
 │   │   ├── 02_clean_code_adherence.md
-│   │   ├── 03_solid_principles_coverage.md
 │   │   ├── 04_design_patterns_coverage.md
 │   │   ├── 05_implementation_patterns_coverage.md
-│   │   ├── 06_beyond_solid.md
-│   │   └── 07_pre_commit_checklist.md
-│   ├── patterns/               ← Pattern documentation
-│   │   ├── patterns_summary.md
-│   │   └── patterns_catalog.md
+│   │   ├── 06_class_cohesion.md
+│   │   ├── 07_beyond_solid.md
+│   │   ├── 08_100_percent_achievement.md
+│   │   └── 09_pre_commit_checklist.md
+│   ├── ACHIEVEMENTS_SUMMARY.md ← Quick reference
 │   └── guides/                 ← User guides
 │       ├── features.md
 │       ├── architecture.md (this file)
 │       ├── features_to_files_mapping.md
 │       └── roadmap.md
-├── src/                        ← Source code (78 files, all ≤100 lines)
+├── src/                        ← Source code (81 files, all ≤100 lines)
 │   ├── cli/                    ← CLI commands
 │   ├── services/               ← Business logic orchestration
 │   ├── fetchers/               ← GitHub/Jira data fetching

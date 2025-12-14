@@ -45,7 +45,7 @@ python3 .pre-commit-checklist.py
 violations = [f for f in py_files if len(open(f).readlines()) > 100]
 ```
 
-**Current:** 78/78 files ✅ (100%)
+**Current:** 81/81 files ✅ (100%)
 
 **Benefit:** Forces modular design, easy-to-understand files
 
@@ -292,7 +292,7 @@ python3 .pre-commit-checklist.py
 
 ## What Gets Checked
 
-### Code Files (78 files)
+### Code Files (81 files)
 - All `.py` files in `src/` and `tests/`
 - Excludes: `__pycache__`, `*.pyc`, virtual environments
 
