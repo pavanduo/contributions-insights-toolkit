@@ -73,14 +73,14 @@ def _validate_dates(start_date: Optional[str], end_date: Optional[str]) -> None:
 def _create_orchestrator(repo: str) -> Any:
     """Create orchestrator instance."""
     from src.services.orchestrator import Orchestrator
-    return Orchestrator(repo)
+from src.domain.models.orchestrator_config import OrchestratorConfig
+    return Orchestrator(OrchestratorConfig(repo=repo))
 
 def _run_analysis(repo: str, username: str, start_date: Optional[str], end_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int], email: Optional[str], token: Optional[str], jira_url: Optional[str]) -> None:
     """Run analysis workflow."""
     orch = _create_orchestrator(repo)
     _execute_analysis(orch, username, start_date, end_date, from_pr, to_pr, email, token, jira_url)
     click.echo("\n✅ Complete! Check output directory.")
-
 def _execute_analysis(orch: Any, username: str, start_date: Optional[str], end_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int], email: Optional[str], token: Optional[str], jira_url: Optional[str]) -> None:
     """Execute analysis workflow."""
     options = FetchOptions(since_date=start_date, from_pr=from_pr, to_pr=to_pr)
