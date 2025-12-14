@@ -9,6 +9,7 @@
 [![Implementation Patterns](https://img.shields.io/badge/Kent%20Beck-28%2F28%20Python-brightgreen?style=flat-square&logo=python)](docs/quality/05_implementation_patterns_coverage.md)
 [![File Compliance](https://img.shields.io/badge/Files-100%25%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 [![Uncle Bob Methods](https://img.shields.io/badge/Uncle%20Bob%20Methods-100%25%20%E2%89%A45%2F%E2%89%A410-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+[![Clean Code Book](https://img.shields.io/badge/Clean%20Code%20Book-17%2F17%20Chapters-brightgreen?style=flat-square&logo=bookstack)](docs/quality/02_clean_code_adherence.md)
 [![Cyclomatic Complexity](https://img.shields.io/badge/Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/06_class_cohesion.md)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=flat-square)](requirements.txt)
