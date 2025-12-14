@@ -43,7 +43,7 @@ class Orchestrator:
         return self.analyzer.analyze(all_comments)
     
     def run_jira_analysis(self, username: str, email: str, api_token: str, base_url: str):
-        """Run Jira analysis. SLAP: fetch, save, return."""
+        """Run Jira analysis. SLAP: log, fetch, save, return."""
         print(f"\n{'='*60}\nFetching Jira tickets for {username}...\n{'='*60}")
         tickets = self._fetch_jira_tickets(username, email, api_token, base_url)
         self.data_manager.save_jira_tickets(username, tickets)
