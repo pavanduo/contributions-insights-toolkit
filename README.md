@@ -1,16 +1,25 @@
 # Contributions Insights Toolkit
 
+<!-- Core Quality Metrics -->
 [![Code Quality](https://img.shields.io/badge/Code%20Quality-100%25-brightgreen?style=flat-square)](docs/quality/08_100_percent_achievement.md)
-[![CI/CD](https://github.com/pavanduo/contributions-insights-toolkit/workflows/Quality%20Check/badge.svg)](https://github.com/pavanduo/contributions-insights-toolkit/actions)
+[![Quality Check](https://github.com/pavanduo/contributions-insights-toolkit/workflows/Quality%20Check/badge.svg)](https://github.com/pavanduo/contributions-insights-toolkit/actions)
 [![Tests](https://img.shields.io/badge/Tests-141%20passing-brightgreen?style=flat-square)](tests/)
-[![SOLID](https://img.shields.io/badge/SOLID-5%2F5-brightgreen?style=flat-square)](docs/quality/01_solid_principles_coverage.md)
-[![Clean Code](https://img.shields.io/badge/Clean%20Code-17%2F17%20Chapters-brightgreen?style=flat-square)](docs/quality/02_clean_code_adherence.md)
-[![Class Cohesion](https://img.shields.io/badge/Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/06_class_cohesion.md)
-[![GoF Patterns](https://img.shields.io/badge/GoF%20Patterns-11%2F11-brightgreen?style=flat-square)](docs/quality/04_design_patterns_coverage.md)
-[![Implementation Patterns](https://img.shields.io/badge/Kent%20Beck-28%2F28%20Python-brightgreen?style=flat-square&logo=python)](docs/quality/05_implementation_patterns_coverage.md)
-[![File Compliance](https://img.shields.io/badge/Files-100%25%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
-[![Uncle Bob Ideal](https://img.shields.io/badge/Uncle%20Bob-100%25%20%E2%89%A45%2F%E2%89%A410-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+
+<!-- Principles & Standards -->
+[![Clean Code Book](https://img.shields.io/badge/Uncle%20Bob's%20Clean%20Code-17%2F17%20Chapters-brightgreen?style=flat-square)](docs/quality/02_clean_code_adherence.md)
+[![Cohesion](https://img.shields.io/badge/Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/06_class_cohesion.md)
 [![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+
+<!-- Size Metrics -->
+[![Classes](https://img.shields.io/badge/Classes-81%2F81%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+[![Public Methods](https://img.shields.io/badge/Public%20Methods-100%25%20%E2%89%A45L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+[![Private Methods](https://img.shields.io/badge/Private%20Methods-100%25%20%E2%89%A410L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+
+<!-- Design Patterns -->
+[![Kent Beck](https://img.shields.io/badge/Kent%20Beck-28%2F28%20Python-brightgreen?style=flat-square&logo=python)](docs/quality/05_implementation_patterns_coverage.md)
+[![GoF](https://img.shields.io/badge/GoF%20Patterns-11%2F11-brightgreen?style=flat-square)](docs/quality/04_design_patterns_coverage.md)
+
+<!-- Meta -->
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=flat-square)](requirements.txt)
 
