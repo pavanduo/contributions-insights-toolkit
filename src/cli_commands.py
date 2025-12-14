@@ -4,6 +4,7 @@ import click
 from src.cli.init_command import InitCommand
 from src.cli.run_command import RunCommand
 from src.exceptions import ValidationError
+from src.domain.models.jira_credentials import JiraCredentials
 @click.group()
 @click.version_option()
 def cli() -> None:
@@ -19,13 +20,11 @@ def cli() -> None:
 @click.option('--jira-url', help='Jira base URL')
 def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url) -> None:
     """Initialize complete analysis."""
-    cmd = InitCommand()
     cmd.execute(repo, period, users, pr_compare, jira_compare, ranking, jira_url)
 @cli.command()
 def run() -> None:
     """Re-run analysis from saved config."""
     cmd = RunCommand()
-    cmd.execute()
 @cli.command()
 @click.argument('repo')
 @click.argument('username')
@@ -87,9 +86,10 @@ def _execute_analysis(orch: Any, username: str, start_date: Optional[str], end_d
     _generate_all_dashboards(orch, username)
 
 def _run_jira_if_provided(orch: Any, username: str, email: Optional[str], token: Optional[str], jira_url: Optional[str]) -> None:
-    """Run Jira analysis if credentials provided."""
+    """Run Jira analysis if credentials provided. Uncle Bob: extract credentials object."""
     if email and token and jira_url:
-        orch.run_jira_analysis(username, email, token, jira_url)
+        credentials = JiraCredentials(username=username, email=email, api_token=token, base_url=jira_url)
+        orch.run_jira_analysis(credentials)
 
 def _generate_all_dashboards(orch: Any, username: str) -> None:
     """Generate all dashboards."""

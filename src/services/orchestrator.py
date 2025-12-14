@@ -2,6 +2,7 @@
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 from src.services.dependency_factory import DependencyFactory
+from src.domain.models.jira_credentials import JiraCredentials
 
 class Orchestrator:
     """Orchestrates workflow with injected dependencies."""
@@ -50,12 +51,12 @@ class Orchestrator:
         self.data_manager.save_comments(username, all_comments)
         return self.analyzer.analyze(all_comments)
     
-    def run_jira_analysis(self, username: str, email: str, api_token: str, base_url: str) -> List[Dict]:
-        """Run Jira analysis."""
-        print(f"\n{'='*60}\nFetching Jira tickets for {username}...\n{'='*60}")
-        jira_fetcher = DependencyFactory.create_jira_fetcher(email, api_token, base_url)
-        tickets = jira_fetcher.fetch_tickets(username)
-        self.data_manager.save_jira_tickets(username, tickets)
+    def run_jira_analysis(self, credentials: JiraCredentials) -> List[Dict]:
+        """Run Jira analysis. Uncle Bob: credentials object reduces 4 params to 1."""
+        print(f"\n{'='*60}\nFetching Jira tickets for {credentials.username}...\n{'='*60}")
+        jira_fetcher = DependencyFactory.create_jira_fetcher(credentials.email, credentials.api_token, credentials.base_url)
+        tickets = jira_fetcher.fetch_tickets(credentials.username)
+        self.data_manager.save_jira_tickets(credentials.username, tickets)
         return tickets
     
     def generate_pr_breakdown(self, username: str) -> None:
