@@ -15,14 +15,9 @@ class CommentFilter:
         self._compiled_patterns = [re.compile(p, re.IGNORECASE) for p in self._ignored_patterns]
     
     def is_ignored(self, comment: Dict) -> bool:
-        """Check if comment should be ignored."""
-        author = self._get_author(comment).lower()
-        body = self._get_body(comment).lower()
-        
-        return (self._is_ignored_author(author) or 
-                self._is_ai_reviewer(author) or 
-                self._matches_pattern(body) or 
-                self._is_empty(body))
+        """Check if ignored. SLAP: extract fields, check criteria."""
+        author, body = self._extract_comment_parts(comment)
+        return self._should_ignore(author, body)
     
     def filter_comments(self, comments: List[Dict]) -> Dict[str, List]:
         """Filter comments into valid and ignored. SLAP: partition."""
@@ -36,6 +31,19 @@ class CommentFilter:
         self._ignored_authors = ignored_authors or []
         self._ignored_patterns = ignored_patterns or []
         self._filter_ai_reviewers = filter_ai
+    
+    def _extract_comment_parts(self, comment: Dict) -> tuple:
+        """Extract author and body."""
+        author = self._get_author(comment).lower()
+        body = self._get_body(comment).lower()
+        return author, body
+    
+    def _should_ignore(self, author: str, body: str) -> bool:
+        """Check if should be ignored."""
+        return (self._is_ignored_author(author) or 
+                self._is_ai_reviewer(author) or 
+                self._matches_pattern(body) or 
+                self._is_empty(body))
     
     def _partition_comments(self, comments: List[Dict]) -> tuple:
         """Partition into valid and ignored."""
