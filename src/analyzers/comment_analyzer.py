@@ -9,14 +9,12 @@ from src.analyzers.metrics_calculator import MetricsCalculator
 
 
 class CommentAnalyzer:
-    """Analyzes comments. All methods < 15 lines (SLAP)."""
+    """Analyzes comments. All methods ≤5 lines (SLAP)."""
     
     def __init__(self, ignored_authors: List[str] = None, ignored_patterns: List[str] = None, 
                  category_definitions: Dict = None, filter_ai_reviewers: bool = False):
-        """Initialize analyzer with components."""
-        self.filter = CommentFilter(ignored_authors, ignored_patterns, filter_ai_reviewers)
-        self.categorizer = CommentCategorizer(category_definitions or {})
-        self.metrics_calc = MetricsCalculator()
+        """Initialize analyzer. SLAP: create components."""
+        self._create_components(ignored_authors, ignored_patterns, category_definitions, filter_ai_reviewers)
     
     def analyze_comments(self, comments: List[Dict], pr_count: int = 0) -> Dict:
         """Analyze comments comprehensively."""
@@ -30,3 +28,11 @@ class CommentAnalyzer:
             'categorized': categorized,
             'stats': metrics
         }
+    
+    # Private helper
+    
+    def _create_components(self, ignored_authors, ignored_patterns, category_definitions, filter_ai):
+        """Create filter, categorizer, and metrics calculator."""
+        self.filter = CommentFilter(ignored_authors, ignored_patterns, filter_ai)
+        self.categorizer = CommentCategorizer(category_definitions or {})
+        self.metrics_calc = MetricsCalculator()

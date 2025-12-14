@@ -6,11 +6,11 @@ from typing import Dict, List
 
 
 class MetricsCalculator:
-    """Calculates metrics. All methods < 15 lines (SLAP)."""
+    """Calculates metrics. All methods ≤5 lines (SLAP)."""
     
     @staticmethod
     def calculate(comments: List[Dict], pr_count: int) -> Dict:
-        """Calculate comprehensive metrics."""
+        """Calculate comprehensive metrics. SLAP: 3 metric types."""
         metrics = MetricsCalculator._basic_metrics(comments, pr_count)
         metrics.update(MetricsCalculator._author_metrics(comments))
         metrics.update(MetricsCalculator._pr_metrics(comments))
@@ -41,12 +41,22 @@ class MetricsCalculator:
     
     @staticmethod
     def _pr_metrics(comments: List[Dict]) -> Dict:
-        """Calculate PR distribution."""
+        """Calculate PR distribution. SLAP: count then build metrics."""
+        pr_counts = MetricsCalculator._count_by_pr(comments)
+        return MetricsCalculator._build_pr_metrics(pr_counts)
+    
+    @staticmethod
+    def _count_by_pr(comments: List[Dict]) -> Dict:
+        """Count comments by PR number."""
         pr_counts = {}
         for comment in comments:
             if pr_num := comment.get('pr_number'):
                 pr_counts[pr_num] = pr_counts.get(pr_num, 0) + 1
-        
+        return pr_counts
+    
+    @staticmethod
+    def _build_pr_metrics(pr_counts: Dict) -> Dict:
+        """Build metrics from PR counts."""
         metrics = {'prs_with_comments': len(pr_counts)}
         if pr_counts:
             metrics['max_comments_per_pr'] = max(pr_counts.values())

@@ -7,13 +7,11 @@ import re
 
 
 class CommentFilter:
-    """Filters comments. All methods < 15 lines (SLAP)."""
+    """Filters comments. All methods ≤5 lines (SLAP)."""
     
     def __init__(self, ignored_authors: List[str] = None, ignored_patterns: List[str] = None, filter_ai_reviewers: bool = False):
-        """Initialize filter."""
-        self._ignored_authors = ignored_authors or []
-        self._ignored_patterns = ignored_patterns or []
-        self._filter_ai_reviewers = filter_ai_reviewers
+        """Initialize filter. SLAP: set fields, compile patterns."""
+        self._set_filter_config(ignored_authors, ignored_patterns, filter_ai_reviewers)
         self._compiled_patterns = [re.compile(p, re.IGNORECASE) for p in self._ignored_patterns]
     
     def is_ignored(self, comment: Dict) -> bool:
@@ -27,11 +25,24 @@ class CommentFilter:
                 self._is_empty(body))
     
     def filter_comments(self, comments: List[Dict]) -> Dict[str, List]:
-        """Filter comments into valid and ignored."""
+        """Filter comments into valid and ignored. SLAP: partition."""
+        valid, ignored = self._partition_comments(comments)
+        return {'valid': valid, 'ignored': ignored}
+    
+    # Private helpers
+    
+    def _set_filter_config(self, ignored_authors, ignored_patterns, filter_ai):
+        """Set filter configuration."""
+        self._ignored_authors = ignored_authors or []
+        self._ignored_patterns = ignored_patterns or []
+        self._filter_ai_reviewers = filter_ai
+    
+    def _partition_comments(self, comments: List[Dict]) -> tuple:
+        """Partition into valid and ignored."""
         valid, ignored = [], []
         for c in comments:
             (ignored if self.is_ignored(c) else valid).append(c)
-        return {'valid': valid, 'ignored': ignored}
+        return valid, ignored
     
     def _get_author(self, comment: Dict) -> str:
         """Extract author."""
