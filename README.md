@@ -9,7 +9,6 @@
 [![GoF Patterns](https://img.shields.io/badge/GoF%20Patterns-11%2F11-brightgreen?style=flat-square)](docs/quality/04_design_patterns_coverage.md)
 [![Implementation Patterns](https://img.shields.io/badge/Kent%20Beck-28%2F28%20Python-brightgreen?style=flat-square&logo=python)](docs/quality/05_implementation_patterns_coverage.md)
 [![File Compliance](https://img.shields.io/badge/Files-100%25%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
-[![Method Compliance](https://img.shields.io/badge/Methods-100%25%20%E2%89%A415L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 [![Uncle Bob Ideal](https://img.shields.io/badge/Uncle%20Bob-100%25%20%E2%89%A45%2F%E2%89%A410-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 [![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
