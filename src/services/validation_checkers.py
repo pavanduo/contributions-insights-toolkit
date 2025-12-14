@@ -36,9 +36,9 @@ def check_date_not_empty(date_string: str) -> None:
         raise ValidationError("Date cannot be empty")
 
 def check_date_format(date_string: str) -> None:
-    """Check date format."""
+    """Check date format. SLAP: delegate parsing."""
     try:
-        datetime.strptime(date_string, '%Y-%m-%d')
+        _parse_date_strict(date_string)
     except ValueError:
         raise ValidationError(f"Invalid date format: {date_string}. Expected YYYY-MM-DD")
 
@@ -60,3 +60,10 @@ def check_repo_parts(repo: str) -> None:
     owner, name = repo.split('/')
     if not owner or not name:
         raise ValidationError("Both owner and repository name must be provided")
+
+
+# Private helper
+
+def _parse_date_strict(date_string: str) -> datetime:
+    """Parse date with strict format."""
+    return datetime.strptime(date_string, '%Y-%m-%d')
