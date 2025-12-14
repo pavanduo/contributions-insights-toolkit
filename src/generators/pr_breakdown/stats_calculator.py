@@ -4,7 +4,7 @@ from typing import Dict, List, Tuple
 from .tier_config import get_tier
 
 class StatsCalculator:
-    """Calculates PR breakdown statistics."""
+    """Calculates PR breakdown statistics. All methods ≤5 lines (SLAP)."""
     
     @staticmethod
     def count_ai_reviews(comments: List[Dict]) -> int:
@@ -13,7 +13,7 @@ class StatsCalculator:
     
     @staticmethod
     def group_by_pr(raw: List[Dict], analyzed: Dict) -> Tuple[Dict, Dict, Dict]:
-        """Group comments by PR."""
+        """Group comments by PR. SLAP: group 3 comment sets."""
         raw_by_pr = StatsCalculator._group_comments(raw)
         valid_by_pr = StatsCalculator._group_comments(analyzed['valid'])
         ignored_by_pr = StatsCalculator._group_comments(analyzed['ignored'])

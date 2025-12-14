@@ -12,14 +12,25 @@ TIERS = [
 ]
 
 def get_tier(valid_count: int) -> dict:
-    """Get tier for comment count."""
-    for min_c, max_c, tier, label, color, emoji, desc in TIERS:
-        if min_c <= valid_count <= max_c:
-            return {'tier': tier, 'label': label, 'color': color, 'emoji': emoji, 'description': desc}
-    return {'tier': 'worst', 'label': 'Worst', 'color': '#ff6666', 'emoji': '⛔', 'description': 'Extreme'}
+    """Get tier for comment count. SLAP: find then return."""
+    tier_info = _find_tier_info(valid_count)
+    return tier_info or _get_worst_tier()
 
 def calculate_acceptability(tier_dist) -> dict:
     """Calculate acceptable vs unacceptable."""
     acceptable = tier_dist.get('diamond', 0) + tier_dist.get('gold', 0) + tier_dist.get('silver', 0) + tier_dist.get('copper', 0)
     unacceptable = tier_dist.get('low', 0) + tier_dist.get('medium', 0) + tier_dist.get('bad', 0) + tier_dist.get('worst', 0)
     return acceptable, unacceptable
+
+# Private helpers
+
+def _find_tier_info(valid_count: int):
+    """Find matching tier info."""
+    for min_c, max_c, tier, label, color, emoji, desc in TIERS:
+        if min_c <= valid_count <= max_c:
+            return {'tier': tier, 'label': label, 'color': color, 'emoji': emoji, 'description': desc}
+    return None
+
+def _get_worst_tier() -> dict:
+    """Get worst tier as fallback."""
+    return {'tier': 'worst', 'label': 'Worst', 'color': '#ff6666', 'emoji': '⛔', 'description': 'Extreme'}
