@@ -1,5 +1,4 @@
 """Run command - All methods ≤ 15 lines."""
-
 import click
 import yaml
 from pathlib import Path
@@ -10,7 +9,7 @@ validator = ValidationService()
 
 @click.command()
 def run() -> None:
-    """Run analysis using saved configuration. SLAP: load, validate, execute."""
+    """Run analysis using saved configuration. SLAP: load, execute, complete."""
     try:
         config = _load_and_validate_config()
         _execute_analysis(config)
@@ -38,8 +37,8 @@ def _handle_error(e):
 
 def _load_config():
     """Load configuration from file."""
-    config_file = Path('.toolkit-config.yaml')
-    with open(config_file) as f:
+    config_path = Path('toolkit.yaml')
+    with open(config_path, 'r') as f:
         return yaml.safe_load(f)
 
 def _validate_config(config):
@@ -51,6 +50,14 @@ def _validate_config(config):
 def _execute_analysis(config):
     """Execute analysis workflow."""
     from src.services.orchestrator import Orchestrator
-    click.echo("\n🚀 Re-running analysis...")
-    orchestrator = Orchestrator(config['repo'])
-    orchestrator.run_complete_analysis(config)
+    orch = Orchestrator(config['repo'])
+    for user_cfg in config['users']:
+        analysis = orch.run_pr_analysis(
+            user_cfg['username'],
+            user_cfg['start_date'],
+            user_cfg.get('end_date')
+        )
+        orch.generate_pr_breakdown(user_cfg['username'])
+    if config.get('pr_comparison'):
+        orch.generate_pr_comparison(config['pr_comparison'])
+    orch.generate_home_page(config['users'][0]['username'])

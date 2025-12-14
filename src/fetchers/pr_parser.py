@@ -1,18 +1,19 @@
 """PR data parsing helpers - All methods ≤ 15 lines."""
-
 from typing import List, Dict
 
 def parse_reviews(reviews: List[Dict]) -> List[Dict]:
-    """Parse review comments."""
-    return [
-        {
-            'author': r['author']['login'],
-            'body': r.get('body', ''),
-            'created_at': r['createdAt'],
-            'commit_id': r.get('commit', {}).get('oid', '')
-        }
-        for r in reviews if r.get('body')
-    ]
+    """Parse review comments. SLAP: filter, map."""
+    valid_reviews = [r for r in reviews if r.get('body')]
+    return [_build_review_dict(r) for r in valid_reviews]
+
+def _build_review_dict(r: Dict) -> Dict:
+    """Build review comment dictionary."""
+    return {
+        'author': r['author']['login'],
+        'body': r.get('body', ''),
+        'created_at': r['createdAt'],
+        'commit_id': r.get('commit', {}).get('oid', '')
+    }
 
 def parse_inline_comments(threads: List[Dict]) -> List[Dict]:
     """Parse inline comments."""
@@ -30,12 +31,13 @@ def parse_inline_comments(threads: List[Dict]) -> List[Dict]:
     return inline
 
 def parse_general_comments(comments: List[Dict]) -> List[Dict]:
-    """Parse general PR comments."""
-    return [
-        {
-            'author': c['author']['login'],
-            'body': c['body'],
-            'created_at': c['createdAt']
-        }
-        for c in comments
-    ]
+    """Parse general PR comments. SLAP: map."""
+    return [_build_comment_dict(c) for c in comments]
+
+def _build_comment_dict(c: Dict) -> Dict:
+    """Build comment dictionary."""
+    return {
+        'author': c['author']['login'],
+        'body': c['body'],
+        'created_at': c['createdAt']
+    }

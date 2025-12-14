@@ -1,5 +1,4 @@
 """Init command - All methods ≤ 15 lines."""
-
 import click
 import yaml
 from pathlib import Path
@@ -18,15 +17,24 @@ validator = ValidationService()
 @click.option('--ranking', help='Users for ranking')
 @click.option('--jira-url', help='Jira base URL')
 def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url) -> None:
-    """Initialize complete analysis."""
+    """Initialize complete analysis. SLAP: build, validate, execute."""
     try:
-        config = _build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url)
-        _validate_and_save(config)
-        _execute_analysis(config)
-        click.echo("\n✅ Complete! Open output/index.html")
+        config = _build_and_validate_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url)
+        _execute_and_complete(config)
     except (ValidationError, ToolkitError) as e:
         click.echo(f"❌ {e.message}", err=True)
         raise SystemExit(1)
+
+def _build_and_validate_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url):
+    """Build and validate configuration."""
+    config = _build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url)
+    _validate_and_save(config)
+    return config
+
+def _execute_and_complete(config):
+    """Execute analysis and show completion."""
+    _execute_analysis(config)
+    click.echo("\n✅ Complete! Open output/index.html")
 
 def _build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url):
     """Build configuration dict. SLAP: build and return."""
@@ -46,48 +54,39 @@ def _create_config_dict(repo, period, parsed_users, comparison_lists, jira_url):
     """Create configuration dictionary."""
     return {
         'repo': repo,
-        'default_period': period,
+        'period': period,
         'users': parsed_users,
         'pr_comparison': comparison_lists['pr'],
         'jira_comparison': comparison_lists['jira'],
-        'ranking_users': comparison_lists['ranking'],
-        'jira_base_url': jira_url
+        'ranking': comparison_lists['ranking'],
+        'jira_url': jira_url
     }
 
 def _validate_and_save(config):
     """Validate and save configuration."""
-    _validate_config(config)
-    _save_config(config)
-
-def _validate_config(config):
-    """Validate all configuration."""
     validator.validate_repo(config['repo'])
-    _validate_users(config['users'])
-    _validate_comparison_users(config)
-
-def _validate_users(user_configs):
-    """Validate user configurations."""
-    for user in user_configs:
+    for user in config['users']:
         validator.validate_username(user['username'])
-        if 'start_date' in user:
-            validator.validate_date(user['start_date'])
-
-def _validate_comparison_users(config):
-    """Validate comparison user lists."""
-    all_users = config['pr_comparison'] + config['jira_comparison'] + config['ranking_users']
-    for user in all_users:
-        validator.validate_username(user)
+    _save_config(config)
 
 def _save_config(config):
     """Save configuration to file."""
-    config_file = Path('.toolkit-config.yaml')
-    with open(config_file, 'w') as f:
+    with open('toolkit.yaml', 'w') as f:
         yaml.dump(config, f, default_flow_style=False)
-    click.echo(f"💾 Saved to {config_file}")
+    click.echo(f"✅ Config saved to toolkit.yaml")
 
 def _execute_analysis(config):
-    """Execute complete analysis workflow."""
+    """Execute the analysis."""
     from src.services.orchestrator import Orchestrator
-    click.echo("\n🚀 Starting analysis...")
-    orchestrator = Orchestrator(config['repo'])
-    orchestrator.run_complete_analysis(config)
+    orch = Orchestrator(config['repo'])
+    for user_cfg in config['users']:
+        click.echo(f"\n{'='*60}\nProcessing {user_cfg['username']}...\n{'='*60}")
+        analysis = orch.run_pr_analysis(
+            user_cfg['username'],
+            user_cfg['start_date'],
+            user_cfg.get('end_date')
+        )
+        orch.generate_pr_breakdown(user_cfg['username'])
+    if config.get('pr_comparison'):
+        orch.generate_pr_comparison(config['pr_comparison'])
+    orch.generate_home_page(config['users'][0]['username'])
