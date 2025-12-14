@@ -3,16 +3,18 @@ from datetime import datetime, timedelta
 from collections import defaultdict
 
 def calculate_week_data(comments, start_date_str) -> dict:
-    """Calculate weekly progression data."""
+    """Calculate weekly progression. SLAP: init, populate, return."""
     start_date = datetime.strptime(start_date_str, '%Y-%m-%d')
     weekly_data = defaultdict(lambda: {'prs': set(), 'comments': 0})
-    
+    _populate_weekly_data(comments, start_date, weekly_data)
+    return weekly_data
+
+def _populate_weekly_data(comments, start_date, weekly_data):
+    """Populate weekly data from comments."""
     for comment in comments:
         week_num = _get_week_number(comment, start_date)
         if week_num > 0:
             _add_to_week(weekly_data, week_num, comment)
-    
-    return weekly_data
 
 def _get_week_number(comment, start_date):
     """Extract week number from comment date."""
@@ -30,13 +32,9 @@ def calculate_score(pr_count, avg_comments) -> float:
     return (pr_count * 0.3) + (avg_comments * 0.7)
 
 def calculate_milestones(weekly_data, total_weeks=26) -> dict:
-    """Calculate milestone averages."""
-    milestones = {}
-    for week in [4, 8, 12, 20, 26]:
-        if week <= total_weeks:
-            avg = _calculate_cumulative_avg(weekly_data, week)
-            milestones[f'W{week}'] = avg
-    return milestones
+    """Calculate milestone averages. SLAP: build dict."""
+    return {f'W{week}': _calculate_cumulative_avg(weekly_data, week)
+            for week in [4, 8, 12, 20, 26] if week <= total_weeks}
 
 def _calculate_cumulative_avg(weekly_data, week):
     """Calculate cumulative average up to given week."""

@@ -4,7 +4,7 @@ from typing import Optional
 from src.services.dependency_factory import DependencyFactory
 
 class Orchestrator:
-    """Orchestrates workflow with injected dependencies."""
+    """Orchestrates workflow. All methods ≤5 lines (SLAP)."""
     
     def __init__(self, repo: str, fetcher=None, analyzer=None, pr_gen=None,
                  review_gen=None, comparison_gen=None, home_gen=None,
@@ -42,38 +42,44 @@ class Orchestrator:
         self.data_manager.save_comments(username, all_comments)
         return self.analyzer.analyze(all_comments)
     
-    def run_jira_analysis(self, username: str, email: str, api_token: str, base_url: str) -> list:
-        """Run Jira analysis."""
+    def run_jira_analysis(self, username: str, email: str, api_token: str, base_url: str):
+        """Run Jira analysis. SLAP: fetch, save, return."""
         print(f"\n{'='*60}\nFetching Jira tickets for {username}...\n{'='*60}")
-        jira_fetcher = DependencyFactory.create_jira_fetcher(email, api_token, base_url)
-        tickets = jira_fetcher.fetch_tickets(username)
+        tickets = self._fetch_jira_tickets(username, email, api_token, base_url)
         self.data_manager.save_jira_tickets(username, tickets)
         return tickets
     
-    def generate_pr_breakdown(self, username: str) -> None:
+    def generate_pr_breakdown(self, username: str):
         """Generate PR breakdown dashboard."""
         analysis = self.data_manager.load_analysis(username)
         self.pr_gen.generate(username, analysis, str(self.output_dir))
     
-    def generate_code_review_analysis(self, username: str) -> None:
+    def generate_code_review_analysis(self, username: str):
         """Generate code review analysis."""
         analysis = self.data_manager.load_analysis(username)
         self.review_gen.generate(username, analysis, str(self.output_dir))
     
-    def generate_pr_comparison(self, usernames: list) -> None:
+    def generate_pr_comparison(self, usernames: list):
         """Generate PR comparison dashboard."""
         self.comparison_gen.generate_comparison(usernames, str(self.output_dir))
     
-    def generate_jira_comparison(self, usernames: list) -> None:
+    def generate_jira_comparison(self, usernames: list):
         """Generate Jira comparison dashboard."""
         jira_gen = DependencyFactory.create_jira_comparison_generator(str(self.data_dir))
         jira_gen.generate_comparison(usernames, str(self.output_dir))
     
-    def generate_multi_engineer_ranking(self, usernames: list, role_groups: dict) -> None:
+    def generate_multi_engineer_ranking(self, usernames: list, role_groups: dict):
         """Generate multi-engineer ranking."""
         ranking_gen = DependencyFactory.create_multi_engineer_generator(str(self.data_dir))
         ranking_gen.generate_comparison(usernames, role_groups, str(self.output_dir))
     
-    def generate_home_page(self, primary_user: str) -> None:
+    def generate_home_page(self, primary_user: str):
         """Generate home page."""
         self.home_gen.generate(primary_user)
+    
+    # Private helper
+    
+    def _fetch_jira_tickets(self, username: str, email: str, api_token: str, base_url: str):
+        """Fetch Jira tickets with factory."""
+        jira_fetcher = DependencyFactory.create_jira_fetcher(email, api_token, base_url)
+        return jira_fetcher.fetch_tickets(username)

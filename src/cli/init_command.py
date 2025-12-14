@@ -29,14 +29,28 @@ def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url) -> No
         raise SystemExit(1)
 
 def _build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url):
-    """Build configuration dict."""
+    """Build configuration dict. SLAP: build and return."""
+    parsed_users = parse_users(users, period)
+    comparison_lists = _parse_comparison_lists(pr_compare, jira_compare, ranking)
+    return _create_config_dict(repo, period, parsed_users, comparison_lists, jira_url)
+
+def _parse_comparison_lists(pr_compare, jira_compare, ranking):
+    """Parse all comparison lists."""
+    return {
+        'pr': parse_user_list(pr_compare),
+        'jira': parse_user_list(jira_compare),
+        'ranking': parse_user_list(ranking)
+    }
+
+def _create_config_dict(repo, period, parsed_users, comparison_lists, jira_url):
+    """Create configuration dictionary."""
     return {
         'repo': repo,
         'default_period': period,
-        'users': parse_users(users, period),
-        'pr_comparison': parse_user_list(pr_compare),
-        'jira_comparison': parse_user_list(jira_compare),
-        'ranking_users': parse_user_list(ranking),
+        'users': parsed_users,
+        'pr_comparison': comparison_lists['pr'],
+        'jira_comparison': comparison_lists['jira'],
+        'ranking_users': comparison_lists['ranking'],
         'jira_base_url': jira_url
     }
 
