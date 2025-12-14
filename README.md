@@ -15,7 +15,8 @@
 [![Public Methods](https://img.shields.io/badge/Public%20Methods-100%25%20%E2%89%A45L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 [![Private Methods](https://img.shields.io/badge/Private%20Methods-100%25%20%E2%89%A410L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 
-<!-- Design Patterns -->
+<!-- SOLID & Design Patterns -->
+[![SOLID](https://img.shields.io/badge/SOLID-5%2F5%20Principles-brightgreen?style=flat-square)](docs/quality/01_solid_principles_coverage.md)
 [![Kent Beck](https://img.shields.io/badge/Kent%20Beck-28%2F28%20Python-brightgreen?style=flat-square&logo=python)](docs/quality/05_implementation_patterns_coverage.md)
 [![GoF](https://img.shields.io/badge/GoF%20Patterns-11%2F11-brightgreen?style=flat-square)](docs/quality/04_design_patterns_coverage.md)
 
