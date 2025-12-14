@@ -18,8 +18,6 @@
 
 <!-- SOLID & Design Patterns -->
 [![SOLID](https://img.shields.io/badge/SOLID-5%2F5%20Principles-brightgreen?style=flat-square)](docs/quality/01_solid_principles_coverage.md)
-[![TDD](https://img.shields.io/badge/TDD-100%25%20Coverage-brightgreen?style=flat-square)](tests/)
-[![Refactoring](https://img.shields.io/badge/Refactoring-100%25%20(Fowler)-brightgreen?style=flat-square)](docs/quality/00_all_concepts_achieved.md)
 [![Kent Beck](https://img.shields.io/badge/Kent%20Beck-28%2F28%20Python-brightgreen?style=flat-square&logo=python)](docs/quality/05_implementation_patterns_coverage.md)
 [![GoF](https://img.shields.io/badge/GoF%20Patterns-11%2F11-brightgreen?style=flat-square)](docs/quality/04_design_patterns_coverage.md)
 [![Books](https://img.shields.io/badge/Books%20Coverage-11%2F11%20at%20100%25-gold?style=flat-square&logo=book)](docs/quality/10_industry_ranking.md)
