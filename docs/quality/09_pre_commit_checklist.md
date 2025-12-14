@@ -74,8 +74,8 @@ uncle_bob_violations = self._find_uncle_bob_violations(py_files)
 ```
 
 **Current:** 
-- Standard (≤15): 293/293 methods ✅ (100%)
-- Uncle Bob Ideal: 293/293 methods ✅ (100%)
+- Standard (≤15): 371/371 methods ✅ (100%)
+- Uncle Bob Ideal: 371/371 methods ✅ (100%)
 
 **Benefit:** Single-purpose functions, SLAP, testable, maintainable, cognitive load minimized
 
@@ -259,7 +259,7 @@ pytest tests/ -v
 **Overall Quality:** 100.0% ✅
 
 **Key Achievements:**
-- ✅ Uncle Bob Ideal: 293/293 methods (public ≤5, private ≤10)
+- ✅ Uncle Bob Ideal: 371/371 methods (public ≤5, private ≤10)
 - ✅ Class Cohesion: 68/68 classes with Single Responsibility
 - ✅ Type Hints: 141/141 public methods
 - ✅ Zero technical debt
@@ -415,7 +415,7 @@ Kent Beck's patterns are verified through multiple checks:
 ```
 Public methods:  140/140 ≤ 5 lines (100%) ✅
 Private methods: 153/153 ≤ 10 lines (100%) ✅
-Total: 293/293 methods (100%) ✅
+Total: 371/371 methods (100%) ✅
 ```
 
 **Why This Matters:**

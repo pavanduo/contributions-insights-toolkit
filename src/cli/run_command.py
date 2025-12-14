@@ -10,6 +10,10 @@ validator = ValidationService()
 @click.command()
 def run() -> None:
     """Run analysis using saved configuration. SLAP: load, execute, complete."""
+    _run_with_error_handling()
+
+def _run_with_error_handling() -> None:
+    """Run with comprehensive error handling."""
     try:
         config = _load_and_validate_config()
         _execute_analysis(config)

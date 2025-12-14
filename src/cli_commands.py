@@ -2,13 +2,12 @@
 import click
 from src.cli.init_command import InitCommand
 from src.cli.run_command import RunCommand
-
+from src.exceptions import ValidationError
 @click.group()
 @click.version_option()
 def cli() -> None:
     """Contributions Insights Toolkit - PR & Code Review Analytics."""
     pass
-
 @cli.command()
 @click.argument('repo')
 @click.option('--period', default='26W', help='Analysis period (e.g., 26W, 52W, 12M)')
@@ -21,7 +20,6 @@ def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url) -> No
     """Initialize complete analysis."""
     cmd = InitCommand()
     cmd.execute(repo, period, users, pr_compare, jira_compare, ranking, jira_url)
-
 @cli.command()
 def run() -> None:
     """Re-run analysis from saved config."""
@@ -40,14 +38,16 @@ def run() -> None:
 @click.option('--jira-url', help='Jira base URL')
 def analyze(repo, username, start_date, end_date, from_pr, to_pr, email, token, jira_url) -> None:
     """Analyze single user's PRs."""
-    from src.exceptions import ValidationError
     try:
         _validate_inputs(repo, username, start_date, end_date)
         _run_analysis(repo, username, start_date, end_date, from_pr, to_pr, email, token, jira_url)
     except ValidationError as e:
-        click.echo(f"❌ {e.message}", err=True)
-        raise click.Abort()
+        _handle_analyze_error(e)
 
+def _handle_analyze_error(e) -> None:
+    """Handle analyze command error."""
+    click.echo(f"❌ {e.message}", err=True)
+    raise click.Abort()
 def _validate_inputs(repo, username, start_date, end_date):
     """Validate all inputs. SLAP: validate each field."""
     _validate_repo_and_username(repo, username)

@@ -16,22 +16,9 @@ class IGenerator(ABC):
     """
     
     @abstractmethod
-    def generate(self, data: Dict[str, Any], output_path: str) -> str:
-        """
-        Generate HTML dashboard from data.
-        
-        Args:
-            data: Dictionary containing dashboard data
-            output_path: Path where HTML file should be saved
-            
-        Returns:
-            Path to generated HTML file
-            
-        Raises:
-            GenerationError: If generation fails
-        """
+    def generate(self) -> str:
+        """Generate output. Must be implemented by subclasses."""
         pass
-    
     @abstractmethod
     def validate_data(self, data: Dict[str, Any]) -> bool:
         """

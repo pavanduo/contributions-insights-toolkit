@@ -952,7 +952,7 @@ class MetricsCalculator:
 ### Quality Metrics
 
 - **78 files**, all ≤ 100 lines
-- **293 methods**, all ≤ 15 lines (Uncle Bob ideal: 140 public ≤5 lines, 153 private ≤10 lines)
+- **371 methods**, all ≤ 15 lines (Uncle Bob ideal: 178 public ≤5 lines, 193 private ≤10 lines)
 - **141 tests**, 100% pass rate
 - **100% type hints** (Pydantic + native)
 

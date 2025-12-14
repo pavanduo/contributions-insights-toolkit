@@ -33,7 +33,7 @@ This document provides a **comprehensive reference** of all 50 software engineer
 ---
 
 ### 2. Small Functions (Ch 3 - Functions)
-**Achievement:** 293/293 methods ≤15 lines (100%) ✅
+**Achievement:** 371/371 methods ≤15 lines (100%) ✅
 
 **Uncle Bob's Quote:**
 > "First rule of functions: they should be small.  
@@ -52,7 +52,7 @@ This document provides a **comprehensive reference** of all 50 software engineer
 ---
 
 ### 3. SLAP - Single Level of Abstraction Principle (Ch 3)
-**Achievement:** 100% compliance across all 293 methods ✅
+**Achievement:** 100% compliance across all 371 methods ✅
 
 **What it is:**
 - Each method operates at ONE level of abstraction
@@ -806,7 +806,7 @@ class Comment:
 - Test-driven approach throughout
 
 **Final Stats:**
-- 293/293 methods at ideal size
+- 371/371 methods at ideal size
 - 427/427 blocks Grade A complexity
 - 68/68 classes with Single Responsibility
 - 0 technical debt

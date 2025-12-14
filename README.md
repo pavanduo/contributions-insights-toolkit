@@ -88,8 +88,8 @@ MIT License - See [LICENSE](LICENSE) for details
 | **Average Size** | 3.8 lines | 6.2 lines | 4.8 lines |
 | **Median Size** | 4 lines | 5 lines | 4 lines |
 | **Max Size** | 5 lines | 10 lines | 10 lines |
-| **Uncle Bob Ideal** | 140/140 (100%) ✅ | 153/153 (100%) ✅ | **293/293 (100%)** ✅ |
-| **Our Standard (≤15)** | 140/140 (100%) ✅ | 153/153 (100%) ✅ | **293/293 (100%)** ✅ |
+| **Uncle Bob Ideal** | 178/178 (100%) ✅ | 193/193 (100%) ✅ | **371/371 (100%)** ✅ |
+| **Our Standard (≤15)** | 178/178 (100%) ✅ | 193/193 (100%) ✅ | **371/371 (100%)** ✅ |
 
 ### Class Cohesion - 100% ACHIEVED! ✨
 

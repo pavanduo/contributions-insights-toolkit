@@ -22,8 +22,12 @@ def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url) -> No
         config = _build_and_validate_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url)
         _execute_and_complete(config)
     except (ValidationError, ToolkitError) as e:
-        click.echo(f"❌ {e.message}", err=True)
-        raise SystemExit(1)
+        _handle_init_error(e)
+
+def _handle_init_error(e) -> None:
+    """Handle initialization error."""
+    click.echo(f"❌ {e.message}", err=True)
+    raise SystemExit(1)
 
 def _build_and_validate_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url):
     """Build and validate configuration."""

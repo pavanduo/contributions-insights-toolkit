@@ -31,12 +31,24 @@ class QualityTier:
         return self.level in acceptable
     
     def __post_init__(self):
-        """Validate tier data."""
+        """Validate tier data. SLAP: validate fields."""
+        self._validate_fields()
+        if self.description is None:
+            object.__setattr__(self, 'description', '')
+
+    def _validate_fields(self):
+        """Validate all tier fields."""
+        self._validate_label()
+        self._validate_comments()
+
+    def _validate_label(self):
+        """Validate label is not empty."""
         if not self.label:
             raise ValueError("Tier label cannot be empty")
+
+    def _validate_comments(self):
+        """Validate comment thresholds."""
         if self.min_comments < 0:
             raise ValueError(f"Min comments cannot be negative: {self.min_comments}")
         if self.max_comments < self.min_comments:
-            raise ValueError(
-                f"Max comments ({self.max_comments}) must be >= min ({self.min_comments})"
-            )
+            raise ValueError(f"Max comments ({self.max_comments}) must be >= min ({self.min_comments})")
