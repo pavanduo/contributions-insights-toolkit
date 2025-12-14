@@ -1,13 +1,9 @@
-"""
-GitHub Fetcher - Refactored for <15 lines per method
-"""
-
+"""GitHub Fetcher - Refactored for <15 lines per method"""
 import json
 import subprocess
 from datetime import datetime, timezone
 from typing import List, Dict, Optional
 from src.fetchers.pr_parser import parse_reviews, parse_inline_comments, parse_general_comments
-
 
 class GitHubFetcher:
     """Fetches GitHub data. All methods ≤5 lines (SLAP)."""
@@ -19,23 +15,33 @@ class GitHubFetcher:
         self.repo = repo
     
     def fetch_user_prs(self, github_username: str, since_date: Optional[str] = None, from_pr: Optional[int] = None, to_pr: Optional[int] = None, limit: int = 200) -> List[Dict]:
-        """Fetch user's PRs. SLAP: fetch, filter, log."""
-        print(f"🔍 Fetching PRs for @{github_username}...")
+        """Fetch user's PRs. SLAP: log, fetch, filter, return."""
+        self._log_fetch_start(github_username)
         all_prs = self._fetch_all_prs_raw(github_username, limit)
+        return self._filter_and_log(all_prs, since_date, from_pr, to_pr)
+    
+    def fetch_pr_comments(self, pr_number: int) -> Dict:
+        """Fetch all comment types. SLAP: fetch, parse, return."""
+        pr_data = self._fetch_pr_data(pr_number)
+        return self._parse_all_comments(pr_data)
+    
+    def _log_fetch_start(self, github_username: str) -> None:
+        """Log fetch start."""
+        print(f"🔍 Fetching PRs for @{github_username}...")
+    
+    def _filter_and_log(self, all_prs, since_date, from_pr, to_pr):
+        """Filter PRs and log results."""
         filtered = self._apply_pr_filters(all_prs, since_date, from_pr, to_pr)
         self._log_pr_count(filtered, since_date, from_pr, to_pr)
         return filtered
     
-    def fetch_pr_comments(self, pr_number: int) -> Dict:
-        """Fetch all comment types for PR."""
-        pr_data = self._fetch_pr_data(pr_number)
-        comments = {'reviews': [], 'inline': [], 'general': []}
-        
-        comments['reviews'] = parse_reviews(pr_data.get('reviews', []))
-        comments['inline'] = parse_inline_comments(pr_data.get('reviewThreads', {}).get('nodes', []))
-        comments['general'] = parse_general_comments(pr_data.get('comments', {}).get('nodes', []))
-        
-        return comments
+    def _parse_all_comments(self, pr_data: Dict) -> Dict:
+        """Parse all comment types from PR data."""
+        return {
+            'reviews': parse_reviews(pr_data.get('reviews', [])),
+            'inline': parse_inline_comments(pr_data.get('reviewThreads', {}).get('nodes', [])),
+            'general': parse_general_comments(pr_data.get('comments', {}).get('nodes', []))
+        }
     
     def _fetch_all_prs_raw(self, github_username: str, limit: int) -> List[Dict]:
         """Fetch PRs using gh CLI."""
@@ -69,11 +75,7 @@ class GitHubFetcher:
     def _fetch_pr_data(self, pr_number: int) -> Dict:
         """Fetch PR data including comments."""
         query = self._build_graphql_query(pr_number)
-        result = subprocess.run(
-            ['gh', 'api', 'graphql', '-f', f'query={query}'],
-            capture_output=True,
-            text=True
-        )
+        result = subprocess.run(['gh', 'api', 'graphql', '-f', f'query={query}'], capture_output=True, text=True)
         data = json.loads(result.stdout)
         return data['data']['repository']['pullRequest']
     
@@ -84,14 +86,12 @@ class GitHubFetcher:
     
     def _create_query_string(self, owner: str, repo_name: str, pr_number: int) -> str:
         """Create GraphQL query string."""
-        return f'''
-        query {{
-          repository(owner: "{owner}", name: "{repo_name}") {{
-            pullRequest(number: {pr_number}) {{
-              reviews(first: 100) {{ nodes {{ author {{ login }} body createdAt commit {{ oid }} }} }}
-              reviewThreads(first: 100) {{ nodes {{ comments(first: 100) {{ nodes {{ author {{ login }} body createdAt path line originalCommit {{ oid }} }} }} }} }}
-              comments(first: 100) {{ nodes {{ author {{ login }} body createdAt }} }}
-            }}
-          }}
-        }}
-        '''
+        return f'''query {{
+  repository(owner: "{owner}", name: "{repo_name}") {{
+    pullRequest(number: {pr_number}) {{
+      reviews(first: 100) {{ nodes {{ author {{ login }} body createdAt commit {{ oid }} }} }}
+      reviewThreads(first: 100) {{ nodes {{ comments(first: 100) {{ nodes {{ author {{ login }} body createdAt path line originalCommit {{ oid }} }} }} }} }}
+      comments(first: 100) {{ nodes {{ author {{ login }} body createdAt }} }}
+    }}
+  }}
+}}'''
