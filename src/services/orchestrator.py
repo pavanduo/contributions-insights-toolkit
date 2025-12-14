@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Optional, List, Dict, Any
 from src.services.dependency_factory import DependencyFactory
 from src.domain.models.jira_credentials import JiraCredentials
+from src.domain.models.fetch_options import FetchOptions
 
 class Orchestrator:
     """Orchestrates workflow with injected dependencies."""
@@ -40,16 +41,19 @@ class Orchestrator:
         self.comparison_gen = comparison_gen or factory.create_comparison_generator(data_dir)
         self.home_gen = home_gen or factory.create_home_generator(output_dir)
     
-    def run_pr_analysis(self, username: str, start_date: Optional[str] = None,
-                       end_date: Optional[str] = None, from_pr: Optional[int] = None,
-                       to_pr: Optional[int] = None) -> None:
-        """Run PR analysis workflow."""
+    def run_pr_analysis(self, username: str, options: FetchOptions = None) -> None:
+        """Run PR analysis workflow. Uncle Bob: options object groups fetch params."""
         print(f"\n{'='*60}\nAnalyzing PRs for {username}...\n{'='*60}")
-        prs = self.fetcher.fetch_prs(username, start_date, end_date, from_pr, to_pr)
+        prs, all_comments = self._fetch_and_save(username, options)
+        return self.analyzer.analyze(all_comments)
+    
+    def _fetch_and_save(self, username: str, options: FetchOptions) -> tuple:
+        """Fetch PRs/comments and save data."""
+        prs = self.fetcher.fetch_user_prs(username, options)
         all_comments = self.fetcher.fetch_all_comments(prs)
         self.data_manager.save_prs(username, prs)
         self.data_manager.save_comments(username, all_comments)
-        return self.analyzer.analyze(all_comments)
+        return prs, all_comments
     
     def run_jira_analysis(self, credentials: JiraCredentials) -> List[Dict]:
         """Run Jira analysis. Uncle Bob: credentials object reduces 4 params to 1."""

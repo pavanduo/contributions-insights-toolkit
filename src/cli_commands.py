@@ -5,6 +5,7 @@ from src.cli.init_command import InitCommand
 from src.cli.run_command import RunCommand
 from src.exceptions import ValidationError
 from src.domain.models.jira_credentials import JiraCredentials
+from src.domain.models.fetch_options import FetchOptions
 @click.group()
 @click.version_option()
 def cli() -> None:
@@ -81,7 +82,8 @@ def _run_analysis(repo: str, username: str, start_date: Optional[str], end_date:
 
 def _execute_analysis(orch: Any, username: str, start_date: Optional[str], end_date: Optional[str], from_pr: Optional[int], to_pr: Optional[int], email: Optional[str], token: Optional[str], jira_url: Optional[str]) -> None:
     """Execute analysis workflow."""
-    orch.run_pr_analysis(username, start_date, end_date, from_pr, to_pr)
+    options = FetchOptions(since_date=start_date, from_pr=from_pr, to_pr=to_pr)
+    orch.run_pr_analysis(username, options)
     _run_jira_if_provided(orch, username, email, token, jira_url)
     _generate_all_dashboards(orch, username)
 
@@ -96,5 +98,3 @@ def _generate_all_dashboards(orch: Any, username: str) -> None:
     orch.generate_code_review_analysis(username)
 if __name__ == '__main__':
     cli()
-
-
