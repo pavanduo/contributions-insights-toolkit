@@ -13,11 +13,10 @@ class StatsCalculator:
     
     @staticmethod
     def group_by_pr(raw: List[Dict], analyzed: Dict) -> Tuple[Dict, Dict, Dict]:
-        """Group comments by PR. SLAP: group 3 comment sets."""
-        raw_by_pr = StatsCalculator._group_comments(raw)
-        valid_by_pr = StatsCalculator._group_comments(analyzed['valid'])
-        ignored_by_pr = StatsCalculator._group_comments(analyzed['ignored'])
-        return raw_by_pr, valid_by_pr, ignored_by_pr
+        """Group comments by PR. SLAP: group all 3 sets and return."""
+        return (StatsCalculator._group_comments(raw),
+                StatsCalculator._group_comments(analyzed['valid']),
+                StatsCalculator._group_comments(analyzed['ignored']))
     
     @staticmethod
     def _group_comments(comments: List[Dict]) -> Dict:
