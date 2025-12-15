@@ -90,13 +90,12 @@ toolkit init owner/repo --period 26W \
 
 ## 📚 Documentation
 
-- **[Hook System Documentation](docs/hooks/)** - Private pre-commit checklist system
 - **[Getting Started](docs/guides/getting_started.md)** - Installation & full usage guide
-- **[Documentation Hub](docs/)** - Complete guides, patterns, and quality docs
+- **[Documentation Hub](docs/)** - Complete guides (hooks, features, best practices), design, and quality standards
 
 ---
 
 ## 📄 License
 
-MIT License - See [LICENSE](LICENSE) for details
+Apache 2.0 License - See [LICENSE](LICENSE) for details
 
