@@ -7,7 +7,7 @@ from src.domain.models.orchestrator_config import OrchestratorConfig
 from src.domain.models.init_config import InitConfig
 
 @click.group()
-def cli():
+def cli() -> None:
     """Contributions Insights Toolkit."""
     pass
 
@@ -21,7 +21,7 @@ def cli():
 @click.option('--email')
 @click.option('--token')
 @click.option('--jira-url', default='https://duolingo.atlassian.net')
-def init(repo, period, users, pr_compare, jira_compare, ranking, email, token, jira_url):
+def init(repo, period, users, pr_compare, jira_compare, ranking, email, token, jira_url) -> None:
     """Initialize analysis."""
     from src.cli.init_command import init as init_impl
     config = InitConfig(repo, period, users, pr_compare, jira_compare, ranking, email, token, jira_url)
@@ -29,13 +29,13 @@ def init(repo, period, users, pr_compare, jira_compare, ranking, email, token, j
 
 @cli.command()
 @click.argument('username')
-def checklist(username):
+def checklist(username: str) -> None:
     """Generate checklist."""
     ValidationService.validate_username(username)
     path = _load_orch().generate_checklist(username)
     click.echo(f"✅ {path}")
 
-def _load_orch():
+def _load_orch() -> Orchestrator:
     """Load orchestrator."""
     import yaml
     config = Path('.toolkit-config.yaml')

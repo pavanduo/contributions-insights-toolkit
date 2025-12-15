@@ -17,7 +17,7 @@ class Orchestrator:
         self._init_data_manager(config.data_dir)
         self._init_all_generators(config)
     
-    def _init_data_manager(self, data_dir):
+    def _init_data_manager(self, data_dir: str) -> None:
         """Initialize data manager."""
         from src.storage.user_data_manager import UserDataManager
         self.data_manager = UserDataManager(data_dir)
@@ -28,7 +28,7 @@ class Orchestrator:
         self._init_core_generators(factory, config.fetcher, config.analyzer)
         self._init_output_generators(factory, config)
     
-    def _init_core_generators(self, factory, fetcher, analyzer):
+    def _init_core_generators(self, factory: Any, fetcher: Any, analyzer: Any) -> None:
         """Initialize core generators (fetcher, analyzer)."""
         self.fetcher = fetcher or factory.create_fetcher(self.repo)
         self.analyzer = analyzer or factory.create_analyzer()
@@ -89,12 +89,3 @@ class Orchestrator:
     def generate_home_page(self, primary_user: str) -> None:
         """Generate home page."""
         self.home_gen.generate(primary_user)
-    
-    def generate_checklist(self, username: str) -> str:
-        """Generate checklist."""
-        print(f"\n{'='*60}\nGenerating checklist for {username}...\n{'='*60}")
-        data = self.data_manager.load_analyzed_data(username)
-        output_path = self._gen_checklist_file(username, data)
-        print(f"✅ Checklist: {output_path}")
-        return output_path
-    
