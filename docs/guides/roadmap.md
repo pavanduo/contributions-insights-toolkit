@@ -6,7 +6,20 @@ Now that we have a **100% quality** foundation, here are high-value additions:
 
 ## 🎯 Quick Wins (1-2 hours each)
 
-### 1. **Progress Indicators** ⏳
+### 1. **Direct Checklist Command** ✅
+**Problem:** Personal pre-commit checklist generation requires running standalone script  
+**Solution:** Add dedicated `toolkit checklist` command
+```bash
+$ toolkit checklist --user alice
+✓ Analyzed 674 comments
+✓ Extracted 28 patterns
+✓ Generated output/alice_precommit_checklist.md
+```
+**Current Workaround:** `python scripts/generate_precommit_checklist.py --user alice`  
+**Value:** Consistent CLI experience, easier to discover and use
+
+
+### 2. **Progress Indicators** ⏳
 **Problem:** Long operations (fetching 100+ PRs) have no feedback  
 **Solution:** Add rich progress bars
 ```python
@@ -18,7 +31,7 @@ with Progress() as progress:
 ```
 **Value:** Much better UX for users
 
-### 2. **Configuration Wizard** 🧙‍♂️
+### 3. **Configuration Wizard** 🧙‍♂️
 **Problem:** Users struggle with initial setup (tokens, usernames)  
 **Solution:** Interactive setup command
 ```bash
@@ -30,7 +43,7 @@ Configuration saved to config/user.yaml
 ```
 **Value:** Zero-friction onboarding
 
-### 3. **Export to PDF** 📄
+### 4. **Export to PDF** 📄
 **Problem:** HTML reports aren't shareable in Slack/email  
 **Solution:** PDF generation with `weasyprint`
 ```bash
@@ -39,7 +52,7 @@ $ toolkit analyze <username> --export pdf
 ```
 **Value:** Easy sharing with stakeholders
 
-### 4. **Dry-Run Mode** 🧪
+### 5. **Dry-Run Mode** 🧪
 **Problem:** Users don't know what will happen before running  
 **Solution:** Preview mode
 ```bash
@@ -51,7 +64,7 @@ Estimated time: 45 seconds
 ```
 **Value:** Confidence before execution
 
-### 5. **Error Recovery** 🔄
+### 6. **Error Recovery** 🔄
 **Problem:** Network failure = start over  
 **Solution:** Resume from checkpoint
 ```bash
@@ -64,7 +77,7 @@ Resuming from checkpoint (45/82 PRs fetched)
 
 ## 🔥 High-Impact Features (3-5 hours each)
 
-### 6. **Team Analytics** 👥
+### 7. **Team Analytics** 👥
 **Problem:** Only individual analysis exists  
 **Solution:** Team-level dashboard
 ```bash
@@ -77,7 +90,7 @@ $ toolkit team-analysis --members <user1>,<user2>,<user3>
 - Team health score
 **Value:** Manager-level insights
 
-### 7. **Time-Series Analysis** 📈
+### 8. **Time-Series Analysis** 📈
 **Problem:** No trend visibility over time  
 **Solution:** Monthly/quarterly charts
 ```bash
@@ -90,7 +103,7 @@ $ toolkit trends <username> --period 6months
 - Velocity changes
 **Value:** Performance tracking
 
-### 8. **PR Lifecycle Metrics** ⏱️
+### 9. **PR Lifecycle Metrics** ⏱️
 **Problem:** Don't know how long PRs take  
 **Solution:** Timing analysis
 - Time to first review
@@ -99,7 +112,7 @@ $ toolkit trends <username> --period 6months
 - Review cycles per PR
 **Value:** Process optimization data
 
-### 9. **Automated Reports** 📅
+### 10. **Automated Reports** 📅
 **Problem:** Manual generation every time  
 **Solution:** Scheduled reports
 ```yaml

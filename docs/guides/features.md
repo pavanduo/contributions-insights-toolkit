@@ -52,13 +52,21 @@ Categorize code review comments into actionable themes.
 4. Groups similar feedback into check rules
 5. Generates markdown checklist you can use as pre-commit hooks
 
-**Output:** `output/{username}/{username}_precommit_checklist.md`
+**Current Usage:**
+```bash
+# Run standalone script
+python scripts/generate_precommit_checklist.py --user <username>
+```
+
+**Output:** `output/{username}_precommit_checklist.md`
 
 **Example Check Rules:**
 - "Verify null safety before accessing properties"
 - "Add unit tests for new business logic"
 - "Check RxJava stream disposal in onDestroy()"
 - "Validate edge cases (empty lists, null values)"
+
+**Planned:** Direct `toolkit checklist --user <username>` command (see [roadmap](roadmap.md))
 
 **Value:** Turn past mistakes into future prevention.
 
@@ -143,11 +151,15 @@ Flexible command-line tools.
 
 **Commands:**
 - `toolkit init` - One-command setup for entire team
+- `toolkit run` - Re-run analysis with saved config
 - `toolkit fetch` - Fetch PR data
 - `toolkit analyze` - Analyze comments
 - `toolkit pr-breakdown` - Generate PR breakdown
 - `toolkit code-review-analysis` - Generate review analysis
 - `toolkit serve` - Launch local server
+
+**Scripts** (standalone):
+- `python scripts/generate_precommit_checklist.py` - Generate personal checklist
 
 ---
 
@@ -156,3 +168,5 @@ Flexible command-line tools.
 **Setup & Usage:** See [Getting Started Guide](../../getting_started.md)
 
 **Quality Standards:** See [Documentation Hub](../README.md)
+
+**Future Enhancements:** See [Roadmap](roadmap.md)
