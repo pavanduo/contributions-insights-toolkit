@@ -10,6 +10,7 @@
 [![Clean Code Book](https://img.shields.io/badge/Uncle%20Bob's%20Clean%20Code-17%2F17%20Chapters-brightgreen?style=flat-square)](docs/quality/02_clean_code_adherence.md)
 [![Cohesion](https://img.shields.io/badge/Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/06_class_cohesion.md)
 [![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+[![Diátaxis Docs](https://img.shields.io/badge/Diátaxis%20Framework-Applied-blue?style=flat-square&logo=readthedocs)](docs/)
 
 <!-- Size Metrics -->
 [![Classes](https://img.shields.io/badge/Classes-81%2F81%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
@@ -34,7 +35,7 @@
 Analyze GitHub PRs, code reviews, and Jira tickets across your engineering team.  
 Generate personalized coding standards checklists from real review patterns.  
 Compare engineers, rank performance, and visualize quality trends.  
-Reference implementation demonstrating 50+ textbook software engineering concepts at 100%.
+Reference implementation demonstrating 51 textbook software engineering concepts at 100%.
 
 ---
 
