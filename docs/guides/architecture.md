@@ -44,7 +44,11 @@ The toolkit maintains **three separate datasets** for different purposes:
 | Feature | Dataset | Count | Use Case |
 |---------|---------|-------|----------|
 | **PR Breakdown** | Analyzed Valid | N | Quality metrics, rankings, acceptable/unacceptable % |
-| **Coding Standards Guide** | Cleaned | N | Learning, categorization, improvement areas |
+| **Code Review Analysis** | Cleaned | N | Master-detail view, categorization, learning |
+| **Personal Pre-Commit Checklist** | Cleaned | N | AI-powered pattern extraction, check rule generation |
+| **Jira Integration** | Jira API | N | Tickets, priorities, status tracking |
+| **Engineer Comparisons** | Analyzed Valid | N | Side-by-side metrics, performance indicators |
+| **Multi-Engineer Ranking** | Analyzed Valid | N | Leaderboard, quality scores |
 | **Internal Processing** | Raw | N | Analyzer input, filtering source |
 
 ## CLI Commands
@@ -75,8 +79,10 @@ cit coding-standards --user {username}
 
 **Raw (10)**: All 10 stored for internal processing
 
-**Cleaned**: Remove empty + duplicate comments
-- Used for learning: Your self-reflection + AI + humans = comprehensive learning
+**Cleaned (8)**: Remove empty + duplicate comments
+- Used for Code Review Analysis: Categorize all feedback
+- Used for Personal Pre-Commit Checklist: Extract patterns from all feedback
+- Your self-reflection + AI + humans = comprehensive learning
 
 **Analyzed Valid (5)**: Additional filters:
 - Remove self-comment (1)
@@ -97,15 +103,15 @@ contributions-insights-toolkit/
 │   ├── README.md               ← Documentation hub
 │   ├── quality/                ← Quality reports
 │   │   ├── 01_100_percent_achievement.md
-│   │   ├── 09_all_concepts_achieved.md
+│   │   ├── 00_all_concepts_achieved.md
 │   │   ├── 01_solid_principles_coverage.md
 │   │   ├── 02_clean_code_adherence.md
 │   │   ├── 04_design_patterns_coverage.md
 │   │   ├── 05_implementation_patterns_coverage.md
 │   │   ├── 06_class_cohesion.md
 │   │   ├── 07_beyond_solid.md
-│   │   ├── 08_journey_to_100_percent.md
-│   │   └── 07_pre_commit_checklist.md
+│   │   ├── 08_100_percent_achievement.md
+│   │   └── 09_pre_commit_checklist.md
 │   └── guides/                 ← User guides
 │       ├── features.md
 │       ├── architecture.md (this file)
