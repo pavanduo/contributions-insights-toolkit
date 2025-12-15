@@ -2,8 +2,6 @@
 
 Welcome to the comprehensive documentation for the Contributions Insights Toolkit.
 
-**Quality Rank:** S-Tier (Top 0.1% worldwide) | **Full Analysis:** [Industry Ranking →](quality/10_industry_ranking.md)
-
 ---
 
 ## 🚀 For Using the Toolkit
