@@ -83,7 +83,7 @@ toolkit init owner/repo --period 26W \
 
 **Generates:** PR breakdowns, code review analysis, comparisons, ranking, home page
 
-**Smart Install:** Auto-merges with existing pre-commit hooks (e.g., linters, formatters)
+**Personalized Checklist:** `toolkit checklist <username>` generates a custom pre-commit checklist based on your actual code review patterns, installable at your target repo (auto-merges with existing hooks)
 
 
 ---
