@@ -56,7 +56,7 @@ The pre-commit hook runs this automatically. It verifies 11 metrics (8 core + 3 
 Update in:
 - `docs/quality/09_all_concepts_achieved.md`
 - `docs/quality/08_journey_to_100_percent.md`
-- `docs/guides/hld.md`
+- `docs/guides/high_level_design.md`
 - `docs/guides/architecture.md`
 - `docs/README.md`
 
@@ -66,14 +66,14 @@ Update in:
 - `README.md` - Cognitive Load section
 - `docs/quality/09_all_concepts_achieved.md`
 - `docs/quality/07_pre_commit_checklist.md`
-- `docs/guides/hld.md`
-- `docs/guides/lld.md`
+- `docs/guides/high_level_design.md`
+- `docs/guides/low_level_design.md`
 
 #### Class Count Changed?
 Update in:
 - `docs/quality/05_class_cohesion.md`
-- `docs/guides/hld.md`
-- `docs/guides/lld.md`
+- `docs/guides/high_level_design.md`
+- `docs/guides/low_level_design.md`
 
 #### New Pattern Applied?
 Update in:
@@ -88,17 +88,7 @@ Badges in `README.md` auto-link to docs. Update badge values if:
 - Quality metrics change
 - New achievements added
 
-Current badges reflect:
-- Code Quality: 100%
-- Tests: 141 passing
-- SOLID: 5/5
-- Cohesion: 68/68 classes
-- GoF Patterns: 11/11
-- Implementation Patterns: 28/28 (Python scope)
-- Files: 100% ≤100L
-- Uncle Bob Methods: 100% (≤5/≤10)
-- Uncle Bob: 100% (≤5/≤10)
-- Cyclomatic Complexity: 100% Grade A
+**Reference:** See `README.md` for current badge values
 
 ### 6. Commit Changes
 ```bash
@@ -202,11 +192,11 @@ Before every commit, ensure:
 ## 🎓 References
 
 - **Pre-Commit Checklist:** `docs/quality/07_pre_commit_checklist.md`
-- **100% Achievement:** `docs/quality/08_journey_to_100_percent.md`
+- **Journey to 100%:** `docs/quality/08_journey_to_100_percent.md`
 - **All Concepts:** `docs/quality/09_all_concepts_achieved.md`
 - **Architecture:** `docs/guides/architecture.md`
-- **HLD:** `docs/guides/hld.md`
-- **LLD:** `docs/guides/lld.md`
+- **High-Level Design:** `docs/guides/high_level_design.md`
+- **Low-Level Design:** `docs/guides/low_level_design.md`
 
 ---
 

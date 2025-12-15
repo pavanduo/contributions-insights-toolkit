@@ -197,7 +197,7 @@ missing = [d for d in required_dirs if not Path(d).exists()]
 
 **Current:** All directories present ✅ (100%)
 
-**Reference:** [High Level Design](../guides/hld.md)
+**Reference:** [High Level Design](../guides/high_level_design.md)
 
 ---
 
@@ -524,8 +524,8 @@ python3 -m radon cc src/ -a -s
 7. [100% Achievement](08_journey_to_100_percent.md) - Complete summary
 
 ### Architecture
-- [High Level Design](../guides/hld.md) - System overview
-- [Low Level Design](../guides/lld.md) - Detailed design
+- [High Level Design](../guides/high_level_design.md) - System overview
+- [Low Level Design](../guides/low_level_design.md) - Detailed design
 - [Architecture](../guides/architecture.md) - Data pipeline
 
 ---

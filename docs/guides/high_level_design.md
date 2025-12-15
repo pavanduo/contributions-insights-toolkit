@@ -1,60 +1,150 @@
-# High Level Design (HLD)
+# High-Level Design (HLD)
 
 ## 1. System Overview
 
+### 1.1 Executive Summary
+
 The Contributions Insights Toolkit is a **PR analytics and code review intelligence system** that transforms GitHub pull request data into actionable insights through automated analysis, categorization, and visualization.
 
-### Purpose
-- Analyze code review quality across engineers
-- Generate personalized pre-commit checklists
-- Compare engineer performance across teams
-- Track improvement trends over time
-- Integrate Jira tickets with PR analysis
+**Core Value Proposition:**
+- Transform code review comments into structured learning materials
+- Measure code review quality objectively across engineering teams
+- Generate personalized, AI-powered pre-commit checklists
+- Enable data-driven engineering coaching and performance tracking
 
-### Scope
-- **In Scope**: GitHub PR data, Jira tickets, HTML dashboards, CLI automation
-- **Out of Scope**: Real-time analysis, Git hooks integration, IDE plugins
+### 1.2 Purpose & Goals
+
+**Primary Goals:**
+1. **Analyze Code Review Quality** - Measure external feedback across engineers with tier-based scoring
+2. **Generate Personal Checklists** - Extract recurring patterns from review comments into actionable check rules
+3. **Compare Performance** - Side-by-side engineer comparison with visual indicators
+4. **Track Trends** - Monitor improvement over time with period-based analysis
+5. **Integrate Context** - Combine Jira tickets with PR metrics for holistic view
+
+**Design Philosophy:**
+- **Offline-First**: All processing happens locally, no cloud dependencies
+- **Privacy-Preserving**: Only public GitHub data, no PII storage
+- **Quality-Obsessed**: Reference implementation of software engineering best practices
+- **Extensible**: Modular architecture for easy feature additions
+
+### 1.3 Scope
+
+#### In Scope
+- ✅ GitHub PR data fetching (via `gh` CLI)
+- ✅ Jira integration (REST API)
+- ✅ Multi-level comment filtering (bots, AI, patterns)
+- ✅ Category-based comment analysis (20+ categories)
+- ✅ HTML dashboard generation (PR breakdown, analysis, comparisons)
+- ✅ CLI automation (`toolkit init`, one-command setup)
+- ✅ Per-engineer pre-commit checklist generation
+- ✅ Multi-engineer ranking and comparison
+- ✅ Quality tier scoring (8 tiers: Diamond → Worst)
+
+#### Out of Scope
+- ❌ Real-time analysis (batch processing only)
+- ❌ Git hooks integration (generates checklists, doesn't install them)
+- ❌ IDE plugins (CLI-only interface)
+- ❌ Cloud storage (local JSON files)
+- ❌ Database (file-based for simplicity)
+- ❌ Authentication service (uses GitHub/Jira tokens directly)
 
 ---
 
 ## 2. System Architecture
 
-### 2.1 Layered Architecture
+### 2.1 Layered Architecture (Hexagonal/Clean Architecture)
+
+The system follows **Hexagonal Architecture** (Ports & Adapters) principles, ensuring:
+- Business logic independence from external systems
+- Easy testing through dependency injection
+- Clear separation of concerns across layers
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    CLI Layer (User Interface)                │
+│                CLI Layer (User Interface)                    │
+│                                                               │
+│  Responsibilities:                                           │
 │  - Command parsing (Click framework)                         │
 │  - User input validation                                     │
-│  - Output formatting                                         │
+│  - Output formatting & progress display                      │
+│                                                               │
+│  Key Files: src/cli_commands.py, src/cli/*.py                │
+│  Design: Command Pattern, Facade Pattern                     │
+│  Dependencies: Click, Rich (progress bars)                   │
 └─────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────┐
-│                 Service Layer (Orchestration)                │
-│  - Workflow coordination                                     │
-│  - Dependency injection (Factory Pattern)                    │
-│  - Configuration management                                  │
+│              Service Layer (Orchestration)                   │
+│                                                               │
+│  Responsibilities:                                           │
+│  - Coordinate multi-step workflows                           │
+│  - Inject dependencies via Factory Pattern                   │
+│  - Manage configuration state                                │
+│  - Error handling & recovery                                 │
+│                                                               │
+│  Key Files: src/services/orchestrator.py                     │
+│  Design: Dependency Injection, Factory, Facade               │
+│  Dependencies: All lower layers (via interfaces)             │
 └─────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────┐
-│               Business Logic Layer (Analysis)                │
-│  - Comment filtering & categorization                        │
-│  - Metrics calculation                                       │
+│            Business Logic Layer (Domain)                     │
+│                                                               │
+│  Responsibilities:                                           │
+│  - Comment filtering (bots, AI, patterns)                    │
+│  - Comment categorization (20+ categories)                   │
+│  - Metrics calculation (tiers, trends, stats)                │
 │  - Comparison & ranking algorithms                           │
+│  - Check rule extraction                                     │
+│                                                               │
+│  Key Files: src/analyzers/*.py                               │
+│  Design: Chain of Responsibility, Strategy, Facade           │
+│  Dependencies: Domain models only                            │
 └─────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────┐
-│              Data Access Layer (Fetchers/Storage)            │
-│  - GitHub API integration                                    │
-│  - Jira API integration                                      │
-│  - JSON file persistence                                     │
+│           Data Access Layer (Infrastructure)                 │
+│                                                               │
+│  Responsibilities:                                           │
+│  - Fetch PRs from GitHub (Adapter Pattern)                   │
+│  - Fetch Jira tickets (Adapter Pattern)                      │
+│  - Persist JSON files (Repository Pattern)                   │
+│  - Generate HTML dashboards (Builder Pattern)                │
+│                                                               │
+│  Key Files: src/fetchers/*.py, src/storage/*.py              │
+│  Design: Adapter, Repository, Builder, Template Method       │
+│  Dependencies: External APIs, File System                    │
 └─────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────┐
-│                   External Systems                           │
-│  GitHub API │ Jira API │ File System                         │
+│                 External Systems (Adapters)                  │
+│                                                               │
+│  - GitHub API (via `gh` CLI subprocess)                      │
+│  - Jira REST API (via Requests library)                      │
+│  - File System (OS APIs for JSON/HTML I/O)                   │
+│                                                               │
+│  Integration: Wrapped by Adapter Pattern                     │
+│  Authentication: GitHub token, Jira API token                │
 └─────────────────────────────────────────────────────────────┘
 ```
+
+**Architectural Decisions:**
+
+1. **Why Hexagonal Architecture?**
+   - Business logic (filtering, categorization) doesn't depend on GitHub/Jira APIs
+   - Easy to swap GitHub CLI for direct API calls
+   - Testable: can mock external systems without changing business logic
+
+2. **Why CLI-First?**
+   - Engineers are comfortable with CLI tools
+   - Easy to integrate into CI/CD pipelines
+   - No web server overhead
+
+3. **Why JSON Storage?**
+   - Simple, human-readable
+   - No database setup required
+   - Git-friendly (can version control data)
+   - Fast for small-to-medium datasets (100-500 PRs)
 
 ### 2.2 Component Diagram
 
@@ -364,12 +454,21 @@ pip install -e .
 
 ## 11. References
 
-- **Clean Code**: Uncle Bob's principles (100% adherence)
-- **SOLID Principles**: All 5 principles applied
-- **GoF Design Patterns**: 11 patterns implemented
-- **Implementation Patterns**: Kent Beck's patterns (see LLD)
+### 11.1 Quality Documentation
+- **Journey to 100%**: `docs/quality/08_journey_to_100_percent.md`
+- **All Concepts Achieved**: `docs/quality/09_all_concepts_achieved.md`
+- **SOLID Principles**: `docs/quality/01_solid_principles_coverage.md`
+- **Clean Code**: `docs/quality/02_clean_code_adherence.md`
+- **Design Patterns**: `docs/quality/03_design_patterns_coverage.md`
+- **Implementation Patterns**: `docs/quality/04_implementation_patterns_coverage.md`
+
+### 11.2 Related Documentation
+- **Low-Level Design**: See [low_level_design.md](low_level_design.md) for detailed class designs and sequence diagrams
+- **Architecture Overview**: See [architecture.md](architecture.md) for data pipeline details
+- **Best Practices**: See [best_practices.md](best_practices.md) for maintaining 100% quality
+- **Features Guide**: See [features.md](features.md) for complete feature reference
 
 ---
 
-**Next Steps**: See [Low Level Design (LLD)](lld.md) for detailed class designs and sequence diagrams.
+**Next Steps**: Proceed to [Low-Level Design (LLD)](low_level_design.md) for implementation details.
 
