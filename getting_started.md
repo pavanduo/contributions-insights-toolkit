@@ -434,10 +434,10 @@ GitHub API has limits. If you hit them:
 
 1. **[100% Achievement](docs/quality/01_100_percent_achievement.md)** - Big picture
 2. **[Clean Code Adherence](docs/quality/02_clean_code_adherence.md)** - Foundation
-3. **[SOLID Principles](docs/quality/03_solid_principles_coverage.md)** - Core OOP
-4. **[Design Patterns](docs/quality/04_design_patterns_coverage.md)** - 11 GoF patterns
-5. **[Beyond SOLID](docs/quality/05_beyond_solid.md)** - Advanced techniques
-6. **[Pre-Commit Checklist](docs/quality/06_pre_commit_checklist.md)** - Enforcement
+3. **[SOLID Principles](docs/quality/01_solid_principles_coverage.md)** - Core OOP
+4. **[Design Patterns](docs/quality/03_design_patterns_coverage.md)** - 11 GoF patterns
+5. **[Beyond SOLID](docs/quality/06_beyond_solid.md)** - Advanced techniques
+6. **[Pre-Commit Checklist](docs/quality/07_pre_commit_checklist.md)** - Enforcement
 
 ### Explore Pattern Examples
 

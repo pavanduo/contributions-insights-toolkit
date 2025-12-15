@@ -54,7 +54,7 @@ The pre-commit hook runs this automatically. It verifies 11 metrics (8 core + 3 
 
 #### File Count Changed?
 Update in:
-- `docs/quality/00_all_concepts_achieved.md`
+- `docs/quality/09_all_concepts_achieved.md`
 - `docs/quality/08_100_percent_achievement.md`
 - `docs/guides/hld.md`
 - `docs/guides/architecture.md`
@@ -64,22 +64,22 @@ Update in:
 Update in:
 - `README.md` - Uncle Bob table
 - `README.md` - Cognitive Load section
-- `docs/quality/00_all_concepts_achieved.md`
-- `docs/quality/09_pre_commit_checklist.md`
+- `docs/quality/09_all_concepts_achieved.md`
+- `docs/quality/07_pre_commit_checklist.md`
 - `docs/guides/hld.md`
 - `docs/guides/lld.md`
 
 #### Class Count Changed?
 Update in:
-- `docs/quality/06_class_cohesion.md`
+- `docs/quality/05_class_cohesion.md`
 - `docs/guides/hld.md`
 - `docs/guides/lld.md`
 
 #### New Pattern Applied?
 Update in:
-- `docs/quality/00_all_concepts_achieved.md`
-- `docs/quality/04_design_patterns_coverage.md` (if GoF)
-- `docs/quality/05_implementation_patterns_coverage.md` (if Kent Beck)
+- `docs/quality/09_all_concepts_achieved.md`
+- `docs/quality/03_design_patterns_coverage.md` (if GoF)
+- `docs/quality/04_implementation_patterns_coverage.md` (if Kent Beck)
 
 ### 5. Update Badges (If Needed)
 
@@ -201,9 +201,9 @@ Before every commit, ensure:
 
 ## 🎓 References
 
-- **Pre-Commit Checklist:** `docs/quality/09_pre_commit_checklist.md`
+- **Pre-Commit Checklist:** `docs/quality/07_pre_commit_checklist.md`
 - **100% Achievement:** `docs/quality/08_100_percent_achievement.md`
-- **All Concepts:** `docs/quality/00_all_concepts_achieved.md`
+- **All Concepts:** `docs/quality/09_all_concepts_achieved.md`
 - **Architecture:** `docs/guides/architecture.md`
 - **HLD:** `docs/guides/hld.md`
 - **LLD:** `docs/guides/lld.md`

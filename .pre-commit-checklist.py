@@ -166,7 +166,7 @@ class QualityChecker:
         - Method Visibility: Private methods use _ prefix
         - SLAP: Single Level of Abstraction (checked in Clean Code)
         
-        Note: 87.5% is the maximum achievable (see docs/quality/05_implementation_patterns_coverage.md)
+        Note: 87.5% is the maximum achievable (see docs/quality/04_implementation_patterns_coverage.md)
         - Debug Print Method: Use logging instead (anti-pattern)
         - Double Dispatch: Python has duck typing (not needed)
         """
@@ -256,8 +256,8 @@ class QualityChecker:
             'README.md',
             'docs/README.md',
             'docs/quality/08_100_percent_achievement.md',
-            'docs/quality/05_implementation_patterns_coverage.md',
-            'docs/quality/09_pre_commit_checklist.md',
+            'docs/quality/04_implementation_patterns_coverage.md',
+            'docs/quality/07_pre_commit_checklist.md',
         ]
         
         missing = [d for d in required_docs if not Path(d).exists()]

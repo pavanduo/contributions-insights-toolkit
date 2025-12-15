@@ -21,7 +21,7 @@ One-page summary of our 100% quality achievements.
 
 ### Detailed Documentation
 
-**Master List:** [All Concepts Achieved](quality/00_all_concepts_achieved.md) (51 concepts)  
+**Master List:** [All Concepts Achieved](quality/09_all_concepts_achieved.md) (51 concepts)  
 **Quality Docs:** [docs/quality/](quality/) (00-10, numbered)  
 **Architecture:** [HLD](guides/hld.md) • [LLD](guides/lld.md) • [Architecture](guides/architecture.md)  
 **World Ranking:** [Industry Ranking](quality/10_industry_ranking.md) (S-Tier analysis)

@@ -209,7 +209,7 @@ def filter_by_date(prs, since_date):
 - `CommentAnalyzer`: ONLY analyzes comments
 - `HTMLGenerator`: ONLY generates HTML
 
-**Reference:** [Class Cohesion Analysis](06_class_cohesion.md)
+**Reference:** [Class Cohesion Analysis](05_class_cohesion.md)
 
 ---
 
@@ -346,7 +346,7 @@ def filter_by_date(prs, since_date):
   2. **Pure functional classes** (MetricsCalculator, StatsCalculator)
   3. **Data classes** (Comment, PullRequest, QualityTier)
 
-**Reference:** [Class Cohesion Analysis](06_class_cohesion.md)
+**Reference:** [Class Cohesion Analysis](05_class_cohesion.md)
 
 ---
 
@@ -462,7 +462,7 @@ def filter_by_date(prs, since_date):
    - Returns `self` for chaining
    - Natural language-like syntax
 
-**Reference:** [Design Patterns Coverage](04_design_patterns_coverage.md)
+**Reference:** [Design Patterns Coverage](03_design_patterns_coverage.md)
 
 ---
 
@@ -541,7 +541,7 @@ def filter_by_date(prs, since_date):
 
 **Total:** 28/28 Python-applicable patterns (36.4% of book's 77)
 
-**Reference:** [Implementation Patterns Coverage](05_implementation_patterns_coverage.md)
+**Reference:** [Implementation Patterns Coverage](04_implementation_patterns_coverage.md)
 
 ---
 

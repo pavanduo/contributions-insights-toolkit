@@ -97,15 +97,15 @@ contributions-insights-toolkit/
 │   ├── README.md               ← Documentation hub
 │   ├── quality/                ← Quality reports
 │   │   ├── 01_100_percent_achievement.md
-│   │   ├── 00_all_concepts_achieved.md
+│   │   ├── 09_all_concepts_achieved.md
 │   │   ├── 01_solid_principles_coverage.md
 │   │   ├── 02_clean_code_adherence.md
-│   │   ├── 04_design_patterns_coverage.md
-│   │   ├── 05_implementation_patterns_coverage.md
-│   │   ├── 06_class_cohesion.md
-│   │   ├── 07_beyond_solid.md
+│   │   ├── 03_design_patterns_coverage.md
+│   │   ├── 04_implementation_patterns_coverage.md
+│   │   ├── 05_class_cohesion.md
+│   │   ├── 06_beyond_solid.md
 │   │   ├── 08_100_percent_achievement.md
-│   │   └── 09_pre_commit_checklist.md
+│   │   └── 07_pre_commit_checklist.md
 │   ├── ACHIEVEMENTS_SUMMARY.md ← Quick reference
 │   └── guides/                 ← User guides
 │       ├── features.md

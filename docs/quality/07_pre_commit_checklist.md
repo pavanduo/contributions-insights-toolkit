@@ -113,7 +113,7 @@ has_factory = 'DependencyFactory' in content
 
 **References:** 
 - [SOLID Principles Coverage](01_solid_principles_coverage.md)
-- [Class Cohesion Analysis](06_class_cohesion.md)
+- [Class Cohesion Analysis](05_class_cohesion.md)
 
 ---
 
@@ -149,7 +149,7 @@ for line in lines:
 - ❌ Excludes Java/C++ workarounds
 - ❌ Excludes obsolete patterns (Debug Print)
 
-**Reference:** [Implementation Patterns Coverage](05_implementation_patterns_coverage.md)
+**Reference:** [Implementation Patterns Coverage](04_implementation_patterns_coverage.md)
 
 ---
 
@@ -211,8 +211,8 @@ required_docs = [
     'README.md',
     'docs/README.md',
     'docs/quality/08_100_percent_achievement.md',
-    'docs/quality/05_implementation_patterns_coverage.md',
-    'docs/quality/09_pre_commit_checklist.md',
+    'docs/quality/04_implementation_patterns_coverage.md',
+    'docs/quality/07_pre_commit_checklist.md',
 ]
 ```
 
@@ -355,7 +355,7 @@ Kent Beck's patterns are verified through multiple checks:
 
 **28 patterns total, all at 100%** ✅
 
-**See:** [Implementation Patterns Coverage](05_implementation_patterns_coverage.md) for complete analysis.
+**See:** [Implementation Patterns Coverage](04_implementation_patterns_coverage.md) for complete analysis.
 
 ---
 
@@ -466,7 +466,7 @@ Total Classes: 68
 - Misses method calls on injected dependencies
 - Manual audit confirms 100% real cohesion
 
-**Reference:** [Class Cohesion Analysis](06_class_cohesion.md)
+**Reference:** [Class Cohesion Analysis](05_class_cohesion.md)
 
 ---
 
@@ -517,10 +517,10 @@ python3 -m radon cc src/ -a -s
 ### Quality Standards
 1. [SOLID Principles](01_solid_principles_coverage.md) - All 5 principles
 2. [Clean Code Adherence](02_clean_code_adherence.md) - Uncle Bob's book
-3. [Design Patterns](04_design_patterns_coverage.md) - 11 GoF patterns
-4. [Implementation Patterns](05_implementation_patterns_coverage.md) - 28 Kent Beck patterns
-5. [Class Cohesion](06_class_cohesion.md) - 100% cohesion analysis
-6. [Beyond SOLID](07_beyond_solid.md) - DRY, SLAP, Coupling
+3. [Design Patterns](03_design_patterns_coverage.md) - 11 GoF patterns
+4. [Implementation Patterns](04_implementation_patterns_coverage.md) - 28 Kent Beck patterns
+5. [Class Cohesion](05_class_cohesion.md) - 100% cohesion analysis
+6. [Beyond SOLID](06_beyond_solid.md) - DRY, SLAP, Coupling
 7. [100% Achievement](08_100_percent_achievement.md) - Complete summary
 
 ### Architecture

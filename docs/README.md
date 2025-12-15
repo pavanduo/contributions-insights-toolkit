@@ -139,7 +139,7 @@ Before submitting code:
 1. Run pre-commit checklist: `python3 .pre-commit-checklist.py`
 2. Ensure all 16 checks pass
 3. Read: [Pre-Commit Checklist](quality/07_pre_commit_checklist.md)
-4. Follow: [SOLID Principles Coverage](quality/03_solid_principles_coverage.md)
+4. Follow: [SOLID Principles Coverage](quality/01_solid_principles_coverage.md)
 
 ---
 
