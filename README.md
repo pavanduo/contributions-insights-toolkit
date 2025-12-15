@@ -10,7 +10,6 @@
 [![Clean Code Book](https://img.shields.io/badge/Uncle%20Bob's%20Clean%20Code-17%2F17%20Chapters-brightgreen?style=flat-square)](docs/quality/02_clean_code_adherence.md)
 [![Cohesion](https://img.shields.io/badge/Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/06_class_cohesion.md)
 [![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
-[![Diátaxis Docs](https://img.shields.io/badge/Diátaxis%20Framework-Applied-blue?style=flat-square&logo=readthedocs)](docs/)
 
 <!-- Size Metrics -->
 [![Classes](https://img.shields.io/badge/Classes-81%2F81%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
@@ -29,8 +28,9 @@
 [![World Ranking](https://img.shields.io/badge/World%20Ranking-Top%200.1%25-gold?style=flat-square&logo=globe)](docs/quality/10_industry_ranking.md)
 
 <!-- Meta -->
-[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=flat-square)](requirements.txt)
+[![Diátaxis Docs](https://img.shields.io/badge/Diátaxis%20Framework-Applied-blue?style=flat-square&logo=readthedocs)](docs/)
 
 Analyze GitHub PRs, code reviews, and Jira tickets across your engineering team.  
 Generate personalized coding standards checklists from real review patterns.  
