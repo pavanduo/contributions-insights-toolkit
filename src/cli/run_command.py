@@ -5,7 +5,6 @@ import yaml
 from pathlib import Path
 from src.services.validation import ValidationService
 from src.exceptions import ValidationError, ToolkitError
-from src.domain.models.fetch_options import FetchOptions
 
 validator = ValidationService()
 
@@ -62,14 +61,16 @@ def _execute_analysis(config: Dict[str, Any]) -> None:
 def _create_orchestrator(repo: str) -> Any:
     """Create orchestrator instance."""
     from src.services.orchestrator import Orchestrator
-from src.domain.models.orchestrator_config import OrchestratorConfig
-    return Orchestrator(OrchestratorConfig(repo=repo))
+    return Orchestrator(repo)
 
 def _process_all_users(orch: Any, users: List[Dict[str, Any]]) -> None:
     """Process all users."""
     for user_cfg in users:
-        options = FetchOptions(since_date=user_cfg['start_date'])
-        analysis = orch.run_pr_analysis(user_cfg['username'], options)
+        analysis = orch.run_pr_analysis(
+            user_cfg['username'],
+            user_cfg['start_date'],
+            user_cfg.get('end_date')
+        )
         orch.generate_pr_breakdown(user_cfg['username'])
 
 def _finalize_analysis(orch: Any, config: Dict[str, Any]) -> None:

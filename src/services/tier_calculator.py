@@ -17,7 +17,7 @@ class TierCalculator:
     SLAP: Single abstraction per method.
     """
     
-    def __init__(self) -> None:
+    def __init__(self):
         """Initialize with empty cache."""
         self._tier_cache = {}
     

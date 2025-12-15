@@ -1,6 +1,5 @@
 """Dashboard generation helper - All methods ≤ 15 lines."""
 from typing import Any, Dict
-from src.domain.models.breakdown_request import BreakdownRequest
 
 class DashboardGenerator:
     """Generates all dashboards."""
@@ -29,7 +28,7 @@ class DashboardGenerator:
         pr_path = f"{self.orch.output_dir}/dashboards/pr_breakdown_{username}.html"
         review_path = f"{self.orch.output_dir}/dashboards/code_review_{username}.html"
         
-        self.orch.pr_gen.generate_breakdown(BreakdownRequest(username, raw, analyzed, pr_path))
+        self.orch.pr_gen.generate_breakdown(username, raw, analyzed, pr_path)
         self.orch.review_gen.generate_analysis(username, raw, analyzed, review_path)
         self._generate_essence_checklist(username)
     

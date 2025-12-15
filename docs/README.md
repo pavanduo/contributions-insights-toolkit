@@ -18,8 +18,8 @@ Welcome to the comprehensive documentation for the Contributions Insights Toolki
 
 **Architecture Overview:**
 - **[System Architecture](guides/architecture.md)** - Layered architecture, module structure, data flow
-- **[High-Level Design (HLD)](guides/high_level_design.md)** - Components, layers, technology stack
-- **[Low-Level Design (LLD)](guides/low_level_design.md)** - Class diagrams, sequences, algorithms
+- **[High-Level Design (HLD)](guides/hld.md)** - Components, layers, technology stack
+- **[Low-Level Design (LLD)](guides/lld.md)** - Class diagrams, sequences, algorithms
 
 ---
 

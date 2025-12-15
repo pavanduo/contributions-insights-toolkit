@@ -30,7 +30,7 @@ with Progress() as progress:
 ```
 **Value:** Much better UX for users
 
-### 3. **Configuration Wizard** 🧙‍♂️
+### 2. **Configuration Wizard** 🧙‍♂️
 **Problem:** Users struggle with initial setup (tokens, usernames)  
 **Solution:** Interactive setup command
 ```bash
@@ -42,7 +42,7 @@ Configuration saved to config/user.yaml
 ```
 **Value:** Zero-friction onboarding
 
-### 4. **Export to PDF** 📄
+### 3. **Export to PDF** 📄
 **Problem:** HTML reports aren't shareable in Slack/email  
 **Solution:** PDF generation with `weasyprint`
 ```bash
@@ -51,7 +51,7 @@ $ toolkit analyze <username> --export pdf
 ```
 **Value:** Easy sharing with stakeholders
 
-### 5. **Dry-Run Mode** 🧪
+### 4. **Dry-Run Mode** 🧪
 **Problem:** Users don't know what will happen before running  
 **Solution:** Preview mode
 ```bash
@@ -63,7 +63,7 @@ Estimated time: 45 seconds
 ```
 **Value:** Confidence before execution
 
-### 6. **Error Recovery** 🔄
+### 5. **Error Recovery** 🔄
 **Problem:** Network failure = start over  
 **Solution:** Resume from checkpoint
 ```bash
@@ -76,7 +76,7 @@ Resuming from checkpoint (45/82 PRs fetched)
 
 ## 🔥 High-Impact Features (3-5 hours each)
 
-### 7. **Team Analytics** 👥
+### 6. **Team Analytics** 👥
 **Problem:** Only individual analysis exists  
 **Solution:** Team-level dashboard
 ```bash
@@ -89,7 +89,7 @@ $ toolkit team-analysis --members <user1>,<user2>,<user3>
 - Team health score
 **Value:** Manager-level insights
 
-### 8. **Time-Series Analysis** 📈
+### 7. **Time-Series Analysis** 📈
 **Problem:** No trend visibility over time  
 **Solution:** Monthly/quarterly charts
 ```bash
@@ -102,7 +102,7 @@ $ toolkit trends <username> --period 6months
 - Velocity changes
 **Value:** Performance tracking
 
-### 9. **PR Lifecycle Metrics** ⏱️
+### 8. **PR Lifecycle Metrics** ⏱️
 **Problem:** Don't know how long PRs take  
 **Solution:** Timing analysis
 - Time to first review
@@ -111,7 +111,7 @@ $ toolkit trends <username> --period 6months
 - Review cycles per PR
 **Value:** Process optimization data
 
-### 10. **Automated Reports** 📅
+### 9. **Automated Reports** 📅
 **Problem:** Manual generation every time  
 **Solution:** Scheduled reports
 ```yaml
@@ -123,7 +123,7 @@ weekly_reports:
 ```
 **Value:** Zero-touch insights
 
-### 11. **Caching Layer** ⚡
+### 10. **Caching Layer** ⚡
 **Problem:** Re-fetching same data is slow  
 **Solution:** Smart cache with TTL
 ```python
@@ -137,7 +137,7 @@ weekly_reports:
 
 ## 🏗️ Major Features (1-2 days each)
 
-### 12. **Web Dashboard** 🌐
+### 11. **Web Dashboard** 🌐
 **Problem:** CLI isn't accessible to non-technical users  
 **Solution:** Interactive web UI
 ```bash
@@ -151,7 +151,7 @@ $ toolkit serve --port 8080
 - Shareable links
 **Value:** Democratize access
 
-### 13. **Multi-Repo Support** 🏢
+### 12. **Multi-Repo Support** 🏢
 **Problem:** Works with any GitHub repository  
 **Solution:** Cross-repo analysis
 ```bash
@@ -159,7 +159,7 @@ $ toolkit analyze <username> --repos duolingo-android,duolingo-ios
 ```
 **Value:** Full picture of contributions
 
-### 14. **AI-Powered Insights** 🤖
+### 13. **AI-Powered Insights** 🤖
 **Problem:** Raw data requires interpretation  
 **Solution:** GPT-4 analysis of patterns
 ```
@@ -172,7 +172,7 @@ $ toolkit analyze <username> --repos duolingo-android,duolingo-ios
 ```
 **Value:** Actionable recommendations
 
-### 15. **Code Churn Analysis** 🔄
+### 14. **Code Churn Analysis** 🔄
 **Problem:** Don't see rework patterns  
 **Solution:** Track file changes over time
 - Files changed most often
@@ -181,7 +181,7 @@ $ toolkit analyze <username> --repos duolingo-android,duolingo-ios
 - Technical debt areas
 **Value:** Architecture insights
 
-### 16. **PR Templates Analyzer** 📝
+### 15. **PR Templates Analyzer** 📝
 **Problem:** Don't know if PRs follow standards  
 **Solution:** Template compliance checker
 - Description completeness
@@ -194,21 +194,21 @@ $ toolkit analyze <username> --repos duolingo-android,duolingo-ios
 
 ## 🎁 Nice-to-Have Enhancements
 
-### 17. **Slack Integration** 💬
+### 16. **Slack Integration** 💬
 ```bash
 $ toolkit slack-notify --channel #eng-metrics
 ```
 
-### 18. **GitHub Action** ⚙️
+### 17. **GitHub Action** ⚙️
 Auto-generate reports on PR merge
 
-### 19. **Docker Container** 🐳
+### 18. **Docker Container** 🐳
 One-command setup
 
-### 20. **VS Code Extension** 📝
+### 19. **VS Code Extension** 📝
 Review metrics in editor
 
-### 21. **API Server** 🔌
+### 20. **API Server** 🔌
 ```bash
 GET /api/v1/users/<username>/metrics
 ```

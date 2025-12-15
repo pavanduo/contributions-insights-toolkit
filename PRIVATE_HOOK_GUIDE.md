@@ -92,7 +92,7 @@ If you press `y`, commit proceeds. If `n`, commit is aborted.
 
 ## 📋 Your Checklist
 
-**File:** `output/pavanduo_precommit_checklist.md`  
+**File:** `output/<username>_precommit_checklist.md`  
 **Generated from:** 674 real code review comments  
 **Check rules:** 26 actionable items across 6 categories
 
@@ -137,7 +137,7 @@ If you regenerate your checklist with new data:
 
 ```bash
 # From contributions-insights-toolkit
-cp output/pavanduo_precommit_checklist.md ~/duolingo-checklists/
+cp output/<username>_precommit_checklist.md ~/duolingo-checklists/
 ```
 
 ### Temporarily Bypass (Emergencies Only)
@@ -326,7 +326,7 @@ chmod +x ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
 
 ```bash
 # Verify checklist exists
-ls -la ~/duolingo-checklists/pavanduo_precommit_checklist.md
+ls -la ~/duolingo-checklists/<username>_precommit_checklist.md
 
 # Reinstall if missing
 ./install_private_hook.sh

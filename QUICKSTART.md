@@ -14,23 +14,28 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 # Analyze your PRs (replace date with ~6 months ago)
 toolkit init duolingo/duolingo-android \
   --period 26W \
-  --user pavanduo:2024-06-09
+  --user <username>:2024-06-09
 
-# Generate personal checklist
-toolkit checklist pavanduo
+# Generate personal checklist (with interactive install prompt!)
+toolkit checklist <username>
+
+# → It will ask: "Install hook now? [Y/n]"
+# → Just say "y" and enter target repo path!
 ```
 
-✅ Creates: `output/pavanduo_precommit_checklist.md`
+✅ Creates: `output/<username>_precommit_checklist.md`  
+✨ **NEW:** Offers automatic installation!
 
 ---
 
-### Step 2: Install the Hook
+### Step 2: Install the Hook (If You Skipped Auto-Install)
 
 ```bash
 ./install_private_hook.sh
 ```
 
-✅ Installs to: `duolingo-android/.git/hooks/pre-commit` (invisible to others!)
+✅ Installs to: `duolingo-android/.git/hooks/pre-commit` (invisible to others!)  
+✨ **Smart:** Auto-merges with existing hooks (linters, formatters, etc.)
 
 ---
 
@@ -57,12 +62,16 @@ git commit -m "Add feature"
 cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 
 # Get fresh data
-toolkit init duolingo/duolingo-android --period 26W --user pavanduo:2024-06-09
-toolkit checklist pavanduo
+toolkit init duolingo/duolingo-android --period 26W --user <username>:2024-06-09
 
-# Deploy update
-cp output/pavanduo_precommit_checklist.md ~/duolingo-checklists/
+# Regenerate checklist
+toolkit checklist <username>
+
+# Update installed checklist (with backup & diff preview!)
+./update_checklist.sh
 ```
+
+✅ Hook immediately uses new checklist (no reinstall needed!)
 
 ---
 
@@ -74,7 +83,8 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 ./uninstall_private_hook.sh
 ```
 
-✅ Safe removal with automatic backups
+✅ Safe removal with automatic backups  
+✨ **Smart:** Restores original project hooks if merged (linters/formatters keep working!)
 
 ---
 
@@ -82,10 +92,10 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 
 | Task | Command |
 |------|---------|
-| Generate | `toolkit checklist pavanduo` |
-| Install | `./install_private_hook.sh` |
-| Update | `cp output/pavanduo_precommit_checklist.md ~/duolingo-checklists/` |
-| Uninstall | `./uninstall_private_hook.sh` |
+| Generate | `toolkit checklist <username>` |
+| Install | `./install_private_hook.sh` (auto-merges!) |
+| Update | `./update_checklist.sh` (after regenerating) |
+| Uninstall | `./uninstall_private_hook.sh` (restores originals) |
 | Bypass (emergency) | `git commit --no-verify -m "msg"` |
 
 ---

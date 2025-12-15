@@ -14,7 +14,7 @@ echo ""
 TARGET_REPO="$HOME/Workspace/Android/duolingo-android"
 HOOK_FILE="$TARGET_REPO/.git/hooks/pre-commit"
 CHECKLIST_DIR="$HOME/duolingo-checklists"
-CHECKLIST_FILE="$CHECKLIST_DIR/pavanduo_precommit_checklist.md"
+CHECKLIST_FILE="$CHECKLIST_DIR/${USERNAME}_precommit_checklist.md"
 BACKUP_DIR="$HOME/.duolingo-hook-backups"
 
 # Check what exists
@@ -40,8 +40,8 @@ echo ""
 
 # Show what will be removed
 if [ "$HOOK_EXISTS" = true ]; then
-    # Verify it's OUR hook before deleting
-    if grep -q "duolingo-checklists/pavanduo_precommit_checklist.md" "$HOOK_FILE" 2>/dev/null; then
+    # Verify it's OUR hook before deleting (check for our checklist pattern)
+    if grep -q "duolingo-checklists/.*_precommit_checklist.md" "$HOOK_FILE" 2>/dev/null; then
         echo "  ✅ Pre-commit hook: $HOOK_FILE"
         CONFIRMED_OUR_HOOK=true
     else
@@ -90,8 +90,9 @@ fi
 
 # Remove checklist
 if [ "$CHECKLIST_EXISTS" = true ]; then
-    echo "📦 Backing up checklist to: $BACKUP_DIR/pavanduo_precommit_checklist.$TIMESTAMP.md"
-    cp "$CHECKLIST_FILE" "$BACKUP_DIR/pavanduo_precommit_checklist.$TIMESTAMP.md"
+    CHECKLIST_BASENAME=$(basename "$CHECKLIST_FILE")
+    echo "📦 Backing up checklist to: $BACKUP_DIR/${CHECKLIST_BASENAME%.md}.$TIMESTAMP.md"
+    cp "$CHECKLIST_FILE" "$BACKUP_DIR/${CHECKLIST_BASENAME%.md}.$TIMESTAMP.md"
     
     echo "🗑️  Removing checklist: $CHECKLIST_FILE"
     rm "$CHECKLIST_FILE"
@@ -114,7 +115,9 @@ echo "📦 Backups saved to: $BACKUP_DIR/"
 echo ""
 echo "To restore later:"
 echo "  cp $BACKUP_DIR/pre-commit.$TIMESTAMP $HOOK_FILE"
-echo "  cp $BACKUP_DIR/pavanduo_precommit_checklist.$TIMESTAMP.md $CHECKLIST_FILE"
+if [ -n "$CHECKLIST_BASENAME" ]; then
+    echo "  cp $BACKUP_DIR/${CHECKLIST_BASENAME%.md}.$TIMESTAMP.md $CHECKLIST_FILE"
+fi
 echo "  chmod +x $HOOK_FILE"
 echo ""
 echo "To reinstall fresh:"

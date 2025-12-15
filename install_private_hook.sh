@@ -11,14 +11,30 @@ echo "🔒 Installing Private Pre-Commit Hook"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 
-# Configuration
-TARGET_REPO="$HOME/Workspace/Android/duolingo-android"
+# Configuration (can be overridden by environment variables)
+TARGET_REPO="${TARGET_REPO:-$HOME/Workspace/Android/duolingo-android}"
 CHECKLIST_DIR="$HOME/duolingo-checklists"
-CHECKLIST_FILE="pavanduo_precommit_checklist.md"
+USERNAME="${USERNAME}"  # Must be set by user or toolkit
+CHECKLIST_FILE="${USERNAME}_precommit_checklist.md"
+
+# Validate USERNAME is set
+if [ -z "$USERNAME" ]; then
+    echo "❌ Error: USERNAME not set"
+    echo ""
+    echo "Usage:"
+    echo "  USERNAME=your_github_username ./install_private_hook.sh"
+    echo ""
+    echo "Or use the toolkit command:"
+    echo "  toolkit checklist your_github_username --auto-install"
+    exit 1
+fi
 
 # Verify target repo exists
 if [ ! -d "$TARGET_REPO/.git" ]; then
-    echo "❌ Error: duolingo-android repo not found at $TARGET_REPO"
+    echo "❌ Error: Target repo not found at $TARGET_REPO"
+    echo ""
+    echo "Set TARGET_REPO environment variable:"
+    echo "  TARGET_REPO=/path/to/repo USERNAME=$USERNAME ./install_private_hook.sh"
     exit 1
 fi
 
@@ -36,37 +52,47 @@ else
     exit 1
 fi
 
-# Check for existing hook
+# Check for existing hook and auto-merge if needed
+EXISTING_HOOK_CONTENT=""
 if [ -f "$TARGET_REPO/.git/hooks/pre-commit" ]; then
     echo ""
-    echo "⚠️  WARNING: A pre-commit hook already exists!"
-    echo "   Location: $TARGET_REPO/.git/hooks/pre-commit"
-    echo ""
-    echo "   This will OVERWRITE the existing hook."
-    echo ""
-    read -p "Continue and overwrite? (y/n) " -n 1 -r
-    echo ""
-    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-        echo "❌ Installation cancelled."
-        echo ""
-        echo "To merge both hooks, see: PRIVATE_HOOK_GUIDE.md"
-        exit 0
-    fi
+    echo "ℹ️  Existing pre-commit hook detected"
+    
     # Backup existing hook
     TIMESTAMP=$(date +%Y%m%d_%H%M%S)
     BACKUP_DIR="$HOME/.duolingo-hook-backups"
     mkdir -p "$BACKUP_DIR"
     cp "$TARGET_REPO/.git/hooks/pre-commit" "$BACKUP_DIR/pre-commit.existing.$TIMESTAMP"
-    echo "📦 Backed up existing hook to: $BACKUP_DIR/pre-commit.existing.$TIMESTAMP"
+    echo "📦 Backed up to: $BACKUP_DIR/pre-commit.existing.$TIMESTAMP"
+    
+    # Check if it's a pre-commit framework hook
+    if grep -q "pre-commit.com" "$TARGET_REPO/.git/hooks/pre-commit"; then
+        echo "✅ Detected: pre-commit framework"
+        echo "🔧 Will merge: Personal checklist + Project hooks"
+        EXISTING_HOOK_CONTENT=$(cat "$TARGET_REPO/.git/hooks/pre-commit")
+    else
+        echo "⚠️  Unknown hook type - will merge anyway"
+        EXISTING_HOOK_CONTENT=$(cat "$TARGET_REPO/.git/hooks/pre-commit")
+    fi
     echo ""
 fi
 
-# Create pre-commit hook
+# Create pre-commit hook (merged if existing hook found)
 echo "🪝 Installing pre-commit hook..."
-cat > "$TARGET_REPO/.git/hooks/pre-commit" << 'HOOK'
-#!/bin/bash
 
-CHECKLIST="$HOME/duolingo-checklists/pavanduo_precommit_checklist.md"
+if [ -n "$EXISTING_HOOK_CONTENT" ]; then
+    # Create merged hook
+    cat > "$TARGET_REPO/.git/hooks/pre-commit" << 'HOOK'
+#!/bin/bash
+# MERGED PRE-COMMIT HOOK
+# Part 1: Personal checklist (optional, can be skipped)
+# Part 2: Project hooks (required)
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# PART 1: Personal Pre-Commit Checklist
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHECKLIST="$HOME/duolingo-checklists/USERNAME_PLACEHOLDER_precommit_checklist.md"
 
 # Only run if checklist exists
 if [ ! -f "$CHECKLIST" ]; then
@@ -150,6 +176,10 @@ fi
 
 exit 0
 HOOK
+
+# Replace placeholder with actual username
+sed -i.bak "s/USERNAME_PLACEHOLDER/$USERNAME/g" "$TARGET_REPO/.git/hooks/pre-commit"
+rm "$TARGET_REPO/.git/hooks/pre-commit.bak"
 
 chmod +x "$TARGET_REPO/.git/hooks/pre-commit"
 

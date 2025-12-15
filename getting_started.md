@@ -414,4 +414,4 @@ GitHub API has limits. If you hit them:
 
 ---
 
-**Need help?** [Open a GitHub Issue](https://github.com/pavanduo/contributions-insights-toolkit/issues)
+**Need help?** [Open a GitHub Issue](https://github.com/<username>/contributions-insights-toolkit/issues)

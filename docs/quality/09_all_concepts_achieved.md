@@ -33,7 +33,7 @@ This document provides a **comprehensive reference** of all 50 software engineer
 ---
 
 ### 2. Small Functions (Ch 3 - Functions)
-**Achievement:** 378/378 methods ≤15 lines (100%) ✅
+**Achievement:** 384/384 methods ≤15 lines (100%) ✅
 
 **Uncle Bob's Quote:**
 > "First rule of functions: they should be small.  
@@ -839,7 +839,7 @@ class Comment:
 - Test-driven approach throughout
 
 **Final Stats:**
-- 378/378 methods at ideal size
+- 384/384 methods at ideal size
 - 427/427 blocks Grade A complexity
 - 68/68 classes with Single Responsibility
 - 0 technical debt

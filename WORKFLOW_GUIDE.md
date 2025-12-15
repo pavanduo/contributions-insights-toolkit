@@ -26,7 +26,7 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 # Run full analysis
 toolkit init duolingo/duolingo-android \
   --period 26W \
-  --user pavanduo:2024-06-09
+  --user <username>:2024-06-09
 ```
 
 **What this does:**
@@ -42,7 +42,7 @@ toolkit init duolingo/duolingo-android \
 **Step 2:** Generate your personal checklist
 
 ```bash
-toolkit checklist pavanduo
+toolkit checklist <username>
 ```
 
 **What this does:**
@@ -50,13 +50,26 @@ toolkit checklist pavanduo
 - Extracts recurring patterns and themes
 - Groups feedback into actionable categories
 - Generates checklist with frequency counts
+- **NEW:** Offers to install the hook automatically! ✨
 
-**Output:** `output/pavanduo_precommit_checklist.md`
+**Interactive Prompts:**
+```
+✅ Checklist generated: output/<username>_precommit_checklist.md
+
+🪝 Would you like to install this as a private pre-commit hook?
+   (Completely invisible to others, runs locally only)
+
+Install hook now? [Y/n]: y
+
+Enter target repository path [~/Workspace/Android/duolingo-android]: 
+```
+
+**Output:** `output/<username>_precommit_checklist.md`
 
 **Contents:**
 ```markdown
 # Android Pre-Commit Checklist
-**Engineer:** pavanduo | **Based on:** 674 code review comments
+**Engineer:** <username> | **Based on:** 674 code review comments
 
 ## Testing Principles (7 rules)
 ☑️ Use real/fake objects instead of mocks
@@ -95,7 +108,7 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
    ✅ Created: ~/duolingo-checklists/
 
 📋 Copying your personal checklist...
-   ✅ Checklist copied to: ~/duolingo-checklists/pavanduo_precommit_checklist.md
+   ✅ Checklist copied to: ~/duolingo-checklists/<username>_precommit_checklist.md
 
 🪝 Installing pre-commit hook...
    ✅ Hook installed at: ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
@@ -104,7 +117,7 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 ✅ INSTALLATION COMPLETE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-📍 Your checklist: ~/duolingo-checklists/pavanduo_precommit_checklist.md
+📍 Your checklist: ~/duolingo-checklists/<username>_precommit_checklist.md
 🪝 Hook location: ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
 
 🔒 PRIVACY GUARANTEED:
@@ -118,14 +131,14 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 
 | Component | Location | Purpose |
 |-----------|----------|---------|
-| **Checklist** | `~/duolingo-checklists/pavanduo_precommit_checklist.md` | Your personal rules |
+| **Checklist** | `~/duolingo-checklists/<username>_precommit_checklist.md` | Your personal rules |
 | **Hook Script** | `~/Workspace/Android/duolingo-android/.git/hooks/pre-commit` | Runs on commit |
 
 ### Files Structure
 
 ```
 ~/duolingo-checklists/
-└── pavanduo_precommit_checklist.md    ← Your rules (outside repo)
+└── <username>_precommit_checklist.md    ← Your rules (outside repo)
 
 ~/Workspace/Android/duolingo-android/
 └── .git/
@@ -233,7 +246,11 @@ Update your checklist when:
 - ✅ You switched teams/projects
 - ✅ New patterns emerge
 
-### Update Workflow
+---
+
+### 📋 Scenario 1: Update Checklist Content (Most Common)
+
+After analyzing more PRs or refining patterns:
 
 **Step 1:** Re-analyze with fresh data
 
@@ -243,34 +260,102 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 # Analyze last 26 weeks (gets latest reviews)
 toolkit init duolingo/duolingo-android \
   --period 26W \
-  --user pavanduo:2024-06-09
+  --user <username>:2024-06-09
 ```
 
 **Step 2:** Regenerate checklist
 
 ```bash
-toolkit checklist pavanduo
+toolkit checklist <username> --auto-install
 ```
 
-This overwrites `output/pavanduo_precommit_checklist.md` with fresh data.
-
-**Step 3:** Deploy updated checklist
+**Or manually update:**
 
 ```bash
-# Copy new version to active location
-cp output/pavanduo_precommit_checklist.md ~/duolingo-checklists/
+toolkit checklist <username>
+./update_checklist.sh
 ```
 
-**That's it!** Next commit will use the updated checklist.
+**What the update script does:**
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 CHANGES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Lines:    245 → 267
+  Sections: 5 → 6
+
+  🆕 New categories:
+     ## Performance Optimization
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Update checklist? (y/n) y
+
+📦 Backing up current checklist...
+🔄 Updating checklist...
+
+✅ UPDATE COMPLETE
+
+✨ Your checklist is now up-to-date!
+
+🪝 Hook: Will use new checklist on next commit
+
+ℹ️  NOTE: The hook reads the checklist file at runtime,
+   so no hook reinstall needed - it's already active!
+```
+
+**How it works:**
+- ✅ Shows diff summary (lines, sections, new categories)
+- ✅ Backs up old checklist automatically
+- ✅ Replaces checklist at `~/duolingo-checklists/`
+- ✅ Hook reads file at runtime → changes take effect **immediately**
+- ✅ No hook reinstall needed!
+
+**When to use:** After analyzing new PRs, tweaking patterns, or adding categories
+
+---
+
+### 🔧 Scenario 2: Update Hook Logic (Rare)
+
+If toolkit itself is updated with new hook features or bug fixes:
+
+```bash
+./install_private_hook.sh
+```
+
+**What happens:**
+```
+🔍 Existing pre-commit hook detected
+📦 Backed up to: ~/.duolingo-hook-backups/pre-commit.existing.20241215_165307
+✅ Detected: pre-commit framework (linters/formatters)
+🔧 Strategy: MERGE (Personal checklist → Existing hooks)
+
+✅ Hook reinstalled with new logic
+
+🔗 HOOK STRUCTURE:
+   1. Your personal checklist (non-blocking)
+   2. Project hooks (existing, required)
+```
+
+**How it works:**
+- ✅ Detects existing merged hook
+- ✅ Backs up current hook
+- ✅ Reinstalls with new logic
+- ✅ Preserves project hooks (auto-merge)
+
+**When to use:** After updating the toolkit itself, or if hook behavior changes
+
+---
 
 ### Verify Update
 
 ```bash
 # Check modification time
-ls -lh ~/duolingo-checklists/pavanduo_precommit_checklist.md
+ls -lh ~/duolingo-checklists/<username>_precommit_checklist.md
 
 # Preview content
-head -30 ~/duolingo-checklists/pavanduo_precommit_checklist.md
+head -30 ~/duolingo-checklists/<username>_precommit_checklist.md
 ```
 
 ### Update Strategy
@@ -288,7 +373,7 @@ Why?
 
 ## 5️⃣ Uninstall Hook
 
-### Safe Uninstall
+### Smart Uninstall (Handles Merged Hooks)
 
 ```bash
 cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
@@ -296,7 +381,11 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 ./uninstall_private_hook.sh
 ```
 
-### What Happens
+**Intelligent:** Detects if hook is merged or standalone and handles appropriately!
+
+---
+
+### What Happens: Merged Hook (Most Common)
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -304,54 +393,89 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Found installed components:
-  ✅ Pre-commit hook: ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
-  ✅ Checklist: ~/duolingo-checklists/pavanduo_precommit_checklist.md
+  ✅ Pre-commit hook: ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit (MERGED)
+  ✅ Checklist: ~/duolingo-checklists/<username>_precommit_checklist.md
 
 Proceed with uninstall? (y/n) y
 
-📦 Backing up hook to: ~/.duolingo-hook-backups/pre-commit.20241215_161900
-🗑️  Removing hook: .git/hooks/pre-commit
-   ✅ Hook removed
+📦 Backing up current hook...
+🔧 Detected MERGED hook - restoring original project hook...
+📂 Found original hook backup: ~/.duolingo-hook-backups/pre-commit.existing.20241215_165307
+♻️  Restoring original project hook...
+   ✅ Original project hook restored
 
-📦 Backing up checklist to: ~/.duolingo-hook-backups/pavanduo_precommit_checklist.20241215_161900.md
-🗑️  Removing checklist: ~/duolingo-checklists/pavanduo_precommit_checklist.md
+📦 Backing up checklist...
+🗑️  Removing checklist...
    ✅ Checklist removed
-
-🗑️  Removing empty directory: ~/duolingo-checklists
-   ✅ Directory removed
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ✅ UNINSTALL COMPLETE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+🔗 RESULT:
+   ✅ Personal checklist removed
+   ✅ Original project hooks restored
+   → Your project's linters/formatters still work!
+
 📦 Backups saved to: ~/.duolingo-hook-backups/
-
-To restore later:
-  cp ~/.duolingo-hook-backups/pre-commit.20241215_161900 \
-     ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
-  
-  cp ~/.duolingo-hook-backups/pavanduo_precommit_checklist.20241215_161900.md \
-     ~/duolingo-checklists/pavanduo_precommit_checklist.md
-  
-  chmod +x ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
-
-To reinstall fresh:
-  ./install_private_hook.sh
 ```
+
+**Key Feature:** For merged hooks, it **restores** the original project hook (linters, formatters) instead of deleting everything!
+
+---
+
+### What Happens: Standalone Hook (Less Common)
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🗑️  Uninstalling Private Pre-Commit Hook
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Found installed components:
+  ✅ Pre-commit hook: ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit (STANDALONE)
+  ✅ Checklist: ~/duolingo-checklists/<username>_precommit_checklist.md
+
+Proceed with uninstall? (y/n) y
+
+📦 Backing up hook...
+🗑️  Removing standalone hook...
+   ✅ Hook removed
+
+📦 Backing up checklist...
+🗑️  Removing checklist...
+   ✅ Checklist removed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ UNINSTALL COMPLETE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔗 RESULT:
+   ✅ Personal checklist removed
+   ✅ Hook removed
+```
+
+---
 
 ### What Got Removed
 
-✅ Hook: `~/Workspace/Android/duolingo-android/.git/hooks/pre-commit`  
-✅ Checklist: `~/duolingo-checklists/pavanduo_precommit_checklist.md`  
-✅ Empty directory: `~/duolingo-checklists/`
+| Component | Merged Hook Behavior | Standalone Hook Behavior |
+|-----------|---------------------|-------------------------|
+| **Personal Checklist** | ✅ Removed | ✅ Removed |
+| **Hook File** | ♻️ Restored to original | 🗑️ Deleted |
+| **Project Hooks** | ✅ Preserved! | N/A |
+
+**Critical:** In merged mode, your project's linters/formatters keep working after uninstall!
+
+---
 
 ### What Got Backed Up
 
-All removed files saved to: `~/.duolingo-hook-backups/`
+All removed/replaced files saved to: `~/.duolingo-hook-backups/`
 
 Files:
-- `pre-commit.20241215_161900` (hook script)
-- `pavanduo_precommit_checklist.20241215_161900.md` (your rules)
+- `pre-commit.before_uninstall.20241215_161900` (merged hook)
+- `pre-commit.existing.20241215_165307` (original project hook)
+- `<username>_precommit_checklist.20241215_161900.md` (your rules)
 
 **Safe:** You can restore anytime with exact commands provided!
 
@@ -363,8 +487,8 @@ cp ~/.duolingo-hook-backups/pre-commit.20241215_161900 \
    ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
 
 mkdir -p ~/duolingo-checklists
-cp ~/.duolingo-hook-backups/pavanduo_precommit_checklist.20241215_161900.md \
-   ~/duolingo-checklists/pavanduo_precommit_checklist.md
+cp ~/.duolingo-hook-backups/<username>_precommit_checklist.20241215_161900.md \
+   ~/duolingo-checklists/<username>_precommit_checklist.md
 
 # Make hook executable
 chmod +x ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
@@ -381,8 +505,8 @@ Now it's back!
 ```bash
 # 1. Generate your checklist
 cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
-toolkit init duolingo/duolingo-android --period 26W --user pavanduo:2024-06-09
-toolkit checklist pavanduo
+toolkit init duolingo/duolingo-android --period 26W --user <username>:2024-06-09
+toolkit checklist <username>
 
 # 2. Install the hook
 ./install_private_hook.sh
@@ -411,13 +535,11 @@ git commit -m "Add feature"
 cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 
 # Get fresh data
-toolkit init duolingo/duolingo-android --period 26W --user pavanduo:2024-06-09
+toolkit init duolingo/duolingo-android --period 26W --user <username>:2024-06-09
 
-# Regenerate checklist
-toolkit checklist pavanduo
-
-# Deploy update
-cp output/pavanduo_precommit_checklist.md ~/duolingo-checklists/
+# Regenerate and update checklist
+toolkit checklist <username>
+./update_checklist.sh
 ```
 
 ### Uninstall When Done
@@ -433,13 +555,14 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 
 ## ⚡ Quick Reference
 
-| Task | Command |
-|------|---------|
-| **Generate** | `toolkit checklist pavanduo` |
-| **Install** | `./install_private_hook.sh` |
-| **Use** | `git commit` (automatic) |
-| **Update** | `toolkit checklist pavanduo` → `cp output/...` |
-| **Uninstall** | `./uninstall_private_hook.sh` |
+| Task | Command | Notes |
+|------|---------|-------|
+| **Generate** | `toolkit checklist <username>` | Creates checklist from analysis |
+| **Install** | `./install_private_hook.sh` | Auto-merges with existing hooks |
+| **Use** | `git commit` (automatic) | Hook runs on every commit |
+| **Update Checklist** | `./update_checklist.sh` | After regenerating checklist |
+| **Update Hook** | `./install_private_hook.sh` | When toolkit is updated |
+| **Uninstall** | `./uninstall_private_hook.sh` | Restores original hooks |
 
 ---
 
@@ -462,10 +585,10 @@ git commit --no-verify -m "emergency fix"
 ls -la ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
 
 # Check checklist exists  
-ls -la ~/duolingo-checklists/pavanduo_precommit_checklist.md
+ls -la ~/duolingo-checklists/<username>_precommit_checklist.md
 
 # Preview checklist
-cat ~/duolingo-checklists/pavanduo_precommit_checklist.md | less
+cat ~/duolingo-checklists/<username>_precommit_checklist.md | less
 ```
 
 ### 3. Temporarily Disable
@@ -512,7 +635,7 @@ chmod +x ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
 
 ```bash
 # Verify checklist exists
-ls -la ~/duolingo-checklists/pavanduo_precommit_checklist.md
+ls -la ~/duolingo-checklists/<username>_precommit_checklist.md
 
 # Reinstall if missing
 cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit

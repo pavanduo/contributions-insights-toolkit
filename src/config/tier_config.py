@@ -39,7 +39,19 @@ def get_tier_data(tier: str) -> Dict[str, any]:
     """Get tier data dictionary. SLAP: extract, build dict."""
     emoji, label, color, desc = TIER_METADATA[tier]
     min_val, max_val = TIER_RANGES[tier]
-    return {'tier': tier, 'emoji': emoji, 'label': label, 'color': color, 'description': desc, 'min_comments': min_val, 'max_comments': max_val}
+    return _build_tier_dict(tier, emoji, label, color, desc, min_val, max_val)
+
+def _build_tier_dict(tier: str, emoji: str, label: str, color: str, desc: str, min_val: int, max_val: int) -> Dict[str, Any]:
+    """Build tier dictionary with correct key names."""
+    return {
+        'tier': tier,
+        'emoji': emoji,
+        'label': label,
+        'color': color,
+        'description': desc,
+        'min_comments': min_val,
+        'max_comments': max_val
+    }
 
 def get_tier(count: int) -> Dict[str, any]:
     """Get tier info for count."""

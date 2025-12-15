@@ -82,6 +82,8 @@ toolkit init owner/repo --period 26W \
 
 **Generates:** PR breakdowns, code review analysis, comparisons, ranking, home page
 
+**Smart Install:** Auto-merges with existing pre-commit hooks (e.g., linters, formatters)
+
 
 ---
 
