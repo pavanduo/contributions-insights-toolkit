@@ -6,20 +6,27 @@ Welcome to the comprehensive documentation for the Contributions Insights Toolki
 
 ## 🚀 For Using the Toolkit
 
-**Explore All Features:**
-- **[Complete Features Guide](guides/features.md)** - Detailed screenshots, advanced use cases, configuration options
+**Getting Started:**
+- **[Getting Started](guides/getting_started.md)** - Setup, first analysis, key workflows
+
+**Explore Features:**
+- **[Complete Features Guide](guides/features.md)** - All features with examples
+- **[Hook System](hooks/)** - Private pre-commit checklist system
 
 **Best Practices:**
-- **[Maintenance Guide](guides/best_practices.md)** - How to maintain 100% quality when making changes
+- **[Maintenance Guide](guides/best_practices.md)** - Maintain 100% quality
 
 ---
 
 ## 🏗️ For Understanding the Design
 
-**Architecture Overview:**
-- **[System Architecture](guides/architecture.md)** - Layered architecture, module structure, data flow
-- **[High-Level Design (HLD)](guides/hld.md)** - Components, layers, technology stack
-- **[Low-Level Design (LLD)](guides/lld.md)** - Class diagrams, sequences, algorithms
+**Architecture & Design:**
+- **[System Architecture](design/architecture.md)** - Structure, components, decisions
+- **[High-Level Design](design/high_level_design.md)** - Overview, patterns, stack
+- **[Low-Level Design](design/low_level_design.md)** - Classes, sequences, algorithms
+
+**What We Demonstrate:**
+- **[Design Patterns](patterns/what_this_demonstrates.md)** - Patterns in action
 
 ---
 

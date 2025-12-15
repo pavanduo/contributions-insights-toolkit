@@ -90,7 +90,7 @@ toolkit init owner/repo --period 26W \
 ## 📚 Documentation
 
 - **[Hook System Documentation](docs/hooks/)** - Private pre-commit checklist system
-- **[Getting Started](getting_started.md)** - Installation & full usage guide
+- **[Getting Started](docs/guides/getting_started.md)** - Installation & full usage guide
 - **[Documentation Hub](docs/)** - Complete guides, patterns, and quality docs
 
 ---

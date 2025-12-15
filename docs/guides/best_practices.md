@@ -56,8 +56,8 @@ The pre-commit hook runs this automatically. It verifies 11 metrics (8 core + 3 
 Update in:
 - `docs/quality/09_all_concepts_achieved.md`
 - `docs/quality/08_journey_to_100_percent.md`
-- `docs/guides/high_level_design.md`
-- `docs/guides/architecture.md`
+- `docs/design/high_level_design.md`
+- `docs/design/architecture.md`
 - `docs/README.md`
 
 #### Method Count Changed?
@@ -66,14 +66,14 @@ Update in:
 - `README.md` - Cognitive Load section
 - `docs/quality/09_all_concepts_achieved.md`
 - `docs/quality/07_pre_commit_checklist.md`
-- `docs/guides/high_level_design.md`
-- `docs/guides/low_level_design.md`
+- `docs/design/high_level_design.md`
+- `docs/design/low_level_design.md`
 
 #### Class Count Changed?
 Update in:
 - `docs/quality/05_class_cohesion.md`
-- `docs/guides/high_level_design.md`
-- `docs/guides/low_level_design.md`
+- `docs/design/high_level_design.md`
+- `docs/design/low_level_design.md`
 
 #### New Pattern Applied?
 Update in:
@@ -194,9 +194,9 @@ Before every commit, ensure:
 - **Pre-Commit Checklist:** `docs/quality/07_pre_commit_checklist.md`
 - **Journey to 100%:** `docs/quality/08_journey_to_100_percent.md`
 - **All Concepts:** `docs/quality/09_all_concepts_achieved.md`
-- **Architecture:** `docs/guides/architecture.md`
-- **High-Level Design:** `docs/guides/high_level_design.md`
-- **Low-Level Design:** `docs/guides/low_level_design.md`
+- **Architecture:** `docs/design/architecture.md`
+- **High-Level Design:** `docs/design/high_level_design.md`
+- **Low-Level Design:** `docs/design/low_level_design.md`
 
 ---
 

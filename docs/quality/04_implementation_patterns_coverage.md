@@ -768,8 +768,8 @@ python3 .pre-commit-checklist.py
 ## References
 
 - **Book:** "Implementation Patterns" by Kent Beck (2007)
-- **HLD:** [High Level Design](../guides/high_level_design.md) - Section 9
-- **LLD:** [Low Level Design](../guides/low_level_design.md) - Complete analysis
+- **HLD:** [High Level Design](../design/high_level_design.md) - Section 9
+- **LLD:** [Low Level Design](../design/low_level_design.md) - Complete analysis
 - **Pre-Commit:** [Checklist](07_pre_commit_checklist.md) - Automated verification
 
 ---
