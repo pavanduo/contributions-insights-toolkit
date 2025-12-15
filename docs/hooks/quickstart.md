@@ -1,4 +1,4 @@
-# Quick Start Guide
+# Quickstart Guide
 
 **Get your personal checklist running in 2 minutes**
 

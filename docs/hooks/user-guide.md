@@ -1,6 +1,6 @@
-# Complete Workflow Guide
+# User Guide
 
-**From generating your checklist to using it daily**
+Complete workflow for the private pre-commit hook system
 
 ---
 

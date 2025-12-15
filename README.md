@@ -89,8 +89,7 @@ toolkit init owner/repo --period 26W \
 
 ## 📚 Documentation
 
-- **[Quick Start](QUICKSTART.md)** - 2-minute setup guide
-- **[Complete Workflow](WORKFLOW_GUIDE.md)** - Generate → Install → Use → Update → Uninstall
+- **[Hook System Documentation](docs/hooks/)** - Private pre-commit checklist system
 - **[Getting Started](getting_started.md)** - Installation & full usage guide
 - **[Documentation Hub](docs/)** - Complete guides, patterns, and quality docs
 
