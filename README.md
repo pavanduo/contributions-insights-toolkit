@@ -1,30 +1,30 @@
 # Contributions Insights Toolkit
 
 <!-- Core Quality Metrics -->
-[![Code Quality](https://img.shields.io/badge/Code%20Quality-100%25-brightgreen?style=flat-square)](docs/quality/08_journey_to_100_percent.md)
+[![Code Quality](https://img.shields.io/badge/Code%20Quality-100%25-brightgreen?style=flat-square)](docs/quality/08_100_percent_achievement.md)
 [![Quality Rank](https://img.shields.io/badge/Quality%20Rank-S--Tier%20%7C%20Top%200.1%25-gold?style=flat-square&logo=trophy)](docs/quality/10_industry_ranking.md)
 [![Quality Check](https://github.com/pavanduo/contributions-insights-toolkit/workflows/Quality%20Check/badge.svg)](https://github.com/pavanduo/contributions-insights-toolkit/actions)
 [![Tests](https://img.shields.io/badge/Tests-141%20passing-brightgreen?style=flat-square)](tests/)
 
 <!-- Principles & Standards -->
 [![Clean Code Book](https://img.shields.io/badge/Uncle%20Bob's%20Clean%20Code-17%2F17%20Chapters-brightgreen?style=flat-square)](docs/quality/02_clean_code_adherence.md)
-[![Cohesion](https://img.shields.io/badge/Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/05_class_cohesion.md)
-[![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/07_pre_commit_checklist.md)
+[![Cohesion](https://img.shields.io/badge/Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/06_class_cohesion.md)
+[![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 
 <!-- Size Metrics -->
-[![Classes](https://img.shields.io/badge/Classes-81%2F81%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/07_pre_commit_checklist.md)
-[![Public Methods](https://img.shields.io/badge/Public%20Methods-100%25%20%E2%89%A45L-brightgreen?style=flat-square)](docs/quality/07_pre_commit_checklist.md)
-[![Private Methods](https://img.shields.io/badge/Private%20Methods-100%25%20%E2%89%A410L-brightgreen?style=flat-square)](docs/quality/07_pre_commit_checklist.md)
+[![Classes](https://img.shields.io/badge/Classes-81%2F81%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+[![Public Methods](https://img.shields.io/badge/Public%20Methods-100%25%20%E2%89%A45L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+[![Private Methods](https://img.shields.io/badge/Private%20Methods-100%25%20%E2%89%A410L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 
 <!-- SOLID & Design Patterns -->
 [![SOLID](https://img.shields.io/badge/SOLID-5%2F5%20Principles-brightgreen?style=flat-square)](docs/quality/01_solid_principles_coverage.md)
-[![Kent Beck](https://img.shields.io/badge/Kent%20Beck-28%2F28%20Python-brightgreen?style=flat-square&logo=python)](docs/quality/04_implementation_patterns_coverage.md)
-[![GoF](https://img.shields.io/badge/GoF%20Patterns-11%2F11-brightgreen?style=flat-square)](docs/quality/03_design_patterns_coverage.md)
+[![Kent Beck](https://img.shields.io/badge/Kent%20Beck-28%2F28%20Python-brightgreen?style=flat-square&logo=python)](docs/quality/05_implementation_patterns_coverage.md)
+[![GoF](https://img.shields.io/badge/GoF%20Patterns-11%2F11-brightgreen?style=flat-square)](docs/quality/04_design_patterns_coverage.md)
 [![Books](https://img.shields.io/badge/Books%20Coverage-11%2F11%20at%20100%25-FFD700?style=flat-square&logo=book)](docs/quality/10_industry_ranking.md)
 
 <!-- Human-AI Collaboration -->
-[![HI Design](https://img.shields.io/badge/HI%20Design-100%25-purple?style=flat-square&logo=brain)](docs/quality/09_all_concepts_achieved.md)
-[![AI Code](https://img.shields.io/badge/AI%20Code-100%25-purple?style=flat-square&logo=openai)](docs/quality/09_all_concepts_achieved.md)
+[![HI Design](https://img.shields.io/badge/HI%20Design-100%25-purple?style=flat-square&logo=brain)](docs/quality/00_all_concepts_achieved.md)
+[![AI Code](https://img.shields.io/badge/AI%20Code-100%25-purple?style=flat-square&logo=openai)](docs/quality/00_all_concepts_achieved.md)
 [![World Ranking](https://img.shields.io/badge/World%20Ranking-Top%200.1%25-gold?style=flat-square&logo=globe)](docs/quality/10_industry_ranking.md)
 
 <!-- Meta -->
@@ -87,7 +87,9 @@ toolkit init owner/repo --period 26W \
 
 ## 📚 Documentation
 
-- **[Getting Started](getting_started.md)** - Installation & usage guide
+- **[Quick Start](QUICKSTART.md)** - 2-minute setup guide
+- **[Complete Workflow](WORKFLOW_GUIDE.md)** - Generate → Install → Use → Update → Uninstall
+- **[Getting Started](getting_started.md)** - Installation & full usage guide
 - **[Documentation Hub](docs/)** - Complete guides, patterns, and quality docs
 
 ---
