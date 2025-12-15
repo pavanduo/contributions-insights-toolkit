@@ -372,24 +372,61 @@ class QualityChecker:
     
     def check_documentation_sync(self) -> Tuple[bool, float]:
         """Check documentation has correct method/file counts."""
-        import ast
         from pathlib import Path
         
-        # Get actual counts
+        # Get actual counts using same logic as pre-commit
         files = len([f for f in Path('src').rglob('*.py') if '__pycache__' not in str(f)])
         
         methods = 0
         for py_file in Path('src').rglob('*.py'):
             if '__pycache__' in str(py_file):
                 continue
-            try:
-                tree = ast.parse(py_file.read_text())
-                methods += sum(1 for node in ast.walk(tree) if isinstance(node, ast.FunctionDef))
-            except:
-                pass
+            content = py_file.read_text()
+            for line in content.split('\n'):
+                if 'def ' in line and not line.strip().startswith('#'):
+                    methods += 1
         
-        # For now, just return 100% - docs are manually verified
-        # This check can be enhanced to parse docs and verify counts
+        # Check docs have correct counts
+        violations = []
+        docs_to_check = [
+            'docs/quality/07_pre_commit_checklist.md',
+            'docs/quality/09_all_concepts_achieved.md',
+            'docs/quality/10_industry_ranking.md',
+            'docs/guides/high_level_design.md'
+        ]
+        
+        for doc_path in docs_to_check:
+            if not Path(doc_path).exists():
+                continue
+            doc_content = Path(doc_path).read_text()
+            
+            # Check for outdated TOTAL method/file counts (not subsets)
+            import re
+            # Match patterns like "371/371 methods (100%)" or "Uncle Bob: 371/371 methods"
+            # Exclude patterns with qualifiers like "with type hints" or "→"
+            for line in doc_content.split('\n'):
+                # Check methods
+                if re.search(r'(\d+)/(\1) methods', line) and 'with type hints' not in line and '→' not in line:
+                    match = re.search(r'(\d+)/(\1) methods', line)
+                    if match:
+                        count = int(match.group(1))
+                        if count != methods:
+                            violations.append(f"{doc_path}: says {count}/{count} methods, actual is {methods}/{methods}")
+                
+                # Check files
+                if re.search(r'(\d+)/(\1) files', line):
+                    match = re.search(r'(\d+)/(\1) files', line)
+                    if match:
+                        count = int(match.group(1))
+                        if count != files:
+                            violations.append(f"{doc_path}: says {count}/{count} files, actual is {files}/{files}")
+        
+        if violations:
+            print(f"  ❌ Documentation out of sync:")
+            for v in violations:
+                print(f"     • {v}")
+            return False, 0.0
+        
         return True, 100.0
     
     def check_badge_sync(self) -> Tuple[bool, float]:

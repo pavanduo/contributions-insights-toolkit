@@ -383,9 +383,9 @@ Check Rules (Pre-Commit Checklist)
 
 | Metric | Standard | Actual | Status |
 |--------|----------|--------|--------|
-| **File Size** | ≤ 100 lines | 81/81 files | ✅ 100% |
-| **Method Size** | Uncle Bob ideal (≤5 public, ≤10 private) | 371/371 methods | ✅ 100% |
-| **Uncle Bob Ideal** | Public ≤5, Private ≤10 | 371/371 methods | ✅ 100% |
+| **File Size** | ≤ 100 lines | 92/92 files | ✅ 100% |
+| **Method Size** | Uncle Bob ideal (≤5 public, ≤10 private) | 378/378 methods | ✅ 100% |
+| **Uncle Bob Ideal** | Public ≤5, Private ≤10 | 378/378 methods | ✅ 100% |
 | **Class Cohesion** | Single Responsibility | 68/68 classes | ✅ 100% |
 | **Cyclomatic Complexity** | Grade A (1-5) | 427/427 blocks | ✅ 100% |
 | **Test Coverage** | ≥ 80% | 100% | ✅ 100% |
