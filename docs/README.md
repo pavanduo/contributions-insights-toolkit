@@ -49,11 +49,6 @@ Welcome to the comprehensive documentation for the Contributions Insights Toolki
 - [All Concepts](quality/09_all_concepts_achieved.md) - Master list of 51 concepts
 - [Industry Ranking](quality/10_industry_ranking.md) - S-Tier (Top 0.1%)
 
-**Quick Links:**
-- **Start Learning:** [SOLID Principles](quality/01_solid_principles_coverage.md)
-- **See All Concepts:** [All Concepts Achieved](quality/09_all_concepts_achieved.md)
-- **Understand Ranking:** [Industry Ranking](quality/10_industry_ranking.md)
-
 ---
 
 **Need help?** [Open a GitHub Issue](https://github.com/pavanduo/contributions-insights-toolkit/issues)
