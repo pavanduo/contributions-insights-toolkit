@@ -59,7 +59,7 @@ def _offer_install(username: str) -> None:
     """Offer to install hook interactively."""
     _show_install_prompt()
     if not click.confirm("Install hook now?", default=True):
-        click.echo("\nℹ️  To install later: ./install_private_hook.sh")
+        click.echo("\nℹ️  To install later: ./scripts/install_private_hook.sh")
         return
     repo_path = _get_repo_path()
     if _validate_repo(repo_path):
@@ -90,10 +90,10 @@ def _run_install(username: str, repo_path: str) -> None:
     import subprocess, os
     click.echo("\n🔧 Installing private hook...")
     try:
-        result = subprocess.run(['./install_private_hook.sh'], env={**os.environ, 'TARGET_REPO': os.path.expanduser(repo_path), 'USERNAME': username}, capture_output=True, text=True)
+        result = subprocess.run(['./scripts/install_private_hook.sh'], env={**os.environ, 'TARGET_REPO': os.path.expanduser(repo_path), 'USERNAME': username}, capture_output=True, text=True)
         click.echo(result.stdout if result.returncode == 0 else f"❌ Failed: {result.stderr}")
     except Exception as e:
-        click.echo(f"❌ Error: {e}\n\nℹ️  Install manually: ./install_private_hook.sh")
+        click.echo(f"❌ Error: {e}\n\nℹ️  Install manually: ./scripts/install_private_hook.sh")
 
 if __name__ == '__main__':
     cli()

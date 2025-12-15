@@ -146,7 +146,7 @@ Install your **personal** code review checklist as a private, local git hook in 
 
 ```bash
 # From contributions-insights-toolkit directory
-./install_private_hook.sh
+./scripts/install_private_hook.sh
 ```
 
 That's it! Your personal checklist is now active in `<target-repo>`.
@@ -286,7 +286,7 @@ git commit --no-verify -m "emergency fix"
 
 ```bash
 # Safe uninstall with backups
-./uninstall_private_hook.sh
+./scripts/uninstall_private_hook.sh
 ```
 
 The uninstaller will:
@@ -300,7 +300,7 @@ The uninstaller will:
 
 ```bash
 # From contributions-insights-toolkit
-./install_private_hook.sh
+./scripts/install_private_hook.sh
 ```
 
 ---
@@ -431,7 +431,7 @@ cp <target-repo>/.git/hooks/pre-commit ~/existing-hook.backup
 
 2. Install our hook:
 ```bash
-./install_private_hook.sh
+./scripts/install_private_hook.sh
 ```
 
 3. Merge both hooks manually:
@@ -463,7 +463,7 @@ chmod +x <target-repo>/.git/hooks/pre-commit
 ls -la ~/duolingo-checklists/<username>_precommit_checklist.md
 
 # Reinstall if missing
-./install_private_hook.sh
+./scripts/install_private_hook.sh
 ```
 
 ### Hook shows nothing

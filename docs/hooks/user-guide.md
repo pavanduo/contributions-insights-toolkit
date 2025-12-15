@@ -94,7 +94,7 @@ Enter target repository path [<target-repo>]:
 ```bash
 cd <toolkit-directory>
 
-./install_private_hook.sh
+./scripts/install_private_hook.sh
 ```
 
 ### What Happens
@@ -273,7 +273,7 @@ toolkit checklist <username> --auto-install
 
 ```bash
 toolkit checklist <username>
-./update_checklist.sh
+./scripts/update_checklist.sh
 ```
 
 **What the update script does:**
@@ -321,7 +321,7 @@ Update checklist? (y/n) y
 If toolkit itself is updated with new hook features or bug fixes:
 
 ```bash
-./install_private_hook.sh
+./scripts/install_private_hook.sh
 ```
 
 **What happens:**
@@ -378,7 +378,7 @@ Why?
 ```bash
 cd <toolkit-directory>
 
-./uninstall_private_hook.sh
+./scripts/uninstall_private_hook.sh
 ```
 
 **Intelligent:** Detects if hook is merged or standalone and handles appropriately!
@@ -509,7 +509,7 @@ toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 toolkit checklist <username>
 
 # 2. Install the hook
-./install_private_hook.sh
+./scripts/install_private_hook.sh
 ```
 
 ### Daily Use (Automatic)
@@ -539,7 +539,7 @@ toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 
 # Regenerate and update checklist
 toolkit checklist <username>
-./update_checklist.sh
+./scripts/update_checklist.sh
 ```
 
 ### Uninstall When Done
@@ -548,7 +548,7 @@ toolkit checklist <username>
 cd <toolkit-directory>
 
 # Safe removal with backups
-./uninstall_private_hook.sh
+./scripts/uninstall_private_hook.sh
 ```
 
 ---
@@ -558,11 +558,11 @@ cd <toolkit-directory>
 | Task | Command | Notes |
 |------|---------|-------|
 | **Generate** | `toolkit checklist <username>` | Creates checklist from analysis |
-| **Install** | `./install_private_hook.sh` | Auto-merges with existing hooks |
+| **Install** | `./scripts/install_private_hook.sh` | Auto-merges with existing hooks |
 | **Use** | `git commit` (automatic) | Hook runs on every commit |
-| **Update Checklist** | `./update_checklist.sh` | After regenerating checklist |
-| **Update Hook** | `./install_private_hook.sh` | When toolkit is updated |
-| **Uninstall** | `./uninstall_private_hook.sh` | Restores original hooks |
+| **Update Checklist** | `./scripts/update_checklist.sh` | After regenerating checklist |
+| **Update Hook** | `./scripts/install_private_hook.sh` | When toolkit is updated |
+| **Uninstall** | `./scripts/uninstall_private_hook.sh` | Restores original hooks |
 
 ---
 
@@ -639,7 +639,7 @@ ls -la ~/duolingo-checklists/<username>_precommit_checklist.md
 
 # Reinstall if missing
 cd <toolkit-directory>
-./install_private_hook.sh
+./scripts/install_private_hook.sh
 ```
 
 ### Hook Shows Nothing
@@ -674,7 +674,7 @@ A: Every 3-6 months, or when you notice patterns changing.
 A: Yes! Edit `<target-repo>/.git/hooks/pre-commit`
 
 **Q: What if I accidentally delete the checklist?**  
-A: Run `./install_private_hook.sh` again, or restore from `~/.duolingo-hook-backups/`
+A: Run `./scripts/install_private_hook.sh` again, or restore from `~/.duolingo-hook-backups/`
 
 **Q: Does this replace linters?**  
 A: No! This catches **human patterns** (logic, design). Linters catch **syntax** (style, errors).

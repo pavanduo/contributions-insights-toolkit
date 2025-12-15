@@ -31,7 +31,7 @@ toolkit checklist <username>
 ### Step 2: Install the Hook (If You Skipped Auto-Install)
 
 ```bash
-./install_private_hook.sh
+./scripts/install_private_hook.sh
 ```
 
 ✅ Installs to: `<target-repo>/.git/hooks/pre-commit` (invisible to others!)  
@@ -68,7 +68,7 @@ toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 toolkit checklist <username>
 
 # Update installed checklist (with backup & diff preview!)
-./update_checklist.sh
+./scripts/update_checklist.sh
 ```
 
 ✅ Hook immediately uses new checklist (no reinstall needed!)
@@ -80,7 +80,7 @@ toolkit checklist <username>
 ```bash
 cd <toolkit-directory>
 
-./uninstall_private_hook.sh
+./scripts/uninstall_private_hook.sh
 ```
 
 ✅ Safe removal with automatic backups  
@@ -93,9 +93,9 @@ cd <toolkit-directory>
 | Task | Command |
 |------|---------|
 | Generate | `toolkit checklist <username>` |
-| Install | `./install_private_hook.sh` (auto-merges!) |
-| Update | `./update_checklist.sh` (after regenerating) |
-| Uninstall | `./uninstall_private_hook.sh` (restores originals) |
+| Install | `./scripts/install_private_hook.sh` (auto-merges!) |
+| Update | `./scripts/update_checklist.sh` (after regenerating) |
+| Uninstall | `./scripts/uninstall_private_hook.sh` (restores originals) |
 | Bypass (emergency) | `git commit --no-verify -m "msg"` |
 
 ---
