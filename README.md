@@ -11,9 +11,11 @@
 [![Public Methods](https://img.shields.io/badge/Public%20Methods-100%25%20%E2%89%A45L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 [![Private Methods](https://img.shields.io/badge/Private%20Methods-100%25%20%E2%89%A410L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 
-<!-- SOLID, Cohesion & Complexity -->
+<!-- SOLID, Cohesion, Coupling & Complexity -->
 [![SOLID](https://img.shields.io/badge/SOLID-5%2F5%20Principles-brightgreen?style=flat-square)](docs/quality/01_solid_principles_coverage.md)
-[![Cohesion](https://img.shields.io/badge/Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/06_class_cohesion.md)
+[![High Cohesion](https://img.shields.io/badge/High%20Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/05_class_cohesion.md)
+[![Low Coupling](https://img.shields.io/badge/Low%20Coupling-100%25-brightgreen?style=flat-square)](docs/quality/05_class_cohesion.md)
+[![Separation of Concerns](https://img.shields.io/badge/Separation%20of%20Concerns-100%25-brightgreen?style=flat-square)](docs/quality/09_all_concepts_achieved.md)
 [![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 
 <!-- Design Patterns & Books -->
