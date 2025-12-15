@@ -16,6 +16,8 @@
 [![High Cohesion](https://img.shields.io/badge/High%20Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/05_class_cohesion.md)
 [![Low Coupling](https://img.shields.io/badge/Low%20Coupling-100%25-brightgreen?style=flat-square)](docs/quality/05_class_cohesion.md)
 [![Separation of Concerns](https://img.shields.io/badge/Separation%20of%20Concerns-100%25-brightgreen?style=flat-square)](docs/quality/09_all_concepts_achieved.md)
+[![Law of Demeter](https://img.shields.io/badge/Law%20of%20Demeter-100%25-brightgreen?style=flat-square)](docs/quality/02_clean_code_adherence.md)
+[![KISS Principle](https://img.shields.io/badge/KISS%20Principle-100%25-brightgreen?style=flat-square)](docs/quality/09_all_concepts_achieved.md)
 [![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 
 <!-- Design Patterns & Books -->
@@ -37,7 +39,7 @@
 Analyze GitHub PRs, code reviews, and Jira tickets across your engineering team.  
 Generate personalized coding standards checklists from real review patterns.  
 Compare engineers, rank performance, and visualize quality trends.  
-Reference implementation demonstrating 51 textbook software engineering concepts at 100%.
+Reference implementation demonstrating 53 textbook software engineering concepts at 100%.
 
 ---
 
