@@ -6,15 +6,15 @@
 [![Quality Check](https://github.com/pavanduo/contributions-insights-toolkit/workflows/Quality%20Check/badge.svg)](https://github.com/pavanduo/contributions-insights-toolkit/actions)
 [![Tests](https://img.shields.io/badge/Tests-141%20passing-brightgreen?style=flat-square)](tests/)
 
-<!-- Complexity & Size Metrics -->
-[![Cohesion](https://img.shields.io/badge/Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/06_class_cohesion.md)
-[![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
+<!-- Size Metrics -->
 [![Classes](https://img.shields.io/badge/Classes-81%2F81%20%E2%89%A4100L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 [![Public Methods](https://img.shields.io/badge/Public%20Methods-100%25%20%E2%89%A45L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 [![Private Methods](https://img.shields.io/badge/Private%20Methods-100%25%20%E2%89%A410L-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 
-<!-- SOLID Principles -->
+<!-- SOLID, Cohesion & Complexity -->
 [![SOLID](https://img.shields.io/badge/SOLID-5%2F5%20Principles-brightgreen?style=flat-square)](docs/quality/01_solid_principles_coverage.md)
+[![Cohesion](https://img.shields.io/badge/Cohesion-68%2F68%20Classes-brightgreen?style=flat-square)](docs/quality/06_class_cohesion.md)
+[![Cyclomatic Complexity](https://img.shields.io/badge/Cyclomatic%20Complexity-100%25%20Grade%20A-brightgreen?style=flat-square)](docs/quality/09_pre_commit_checklist.md)
 
 <!-- Design Patterns & Books -->
 [![Clean Code Book](https://img.shields.io/badge/Uncle%20Bob's%20Clean%20Code-17%2F17%20Chapters-brightgreen?style=flat-square)](docs/quality/02_clean_code_adherence.md)
