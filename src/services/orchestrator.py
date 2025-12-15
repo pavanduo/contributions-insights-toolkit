@@ -89,3 +89,12 @@ class Orchestrator:
     def generate_home_page(self, primary_user: str) -> None:
         """Generate home page."""
         self.home_gen.generate(primary_user)
+    
+    def generate_checklist(self, username: str) -> str:
+        """Generate checklist."""
+        print(f"\n{'='*60}\nGenerating checklist for {username}...\n{'='*60}")
+        data = self.data_manager.load_analyzed_data(username)
+        output_path = self._gen_checklist_file(username, data)
+        print(f"✅ Checklist: {output_path}")
+        return output_path
+    
