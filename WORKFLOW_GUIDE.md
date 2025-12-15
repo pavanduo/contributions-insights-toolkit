@@ -21,10 +21,10 @@
 **Step 1:** Analyze your GitHub PRs and code reviews
 
 ```bash
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 
 # Run full analysis
-toolkit init duolingo/duolingo-android \
+toolkit init <org>/<repo> \
   --period 26W \
   --user <username>:2024-06-09
 ```
@@ -61,7 +61,7 @@ toolkit checklist <username>
 
 Install hook now? [Y/n]: y
 
-Enter target repository path [~/Workspace/Android/duolingo-android]: 
+Enter target repository path [<target-repo>]: 
 ```
 
 **Output:** `output/<username>_precommit_checklist.md`
@@ -92,7 +92,7 @@ Enter target repository path [~/Workspace/Android/duolingo-android]:
 ### One Command
 
 ```bash
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 
 ./install_private_hook.sh
 ```
@@ -111,14 +111,14 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
    ✅ Checklist copied to: ~/duolingo-checklists/<username>_precommit_checklist.md
 
 🪝 Installing pre-commit hook...
-   ✅ Hook installed at: ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+   ✅ Hook installed at: <target-repo>/.git/hooks/pre-commit
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ✅ INSTALLATION COMPLETE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 📍 Your checklist: ~/duolingo-checklists/<username>_precommit_checklist.md
-🪝 Hook location: ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+🪝 Hook location: <target-repo>/.git/hooks/pre-commit
 
 🔒 PRIVACY GUARANTEED:
    ✅ Hook lives in .git/hooks/ (NEVER tracked by git)
@@ -132,7 +132,7 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 | Component | Location | Purpose |
 |-----------|----------|---------|
 | **Checklist** | `~/duolingo-checklists/<username>_precommit_checklist.md` | Your personal rules |
-| **Hook Script** | `~/Workspace/Android/duolingo-android/.git/hooks/pre-commit` | Runs on commit |
+| **Hook Script** | `<target-repo>/.git/hooks/pre-commit` | Runs on commit |
 
 ### Files Structure
 
@@ -140,7 +140,7 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 ~/duolingo-checklists/
 └── <username>_precommit_checklist.md    ← Your rules (outside repo)
 
-~/Workspace/Android/duolingo-android/
+<target-repo>/
 └── .git/
     └── hooks/
         └── pre-commit                  ← Runs automatically (never tracked)
@@ -154,10 +154,10 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 
 ### Normal Workflow
 
-You work as usual in `duolingo-android`:
+You work as usual in `<target-repo>`:
 
 ```bash
-cd ~/Workspace/Android/duolingo-android
+cd <target-repo>
 
 # Make changes to experiment code
 vim app/src/main/kotlin/com/duolingo/ExperimentFeature.kt
@@ -255,10 +255,10 @@ After analyzing more PRs or refining patterns:
 **Step 1:** Re-analyze with fresh data
 
 ```bash
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 
 # Analyze last 26 weeks (gets latest reviews)
-toolkit init duolingo/duolingo-android \
+toolkit init <org>/<repo> \
   --period 26W \
   --user <username>:2024-06-09
 ```
@@ -376,7 +376,7 @@ Why?
 ### Smart Uninstall (Handles Merged Hooks)
 
 ```bash
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 
 ./uninstall_private_hook.sh
 ```
@@ -393,7 +393,7 @@ cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Found installed components:
-  ✅ Pre-commit hook: ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit (MERGED)
+  ✅ Pre-commit hook: <target-repo>/.git/hooks/pre-commit (MERGED)
   ✅ Checklist: ~/duolingo-checklists/<username>_precommit_checklist.md
 
 Proceed with uninstall? (y/n) y
@@ -432,7 +432,7 @@ Proceed with uninstall? (y/n) y
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Found installed components:
-  ✅ Pre-commit hook: ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit (STANDALONE)
+  ✅ Pre-commit hook: <target-repo>/.git/hooks/pre-commit (STANDALONE)
   ✅ Checklist: ~/duolingo-checklists/<username>_precommit_checklist.md
 
 Proceed with uninstall? (y/n) y
@@ -484,14 +484,14 @@ Files:
 ```bash
 # Copy both files back
 cp ~/.duolingo-hook-backups/pre-commit.20241215_161900 \
-   ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+   <target-repo>/.git/hooks/pre-commit
 
 mkdir -p ~/duolingo-checklists
 cp ~/.duolingo-hook-backups/<username>_precommit_checklist.20241215_161900.md \
    ~/duolingo-checklists/<username>_precommit_checklist.md
 
 # Make hook executable
-chmod +x ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+chmod +x <target-repo>/.git/hooks/pre-commit
 ```
 
 Now it's back!
@@ -504,8 +504,8 @@ Now it's back!
 
 ```bash
 # 1. Generate your checklist
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
-toolkit init duolingo/duolingo-android --period 26W --user <username>:2024-06-09
+cd <toolkit-directory>
+toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 toolkit checklist <username>
 
 # 2. Install the hook
@@ -515,8 +515,8 @@ toolkit checklist <username>
 ### Daily Use (Automatic)
 
 ```bash
-# Just work normally in duolingo-android
-cd ~/Workspace/Android/duolingo-android
+# Just work normally in <target-repo>
+cd <target-repo>
 
 # Make changes
 vim SomeFile.kt
@@ -532,10 +532,10 @@ git commit -m "Add feature"
 ### Update Every 3-6 Months
 
 ```bash
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 
 # Get fresh data
-toolkit init duolingo/duolingo-android --period 26W --user <username>:2024-06-09
+toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 
 # Regenerate and update checklist
 toolkit checklist <username>
@@ -545,7 +545,7 @@ toolkit checklist <username>
 ### Uninstall When Done
 
 ```bash
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 
 # Safe removal with backups
 ./uninstall_private_hook.sh
@@ -582,7 +582,7 @@ git commit --no-verify -m "emergency fix"
 
 ```bash
 # Check hook exists
-ls -la ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+ls -la <target-repo>/.git/hooks/pre-commit
 
 # Check checklist exists  
 ls -la ~/duolingo-checklists/<username>_precommit_checklist.md
@@ -595,7 +595,7 @@ cat ~/duolingo-checklists/<username>_precommit_checklist.md | less
 
 ```bash
 # Disable (rename)
-cd ~/Workspace/Android/duolingo-android
+cd <target-repo>
 mv .git/hooks/pre-commit .git/hooks/pre-commit.disabled
 
 # Re-enable (rename back)
@@ -605,7 +605,7 @@ mv .git/hooks/pre-commit.disabled .git/hooks/pre-commit
 ### 4. Verify Hook is Working
 
 ```bash
-cd ~/Workspace/Android/duolingo-android
+cd <target-repo>
 
 # Stage a test file
 git add SomeExperiment.kt
@@ -625,10 +625,10 @@ git reset
 
 ```bash
 # Check if executable
-ls -la ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+ls -la <target-repo>/.git/hooks/pre-commit
 
 # Make executable if needed
-chmod +x ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+chmod +x <target-repo>/.git/hooks/pre-commit
 ```
 
 ### Checklist Not Found
@@ -638,7 +638,7 @@ chmod +x ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
 ls -la ~/duolingo-checklists/<username>_precommit_checklist.md
 
 # Reinstall if missing
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 ./install_private_hook.sh
 ```
 
@@ -671,7 +671,7 @@ git commit -m "test"
 A: Every 3-6 months, or when you notice patterns changing.
 
 **Q: Can I customize the hook?**  
-A: Yes! Edit `~/Workspace/Android/duolingo-android/.git/hooks/pre-commit`
+A: Yes! Edit `<target-repo>/.git/hooks/pre-commit`
 
 **Q: What if I accidentally delete the checklist?**  
 A: Run `./install_private_hook.sh` again, or restore from `~/.duolingo-hook-backups/`

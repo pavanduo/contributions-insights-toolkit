@@ -2,14 +2,14 @@
 
 ## ⚠️ IMPORTANT: Existing Hooks
 
-If your target repository (e.g., duolingo-android) already has pre-commit hooks, you **MUST** merge them, not overwrite!
+If your target repository (e.g., <target-repo>) already has pre-commit hooks, you **MUST** merge them, not overwrite!
 
 ---
 
 ## 🔍 Check for Existing Hooks
 
 ```bash
-cat ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+cat <target-repo>/.git/hooks/pre-commit
 ```
 
 ---
@@ -84,7 +84,7 @@ Check what they do before merging!
 After merging, test:
 
 ```bash
-cd ~/Workspace/Android/duolingo-android
+cd <target-repo>
 
 # Stage a test file
 git add some_file.kt
@@ -109,7 +109,7 @@ The installer will be updated to auto-merge hooks. For now, manual merge is requ
 
 See the file we created at:
 ```
-~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+<target-repo>/.git/hooks/pre-commit
 ```
 
 This is a working example of merged hooks!

@@ -9,10 +9,10 @@
 ### Step 1: Generate Your Checklist
 
 ```bash
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 
 # Analyze your PRs (replace date with ~6 months ago)
-toolkit init duolingo/duolingo-android \
+toolkit init <org>/<repo> \
   --period 26W \
   --user <username>:2024-06-09
 
@@ -34,17 +34,17 @@ toolkit checklist <username>
 ./install_private_hook.sh
 ```
 
-✅ Installs to: `duolingo-android/.git/hooks/pre-commit` (invisible to others!)  
+✅ Installs to: `<target-repo>/.git/hooks/pre-commit` (invisible to others!)  
 ✨ **Smart:** Auto-merges with existing hooks (linters, formatters, etc.)
 
 ---
 
 ## 📝 Daily Use
 
-Just commit normally in `duolingo-android`:
+Just commit normally in `<target-repo>`:
 
 ```bash
-cd ~/Workspace/Android/duolingo-android
+cd <target-repo>
 
 # Your normal workflow
 git add MyFile.kt
@@ -59,10 +59,10 @@ git commit -m "Add feature"
 ## 🔄 Update (Every 3-6 Months)
 
 ```bash
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 
 # Get fresh data
-toolkit init duolingo/duolingo-android --period 26W --user <username>:2024-06-09
+toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 
 # Regenerate checklist
 toolkit checklist <username>
@@ -78,7 +78,7 @@ toolkit checklist <username>
 ## 🗑️ Uninstall
 
 ```bash
-cd ~/Workspace/"PR Analysis 2025-26"/contributions-insights-toolkit
+cd <toolkit-directory>
 
 ./uninstall_private_hook.sh
 ```

@@ -11,8 +11,8 @@ echo "🔒 Installing Private Pre-Commit Hook"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 
-# Configuration (can be overridden by environment variables)
-TARGET_REPO="${TARGET_REPO:-$HOME/Workspace/Android/duolingo-android}"
+# Configuration (must be set by user or toolkit)
+TARGET_REPO="${TARGET_REPO}"  # Must be set by user or toolkit
 CHECKLIST_DIR="$HOME/duolingo-checklists"
 USERNAME="${USERNAME}"  # Must be set by user or toolkit
 CHECKLIST_FILE="${USERNAME}_precommit_checklist.md"
@@ -22,10 +22,22 @@ if [ -z "$USERNAME" ]; then
     echo "❌ Error: USERNAME not set"
     echo ""
     echo "Usage:"
-    echo "  USERNAME=your_github_username ./install_private_hook.sh"
+    echo "  TARGET_REPO=/path/to/repo USERNAME=your_github_username ./install_private_hook.sh"
     echo ""
     echo "Or use the toolkit command:"
     echo "  toolkit checklist your_github_username --auto-install"
+    exit 1
+fi
+
+# Validate TARGET_REPO is set
+if [ -z "$TARGET_REPO" ]; then
+    echo "❌ Error: TARGET_REPO not set"
+    echo ""
+    echo "Usage:"
+    echo "  TARGET_REPO=/path/to/repo USERNAME=$USERNAME ./install_private_hook.sh"
+    echo ""
+    echo "Example:"
+    echo "  TARGET_REPO=~/code/my-project USERNAME=myusername ./install_private_hook.sh"
     exit 1
 fi
 
@@ -33,8 +45,7 @@ fi
 if [ ! -d "$TARGET_REPO/.git" ]; then
     echo "❌ Error: Target repo not found at $TARGET_REPO"
     echo ""
-    echo "Set TARGET_REPO environment variable:"
-    echo "  TARGET_REPO=/path/to/repo USERNAME=$USERNAME ./install_private_hook.sh"
+    echo "Make sure the path is correct and points to a Git repository."
     exit 1
 fi
 

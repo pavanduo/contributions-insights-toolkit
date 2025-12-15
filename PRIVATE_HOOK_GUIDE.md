@@ -2,7 +2,7 @@
 
 ## 🎯 Purpose
 
-Install your **personal** code review checklist as a private, local git hook in `duolingo-android` that:
+Install your **personal** code review checklist as a private, local git hook in `<target-repo>` that:
 - ✅ Runs automatically on every commit
 - ✅ Shows only relevant sections based on your changes
 - ✅ Is completely invisible to others (no trace in remote repo)
@@ -15,7 +15,7 @@ Install your **personal** code review checklist as a private, local git hook in 
 ./install_private_hook.sh
 ```
 
-That's it! Your personal checklist is now active in `duolingo-android`.
+That's it! Your personal checklist is now active in `<target-repo>`.
 
 ---
 
@@ -26,7 +26,7 @@ That's it! Your personal checklist is now active in `duolingo-android`.
 | Component | Location | Tracked? | Visible? |
 |-----------|----------|----------|----------|
 | **Checklist** | `~/duolingo-checklists/` | ❌ No | ❌ Private |
-| **Hook** | `duolingo-android/.git/hooks/pre-commit` | ❌ No | ❌ Private |
+| **Hook** | `<target-repo>/.git/hooks/pre-commit` | ❌ No | ❌ Private |
 | **Hook script** | Never in repo | ❌ No | ❌ Private |
 
 ### Why It's Completely Private
@@ -174,7 +174,7 @@ The uninstaller will:
 ## 🎨 Customization
 
 The hook script is at:  
-`~/Workspace/Android/duolingo-android/.git/hooks/pre-commit`
+`<target-repo>/.git/hooks/pre-commit`
 
 You can edit it to:
 - Adjust detection patterns
@@ -200,7 +200,7 @@ fi
 Test without actually committing:
 
 ```bash
-cd ~/Workspace/Android/duolingo-android
+cd <target-repo>
 
 # Stage some experiment code
 git add some_experiment.kt
@@ -286,13 +286,13 @@ Track your improvement:
 
 ### Existing Pre-Commit Hooks
 
-**What if duolingo-android already has a pre-commit hook?**
+**What if <target-repo> already has a pre-commit hook?**
 
 The installer will **overwrite** it. If you need both hooks:
 
 1. Back up existing hook:
 ```bash
-cp ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit ~/existing-hook.backup
+cp <target-repo>/.git/hooks/pre-commit ~/existing-hook.backup
 ```
 
 2. Install our hook:
@@ -303,10 +303,10 @@ cp ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit ~/existing-hook.ba
 3. Merge both hooks manually:
 ```bash
 # Edit the hook to run both
-nano ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+nano <target-repo>/.git/hooks/pre-commit
 ```
 
-**In practice:** duolingo-android likely doesn't have local hooks (they use CI/CD), so this is rare.
+**In practice:** <target-repo> likely doesn't have local hooks (they use CI/CD), so this is rare.
 
 ---
 
@@ -316,10 +316,10 @@ nano ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
 
 ```bash
 # Check if hook exists
-ls -la ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+ls -la <target-repo>/.git/hooks/pre-commit
 
 # Check if executable
-chmod +x ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+chmod +x <target-repo>/.git/hooks/pre-commit
 ```
 
 ### Checklist not found

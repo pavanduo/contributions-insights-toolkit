@@ -10,11 +10,19 @@ echo "🗑️  Uninstalling Private Pre-Commit Hook"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 
-# Configuration
-TARGET_REPO="$HOME/Workspace/Android/duolingo-android"
-HOOK_FILE="$TARGET_REPO/.git/hooks/pre-commit"
+# Configuration (can be overridden by environment variables)
+TARGET_REPO="${TARGET_REPO}"  # Optional: defaults to current directory
+if [ -z "$TARGET_REPO" ]; then
+    # Auto-detect: look for .git in current directory or common locations
+    if [ -d ".git" ]; then
+        TARGET_REPO="$(pwd)"
+    else
+        echo "⚠️  TARGET_REPO not set, will search for hooks in common locations"
+    fi
+fi
+
+HOOK_FILE="${TARGET_REPO}/.git/hooks/pre-commit"
 CHECKLIST_DIR="$HOME/duolingo-checklists"
-CHECKLIST_FILE="$CHECKLIST_DIR/${USERNAME}_precommit_checklist.md"
 BACKUP_DIR="$HOME/.duolingo-hook-backups"
 
 # Check what exists
