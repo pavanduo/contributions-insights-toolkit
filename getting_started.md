@@ -412,28 +412,6 @@ GitHub API has limits. If you hit them:
 
 **📚 Complete Documentation:** [Documentation Hub →](docs/)
 
-Organized into three clear sections:
-
-### 🚀 For Using the Toolkit
-- Explore all features
-- Best practices for maintenance
-
-### 🏗️ For Understanding the Design
-- System architecture
-- High-level and low-level design
-
-### 🎓 For Learning Quality Standards
-- Foundation (SOLID, Clean Code)
-- Building Up (Design Patterns, Implementation Patterns)
-- Mastery (Cohesion, Beyond SOLID)
-- Verification (Pre-Commit Checklist)
-- Achievements (Journey to 100%, All Concepts, Industry Ranking)
-
-**Quick Start:**
-- **Using the Toolkit:** [Features Guide](docs/guides/features.md)
-- **Understanding Design:** [Architecture](docs/guides/architecture.md) • [HLD](docs/guides/hld.md) • [LLD](docs/guides/lld.md)
-- **Learning Quality:** Start with [SOLID Principles](docs/quality/01_solid_principles_coverage.md)
-
 ---
 
 **Need help?** [Open a GitHub Issue](https://github.com/pavanduo/contributions-insights-toolkit/issues)
