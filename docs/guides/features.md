@@ -34,7 +34,37 @@ Categorize code review comments into actionable themes.
 
 ---
 
-## 3. 🎫 Jira Integration
+## 3. ✅ Personal Pre-Commit Checklist
+
+**AI-powered checklist generation from real code reviews.**
+
+**What it does:**
+- Analyzes all code review comments you received
+- Extracts recurring patterns and themes
+- Generates personalized check rules
+- Creates actionable pre-commit checklist
+- Based on YOUR actual review history
+
+**How it works:**
+1. Fetches all your code review comments
+2. Intelligently detects patterns (e.g., "always check null safety")
+3. Understands the essence of each comment
+4. Groups similar feedback into check rules
+5. Generates markdown checklist you can use as pre-commit hooks
+
+**Output:** `output/{username}/{username}_precommit_checklist.md`
+
+**Example Check Rules:**
+- "Verify null safety before accessing properties"
+- "Add unit tests for new business logic"
+- "Check RxJava stream disposal in onDestroy()"
+- "Validate edge cases (empty lists, null values)"
+
+**Value:** Turn past mistakes into future prevention.
+
+---
+
+## 4. 🎫 Jira Integration
 
 Analyze Jira tickets alongside PR metrics.
 
@@ -51,7 +81,7 @@ Analyze Jira tickets alongside PR metrics.
 
 ---
 
-## 4. 📊 Engineer Comparisons
+## 5. 📊 Engineer Comparisons
 
 Compare multiple engineers side-by-side.
 
@@ -65,7 +95,7 @@ Compare multiple engineers side-by-side.
 
 ---
 
-## 5. 👥 Multi-Engineer Ranking
+## 6. 👥 Multi-Engineer Ranking
 
 Ranked leaderboard of code review quality.
 
@@ -79,7 +109,7 @@ Ranked leaderboard of code review quality.
 
 ---
 
-## 6. 🏠 Integrated Dashboard
+## 7. 🏠 Integrated Dashboard
 
 Central navigation hub for all reports.
 
@@ -93,7 +123,7 @@ Central navigation hub for all reports.
 
 ---
 
-## 7. 🔍 Advanced Filtering
+## 8. 🔍 Advanced Filtering
 
 Intelligent comment filtering system.
 
@@ -107,7 +137,7 @@ Intelligent comment filtering system.
 
 ---
 
-## 8. 🛠️ CLI Interface
+## 9. 🛠️ CLI Interface
 
 Flexible command-line tools.
 
