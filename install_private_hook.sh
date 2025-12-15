@@ -36,6 +36,31 @@ else
     exit 1
 fi
 
+# Check for existing hook
+if [ -f "$TARGET_REPO/.git/hooks/pre-commit" ]; then
+    echo ""
+    echo "⚠️  WARNING: A pre-commit hook already exists!"
+    echo "   Location: $TARGET_REPO/.git/hooks/pre-commit"
+    echo ""
+    echo "   This will OVERWRITE the existing hook."
+    echo ""
+    read -p "Continue and overwrite? (y/n) " -n 1 -r
+    echo ""
+    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+        echo "❌ Installation cancelled."
+        echo ""
+        echo "To merge both hooks, see: PRIVATE_HOOK_GUIDE.md"
+        exit 0
+    fi
+    # Backup existing hook
+    TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+    BACKUP_DIR="$HOME/.duolingo-hook-backups"
+    mkdir -p "$BACKUP_DIR"
+    cp "$TARGET_REPO/.git/hooks/pre-commit" "$BACKUP_DIR/pre-commit.existing.$TIMESTAMP"
+    echo "📦 Backed up existing hook to: $BACKUP_DIR/pre-commit.existing.$TIMESTAMP"
+    echo ""
+fi
+
 # Create pre-commit hook
 echo "🪝 Installing pre-commit hook..."
 cat > "$TARGET_REPO/.git/hooks/pre-commit" << 'HOOK'

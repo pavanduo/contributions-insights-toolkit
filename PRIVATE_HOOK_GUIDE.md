@@ -151,9 +151,16 @@ git commit --no-verify -m "emergency fix"
 ### Uninstall
 
 ```bash
-rm ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
-rm -rf ~/duolingo-checklists
+# Safe uninstall with backups
+./uninstall_private_hook.sh
 ```
+
+The uninstaller will:
+- ✅ Verify it's OUR hook (not someone else's)
+- ✅ Back up everything before removing
+- ✅ Ask for confirmation
+- ✅ Provide restore instructions
+- ✅ Only remove what WE installed
 
 ### Re-install
 
@@ -272,6 +279,34 @@ Track your improvement:
 # Before: 8-12 comments per PR
 # After: 2-4 comments per PR
 ```
+
+---
+
+## ⚠️ Important Notes
+
+### Existing Pre-Commit Hooks
+
+**What if duolingo-android already has a pre-commit hook?**
+
+The installer will **overwrite** it. If you need both hooks:
+
+1. Back up existing hook:
+```bash
+cp ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit ~/existing-hook.backup
+```
+
+2. Install our hook:
+```bash
+./install_private_hook.sh
+```
+
+3. Merge both hooks manually:
+```bash
+# Edit the hook to run both
+nano ~/Workspace/Android/duolingo-android/.git/hooks/pre-commit
+```
+
+**In practice:** duolingo-android likely doesn't have local hooks (they use CI/CD), so this is rare.
 
 ---
 
