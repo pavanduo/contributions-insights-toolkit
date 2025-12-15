@@ -1,7 +1,7 @@
 # Contributions Insights Toolkit
 
 <!-- Core Quality Metrics -->
-[![Code Quality](https://img.shields.io/badge/Code%20Quality-100%25-brightgreen?style=flat-square)](docs/quality/08_100_percent_achievement.md)
+[![Code Quality](https://img.shields.io/badge/Code%20Quality-100%25-brightgreen?style=flat-square)](docs/quality/08_journey_to_100_percent.md)
 [![Quality Rank](https://img.shields.io/badge/Quality%20Rank-S--Tier%20%7C%20Top%200.1%25-gold?style=flat-square&logo=trophy)](docs/quality/10_industry_ranking.md)
 [![Quality Check](https://github.com/pavanduo/contributions-insights-toolkit/workflows/Quality%20Check/badge.svg)](https://github.com/pavanduo/contributions-insights-toolkit/actions)
 [![Tests](https://img.shields.io/badge/Tests-141%20passing-brightgreen?style=flat-square)](tests/)

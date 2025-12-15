@@ -104,7 +104,7 @@ contributions-insights-toolkit/
 │   │   ├── 04_implementation_patterns_coverage.md
 │   │   ├── 05_class_cohesion.md
 │   │   ├── 06_beyond_solid.md
-│   │   ├── 08_100_percent_achievement.md
+│   │   ├── 08_journey_to_100_percent.md
 │   │   └── 07_pre_commit_checklist.md
 │   ├── ACHIEVEMENTS_SUMMARY.md ← Quick reference
 │   └── guides/                 ← User guides

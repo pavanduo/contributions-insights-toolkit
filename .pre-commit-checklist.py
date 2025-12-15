@@ -255,7 +255,7 @@ class QualityChecker:
         required_docs = [
             'README.md',
             'docs/README.md',
-            'docs/quality/08_100_percent_achievement.md',
+            'docs/quality/08_journey_to_100_percent.md',
             'docs/quality/04_implementation_patterns_coverage.md',
             'docs/quality/07_pre_commit_checklist.md',
         ]

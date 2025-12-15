@@ -55,7 +55,7 @@ The pre-commit hook runs this automatically. It verifies 11 metrics (8 core + 3 
 #### File Count Changed?
 Update in:
 - `docs/quality/09_all_concepts_achieved.md`
-- `docs/quality/08_100_percent_achievement.md`
+- `docs/quality/08_journey_to_100_percent.md`
 - `docs/guides/hld.md`
 - `docs/guides/architecture.md`
 - `docs/README.md`
@@ -202,7 +202,7 @@ Before every commit, ensure:
 ## 🎓 References
 
 - **Pre-Commit Checklist:** `docs/quality/07_pre_commit_checklist.md`
-- **100% Achievement:** `docs/quality/08_100_percent_achievement.md`
+- **100% Achievement:** `docs/quality/08_journey_to_100_percent.md`
 - **All Concepts:** `docs/quality/09_all_concepts_achieved.md`
 - **Architecture:** `docs/guides/architecture.md`
 - **HLD:** `docs/guides/hld.md`

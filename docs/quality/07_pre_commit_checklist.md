@@ -210,7 +210,7 @@ missing = [d for d in required_dirs if not Path(d).exists()]
 required_docs = [
     'README.md',
     'docs/README.md',
-    'docs/quality/08_100_percent_achievement.md',
+    'docs/quality/08_journey_to_100_percent.md',
     'docs/quality/04_implementation_patterns_coverage.md',
     'docs/quality/07_pre_commit_checklist.md',
 ]
@@ -521,7 +521,7 @@ python3 -m radon cc src/ -a -s
 4. [Implementation Patterns](04_implementation_patterns_coverage.md) - 28 Kent Beck patterns
 5. [Class Cohesion](05_class_cohesion.md) - 100% cohesion analysis
 6. [Beyond SOLID](06_beyond_solid.md) - DRY, SLAP, Coupling
-7. [100% Achievement](08_100_percent_achievement.md) - Complete summary
+7. [100% Achievement](08_journey_to_100_percent.md) - Complete summary
 
 ### Architecture
 - [High Level Design](../guides/hld.md) - System overview
