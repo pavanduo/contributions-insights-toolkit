@@ -121,10 +121,15 @@ fi
 # Smart detection: Only show relevant sections
 show_section() {
     local section="$1"
-    if grep -q "## $section" "$CHECKLIST"; then
+    # Use awk instead of sed for better special character handling
+    if grep -qF "## $section" "$CHECKLIST"; then
         echo ""
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        sed -n "/## $section/,/^## /p" "$CHECKLIST" | sed '$d'
+        awk -v section="$section" '
+            $0 ~ "^## " section {flag=1; print; next}
+            /^## / && flag {exit}
+            flag {print}
+        ' "$CHECKLIST"
     fi
 }
 
@@ -172,17 +177,28 @@ if [ "$SHOW_CHECKLIST" = true ]; then
     echo ""
     echo "Based on YOUR past code review patterns."
     echo ""
-    read -p "Did you review the relevant items above? (y/n) " -n 1 -r
-    echo ""
-    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+    
+    # Check if running interactively
+    if [ -t 0 ]; then
+        # Interactive mode: prompt user
+        read -p "Did you review the relevant items above? (y/n) " -n 1 -r
         echo ""
-        echo "❌ Commit aborted. Please review the checklist and try again."
+        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+            echo ""
+            echo "❌ Commit aborted. Please review the checklist and try again."
+            echo ""
+            exit 1
+        fi
         echo ""
-        exit 1
+        echo "✅ Checklist reviewed. Proceeding with commit..."
+        echo ""
+    else
+        # Non-interactive mode (IDE/GUI): just show checklist, don't block
+        echo "⚠️  Running in non-interactive mode (IDE/GUI detected)"
+        echo "📋 Please review the checklist above before committing."
+        echo "✅ Proceeding with commit..."
+        echo ""
     fi
-    echo ""
-    echo "✅ Checklist reviewed. Proceeding with commit..."
-    echo ""
 fi
 
 exit 0

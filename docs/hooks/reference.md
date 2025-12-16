@@ -476,6 +476,42 @@ git add *Experiment*.kt
 git commit -m "test"
 ```
 
+### sed error: "repetition-operator operand invalid"
+
+**Symptom:** Hook fails with sed errors when showing sections with special characters (like `&` in "UI/UX & Android Best Practices").
+
+**Root Cause:** Old hook used `sed` which doesn't handle special regex characters well.
+
+**Solution:** The hook was updated (v2.0+) to use `awk` instead. If you see this:
+
+```bash
+# Reinstall with fixed version
+cd <toolkit-directory>
+./scripts/install_private_hook.sh
+```
+
+**Note:** Fixed in toolkit commit `2151f69` (2025-12-16+).
+
+### read: command fails in non-interactive mode
+
+**Symptom:** Hook fails with "read: read error: 0: Resource temporarily unavailable" when committing through IDE/GUI tools.
+
+**Root Cause:** Old hook always prompted with `read`, but IDEs run hooks in non-interactive mode.
+
+**Solution:** The hook was updated (v2.0+) to detect interactive vs non-interactive:
+- **Terminal:** Prompts "Did you review? (y/n)"
+- **IDE/GUI:** Just shows checklist, doesn't block
+
+If you see this error:
+
+```bash
+# Reinstall with fixed version
+cd <toolkit-directory>
+./scripts/install_private_hook.sh
+```
+
+**Note:** Fixed in toolkit commit `2151f69` (2025-12-16+).
+
 ---
 
 ## 📚 Related
