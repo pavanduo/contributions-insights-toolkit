@@ -1,0 +1,186 @@
+    CATEGORY_DEFINITIONS = {
+        'RxJava & Reactive Patterns': {
+            'strong': [
+                r'\b(observable|flowable|single|completable|maybe)\b',
+                r'\b(subscribe|disposable|dispose|subscription)\b',
+                r'\b(switchmap|flatmap|map|filter|combinelatest)\b',
+                r'\brxjava\b',
+                r'\breactive\s+stream'
+            ],
+            'weak': [r'\basync\b', r'\bstream\b', r'\bemit\b'],
+            'description': 'RxJava/reactive programming patterns, observables, subscriptions'
+        },
+        'Coroutines & Flow': {
+            'strong': [
+                r'\bcoroutine',
+                r'\bsuspend\s+fun',
+                r'\bflow\b.*\bcollect',
+                r'\blaunch\b.*\bscope',
+                r'\bwithcontext',
+                r'\bviewmodelscope',
+                r'\blifecyclescope'
+            ],
+            'weak': [r'\basync', r'\bawait'],
+            'description': 'Kotlin coroutines, Flow, suspend functions, scopes'
+        },
+        'Experiments & A/B Testing': {
+            'strong': [
+                r'\bexperiment',
+                r'\b(treatment|control|variant)',
+                r'\bgettreatment',
+                r'\bcondition\s+and\s+treat',
+                r'\bab\s+test',
+                r'\bfeature\s+flag'
+            ],
+            'weak': [r'\btest\s+group', r'\benable.*feature'],
+            'description': 'Experiment setup, treatment/control groups, feature flags'
+        },
+        'Naming & Code Clarity': {
+            'strong': [
+                r'\b(rename|renaming|name|naming)\b',
+                r'\bshould\s+be\s+(called|named)',
+                r'\b(confusing|unclear|misleading)\s+(name|variable|function)',
+                r'\bbetter\s+name',
+                r'\bmore\s+(descriptive|clear|explicit)'
+            ],
+            'weak': [r'\bclarify', r'\bwhat\s+is\s+this'],
+            'description': 'Variable/function/class naming, code readability'
+        },
+        'Architecture & Code Structure': {
+            'strong': [
+                r'\b(refactor|refactoring)\b',
+                r'\b(extract|move|separate)\s+(to|into|from)',
+                r'\barchitecture',
+                r'\bdesign\s+pattern',
+                r'\bseparation\s+of\s+concerns',
+                r'\b(viewmodel|repository|usecase)\s+pattern'
+            ],
+            'weak': [r'\borganize', r'\bstructure', r'\bmodularize'],
+            'description': 'Code architecture, design patterns, refactoring'
+        },
+        'Logic & Correctness': {
+            'strong': [
+                r'\b(bug|incorrect|wrong|error|issue)\b',
+                r'\bshould\s+(not\s+)?be\b',
+                r'\b(edge\s+case|corner\s+case)',
+                r'\b(npe|nullpointerexception|crash|fail)',
+                r'\bmissing\s+(check|validation|handling)'
+            ],
+            'weak': [r'\bproblem', r'\bwhy\s+(is|are|do|does)'],
+            'description': 'Bugs, logical errors, edge cases, crash fixes'
+        },
+        'Testing Strategy': {
+            'strong': [
+                r'\bunit\s+test',
+                r'\btest\s+(case|coverage|strategy)',
+                r'\b(mock|mockk|verify|assert)',
+                r'\b@test\b',
+                r'\bintegration\s+test'
+            ],
+            'weak': [r'\btest\b', r'\bverify'],
+            'description': 'Unit tests, test coverage, mocking, assertions'
+        },
+        'Documentation & Comments': {
+            'strong': [
+                r'\b(kdoc|javadoc|documentation)\b',
+                r'\badd\s+(comment|doc)',
+                r'\b@(param|return|throws|see)',
+                r'\bexplain\s+(this|why|what)',
+                r'\bcomment\s+should'
+            ],
+            'weak': [r'\bdocument', r'\bdescribe'],
+            'description': 'Code documentation, KDoc/JavaDoc, inline comments'
+        },
+        'Performance & Optimization': {
+            'strong': [
+                r'\b(performance|optimize|optimization)\b',
+                r'\bmemory\s+(leak|usage|allocation)',
+                r'\bslow|inefficient',
+                r'\bcache|caching',
+                r'\blazy\s+(init|load)'
+            ],
+            'weak': [r'\bfaster', r'\befficient'],
+            'description': 'Performance issues, memory leaks, optimization'
+        },
+        'Android & Lifecycle': {
+            'strong': [
+                r'\b(activity|fragment)\s+(lifecycle|state)',
+                r'\b(oncreate|onstart|onresume|onpause|onstop|ondestroy)\b',
+                r'\blifecycle\s+(owner|observer)',
+                r'\bcontext\s+(leak|reference)',
+                r'\bconfiguration\s+change'
+            ],
+            'weak': [r'\bactivity\b', r'\bfragment\b', r'\bcontext\b'],
+            'description': 'Android lifecycle, Activity/Fragment management'
+        },
+        'Jetpack Compose': {
+            'strong': [
+                r'\b@composable\b',
+                r'\bremember\s*\{',
+                r'\bcompose\s+(state|effect)',
+                r'\blaunchedeffect',
+                r'\bderivedstateof',
+                r'\brecomposition'
+            ],
+            'weak': [r'\bcompose\b', r'\bmodifier\b'],
+            'description': 'Jetpack Compose UI, composables, state management'
+        },
+        'Kotlin Idioms': {
+            'strong': [
+                r'\bidiomatic\s+kotlin',
+                r'\b(let|apply|also|run|with)\s*\{',
+                r'\bdata\s+class',
+                r'\bsealed\s+class',
+                r'\bwhen\s+expression',
+                r'\bextension\s+function'
+            ],
+            'weak': [r'\bkotlin', r'\bscope\s+function'],
+            'description': 'Kotlin-specific patterns, scope functions'
+        },
+        'Code Style & Formatting': {
+            'strong': [
+                r'\blint\s+(error|warning)',
+                r'\bcode\s+style',
+                r'\bformat|formatting',
+                r'\bindentation',
+                r'\bunused\s+(import|variable|parameter)',
+                r'\bdeprecated'
+            ],
+            'weak': [r'\bstyle', r'\bspacing'],
+            'description': 'Lint issues, code formatting, unused code'
+        },
+        'Null Safety': {
+            'strong': [
+                r'\bnull\s+(safety|check|handling)',
+                r'\bnullable\s+type',
+                r'\belvis\s+operator',
+                r'\bsafe\s+call',
+                r'\bnon-null',
+                r'!!\.', 
+                r'\?\.'
+            ],
+            'weak': [r'\bnull\b', r'\bnullable'],
+            'description': 'Null safety, nullable types, safe calls'
+        },
+        'Resource & Memory Management': {
+            'strong': [
+                r'\bresource\s+(leak|management)',
+                r'\b(close|dispose|cleanup|release)\b.*\bresource',
+                r'\bmemory\s+leak',
+                r'\bfinalize'
+            ],
+            'weak': [r'\brelease', r'\bcleanup'],
+            'description': 'Resource management, cleanup, memory leaks'
+        },
+        'UI/UX & Design': {
+            'strong': [
+                r'\buser\s+(experience|interface)',
+                r'\blayout\s+(issue|problem)',
+                r'\bdesign\s+(spec|requirement)',
+                r'\banimation|transition',
+                r'\bscreen\s+(flow|navigation)'
+            ],
+            'weak': [r'\bui\b', r'\bux\b', r'\bdesign\b'],
+            'description': 'User interface, user experience, layouts'
+        }
+    }

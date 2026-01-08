@@ -1,0 +1,200 @@
+        html = self._generate_html_content(username, all_prs, raw_comments, analyzed_data, raw_by_pr, valid_by_pr, ignored_by_pr, ai_count, tier_dist, acceptable, unacceptable)
+        return self._save_html(html, output_path)
+    
+    def _count_ai_reviews(self, comments: List[Dict]) -> int:
+    def _generate_html_content(
+        self,
+        username: str,
+        all_prs: List[int],
+        raw_comments: List[Dict],
+        analyzed_data: Dict,
+        raw_by_pr: Dict,
+        valid_by_pr: Dict,
+        ignored_by_pr: Dict,
+        ai_review_count: int,
+        tier_distribution: Dict,
+        acceptable_count: int,
+        unacceptable_count: int
+    ) -> str:
+        """Generate the full HTML content."""
+        
+        pr_count = len(all_prs)
+        valid_count = len(analyzed_data['valid'])
+        ignored_count = len(analyzed_data['ignored'])
+        original_count = len(raw_comments)
+        avg_valid = valid_count / pr_count if pr_count > 0 else 0
+        
+        # Calculate tier percentages
+        tier_percentages = {}
+        for tier, count in tier_distribution.items():
+            percentage = (count / pr_count * 100) if pr_count > 0 else 0
+            tier_percentages[tier] = percentage
+        
+        # Calculate acceptable/unacceptable percentages
+        acceptable_pct = (acceptable_count / pr_count * 100) if pr_count > 0 else 0
+        unacceptable_pct = (unacceptable_count / pr_count * 100) if pr_count > 0 else 0
+        
+        # Get tier badge emoji for average comments/PR
+        avg_tier_info = self.get_pr_quality_tier(int(avg_valid))
+        tier_emoji_map = {
+            'diamond': '💎',
+            'gold': '🥇',
+            'silver': '🥈',
+            'copper': '🥉',
+            'low': '📊',
+            'medium': '⚠️',
+            'bad': '⛔',
+            'worst': '🚨'
+        }
+        avg_tier_emoji = tier_emoji_map.get(avg_tier_info['tier'], '📊')
+        
+        # Prepare PR comments data for JavaScript
+        import json
+        pr_comments_data = {}
+        for pr_num in all_prs:
+            pr_comments_data[str(pr_num)] = {
+                'title': raw_by_pr[pr_num][0].get('pr_title', 'N/A'),
+                'url': raw_by_pr[pr_num][0].get('pr_url', f'https://github.com/duolingo/duolingo-android/pull/{pr_num}'),
+                'comments': [
+                    {
+                        'author': c.get('author') or c.get('comment_author', ''),
+                        'body': c.get('body') or c.get('comment_body', ''),
+                        'url': c.get('url') or c.get('comment_url', ''),
+                        'created_at': c.get('created_at', '')
+                    }
+                    for c in valid_by_pr.get(pr_num, [])
+                ]
+            }
+        pr_comments_json = json.dumps(pr_comments_data)
+        
+        html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{pr_count} PRs Breakdown - {username}</title>
+    <style>
+        * {{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }}
+        
+        body {{
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }}
+        
+        .container {{
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }}
+        
+        .header {{
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }}
+        
+        .header h1 {{
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }}
+        
+        .header .subtitle {{
+            font-size: 1.2em;
+            opacity: 0.95;
+        }}
+        
+        .summary {{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px 40px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }}
+        
+        .section-header {{
+            padding: 20px 40px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }}
+        
+        .stat-card {{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }}
+        
+        .stat-card .label {{
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 8px;
+            white-space: nowrap;
+        }}
+        
+        .stat-card .value {{
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }}
+        
+        .stat-card.gray .value {{
+            color: #999;
+        }}
+        
+        .controls {{
+            padding: 20px 40px;
+            background: white;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }}
+        
+        .search-box {{
+            flex: 1;
+            min-width: 300px;
+        }}
+        
+        .search-box input {{
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+        }}
+        
+        .search-box input:focus {{
+            outline: none;
+            border-color: #667eea;
+        }}
+        
+        .filter-buttons {{
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }}
+        
+        .filter-btn {{
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;

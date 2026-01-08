@@ -1,74 +1,150 @@
-<script>
-let allPRsData = {{ prs_data_json|safe }};
-let currentFilter = 'all';
+// Search functionality
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    const searchValue = this.value.toLowerCase();
+    const rows = document.querySelectorAll('#prTable tbody tr');
+    
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchValue) ? '' : 'none';
+    });
+});
 
-function openModal(prNumber) {
-    const modal = document.getElementById('prModal');
-    const prData = allPRsData.find(pr => pr.number === prNumber);
+// Filter functionality
+function filterPRs(filter) {
+    const rows = document.querySelectorAll('#prTable tbody tr');
+    const buttons = document.querySelectorAll('.filter-btn');
     
-    if (!prData) return;
+    // Update active button
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
     
-    document.getElementById('modalPRNumber').textContent = prNumber;
-    document.getElementById('modalPRTitle').textContent = prData.title;
-    document.getElementById('modalOriginal').textContent = prData.original;
-    document.getElementById('modalValid').textContent = prData.valid;
-    document.getElementById('modalIgnored').textContent = prData.ignored;
-    document.getElementById('modalSelf').textContent = prData.self_comments;
-    document.getElementById('modalEmpty').textContent = prData.empty_reviews;
-    document.getElementById('modalDuplicates').textContent = prData.duplicates;
+    rows.forEach(row => {
+        const valid = parseInt(row.dataset.valid);
+        let show = false;
+        
+        if (filter === 'all') {
+            show = true;
+        } else if (filter === 'excellent' && valid <= 4) {
+            show = true;
+        } else if (filter === 'concerning' && valid >= 11) {
+            show = true;
+        }
+        
+        row.style.display = show ? '' : 'none';
+    });
+}
+
+// Sort table functionality
+let sortDirection = 1;
+function sortTable(columnIndex) {
+    const table = document.getElementById('prTable');
+    const tbody = table.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
     
+    rows.sort((a, b) => {
+        let aValue, bValue;
+        
+        if (columnIndex === 0) {
+            // PR number
+            aValue = parseInt(a.dataset.pr);
+            bValue = parseInt(b.dataset.pr);
+        } else if (columnIndex === 2) {
+            // Original
+            aValue = parseInt(a.dataset.original);
+            bValue = parseInt(b.dataset.original);
+        } else if (columnIndex === 3) {
+            // Valid
+            aValue = parseInt(a.dataset.valid);
+            bValue = parseInt(b.dataset.valid);
+        } else if (columnIndex === 4) {
+            // Ignored
+            aValue = parseInt(a.cells[columnIndex].textContent);
+            bValue = parseInt(b.cells[columnIndex].textContent);
+        } else if (columnIndex === 5) {
+            // Percentage
+            aValue = parseFloat(a.cells[columnIndex].textContent);
+            bValue = parseFloat(b.cells[columnIndex].textContent);
+        } else {
+            // Text (title)
+            aValue = a.cells[columnIndex].textContent.toLowerCase();
+            bValue = b.cells[columnIndex].textContent.toLowerCase();
+            return sortDirection * aValue.localeCompare(bValue);
+        }
+        
+        return sortDirection * (aValue - bValue);
+    });
+    
+    sortDirection *= -1;
+    
+    rows.forEach(row => tbody.appendChild(row));
+}
+
+// Open PR Analysis Modal
+function openPRAnalysis(prNumber) {
+    const modal = document.getElementById('prAnalysisModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    
+    const prData = prCommentsData[prNumber];
+    
+    if (!prData) {
+        modalTitle.textContent = `PR #${prNumber} - No Data`;
+        modalBody.innerHTML = '<p>No comment data available for this PR.</p>';
+        modal.style.display = 'block';
+        return;
+    }
+    
+    modalTitle.textContent = `PR #${prNumber} - ${prData.title}`;
+    
+    let html = `
+        <div style="margin-bottom: 20px;">
+            <h3>PR Details</h3>
+            <p><strong>Title:</strong> ${prData.title}</p>
+            <p><strong>URL:</strong> <a href="${prData.url}" target="_blank">${prData.url}</a></p>
+            <p><strong>Total Comments:</strong> ${prData.comments.length}</p>
+        </div>
+    `;
+    
+    if (prData.comments.length > 0) {
+        html += '<h3>Comments:</h3><div style="max-height: 400px; overflow-y: auto;">';
+        prData.comments.forEach((comment, idx) => {
+            html += `
+                <div style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; background: #f9f9f9;">
+                    <div style="margin-bottom: 10px;">
+                        <strong>${comment.author}</strong>
+                        <span style="color: #666; margin-left: 10px; font-size: 0.9em;">${comment.created_at}</span>
+                    </div>
+                    <div style="white-space: pre-wrap; word-wrap: break-word;">${comment.body}</div>
+                    <div style="margin-top: 10px;">
+                        <a href="${comment.url}" target="_blank" style="color: #667eea; text-decoration: none;">View on GitHub →</a>
+                    </div>
+                </div>
+            `;
+        });
+        html += '</div>';
+    } else {
+        html += '<p>No comments found for this PR.</p>';
+    }
+    
+    modalBody.innerHTML = html;
     modal.style.display = 'block';
 }
 
 function closeModal() {
-    document.getElementById('prModal').style.display = 'none';
+    document.getElementById('prAnalysisModal').style.display = 'none';
 }
 
+// Close modal on outside click
 window.onclick = function(event) {
-    const modal = document.getElementById('prModal');
+    const modal = document.getElementById('prAnalysisModal');
     if (event.target === modal) {
         closeModal();
     }
 }
 
-function filterPRs(tier) {
-    currentFilter = tier;
-    const buttons = document.querySelectorAll('.filter-btn');
-    buttons.forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
-    
-    const rows = document.querySelectorAll('.pr-table tbody tr');
-    rows.forEach(row => {
-        if (tier === 'all' || row.dataset.tier === tier) {
-            row.style.display = '';
-        } else {
-            row.style.display = 'none';
-        }
-    });
-}
-
-function searchPRs() {
-    const searchTerm = document.getElementById('prSearch').value.toLowerCase();
-    const rows = document.querySelectorAll('.pr-table tbody tr');
-    
-    rows.forEach(row => {
-        const prNumber = row.querySelector('.pr-number').textContent.toLowerCase();
-        const title = row.cells[1].textContent.toLowerCase();
-        
-        if (prNumber.includes(searchTerm) || title.includes(searchTerm)) {
-            if (currentFilter === 'all' || row.dataset.tier === currentFilter) {
-                row.style.display = '';
-            }
-        } else {
-            row.style.display = 'none';
-        }
-    });
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    const searchBox = document.getElementById('prSearch');
-    if (searchBox) {
-        searchBox.addEventListener('input', searchPRs);
+// Close modal on Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeModal();
     }
 });
-</script>

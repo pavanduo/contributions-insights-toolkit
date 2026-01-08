@@ -1,0 +1,9 @@
+    CATEGORY_DEFINITIONS = {
+        'RxJava & Reactive Patterns': {
+            'strong': [
+                r'\b(observable|flowable|single|completable|maybe)\b',
+                r'\b(subscribe|disposable|dispose|subscription)\b',
+                r'\b(switchmap|flatmap|map|filter|combinelatest)\b',
+                r'\brxjava\b',
+                r'\breactive\s+stream'
+            ],
