@@ -71,5 +71,34 @@ class CodeReviewAnalysisGenerator:
         return best['category'], best['score'], best['confidence'], best['patterns'], alternates
     
     def _generate_html(self, username: str, categorized: Dict[str, List[Dict[str, Any]]], category_stats: Dict[str, Dict[str, int]], total_comments: int) -> str:
-        """Generate HTML - placeholder for now."""
-        return f"<html><body><h1>Code Review Analysis for {username}</h1><p>{total_comments} comments categorized</p></body></html>"
+        """Generate HTML using Jinja2 template (restored from 67a5155)."""
+        from src.services.template_renderer import TemplateRenderer
+        import json
+        
+        renderer = TemplateRenderer()
+        
+        # Prepare categories data for template
+        categories = []
+        for category, definition in CATEGORIES.items():
+            comments_list = categorized.get(category, [])
+            stats = category_stats.get(category, {'high': 0, 'medium': 0, 'low': 0, 'none': 0})
+            
+            categories.append({
+                'name': category,
+                'count': len(comments_list),
+                'description': definition.get('description', 'No description'),
+                'stats': stats,
+                'comments': comments_list
+            })
+        
+        # Sort by comment count descending
+        categories.sort(key=lambda c: c['count'], reverse=True)
+        
+        template_data = {
+            'username': username,
+            'total_comments': total_comments,
+            'categories': categories,
+            'categories_json': json.dumps(categories)
+        }
+        
+        return renderer.render('code_review/analysis.html', template_data)
