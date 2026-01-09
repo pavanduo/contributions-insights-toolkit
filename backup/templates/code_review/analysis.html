@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Review Analysis - {{ username }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            display: flex;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        
+        .sidebar {
+            width: 350px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+        
+        .category-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .category-item:hover {
+            background: #f5f7fa;
+            border-left-color: #667eea;
+        }
+        
+        .category-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-left-color: #764ba2;
+        }
+        
+        .category-name {
+            font-weight: 600;
+            font-size: 1.05em;
+            margin-bottom: 5px;
+        }
+        
+        .category-stats {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .category-description {
+            font-size: 0.85em;
+            margin-top: 5px;
+            opacity: 0.7;
+        }
+        
+        .content {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .content h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        
+        .content .description {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .comment-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .comment-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .comment-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .confidence-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .confidence-HIGH {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .confidence-MEDIUM {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .confidence-LOW {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+        
+        .comment-body {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9em;
+        }
+        
+        .pr-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .pr-link:hover {
+            text-decoration: underline;
+        }
+        
+        .patterns-matched {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        
+        .pattern-item {
+            margin: 5px 0;
+            color: #666;
+        }
+        
+        .alternates {
+            margin-top: 10px;
+            padding: 10px;
+            background: #fff3e0;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        
+        .no-comments {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Code Review Analysis</h1>
+        <p class="subtitle">{{ username }} · {{ total_comments }} comments analyzed across 16 categories</p>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <h2>Categories</h2>
+            {% for category in categories %}
+            <div class="category-item" onclick="showCategory('{{ category.name }}')" id="cat-{{ loop.index0 }}">
+                <div class="category-name">{{ category.name }}</div>
+                <div class="category-stats">
+                    {{ category.count }} comments
+                    {% if category.stats.high > 0 %}
+                    · <span style="color: #2e7d32;">{{ category.stats.high }} HIGH</span>
+                    {% endif %}
+                    {% if category.stats.medium > 0 %}
+                    · <span style="color: #ef6c00;">{{ category.stats.medium }} MED</span>
+                    {% endif %}
+                </div>
+                <div class="category-description">{{ category.description }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="content">
+            <div id="category-content">
+                <h2>Select a Category</h2>
+                <p class="description">Click on a category from the sidebar to view comments</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const categoriesData = {{ categories_json|safe }};
+        
+        function showCategory(categoryName) {
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const categoryData = categoriesData.find(cat => cat.name === categoryName);
+            const categoryIndex = categoriesData.findIndex(cat => cat.name === categoryName);
+            document.getElementById(\`cat-\${categoryIndex}\`).classList.add('active');
+            
+            let html = \`
+                <h2>\${categoryName}</h2>
+                <p class="description">\${categoryData.description}</p>
+                <p style="color: #666; margin-bottom: 30px;">
+                    \${categoryData.count} comments · 
+                    <span style="color: #2e7d32;">\${categoryData.stats.high} HIGH</span> · 
+                    <span style="color: #ef6c00;">\${categoryData.stats.medium} MEDIUM</span> · 
+                    <span style="color: #c2185b;">\${categoryData.stats.low} LOW</span>
+                </p>
+            \`;
+            
+            if (categoryData.comments.length === 0) {
+                html += '<div class="no-comments">No comments in this category</div>';
+            } else {
+                categoryData.comments.forEach(item => {
+                    const comment = item.comment;
+                    html += \`
+                        <div class="comment-card">
+                            <div class="comment-header">
+                                <div class="comment-author">\${comment.author || comment.comment_author || 'Unknown'}</div>
+                                <div class="comment-meta">
+                                    <span class="confidence-badge confidence-\${item.confidence}">\${item.confidence}</span>
+                                    <span>Score: \${item.score}</span>
+                                </div>
+                            </div>
+                            <div class="comment-body">\${comment.body || comment.comment_body || ''}</div>
+                            <div class="comment-footer">
+                                <a href="\${comment.url || comment.comment_url || '#'}" target="_blank" class="pr-link">
+                                    PR #\${comment.pr_number} →
+                                </a>
+                                <span style="color: #999;">\${comment.created_at || ''}</span>
+                            </div>
+                    \`;
+                    
+                    if (item.patterns && item.patterns.length > 0) {
+                        html += '<div class="patterns-matched"><strong>Matched patterns:</strong>';
+                        item.patterns.forEach(([pattern, score, type]) => {
+                            html += \`<div class="pattern-item">• \${pattern} (+\${score}, \${type})</div>\`;
+                        });
+                        html += '</div>';
+                    }
+                    
+                    if (item.alternates && item.alternates.length > 0) {
+                        html += '<div class="alternates"><strong>Alternate categories:</strong> ';
+                        html += item.alternates.map(alt => \`\${alt.category} (\${alt.score})\`).join(', ');
+                        html += '</div>';
+                    }
+                    
+                    html += '</div>';
+                });
+            }
+            
+            document.getElementById('category-content').innerHTML = html;
+        }
+        
+        window.onload = function() {
+            const firstCategoryWithComments = categoriesData.find(cat => cat.count > 0);
+            if (firstCategoryWithComments) {
+                showCategory(firstCategoryWithComments.name);
+            }
+        };
+    </script>
+</body>
+</html>

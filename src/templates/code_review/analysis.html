@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"="width=device-width, initial-scale=1.0">
     <title>Code Review Analysis - {{ username }}</title>
     <style>
         * {
@@ -13,328 +13,681 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f7fa;
+            background: #0a0e27;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .app-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
         
         .header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
         
         .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
+            font-size: 1.5em;
+            margin-bottom: 5px;
         }
         
         .header .subtitle {
-            font-size: 1.1em;
+            font-size: 0.9em;
             opacity: 0.9;
         }
         
-        .container {
-            max-width: 1400px;
-            margin: 20px auto;
+        .main-content {
+            flex: 1;
             display: flex;
-            gap: 20px;
-            padding: 0 20px;
+            overflow: hidden;
+            background: #f0f2f5;
         }
         
-        .sidebar {
-            width: 350px;
+        /* Master Panel (Left) */
+        .master-panel {
+            width: 380px;
             background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            height: fit-content;
-            position: sticky;
-            top: 20px;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
         
-        .sidebar h2 {
-            font-size: 1.5em;
-            margin-bottom: 20px;
-            color: #667eea;
+        .master-header {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .master-header h2 {
+            font-size: 1em;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .stats-mini {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85em;
+            color: #666;
+        }
+        
+        .stats-mini span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .category-list {
+            flex: 1;
+            overflow-y: auto;
         }
         
         .category-item {
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 8px;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
             cursor: pointer;
-            transition: all 0.3s;
-            border-left: 4px solid transparent;
+            transition: all 0.2s ease;
+            background: white;
         }
         
         .category-item:hover {
-            background: #f5f7fa;
-            border-left-color: #667eea;
+            background: #f8f9fa;
         }
         
         .category-item.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-left-color: #764ba2;
+            background: #e8f4f8;
+            border-left: 4px solid #667eea;
+        }
+        
+        .category-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
         }
         
         .category-name {
             font-weight: 600;
-            font-size: 1.05em;
-            margin-bottom: 5px;
+            color: #333;
+            font-size: 0.95em;
         }
         
-        .category-stats {
-            font-size: 0.9em;
-            opacity: 0.8;
+        .category-count {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
         }
         
-        .category-description {
-            font-size: 0.85em;
-            margin-top: 5px;
-            opacity: 0.7;
+        .category-item.active .category-count {
+            background: #764ba2;
         }
         
-        .content {
-            flex: 1;
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        .category-meta {
+            display: flex;
+            gap: 8px;
+            font-size: 0.75em;
         }
         
-        .content h2 {
-            font-size: 2em;
-            margin-bottom: 10px;
-            color: #667eea;
+        .conf-badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
         }
         
-        .content .description {
+        .conf-high {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .conf-medium {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .conf-low {
+            background: #f5f5f5;
             color: #666;
-            margin-bottom: 30px;
+        }
+        
+        /* Detail Panel (Right) */
+        .detail-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #e8e8e8;
+        }
+        
+        .detail-header {
+            padding: 20px 30px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .detail-header h2 {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .detail-header .description {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .detail-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #999;
+        }
+        
+        .empty-state-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+        
+        .empty-state-text {
             font-size: 1.1em;
         }
         
         .comment-card {
-            border: 1px solid #e0e0e0;
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 15px;
             border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            transition: all 0.3s;
-        }
-        
-        .comment-card:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            border-color: #667eea;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
         
         .comment-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        
-        .comment-author {
-            font-weight: 600;
-            color: #667eea;
-            font-size: 1.1em;
+            margin-bottom: 10px;
         }
         
         .comment-meta {
             display: flex;
-            gap: 15px;
-            font-size: 0.9em;
+            gap: 10px;
+            font-size: 0.85em;
             color: #666;
         }
         
-        .confidence-badge {
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.85em;
-            font-weight: 600;
+        .comment-author {
+            font-weight: 400;
+            color: #999;
+            font-size: 0.9em;
         }
         
-        .confidence-HIGH {
-            background: #e8f5e9;
-            color: #2e7d32;
-        }
-        
-        .confidence-MEDIUM {
-            background: #fff3e0;
-            color: #ef6c00;
-        }
-        
-        .confidence-LOW {
-            background: #fce4ec;
-            color: #c2185b;
+        .comment-pr {
+            color: #999;
         }
         
         .comment-body {
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 10px;
             white-space: pre-wrap;
             word-wrap: break-word;
-            line-height: 1.6;
-            margin-bottom: 15px;
-            color: #333;
         }
         
         .comment-footer {
             display: flex;
-            justify-content: space-between;
+            gap: 8px;
             align-items: center;
-            font-size: 0.9em;
         }
         
-        .pr-link {
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: #f6f8fa;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            color: #24292f;
+            text-decoration: none;
+            font-size: 0.8em;
+            transition: all 0.2s ease;
+        }
+        
+        .github-link:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .alternate-matches {
+            font-size: 0.75em;
+            color: #999;
+            font-style: italic;
+        }
+        
+        /* Scrollbar styling */
+        .category-list::-webkit-scrollbar,
+        .detail-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .category-list::-webkit-scrollbar-track,
+        .detail-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .category-list::-webkit-scrollbar-thumb,
+        .detail-content::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        
+        .category-list::-webkit-scrollbar-thumb:hover,
+        .detail-content::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        /* Markdown styling */
+        .comment-body pre {
+            background: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 12px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        .comment-body code {
+            background: #f6f8fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.9em;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+        }
+        
+        .comment-body pre code {
+            background: transparent;
+            padding: 0;
+        }
+        
+        .comment-body a {
             color: #667eea;
             text-decoration: none;
-            font-weight: 500;
         }
         
-        .pr-link:hover {
+        .comment-body a:hover {
             text-decoration: underline;
         }
         
-        .patterns-matched {
-            margin-top: 10px;
-            padding: 10px;
-            background: #f9f9f9;
-            border-radius: 4px;
-            font-size: 0.85em;
+        .comment-body ul, .comment-body ol {
+            margin: 10px 0;
+            padding-left: 25px;
         }
         
-        .pattern-item {
-            margin: 5px 0;
+        .comment-body blockquote {
+            border-left: 4px solid #ddd;
+            padding-left: 12px;
+            margin: 10px 0;
             color: #666;
         }
         
-        .alternates {
-            margin-top: 10px;
-            padding: 10px;
-            background: #fff3e0;
-            border-radius: 4px;
-            font-size: 0.85em;
+        .comment-body strong {
+            font-weight: 600;
         }
         
-        .no-comments {
-            text-align: center;
-            padding: 60px;
+        .comment-body em {
+            font-style: italic;
+        }
+        
+        .comment-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 0px;
+            font-size: 0.85em;
+            margin-left: 8px;
+            background: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .score-value {
+            font-weight: 600;
+            color: #333;
+            margin-left: 4px;
+        }
+        
+        .alternate-matches {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            font-style: normal;
+        }
+        
+        .alternate-label {
+            font-weight: 400;
+            color: #888;
+            font-style: normal;
+        }
+        
+        .alternate-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .alternate-badge:hover {
+            background: #e8f4f8;
+            border-color: #667eea;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
+        }
+        
+        .alternate-badge:active {
+            transform: translateY(0);
+        }
+        
+        .alternate-category {
+            font-weight: 500;
+            color: #667eea;
+        }
+        
+        .alternate-score {
             color: #999;
+            font-size: 0.9em;
+        }
+        
+        .comment-pr a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .comment-pr a:hover {
+            color: #667eea;
+            text-decoration: underline;
+        }
+        
+        /* Image and video support in comments */
+        .comment-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 10px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .comment-body video {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 10px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .comment-body p:has(img) {
+            margin: 10px 0;
+        }
+        
+        /* GitHub-style image links */
+        .comment-body a img {
+            cursor: pointer;
+        }
+        
+        .comment-body a img:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Code Review Analysis</h1>
-        <p class="subtitle">{{ username }} · {{ total_comments }} comments analyzed across 16 categories</p>
-    </div>
-    
-    <div class="container">
-        <div class="sidebar">
-            <h2>Categories</h2>
-            {% for category in categories %}
-            <div class="category-item" onclick="showCategory('{{ category.name }}')" id="cat-{{ loop.index0 }}">
-                <div class="category-name">{{ category.name }}</div>
-                <div class="category-stats">
-                    {{ category.count }} comments
-                    {% if category.stats.high > 0 %}
-                    · <span style="color: #2e7d32;">{{ category.stats.high }} HIGH</span>
-                    {% endif %}
-                    {% if category.stats.medium > 0 %}
-                    · <span style="color: #ef6c00;">{{ category.stats.medium }} MED</span>
-                    {% endif %}
-                </div>
-                <div class="category-description">{{ category.description }}</div>
-            </div>
-            {% endfor %}
+    <div class="app-container">
+        <div class="header">
+            <h1>📊 Code Review Analysis</h1>
+            <p class="subtitle">@{{ username }} | Comprehensive Review Feedback Analysis</p>
         </div>
         
-        <div class="content">
-            <div id="category-content">
-                <h2>Select a Category</h2>
-                <p class="description">Click on a category from the sidebar to view comments</p>
+        <div class="main-content">
+            <!-- Master Panel -->
+            <div class="master-panel">
+                <div class="master-header">
+                    <h2>Categories</h2>
+                    <div class="stats-mini">
+                        <span>📊 {{ total_comments }} comments</span>
+                        <span>🏷️ {len(categorized)} categories</span>
+                    </div>
+                </div>
+                
+                <div class="category-list" id="categoryList">
+                    <!-- Categories will be inserted here -->
+                </div>
+            </div>
+            
+            <!-- Detail Panel -->
+            <div class="detail-panel">
+                <div class="detail-header" id="detailHeader">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">💬</div>
+                        <div class="empty-state-text">Select a category to view comments</div>
+                    </div>
+                </div>
+                
+                <div class="detail-content" id="detailContent">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📂</div>
+                        <div class="empty-state-text">Click on a category from the left panel</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
     
     <script>
+        // Categories data
         const categoriesData = {{ categories_json|safe }};
         
-        function showCategory(categoryName) {
-            document.querySelectorAll('.category-item').forEach(item => {
-                item.classList.remove('active');
+        let currentCategory = null;
+        
+        // Render categories in master panel
+        function renderCategories() {
+            const categoryList = document.getElementById('categoryList');
+            categoryList.innerHTML = '';
+            
+            categoriesData.forEach((cat, index) => {
+                const item = document.createElement('div');
+                item.className = 'category-item';
+                item.onclick = () => selectCategory(cat.name, index);
+                
+                let confidenceBadges = '';
+                if (cat.stats.high > 0) {
+                    confidenceBadges += `<span class="conf-badge conf-high">HIGH: ${cat.stats.high}</span>`;
+                }
+                if (cat.stats.medium > 0) {
+                    confidenceBadges += `<span class="conf-badge conf-medium">MED: ${cat.stats.medium}</span>`;
+                }
+                if (cat.stats.low > 0) {
+                    confidenceBadges += `<span class="conf-badge conf-low">LOW: ${cat.stats.low}</span>`;
+                }
+                // NONE badges are hidden intentionally
+                
+                item.innerHTML = `
+                    <div class="category-item-header">
+                        <div class="category-name">${ cat.name }}</div>
+                        <div class="category-count">${ cat.count }}</div>
+                    </div>
+                    <div class="category-meta">
+                        ${ confidenceBadges }}
+                    </div>
+                `;
+                
+                categoryList.appendChild(item);
             });
-            
-            const categoryData = categoriesData.find(cat => cat.name === categoryName);
-            const categoryIndex = categoriesData.findIndex(cat => cat.name === categoryName);
-            document.getElementById(\`cat-\${categoryIndex}\`).classList.add('active');
-            
-            let html = \`
-                <h2>\${categoryName}</h2>
-                <p class="description">\${categoryData.description}</p>
-                <p style="color: #666; margin-bottom: 30px;">
-                    \${categoryData.count} comments · 
-                    <span style="color: #2e7d32;">\${categoryData.stats.high} HIGH</span> · 
-                    <span style="color: #ef6c00;">\${categoryData.stats.medium} MEDIUM</span> · 
-                    <span style="color: #c2185b;">\${categoryData.stats.low} LOW</span>
-                </p>
-            \`;
-            
-            if (categoryData.comments.length === 0) {
-                html += '<div class="no-comments">No comments in this category</div>';
-            } else {
-                categoryData.comments.forEach(item => {
-                    const comment = item.comment;
-                    html += \`
-                        <div class="comment-card">
-                            <div class="comment-header">
-                                <div class="comment-author">\${comment.author || comment.comment_author || 'Unknown'}</div>
-                                <div class="comment-meta">
-                                    <span class="confidence-badge confidence-\${item.confidence}">\${item.confidence}</span>
-                                    <span>Score: \${item.score}</span>
-                                </div>
-                            </div>
-                            <div class="comment-body">\${comment.body || comment.comment_body || ''}</div>
-                            <div class="comment-footer">
-                                <a href="\${comment.url || comment.comment_url || '#'}" target="_blank" class="pr-link">
-                                    PR #\${comment.pr_number} →
-                                </a>
-                                <span style="color: #999;">\${comment.created_at || ''}</span>
-                            </div>
-                    \`;
-                    
-                    if (item.patterns && item.patterns.length > 0) {
-                        html += '<div class="patterns-matched"><strong>Matched patterns:</strong>';
-                        item.patterns.forEach(([pattern, score, type]) => {
-                            html += \`<div class="pattern-item">• \${pattern} (+\${score}, \${type})</div>\`;
-                        });
-                        html += '</div>';
-                    }
-                    
-                    if (item.alternates && item.alternates.length > 0) {
-                        html += '<div class="alternates"><strong>Alternate categories:</strong> ';
-                        html += item.alternates.map(alt => \`\${alt.category} (\${alt.score})\`).join(', ');
-                        html += '</div>';
-                    }
-                    
-                    html += '</div>';
-                });
-            }
-            
-            document.getElementById('category-content').innerHTML = html;
         }
         
-        window.onload = function() {
-            const firstCategoryWithComments = categoriesData.find(cat => cat.count > 0);
-            if (firstCategoryWithComments) {
-                showCategory(firstCategoryWithComments.name);
+        // Select a category and show details
+        function selectCategory(categoryName, index) {
+            currentCategory = categoryName;
+            
+            // Update active state
+            const items = document.querySelectorAll('.category-item');
+            items.forEach((item, i) => {
+                if (i === index) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Find category data
+            const cat = categoriesData.find(c => c.name === categoryName);
+            if (!cat) return;
+            
+            // Update detail header
+            const detailHeader = document.getElementById('detailHeader');
+            detailHeader.innerHTML = `
+                <h2>${ cat.name }}</h2>
+                <div class="description">${ cat.description }}</div>
+            `;
+            
+            // Update detail content
+            const detailContent = document.getElementById('detailContent');
+            detailContent.innerHTML = '';
+            
+            cat.comments.forEach(commentData => {
+                const card = document.createElement('div');
+                card.className = 'comment-card';
+                
+                const author = commentData.comment.author || commentData.comment.comment_author || 'Unknown';
+                const prNum = commentData.comment.pr_number || 'N/A';
+                const prUrl = prNum !== 'N/A' ? `https://github.com/duolingo/duolingo-android/pull/${ prNum }}` : '#';
+                const url = commentData.comment.url || commentData.comment.comment_url || '#';
+                const body = commentData.comment.body || commentData.comment.comment_body || '';
+                
+                let alternatesText = '';
+                if (commentData.alternates && commentData.alternates.length > 0) {
+                    const altBadges = commentData.alternates.map(a => 
+                        `<span class="alternate-badge" onclick="navigateToCategory('${ a.category }}')">
+                            <span class="alternate-category">${ a.category }}</span>
+                            <span class="alternate-score">${ a.score }}</span>
+                        </span>`
+                    ).join('');
+                    alternatesText = `<div class="alternate-matches">
+                        <span class="alternate-label">Also matches:</span>
+                        ${ altBadges }}
+                    </div>`;
+                }
+                
+                card.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-meta">
+                            <span class="comment-author">@${ author }}</span>
+                            <span class="comment-pr"><a href="${ prUrl }}" target="_blank" onclick="event.stopPropagation()">PR #${ prNum }}</a></span>
+                        </div>
+                        <div class="comment-badges">
+                            ${commentData.confidence !== "NONE" ? `<span class="conf-badge conf-${commentData.confidence.toLowerCase()}">${ commentData.confidence }}</span>` : ""}
+                            <span class="comment-score">Score: <span class="score-value">${ commentData.score }}</span></span>
+                        </div>
+                    </div>
+                    <div class="comment-body">${parseMarkdown(body)}</div>
+                    <div class="comment-footer">
+                        <a href="${ url }}" target="_blank" class="github-link">
+                            🔗 View on GitHub
+                        </a>
+                        ${ alternatesText }}
+                    </div>
+                `;
+                
+                detailContent.appendChild(card);
+            });
+        }
+        
+        function parseMarkdown(text) {
+            if (!text) return '';
+            
+            // Configure marked for GitHub-flavored markdown
+            marked.setOptions({
+                breaks: true,
+                gfm: true,
+                headerIds: false,
+                mangle: false,
+                sanitize: false  // Allow images and HTML
+            });
+            
+            try {
+                return marked.parse(text);
+            } catch (e) {
+                console.error('Markdown parsing error:', e);
+                // Fallback to escaped HTML if markdown parsing fails
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
             }
-        };
+        }
+        
+        // Navigate to a category by name (from alternate matches)
+        function navigateToCategory(categoryName) {
+            const index = categoriesData.findIndex(cat => cat.name === categoryName);
+            if (index !== -1) {
+                // Select the category
+                selectCategory(categoryName, index);
+                
+                // Scroll to it in the master panel
+                const categoryList = document.getElementById('categoryList');
+                const categoryItems = categoryList.querySelectorAll('.category-item');
+                if (categoryItems[index]) {
+                    categoryItems[index].scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                }
+                
+                // Scroll detail panel to top
+                const detailContent = document.getElementById('detailContent');
+                detailContent.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        // Initialize
+        renderCategories();
+        
+        // Auto-select first category
+        if (categoriesData.length > 0) {
+            selectCategory(categoriesData[0].name, 0);
+        }
     </script>
 </body>
 </html>
+

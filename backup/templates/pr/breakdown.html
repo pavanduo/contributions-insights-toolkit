@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ pr_count }} PRs Breakdown - {{ username }}</title>
+    {% include 'pr/breakdown_styles.html' %}
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="font-size: 2.5em; font-weight: 600; margin-bottom: 25px;">{{ username }}</h1>
+            <div style="display: flex; gap: 15px; justify-content: center; align-items: center;">
+                <a href="#" 
+                   style="display: inline-block; padding: 10px 20px; background: rgba(255,255,255,0.9); 
+                          color: #667eea; text-decoration: none; border-radius: 8px; font-weight: 600;
+                          transition: all 0.3s ease;">
+                    📊 View PRs Analysis
+                </a>
+                <span style="color: rgba(255,255,255,0.6); font-size: 1.2em;">|</span>
+                <a href="../analysis/{{ username }}_code_review_analysis.html" 
+                   style="display: inline-block; padding: 10px 20px; background: rgba(255,255,255,0.2); 
+                          color: white; text-decoration: none; border-radius: 8px; font-weight: 500;
+                          border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                    📚 View Code Review Analysis →
+                </a>
+            </div>
+        </div>
+        
+        <div class="summary">
+            <div class="stat-card">
+                <div class="label">Total PRs</div>
+                <div class="value">{{ pr_count }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Valid</div>
+                <div class="value">{{ valid_count }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">comments/PR</div>
+                <div class="value">{{ avg_valid|round(1) }} {{ avg_tier_emoji }}</div>
+            </div>
+            <div class="stat-card gray">
+                <div class="label">Original</div>
+                <div class="value">{{ original_count }}</div>
+            </div>
+            <div class="stat-card gray">
+                <div class="label">Ignored</div>
+                <div class="value">{{ ignored_count }}</div>
+            </div>
+        </div>
+        
+        <div class="section-header" style="margin-top: 40px; margin-bottom: 15px; font-size: 18px; color: #333;">
+            📊 PR Quality Distribution
+        </div>
+        
+        <div class="summary" style="grid-template-columns: 1fr 1fr;">
+            <div class="stat-card" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-left: 4px solid #4caf50;">
+                <div class="label">✅ Acceptable (0-7)</div>
+                <div class="value" style="color: #2e7d32;">{{ acceptable_pct|round(1) }}% <span style="font-size: 0.5em; color: #666;">({{ acceptable }}/{{ pr_count }})</span></div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); border-left: 4px solid #f44336;">
+                <div class="label">❌ Unacceptable (8+)</div>
+                <div class="value" style="color: #c62828;">{{ unacceptable_pct|round(1) }}% <span style="font-size: 0.5em; color: #666;">({{ unacceptable }}/{{ pr_count }})</span></div>
+            </div>
+        </div>
+        
+        <div class="summary" style="grid-template-columns: repeat(8, 1fr); overflow-x: auto;">
+            <div class="stat-card" style="background: #e8f4f8; border-left: 4px solid #b0d4de;">
+                <div class="label">💎 Diamond (0)</div>
+                <div class="value">{{ tier_percentages.diamond|round(1) }}%</div>
+            </div>
+            <div class="stat-card" style="background: #fff8dc; border-left: 4px solid #e6d7a3;">
+                <div class="label">🥇 Gold (1-2)</div>
+                <div class="value">{{ tier_percentages.gold|round(1) }}%</div>
+            </div>
+            <div class="stat-card" style="background: #f0f0f0; border-left: 4px solid #d0d0d0;">
+                <div class="label">🥈 Silver (3-4)</div>
+                <div class="value">{{ tier_percentages.silver|round(1) }}%</div>
+            </div>
+            <div class="stat-card" style="background: #ffe4c4; border-left: 4px solid #e6c9a3;">
+                <div class="label">🥉 Copper (5-7)</div>
+                <div class="value">{{ tier_percentages.copper|round(1) }}%</div>
+            </div>
+            <div class="stat-card" style="background: #ffebcd; border-left: 4px solid #e6d4b3;">
+                <div class="label">📊 Average (8-10)</div>
+                <div class="value">{{ tier_percentages.low|round(1) }}%</div>
+            </div>
+            <div class="stat-card" style="background: #ffd7a3; border-left: 4px solid #e6c08a;">
+                <div class="label">⚠️ Below Avg (11-14)</div>
+                <div class="value">{{ tier_percentages.medium|round(1) }}%</div>
+            </div>
+            <div class="stat-card" style="background: #ff9999; border-left: 4px solid #e68080;">
+                <div class="label">⛔ Bad (15-20)</div>
+                <div class="value">{{ tier_percentages.bad|round(1) }}%</div>
+            </div>
+            <div class="stat-card" style="background: #ff6666; border-left: 4px solid #e64d4d;">
+                <div class="label">🚨 Worst (21+)</div>
+                <div class="value">{{ tier_percentages.worst|round(1) }}%</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search PRs by number or title...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterPRs('all')">All PRs</button>
+                <button class="filter-btn" onclick="filterPRs('excellent')">Excellent (Diamond-Silver)</button>
+                <button class="filter-btn" onclick="filterPRs('concerning')">Concerning (Medium+)</button>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table id="prTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">PR No</th>
+                        <th onclick="sortTable(1)">Summary</th>
+                        <th onclick="sortTable(2)">Original</th>
+                        <th onclick="sortTable(3)">Valid</th>
+                        <th onclick="sortTable(4)">Ignored</th>
+                        <th onclick="sortTable(5)">% Valid</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pr in pr_data %}
+                    <tr data-original="{{ pr.original }}" data-valid="{{ pr.valid }}" data-pr="{{ pr.number }}" class="pr-row" onclick="openPRAnalysis({{ pr.number }})">
+                        <td class="pr-number"><a href="{{ pr.url }}" target="_blank" onclick="event.stopPropagation();">#{{ pr.number }}</a></td>
+                        <td>{{ pr.title }}</td>
+                        <td class="comment-count">{{ pr.original }}</td>
+                        <td class="valid-count">{{ pr.valid }}</td>
+                        <td class="ignored-count">{{ pr.ignored }}</td>
+                        <td class="percentage">{{ pr.percentage|round(1) }}% <span style="color:#667eea;font-weight:bold;float:right;margin-right:10px;">›</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            Generated on {{ timestamp }} | Valid: {{ valid_count }} | Avg: {{ avg_valid|round(1) }}/PR
+        </div>
+    </div>
+    
+    <!-- PR Review Analysis Modal -->
+    <div id="prAnalysisModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">PR Review Analysis</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalBody" class="modal-body">
+                Loading...
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const prCommentsData = {{ pr_comments_json|safe }};
+        {% include 'pr/breakdown_scripts.html' %}
+    </script>
+</body>
+</html>
