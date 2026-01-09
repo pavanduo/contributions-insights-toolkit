@@ -89,3 +89,233 @@ class Orchestrator:
     def generate_home_page(self, primary_user: str) -> None:
         """Generate home page."""
         self.home_gen.generate(primary_user)
+    
+    def generate_checklist(self, username: str) -> str:
+        """Generate personal coding checklist from comments."""
+        from src.analyzers.coding_guide_generator import CodingGuideGenerator
+        from pathlib import Path
+        
+        # Load analyzed comments
+        analyzed_data = self.data_manager.load_analyzed_comments(username)
+        comments = analyzed_data.get('valid', [])
+        
+        # Generate checklist
+        guide_gen = CodingGuideGenerator()
+        categorized = guide_gen.categorize_all_comments(comments)
+        stats = guide_gen.generate_category_stats(categorized)
+        
+        # Generate HTML
+        html = self._generate_checklist_html(username, categorized, stats, len(comments))
+        
+        # Save
+        output_path = self.output_dir / username / 'coding_checklist.html'
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(html, encoding='utf-8')
+        
+        return str(output_path)
+    
+    def _generate_checklist_html(self, username: str, categorized: Dict, stats: Dict, total_comments: int) -> str:
+        """Generate pre-commit checklist HTML based on code review feedback history."""
+        from datetime import datetime
+        
+        # Sort categories by count to show most common issues first
+        sorted_categories = sorted(stats.items(), key=lambda x: x[1]['count'], reverse=True)
+        
+        # Map categories to actionable checklist items
+        checklist_items = {
+            'Testing & Test Coverage': [
+                '✅ Have you added unit tests for new functionality?',
+                '✅ Do tests cover edge cases and error scenarios?',
+                '✅ Have you verified mocks are set up correctly?',
+                '✅ Is test coverage adequate for this change?'
+            ],
+            'Naming Conventions': [
+                '✅ Are variable and function names descriptive?',
+                '✅ Do names follow Kotlin/Android conventions?',
+                '✅ Are magic numbers replaced with named constants?',
+                '✅ Are abbreviations avoided unless commonly understood?'
+            ],
+            'Code Documentation': [
+                '✅ Have you added KDoc for public APIs?',
+                '✅ Are complex logic blocks commented?',
+                '✅ Have you updated documentation for changed behavior?',
+                '✅ Are @param and @return tags present where needed?'
+            ],
+            'RxJava & Coroutines': [
+                '✅ Are Observables/Flowables properly disposed?',
+                '✅ Is back pressure handled correctly?',
+                '✅ Are operators used correctly (distinctUntilChanged, defer, etc.)?',
+                '✅ Are coroutine scopes appropriate (viewModelScope, lifecycleScope)?'
+            ],
+            'Experiments & A/B Testing': [
+                '✅ Are experiment treatments properly logged?',
+                '✅ Have you verified treatment/control groups?',
+                '✅ Is getExperiment/getTreatment used correctly?',
+                '✅ Are feature flags properly configured?'
+            ],
+            'Code Quality & Refactoring': [
+                '✅ Have you removed duplicate code?',
+                '✅ Can this be simplified or refactored?',
+                '✅ Are methods under 15 lines (SLAP principle)?',
+                '✅ Have you extracted complex logic into separate methods?'
+            ],
+            'Architecture & Design Patterns': [
+                '✅ Does this follow MVVM/Clean Architecture?',
+                '✅ Are dependencies properly injected?',
+                '✅ Have you avoided constructor side-effects?',
+                '✅ Is separation of concerns maintained?'
+            ],
+            'Null Safety & Error Handling': [
+                '✅ Have you handled nullable types properly?',
+                '✅ Are null checks in place where needed?',
+                '✅ Have you avoided !! (non-null assertion)?',
+                '✅ Are exceptions handled appropriately?'
+            ],
+            'Performance & Optimization': [
+                '✅ Have you checked for memory leaks?',
+                '✅ Are resources properly released/disposed?',
+                '✅ Is caching used where appropriate?',
+                '✅ Have you avoided unnecessary allocations?'
+            ],
+            'Thread Safety & Concurrency': [
+                '✅ Are shared mutable states protected?',
+                '✅ Have you avoided race conditions?',
+                '✅ Are atomic operations used where needed?',
+                '✅ Is work properly dispatched to background threads?'
+            ],
+            'UI/UX & Jetpack Compose': [
+                '✅ Does the UI match design specs?',
+                '✅ Are Compose recompositions optimized?',
+                '✅ Have you tested different screen sizes?',
+                '✅ Are animations smooth and appropriate?'
+            ],
+            'Resource Management': [
+                '✅ Are string resources used instead of hardcoded strings?',
+                '✅ Are colors/dimensions defined in resources?',
+                '✅ Have you cleaned up unused resources?',
+                '✅ Are resources properly released in lifecycle methods?'
+            ],
+            'Security & Permissions': [
+                '✅ Are API keys and secrets not hardcoded?',
+                '✅ Are permissions properly requested and checked?',
+                '✅ Is sensitive data encrypted?',
+                '✅ Have you followed security best practices?'
+            ],
+            'Code Style & Formatting': [
+                '✅ Does code follow Kotlin style guide?',
+                '✅ Have you run ktlint/detekt?',
+                '✅ Are imports organized?',
+                '✅ Is indentation consistent?'
+            ],
+            'Logical Correctness': [
+                '✅ Have you tested edge cases?',
+                '✅ Is the logic correct and bug-free?',
+                '✅ Have you handled boundary conditions?',
+                '✅ Does it work as expected in all scenarios?'
+            ],
+            'Dependency Management': [
+                '✅ Are dependencies up to date?',
+                '✅ Have you avoided dependency conflicts?',
+                '✅ Are transitive dependencies checked?',
+                '✅ Is the dependency version appropriate?'
+            ]
+        }
+        
+        # Build checklist HTML for top categories
+        checklist_html = ""
+        priority_count = 0
+        
+        for category, cat_stats in sorted_categories:
+            if cat_stats['count'] == 0:
+                continue
+            
+            count = cat_stats['count']
+            pct = (count / total_comments * 100) if total_comments > 0 else 0
+            
+            # Only show categories with significant feedback
+            if count >= 3:  # At least 3 comments in this category
+                priority_count += 1
+                priority_class = 'high-priority' if priority_count <= 3 else 'medium-priority' if priority_count <= 6 else 'low-priority'
+                
+                items = checklist_items.get(category, ['✅ Review code for ' + category.lower()])
+                items_html = ''.join([f'<div class="checklist-item"><label><input type="checkbox">{item}</label></div>' for item in items])
+                
+                checklist_html += f"""
+                    <div class="checklist-section {priority_class}">
+                        <div class="section-header">
+                            <h3>{category}</h3>
+                            <span class="feedback-badge">{count} feedback items ({pct:.1f}%)</span>
+                        </div>
+                        <div class="checklist-items">
+                            {items_html}
+                        </div>
+                    </div>
+                """
+        
+        timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Commit Checklist - {username}</title>
+    <style>
+        * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; padding: 20px; }}
+        .container {{ max-width: 900px; margin: 0 auto; }}
+        .header {{ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }}
+        .header h1 {{ font-size: 1.8em; margin-bottom: 10px; }}
+        .header .subtitle {{ font-size: 0.95em; opacity: 0.9; line-height: 1.6; }}
+        .intro {{ background: #fff3cd; border-left: 4px solid #ffc107; padding: 20px; margin-bottom: 30px; border-radius: 8px; }}
+        .intro strong {{ color: #856404; }}
+        .checklist-section {{ background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }}
+        .checklist-section.high-priority {{ border-left: 4px solid #f44336; }}
+        .checklist-section.medium-priority {{ border-left: 4px solid #ff9800; }}
+        .checklist-section.low-priority {{ border-left: 4px solid #4caf50; }}
+        .section-header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }}
+        .section-header h3 {{ font-size: 1.15em; color: #333; }}
+        .feedback-badge {{ background: #e3f2fd; color: #1976d2; padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.85em; }}
+        .checklist-items {{ display: flex; flex-direction: column; gap: 12px; }}
+        .checklist-item {{ padding: 8px 0; }}
+        .checklist-item label {{ display: flex; align-items: flex-start; cursor: pointer; }}
+        .checklist-item input[type="checkbox"] {{ margin-right: 12px; margin-top: 3px; width: 18px; height: 18px; cursor: pointer; }}
+        .checklist-item label:hover {{ color: #667eea; }}
+        .footer {{ text-align: center; margin-top: 40px; padding: 20px; color: #666; font-size: 0.9em; background: white; border-radius: 12px; }}
+        .print-btn {{ background: #667eea; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1em; cursor: pointer; margin: 20px auto; display: block; }}
+        .print-btn:hover {{ background: #5568d3; }}
+        @media print {{
+            .print-btn {{ display: none; }}
+            body {{ background: white; }}
+            .checklist-section {{ page-break-inside: avoid; }}
+        }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Pre-Commit Checklist for @{username}</h1>
+            <div class="subtitle">
+                Personalized checklist based on your code review feedback history.<br>
+                Check these items BEFORE committing to catch issues early!
+            </div>
+        </div>
+        
+        <div class="intro">
+            <strong>💡 How to use this checklist:</strong><br>
+            This checklist is generated from {total_comments} code review comments you've received.
+            Categories are prioritized by how often you get feedback in each area.
+            Review relevant sections before committing your changes to catch issues early!
+        </div>
+        
+        {checklist_html}
+        
+        <button class="print-btn" onclick="window.print()">🖨️ Print Checklist</button>
+        
+        <div class="footer">
+            Generated on {timestamp} | Based on {total_comments} code review comments<br>
+            <small>💡 Tip: Print this or keep it open while coding!</small>
+        </div>
+    </div>
+</body>
+</html>"""
