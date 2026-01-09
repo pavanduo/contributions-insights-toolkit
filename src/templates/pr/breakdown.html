@@ -923,18 +923,18 @@
             
             // Build HTML
             modalTitle.innerHTML = `
-                <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; flex-direction: column; gap: 6px;">
                     <div style="font-size: 1.5em; font-weight: 600;">
-                        PR #${ prNumber } Review Analysis 
-                        <small style="font-size:0.6em; opacity:0.8;">(${prData.comments.length} comments)</small>
+                        PR #${ prNumber } Review Analysis
                     </div>
-                    <div style="font-size: 0.9em; opacity: 0.95;">
-                        ${ prData.title }
-                    </div>
-                    <div style="font-size: 0.85em;">
-                        <a href="${ prData.url }" target="_blank" style="color: white; opacity: 0.9; text-decoration: underline;">
-                            View on GitHub →
+                    <div style="font-size: 0.9em; opacity: 0.95; display: flex; align-items: center; gap: 12px;">
+                        <span>${ prData.title }</span>
+                        <span style="opacity: 0.7;">|</span>
+                        <a href="${ prData.url }" target="_blank" style="color: white; text-decoration: underline;">
+                            View on GitHub
                         </a>
+                        <span style="opacity: 0.7;">|</span>
+                        <span>${prData.comments.length} comments</span>
                     </div>
                 </div>
             `;
