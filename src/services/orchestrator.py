@@ -91,38 +91,57 @@ class Orchestrator:
         self.home_gen.generate(primary_user)
     
     def generate_checklist(self, username: str) -> str:
-        """Generate personal coding checklist from comments."""
-        from src.analyzers.coding_guide_generator import CodingGuideGenerator
+        """Generate pre-commit checklist from actual code review mistakes."""
         from pathlib import Path
+        from src.services.checklist_generator import ChecklistGenerator
+        from src.generators.code_review.generator import CodeReviewAnalysisGenerator
+        
+        print(f"\n{'='*60}\n📋 Generating Pre-Commit Checklist for {username}\n{'='*60}")
         
         # Load analyzed comments
         analyzed_data = self.data_manager.load_analyzed_comments(username)
-        comments = analyzed_data.get('valid', [])
+        valid_comments = analyzed_data.get('valid', [])
         
-        # Generate checklist
-        guide_gen = CodingGuideGenerator()
-        categorized = guide_gen.categorize_all_comments(comments)
-        stats = guide_gen.generate_category_stats(categorized)
+        print(f"📊 Loaded {len(valid_comments)} valid comments")
+        
+        # Categorize using code review analysis generator
+        review_gen = CodeReviewAnalysisGenerator()
+        categorized, category_stats = review_gen._categorize_all(valid_comments)
+        
+        print(f"📂 Categorized into {len(categorized)} categories")
+        
+        # Extract checklist items from actual comments
+        checklist_gen = ChecklistGenerator()
+        checklist_items = checklist_gen.generate_checklist_from_comments(categorized)
+        
+        print(f"✅ Extracted {sum(len(items) for items in checklist_items.values())} checklist items")
         
         # Generate HTML
-        html = self._generate_checklist_html(username, categorized, stats, len(comments))
+        html = self._generate_checklist_html(username, categorized, checklist_items, len(valid_comments))
         
         # Save
         output_path = self.output_dir / username / 'coding_checklist.html'
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(html, encoding='utf-8')
         
+        print(f"💾 Saved to: {output_path}\n{'='*60}")
+        
         return str(output_path)
     
-    def _generate_checklist_html(self, username: str, categorized: Dict, stats: Dict, total_comments: int) -> str:
-        """Generate pre-commit checklist HTML based on code review feedback history."""
+    def _generate_checklist_html(self, username: str, categorized: Dict, checklist_items: Dict[str, List[str]], total_comments: int) -> str:
+        """Generate pre-commit checklist HTML from extracted advice."""
         from datetime import datetime
         
-        # Sort categories by count to show most common issues first
-        sorted_categories = sorted(stats.items(), key=lambda x: x[1]['count'], reverse=True)
+        # Sort categories by comment count
+        sorted_categories = sorted(
+            [(cat, len(comments), checklist_items.get(cat, []))
+             for cat, comments in categorized.items()],
+            key=lambda x: x[1],
+            reverse=True
+        )
         
-        # Map categories to actionable checklist items
-        checklist_items = {
+        # Generic fallback for categories without extracted items
+        generic_fallback = {
             'Testing & Test Coverage': [
                 '✅ Have you added unit tests for new functionality?',
                 '✅ Do tests cover edge cases and error scenarios?',
@@ -225,32 +244,44 @@ class Orchestrator:
         checklist_html = ""
         priority_count = 0
         
-        for category, cat_stats in sorted_categories:
-            if cat_stats['count'] == 0:
+        for category, comment_count, items in sorted_categories:
+            if comment_count < 2:  # Skip categories with <2 comments
                 continue
             
-            count = cat_stats['count']
-            pct = (count / total_comments * 100) if total_comments > 0 else 0
+            pct = (comment_count / total_comments * 100) if total_comments > 0 else 0
             
-            # Only show categories with significant feedback
-            if count >= 3:  # At least 3 comments in this category
-                priority_count += 1
-                priority_class = 'high-priority' if priority_count <= 3 else 'medium-priority' if priority_count <= 6 else 'low-priority'
-                
-                items = checklist_items.get(category, ['✅ Review code for ' + category.lower()])
-                items_html = ''.join([f'<div class="checklist-item"><label><input type="checkbox">{item}</label></div>' for item in items])
-                
-                checklist_html += f"""
-                    <div class="checklist-section {priority_class}">
-                        <div class="section-header">
+            # Determine priority
+            priority_count += 1
+            if priority_count <= 3:
+                priority_class = 'high-priority'
+                priority_label = '🔴 HIGH PRIORITY'
+            elif priority_count <= 8:
+                priority_class = 'medium-priority'
+                priority_label = '🟡 MEDIUM PRIORITY'
+            else:
+                priority_class = 'low-priority'
+                priority_label = '🟢 LOW PRIORITY'
+            
+            # Use extracted items or fallback
+            if not items:
+                items = generic_fallback.get(category, [f'❌ Review code for {category.lower()}'])
+            
+            items_html = ''.join([f'<div class="checklist-item"><label><input type="checkbox">{item}</label></div>' for item in items])
+            
+            checklist_html += f"""
+                <div class="checklist-section {priority_class}">
+                    <div class="section-header">
+                        <div>
                             <h3>{category}</h3>
-                            <span class="feedback-badge">{count} feedback items ({pct:.1f}%)</span>
+                            <span class="priority-label">{priority_label}</span>
                         </div>
-                        <div class="checklist-items">
-                            {items_html}
-                        </div>
+                        <span class="feedback-badge">{comment_count} past mistakes ({pct:.1f}%)</span>
                     </div>
-                """
+                    <div class="checklist-items">
+                        {items_html}
+                    </div>
+                </div>
+            """
         
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         
@@ -270,11 +301,12 @@ class Orchestrator:
         .intro {{ background: #fff3cd; border-left: 4px solid #ffc107; padding: 20px; margin-bottom: 30px; border-radius: 8px; }}
         .intro strong {{ color: #856404; }}
         .checklist-section {{ background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }}
-        .checklist-section.high-priority {{ border-left: 4px solid #f44336; }}
-        .checklist-section.medium-priority {{ border-left: 4px solid #ff9800; }}
-        .checklist-section.low-priority {{ border-left: 4px solid #4caf50; }}
-        .section-header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }}
-        .section-header h3 {{ font-size: 1.15em; color: #333; }}
+        .checklist-section.high-priority {{ border-left: 5px solid #f44336; background: #fff5f5; }}
+        .checklist-section.medium-priority {{ border-left: 5px solid #ff9800; background: #fffbf0; }}
+        .checklist-section.low-priority {{ border-left: 5px solid #4caf50; background: #f5fff5; }}
+        .section-header {{ display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }}
+        .section-header h3 {{ font-size: 1.15em; color: #333; margin-bottom: 5px; }}
+        .priority-label {{ font-size: 0.75em; font-weight: 600; color: #666; }}
         .feedback-badge {{ background: #e3f2fd; color: #1976d2; padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.85em; }}
         .checklist-items {{ display: flex; flex-direction: column; gap: 12px; }}
         .checklist-item {{ padding: 8px 0; }}
