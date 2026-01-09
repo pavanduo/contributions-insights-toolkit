@@ -69,10 +69,12 @@ CATEGORIES = {
             r'\bshould\s+(not\s+)?be\b',
             r'\b(edge\s+case|corner\s+case)',
             r'\b(npe|nullpointerexception|crash|fail)',
-            r'\bmissing\s+(check|validation|handling)'
+            r'\bmissing\s+(check|validation|handling)',
+            r'\bis it safe\b',
+            r'\bsafe to (change|modify|remove|delete)\b'
         ],
-        'weak': [r'\bproblem', r'\bwhy\s+(is|are|do|does)'],
-        'description': 'Bugs, logical errors, edge cases, crash fixes'
+        'weak': [r'\bproblem', r'\bwhy\s+(is|are|do|does)', r'\bsafe\b'],
+        'description': 'Bugs, logical errors, edge cases, crash fixes, safety checks'
     },
     'Testing Strategy': {
         'strong': [
@@ -138,10 +140,15 @@ CATEGORIES = {
             r'\bsealed\s+class',
             r'\bwhen\s+expression',
             r'\bextension\s+function',
-            r'\binfix\s+operator'
+            r'\binfix\s+operator',
+            r'\bvar.*to.*val\b',
+            r'\bswitch (by|on) the enum\b'
         ],
-        'weak': [r'\bkotlin', r'\bscope\s+function', r'\binfix\b', r'\boperator\b', r'\bPair\('],
-        'description': 'Kotlin-specific patterns, scope functions, operators'
+        'weak': [
+            r'\bkotlin', r'\bscope\s+function', r'\binfix\b', r'\boperator\b', r'\bPair\(',
+            r'\bval\b', r'\bvar\b', r'\benum\b', r'\bwhen\b', r'\.\b(is|set)[A-Z]\w+\s*='
+        ],
+        'description': 'Kotlin-specific patterns, scope functions, operators, val/var, properties'
     },
     'Code Style & Formatting': {
         'strong': [
@@ -150,10 +157,16 @@ CATEGORIES = {
             r'\bformat|formatting',
             r'\bindentation',
             r'\bunused\s+(import|variable|parameter)',
-            r'\bdeprecated'
+            r'\bdeprecated',
+            r'\bno longer used\b',
+            r'\bunnecessary\b'
         ],
-        'weak': [r'\bstyle', r'\bspacing', r'\bnit:', r'\bsimplicity\b', r'\bsimpler\b', r'\bclean\b'],
-        'description': 'Lint issues, code formatting, unused code, nits'
+        'weak': [
+            r'\bstyle', r'\bspacing', r'\bnit:', r'\bsimplicity\b', r'\bsimpler\b', r'\bclean\b',
+            r'\bunused\b', r'\bremove (it|this)\b', r"don'?t need", r'\bbrackets?\b',
+            r'\bcan just\b', r'\bjust\s+(use|call|switch)\b'
+        ],
+        'description': 'Lint issues, code formatting, unused code, nits, unnecessary code'
     },
     'Null Safety': {
         'strong': [
