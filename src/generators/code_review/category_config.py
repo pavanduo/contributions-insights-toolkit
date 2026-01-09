@@ -9,10 +9,11 @@ CATEGORIES = {
             r'\brxjava\b',
             r'\breactive\s+stream',
             r'\bback\s*pressure',
-            r'\.(distinctuntilchanged|doonsubscribe|observeon|subscribeon|doonnext|doonerror)\('
+            r'\.(distinctuntilchanged|doonsubscribe|observeon|subscribeon|doonnext|doonerror)\(',
+            r'\basconsumable\b'
         ],
         'weak': [r'\basync\b', r'\bstream\b', r'\bemit\b', r'\brx\w+', r'add\s+\.'],
-        'description': 'RxJava/reactive programming patterns, observables, subscriptions, operators'
+        'description': 'RxJava/reactive programming patterns, observables, subscriptions, operators, consumables'
     },
     'Coroutines & Flow': {
         'strong': [
@@ -119,8 +120,7 @@ CATEGORIES = {
             r'\b(oncreate|onstart|onresume|onpause|onstop|ondestroy)\b',
             r'\blifecycle\s+(owner|observer)',
             r'\bcontext\s+(leak|reference)',
-            r'\bconfiguration\s+change',
-            r'\basconsumable\b'
+            r'\bconfiguration\s+change'
         ],
         'weak': [r'\bactivity\b', r'\bfragment\b', r'\bcontext\b', r'\blivedata\b', r'\bmutablelivedata\b'],
         'description': 'Android lifecycle, Activity/Fragment management, LiveData patterns'

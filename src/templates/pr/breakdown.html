@@ -746,7 +746,8 @@
                     /\brxjava\b/i,
                     /\breactive\s+stream/i,
                     /\bback\s*pressure/i,
-                    /\.(distinctuntilchanged|doonsubscribe|observeon|subscribeon|doonnext|doonerror)\(/i
+                    /\.(distinctuntilchanged|doonsubscribe|observeon|subscribeon|doonnext|doonerror)\(/i,
+                    /\basconsumable\b/i
                 ],
                 weak: [/\basync\b/i, /\bstream\b/i, /\bemit\b/i, /\brx\w+/i, /add\s+\./i]
             },
@@ -848,8 +849,7 @@
                     /\b(oncreate|onstart|onresume|onpause|onstop|ondestroy)\b/i,
                     /\blifecycle\s+(owner|observer)/i,
                     /\bcontext\s+(leak|reference)/i,
-                    /\bconfiguration\s+change/i,
-                    /\basconsumable\b/i
+                    /\bconfiguration\s+change/i
                 ],
                 weak: [/\bactivity\b/i, /\bfragment\b/i, /\bcontext\b/i, /\blivedata\b/i, /\bmutablelivedata\b/i]
             },
