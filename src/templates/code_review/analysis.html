@@ -134,13 +134,14 @@
         .category-meta {
             display: flex;
             gap: 8px;
-            font-size: 0.75em;
+            font-size: 0.65em;
         }
         
         .conf-badge {
             padding: 2px 6px;
             border-radius: 4px;
             font-weight: 500;
+            font-size: 0.5em;
         }
         
         .conf-high {
@@ -362,11 +363,11 @@
             display: inline-flex;
             align-items: center;
             gap: 0px;
-            font-size: 0.85em;
+            font-size: 0.5em;
             margin-left: 8px;
             background: #f0f0f0;
-            padding: 4px 10px;
-            border-radius: 6px;
+            padding: 2px 6px;
+            border-radius: 4px;
             font-weight: 500;
             color: #333;
         }
@@ -615,6 +616,9 @@
                         <div class="comment-meta">
                             <span class="comment-author">@${author}</span>
                             <span class="comment-pr"><a href="${prUrl}" target="_blank" onclick="event.stopPropagation()">PR #${prNum}</a></span>
+                            <a href="${url}" target="_blank" class="github-link" onclick="event.stopPropagation()">
+                                🔗 View on GitHub
+                            </a>
                         </div>
                         <div class="comment-badges">
                             ${commentData.confidence !== "NONE" ? `<span class="conf-badge conf-${commentData.confidence.toLowerCase()}">${ commentData.confidence }</span>` : ""}
@@ -623,9 +627,6 @@
                     </div>
                     <div class="comment-body">${parseMarkdown(body)}</div>
                     <div class="comment-footer">
-                        <a href="${url}" target="_blank" class="github-link">
-                            🔗 View on GitHub
-                        </a>
                         ${alternatesText}
                     </div>
                 `;
