@@ -922,7 +922,7 @@
                 .sort((a, b) => b[1].comments.length - a[1].comments.length);
             
             // Build HTML
-            modalTitle.innerHTML = `PR #${ prNumber }} Review Analysis <small style="font-size:0.6em; opacity:0.8;">(${prData.comments.length} comments)</small>`;
+            modalTitle.innerHTML = `PR #${ prNumber } Review Analysis <small style="font-size:0.6em; opacity:0.8;">(${prData.comments.length} comments)</small>`;
             
             let bodyHTML = `
                 <div style="margin-bottom: 20px;">
@@ -952,14 +952,14 @@
                 
                 bodyHTML += `
                     <div class="category-section">
-                        <div class="category-header" onclick="toggleCategory('${ categoryId }}')">
+                        <div class="category-header" onclick="toggleCategory('${ categoryId }')">
                             <div>
-                                <span class="category-title">${ category }}</span>
-                                ${ confBadge }}
+                                <span class="category-title">${ category }</span>
+                                ${ confBadge }
                             </div>
                             <span class="category-count">${ comments.length }</span>
                         </div>
-                        <div id="${ categoryId }}" class="category-comments">
+                        <div id="${ categoryId }" class="category-comments">
                 `;
                 
                 comments.forEach((comment, idx) => {
@@ -978,16 +978,16 @@
                     let alternates = '';
                     if (comment.alternates && comment.alternates.length > 0) {
                         const altText = comment.alternates.map(alt => `${ alt.category } (${ alt.score })`).join(', ');
-                        alternates = `<span style="font-size:0.85em;color:#888;margin-left:10px;">Also matches: ${ altText }}</span>`;
+                        alternates = `<span style="font-size:0.85em;color:#888;margin-left:10px;">Also matches: ${ altText }</span>`;
                     }
                     
                     bodyHTML += `
                         <div class="comment-item">
                             <div class="comment-meta">
-                                <strong>${ comment.author }</strong> • ${ date }} • 
-                                <span style="background:${ confColor }};color:white;padding:2px 6px;border-radius:3px;font-size:0.75em;margin:0 8px;">${ comment.confidence }</span>
+                                <strong>${ comment.author }</strong> • ${ date } • 
+                                <span style="background:${ confColor };color:white;padding:2px 6px;border-radius:3px;font-size:0.75em;margin:0 8px;">${ comment.confidence }</span>
                                 <a href="${ comment.url }" target="_blank" class="comment-link">View in GitHub</a>
-                                ${ alternates }}
+                                ${ alternates }
                             </div>
                             <div class="comment-body">${comment.body.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
                         </div>
