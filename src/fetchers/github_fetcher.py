@@ -37,7 +37,7 @@ class GitHubFetcher:
     def _parse_all_comments(self, pr_data: Dict) -> Dict:
         """Parse all comment types from PR data."""
         return {
-            'reviews': parse_reviews(pr_data.get('reviews', [])),
+            'reviews': parse_reviews(pr_data.get('reviews', {}).get('nodes', [])),
             'inline': parse_inline_comments(pr_data.get('reviewThreads', {}).get('nodes', [])),
             'general': parse_general_comments(pr_data.get('comments', {}).get('nodes', []))
         }
