@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ pr_count }} PRs Breakdown - {{ username }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -398,6 +399,59 @@
             word-wrap: break-word;
         }
         
+        /* Markdown code block styling */
+        .comment-body pre {
+            background: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 12px;
+            overflow-x: auto;
+            margin: 8px 0;
+            white-space: pre;
+        }
+        
+        .comment-body code {
+            background: #f6f8fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+        }
+        
+        .comment-body pre code {
+            background: transparent;
+            padding: 0;
+        }
+        
+        .comment-body ul, .comment-body ol {
+            margin: 5px 0;
+            padding-left: 25px;
+        }
+        
+        .comment-body li {
+            margin: 2px 0;
+        }
+        
+        .comment-body blockquote {
+            border-left: 4px solid #ddd;
+            padding-left: 12px;
+            margin: 8px 0;
+            color: #666;
+        }
+        
+        .comment-body strong {
+            font-weight: 600;
+        }
+        
+        .comment-body p {
+            margin: 0 0 10px 0;
+        }
+        
+        .mention {
+            color: #666;
+            font-weight: 600;
+        }
+        
         @media (max-width: 768px) {
             .header h1 {
                 font-size: 1.8em;
@@ -567,6 +621,38 @@
     </div>
     
     <script>
+        // Markdown parsing with GitHub-flavored markdown support
+        function parseMarkdown(text) {
+            if (!text) return '';
+            
+            // Configure marked for GitHub-flavored markdown
+            marked.setOptions({
+                breaks: true,
+                gfm: true,
+                headerIds: false,
+                mangle: false,
+                sanitize: false
+            });
+            
+            try {
+                let html = marked.parse(text);
+                html = formatMentions(html);
+                return html;
+            } catch (e) {
+                console.error('Markdown parsing error:', e);
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+        
+        function formatMentions(html) {
+            // Regex to match @usernames, but not @annotations or inside code/HTML tags
+            // Usernames must start with a lowercase letter, annotations typically start with uppercase.
+            const mentionRegex = /@([a-z][a-z0-9_-]*)(?![^<]*>|[^<]*<\/code>|[^<]*<\/pre>)/g;
+            return html.replace(mentionRegex, '<span class="mention">@$1</span>');
+        }
+        
         // Search functionality
         document.getElementById('searchInput').addEventListener('keyup', function() {
             const searchValue = this.value.toLowerCase();
@@ -963,7 +1049,7 @@
                             </div>
                             <div>
                                 <span class="category-count">${ comments.length }</span>
-                                <span style="color:#667eea;font-weight:bold;margin-left:10px;">∨</span>
+                                <span style="color:#667eea;font-weight:bold;margin-left:10px;">⌄</span>
                             </div>
                         </div>
                         <div id="${ categoryId }" class="category-comments">
@@ -996,7 +1082,7 @@
                                 <a href="${ comment.url }" target="_blank" class="comment-link">View in GitHub</a>
                                 ${ alternates }
                             </div>
-                            <div class="comment-body">${comment.body.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+                            <div class="comment-body">${parseMarkdown(comment.body)}</div>
                         </div>
                     `;
                 });
