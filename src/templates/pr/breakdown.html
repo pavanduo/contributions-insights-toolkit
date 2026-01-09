@@ -922,13 +922,24 @@
                 .sort((a, b) => b[1].comments.length - a[1].comments.length);
             
             // Build HTML
-            modalTitle.innerHTML = `PR #${ prNumber } Review Analysis <small style="font-size:0.6em; opacity:0.8;">(${prData.comments.length} comments)</small>`;
+            modalTitle.innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div style="font-size: 1.5em; font-weight: 600;">
+                        PR #${ prNumber } Review Analysis 
+                        <small style="font-size:0.6em; opacity:0.8;">(${prData.comments.length} comments)</small>
+                    </div>
+                    <div style="font-size: 0.9em; opacity: 0.95;">
+                        ${ prData.title }
+                    </div>
+                    <div style="font-size: 0.85em;">
+                        <a href="${ prData.url }" target="_blank" style="color: white; opacity: 0.9; text-decoration: underline;">
+                            View on GitHub →
+                        </a>
+                    </div>
+                </div>
+            `;
             
             let bodyHTML = `
-                <div style="margin-bottom: 20px;">
-                    <strong>Title:</strong> ${ prData.title }<br>
-                    <strong>Link:</strong> <a href="${ prData.url }" target="_blank" style="color: #667eea;">View on GitHub →</a>
-                </div>
                 <div style="margin-bottom: 20px; padding: 15px; background: #f0f4ff; border-left: 4px solid #667eea; border-radius: 4px;">
                     <strong>💡 Tip:</strong> Click on any category to expand and view comments
                 </div>
