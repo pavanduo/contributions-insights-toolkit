@@ -361,6 +361,15 @@
             font-style: italic;
         }
         
+        /* GitHub-style @mentions */
+        .comment-body .mention {
+            background: #ddf4ff;
+            color: #0969da;
+            padding: 0 2px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
         .comment-score {
             display: inline-flex;
             align-items: center;
@@ -651,7 +660,10 @@
             });
             
             try {
-                return marked.parse(text);
+                let html = marked.parse(text);
+                // Add GitHub-style @mention formatting
+                html = formatMentions(html);
+                return html;
             } catch (e) {
                 console.error('Markdown parsing error:', e);
                 // Fallback to escaped HTML if markdown parsing fails
@@ -659,6 +671,13 @@
                 div.textContent = text;
                 return div.innerHTML;
             }
+        }
+        
+        function formatMentions(html) {
+            // Match @username patterns (not inside HTML tags or code blocks)
+            // Avoid matching inside <code>, <pre>, or existing HTML attributes
+            return html.replace(/@([\w-]+)(?![^<]*>|[^<]*<\/code>|[^<]*<\/pre>)/g, 
+                '<span class="mention">@$1</span>');
         }
         
         // Navigate to a category by name (from alternate matches)
