@@ -12,7 +12,8 @@ def _build_review_dict(r: Dict) -> Dict:
         'author': r['author']['login'],
         'body': r.get('body', ''),
         'created_at': r['createdAt'],
-        'commit_id': r.get('commit', {}).get('oid', '')
+        'commit_id': r.get('commit', {}).get('oid', ''),
+        'url': r.get('url', '')
     }
 
 def parse_inline_comments(threads: List[Dict]) -> List[Dict]:
@@ -31,7 +32,8 @@ def _build_inline_comment(comment: Dict) -> Dict:
         'created_at': comment['createdAt'],
         'path': comment.get('path', ''),
         'line': comment.get('line'),
-        'original_commit_id': comment.get('originalCommit', {}).get('oid', '')
+        'original_commit_id': comment.get('originalCommit', {}).get('oid', ''),
+        'url': comment.get('url', '')
     }
 
 def parse_general_comments(comments: List[Dict]) -> List[Dict]:
@@ -43,5 +45,6 @@ def _build_comment_dict(c: Dict) -> Dict:
     return {
         'author': c['author']['login'],
         'body': c['body'],
-        'created_at': c['createdAt']
+        'created_at': c['createdAt'],
+        'url': c.get('url', '')
     }

@@ -134,14 +134,14 @@
         .category-meta {
             display: flex;
             gap: 8px;
-            font-size: 0.65em;
+            font-size: 0.78em;
         }
         
         .conf-badge {
             padding: 2px 6px;
             border-radius: 4px;
             font-weight: 500;
-            font-size: 0.5em;
+            font-size: 0.6em;
         }
         
         .conf-high {
@@ -363,7 +363,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0px;
-            font-size: 0.5em;
+            font-size: 0.6em;
             margin-left: 8px;
             background: #f0f0f0;
             padding: 2px 6px;
@@ -594,7 +594,8 @@
                 const author = commentData.comment.author || commentData.comment.comment_author || 'Unknown';
                 const prNum = commentData.comment.pr_number || 'N/A';
                 const prUrl = prNum !== 'N/A' ? `https://github.com/duolingo/duolingo-android/pull/${prNum}` : '#';
-                const url = commentData.comment.url || commentData.comment.comment_url || '#';
+                // Use existing URL if available, otherwise construct PR URL as fallback
+                const url = commentData.comment.url || commentData.comment.comment_url || prUrl;
                 const body = commentData.comment.body || commentData.comment.comment_body || '';
                 
                 let alternatesText = '';

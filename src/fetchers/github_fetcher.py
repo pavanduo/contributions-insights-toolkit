@@ -69,9 +69,9 @@ class GitHubFetcher:
         return f'''query {{
   repository(owner: "{owner}", name: "{repo_name}") {{
     pullRequest(number: {pr_number}) {{
-      reviews(first: 100) {{ nodes {{ author {{ login }} body createdAt commit {{ oid }} }} }}
-      reviewThreads(first: 100) {{ nodes {{ comments(first: 100) {{ nodes {{ author {{ login }} body createdAt path line originalCommit {{ oid }} }} }} }} }}
-      comments(first: 100) {{ nodes {{ author {{ login }} body createdAt }} }}
+      reviews(first: 100) {{ nodes {{ author {{ login }} body createdAt commit {{ oid }} url }} }}
+      reviewThreads(first: 100) {{ nodes {{ comments(first: 100) {{ nodes {{ author {{ login }} body createdAt path line originalCommit {{ oid }} url }} }} }} }}
+      comments(first: 100) {{ nodes {{ author {{ login }} body createdAt url }} }}
     }}
   }}
 }}'''
