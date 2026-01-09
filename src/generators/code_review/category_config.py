@@ -7,9 +7,10 @@ CATEGORIES = {
             r'\b(subscribe|disposable|dispose|subscription)\b',
             r'\b(switchmap|flatmap|map|filter|combinelatest)\b',
             r'\brxjava\b',
-            r'\breactive\s+stream'
+            r'\breactive\s+stream',
+            r'\bback\s*pressure'
         ],
-        'weak': [r'\basync\b', r'\bstream\b', r'\bemit\b'],
+        'weak': [r'\basync\b', r'\bstream\b', r'\bemit\b', r'\brx\w+'],
         'description': 'RxJava/reactive programming patterns, observables, subscriptions'
     },
     'Coroutines & Flow': {
@@ -55,10 +56,12 @@ CATEGORIES = {
             r'\barchitecture',
             r'\bdesign\s+pattern',
             r'\bseparation\s+of\s+concerns',
-            r'\b(viewmodel|repository|usecase)\s+pattern'
+            r'\b(viewmodel|repository|usecase)\s+pattern',
+            r'\bside[\s-]effect',
+            r'\bconstructor\s+(side[\s-]effect|injection)'
         ],
-        'weak': [r'\borganize', r'\bstructure', r'\bmodularize'],
-        'description': 'Code architecture, design patterns, refactoring'
+        'weak': [r'\borganize', r'\bstructure', r'\bmodularize', r'\bdependenc(y|ies)'],
+        'description': 'Code architecture, design patterns, refactoring, side effects'
     },
     'Logic & Correctness': {
         'strong': [
@@ -134,10 +137,11 @@ CATEGORIES = {
             r'\bdata\s+class',
             r'\bsealed\s+class',
             r'\bwhen\s+expression',
-            r'\bextension\s+function'
+            r'\bextension\s+function',
+            r'\binfix\s+operator'
         ],
-        'weak': [r'\bkotlin', r'\bscope\s+function'],
-        'description': 'Kotlin-specific patterns, scope functions'
+        'weak': [r'\bkotlin', r'\bscope\s+function', r'\binfix\b', r'\boperator\b', r'\bPair\('],
+        'description': 'Kotlin-specific patterns, scope functions, operators'
     },
     'Code Style & Formatting': {
         'strong': [
@@ -148,8 +152,8 @@ CATEGORIES = {
             r'\bunused\s+(import|variable|parameter)',
             r'\bdeprecated'
         ],
-        'weak': [r'\bstyle', r'\bspacing'],
-        'description': 'Lint issues, code formatting, unused code'
+        'weak': [r'\bstyle', r'\bspacing', r'\bnit:', r'\bsimplicity\b', r'\bsimpler\b', r'\bclean\b'],
+        'description': 'Lint issues, code formatting, unused code, nits'
     },
     'Null Safety': {
         'strong': [
@@ -182,7 +186,7 @@ CATEGORIES = {
             r'\banimation|transition',
             r'\bscreen\s+(flow|navigation)'
         ],
-        'weak': [r'\bui\b', r'\bux\b', r'\bdesign\b'],
+        'weak': [r'\bui\b', r'\bux\b', r'\bdesign\b', r'\blayout\b', r'\bdimens\b'],
         'description': 'User interface, user experience, layouts'
     }
 }
