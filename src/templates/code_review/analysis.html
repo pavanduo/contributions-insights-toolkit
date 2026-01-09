@@ -487,7 +487,7 @@
                     <h2>Categories</h2>
                     <div class="stats-mini">
                         <span>📊 {{ total_comments }} comments</span>
-                        <span>🏷️ {len(categorized)} categories</span>
+                        <span>🏷️ {{ categories|length }} categories</span>
                     </div>
                 </div>
                 
@@ -549,7 +549,7 @@
                         <div class="category-count">${ cat.count }</div>
                     </div>
                     <div class="category-meta">
-                        ${{ confidenceBadges }}
+                        ${confidenceBadges}
                     </div>
                 `;
                 
@@ -592,7 +592,7 @@
                 
                 const author = commentData.comment.author || commentData.comment.comment_author || 'Unknown';
                 const prNum = commentData.comment.pr_number || 'N/A';
-                const prUrl = prNum !== 'N/A' ? `https://github.com/duolingo/duolingo-android/pull/${{ prNum }}` : '#';
+                const prUrl = prNum !== 'N/A' ? `https://github.com/duolingo/duolingo-android/pull/${prNum}` : '#';
                 const url = commentData.comment.url || commentData.comment.comment_url || '#';
                 const body = commentData.comment.body || commentData.comment.comment_body || '';
                 
@@ -606,15 +606,15 @@
                     ).join('');
                     alternatesText = `<div class="alternate-matches">
                         <span class="alternate-label">Also matches:</span>
-                        ${{ altBadges }}
+                        ${altBadges}
                     </div>`;
                 }
                 
                 card.innerHTML = `
                     <div class="comment-header">
                         <div class="comment-meta">
-                            <span class="comment-author">@${{ author }}</span>
-                            <span class="comment-pr"><a href="${{ prUrl }}" target="_blank" onclick="event.stopPropagation()">PR #${{ prNum }}</a></span>
+                            <span class="comment-author">@${author}</span>
+                            <span class="comment-pr"><a href="${prUrl}" target="_blank" onclick="event.stopPropagation()">PR #${prNum}</a></span>
                         </div>
                         <div class="comment-badges">
                             ${commentData.confidence !== "NONE" ? `<span class="conf-badge conf-${commentData.confidence.toLowerCase()}">${ commentData.confidence }</span>` : ""}
@@ -623,10 +623,10 @@
                     </div>
                     <div class="comment-body">${parseMarkdown(body)}</div>
                     <div class="comment-footer">
-                        <a href="${{ url }}" target="_blank" class="github-link">
+                        <a href="${url}" target="_blank" class="github-link">
                             🔗 View on GitHub
                         </a>
-                        ${{ alternatesText }}
+                        ${alternatesText}
                     </div>
                 `;
                 
