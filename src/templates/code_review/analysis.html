@@ -517,7 +517,7 @@
     
     <script>
         // Categories data
-        const categoriesData = {{ categories_json|safe }};
+        const categoriesData = {{ categories_json }};
         
         let currentCategory = null;
         
@@ -545,11 +545,11 @@
                 
                 item.innerHTML = `
                     <div class="category-item-header">
-                        <div class="category-name">${ cat.name }}</div>
-                        <div class="category-count">${ cat.count }}</div>
+                        <div class="category-name">${ cat.name }</div>
+                        <div class="category-count">${ cat.count }</div>
                     </div>
                     <div class="category-meta">
-                        ${ confidenceBadges }}
+                        ${{ confidenceBadges }}
                     </div>
                 `;
                 
@@ -578,8 +578,8 @@
             // Update detail header
             const detailHeader = document.getElementById('detailHeader');
             detailHeader.innerHTML = `
-                <h2>${ cat.name }}</h2>
-                <div class="description">${ cat.description }}</div>
+                <h2>${ cat.name }</h2>
+                <div class="description">${ cat.description }</div>
             `;
             
             // Update detail content
@@ -592,41 +592,41 @@
                 
                 const author = commentData.comment.author || commentData.comment.comment_author || 'Unknown';
                 const prNum = commentData.comment.pr_number || 'N/A';
-                const prUrl = prNum !== 'N/A' ? `https://github.com/duolingo/duolingo-android/pull/${ prNum }}` : '#';
+                const prUrl = prNum !== 'N/A' ? `https://github.com/duolingo/duolingo-android/pull/${{ prNum }}` : '#';
                 const url = commentData.comment.url || commentData.comment.comment_url || '#';
                 const body = commentData.comment.body || commentData.comment.comment_body || '';
                 
                 let alternatesText = '';
                 if (commentData.alternates && commentData.alternates.length > 0) {
                     const altBadges = commentData.alternates.map(a => 
-                        `<span class="alternate-badge" onclick="navigateToCategory('${ a.category }}')">
-                            <span class="alternate-category">${ a.category }}</span>
-                            <span class="alternate-score">${ a.score }}</span>
+                        `<span class="alternate-badge" onclick="navigateToCategory('${ a.category }')">
+                            <span class="alternate-category">${ a.category }</span>
+                            <span class="alternate-score">${ a.score }</span>
                         </span>`
                     ).join('');
                     alternatesText = `<div class="alternate-matches">
                         <span class="alternate-label">Also matches:</span>
-                        ${ altBadges }}
+                        ${{ altBadges }}
                     </div>`;
                 }
                 
                 card.innerHTML = `
                     <div class="comment-header">
                         <div class="comment-meta">
-                            <span class="comment-author">@${ author }}</span>
-                            <span class="comment-pr"><a href="${ prUrl }}" target="_blank" onclick="event.stopPropagation()">PR #${ prNum }}</a></span>
+                            <span class="comment-author">@${{ author }}</span>
+                            <span class="comment-pr"><a href="${{ prUrl }}" target="_blank" onclick="event.stopPropagation()">PR #${{ prNum }}</a></span>
                         </div>
                         <div class="comment-badges">
-                            ${commentData.confidence !== "NONE" ? `<span class="conf-badge conf-${commentData.confidence.toLowerCase()}">${ commentData.confidence }}</span>` : ""}
-                            <span class="comment-score">Score: <span class="score-value">${ commentData.score }}</span></span>
+                            ${commentData.confidence !== "NONE" ? `<span class="conf-badge conf-${commentData.confidence.toLowerCase()}">${ commentData.confidence }</span>` : ""}
+                            <span class="comment-score">Score: <span class="score-value">${ commentData.score }</span></span>
                         </div>
                     </div>
                     <div class="comment-body">${parseMarkdown(body)}</div>
                     <div class="comment-footer">
-                        <a href="${ url }}" target="_blank" class="github-link">
+                        <a href="${{ url }}" target="_blank" class="github-link">
                             🔗 View on GitHub
                         </a>
-                        ${ alternatesText }}
+                        ${{ alternatesText }}
                     </div>
                 `;
                 
@@ -691,3 +691,4 @@
 </body>
 </html>
 
+"""

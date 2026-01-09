@@ -536,3 +536,509 @@
                     </tr>
                 </thead>
                 <tbody>
+"""
+        
+        # Add table rows
+        for pr_num in all_prs:
+            original = len(raw_by_pr[pr_num])
+            valid = len(valid_by_pr[pr_num])
+            ignored = len(ignored_by_pr[pr_num])
+            percentage = round((valid / original * 100), 1) if original > 0 else 0
+            
+            title = raw_by_pr[pr_num][0].get('pr_title', 'N/A')
+            pr_url = raw_by_pr[pr_num][0].get('pr_url', f'https://github.com/duolingo/duolingo-android/pull/{{ pr_num }}')
+            
+            html += f"""                    <tr data-original="{{ original }}" data-valid="{{ valid }}" data-pr="{{ pr_num }}" class="pr-row" onclick="openPRAnalysis({{ pr_num }})">
+                        <td class="pr-number"><a href="{{ pr_url }}" target="_blank" onclick="event.stopPropagation()">#{{ pr_num }}</a></td>
+                        <td>{{ title }}</td>
+                        <td class="comment-count">{{ original }}</td>
+                        <td class="valid-count">{{ valid }}</td>
+                        <td class="ignored-count">{{ ignored }}</td>
+                        <td class="percentage">{{ percentage }}% <span style="color:#667eea;font-weight:bold;float:right;margin-right:10px;">›</span></td>
+                    </tr>
+"""
+        
+        html += f"""                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            Generated on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | Valid: {{ valid_count }} | Avg: {{ "%.1f"|format(avg_valid) }}/PR
+        </div>
+    </div>
+    
+    <!-- PR Review Analysis Modal -->
+    <div id="prAnalysisModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">PR Review Analysis</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalBody" class="modal-body">
+                Loading...
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const searchValue = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#prTable tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchValue) ? '' : 'none';
+            });
+        });
+        
+        // Filter functionality
+        function filterPRs(filter) {
+            const rows = document.querySelectorAll('#prTable tbody tr');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            rows.forEach(row => {
+                const valid = parseInt(row.dataset.valid);
+                
+                let show = true;
+                
+                if (filter === 'excellent') {
+                    // Diamond (0), Gold (1-2), Silver (3-4)
+                    show = valid <= 4;
+                } else if (filter === 'concerning') {
+                    // Medium (11-15), Bad (15-20), Worst (21+)
+                    show = valid >= 11;
+                }
+                // 'all' shows everything by default
+                
+                row.style.display = show ? '' : 'none';
+            });
+        }
+        
+        // Sort functionality
+        let sortDirection = {};
+        
+        function sortTable(columnIndex) {
+            const table = document.getElementById('prTable');
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            
+            // Toggle sort direction
+            sortDirection[columnIndex] = !sortDirection[columnIndex];
+            const ascending = sortDirection[columnIndex];
+            
+            rows.sort((a, b) => {
+                let aValue, bValue;
+                
+                if (columnIndex === 0) {
+                    // PR number
+                    aValue = parseInt(a.cells[0].textContent.replace('#', ''));
+                    bValue = parseInt(b.cells[0].textContent.replace('#', ''));
+                } else if (columnIndex >= 2 && columnIndex <= 5) {
+                    // Numeric columns
+                    aValue = parseFloat(a.cells[columnIndex].textContent);
+                    bValue = parseFloat(b.cells[columnIndex].textContent);
+                } else {
+                    // Text column
+                    aValue = a.cells[columnIndex].textContent.toLowerCase();
+                    bValue = b.cells[columnIndex].textContent.toLowerCase();
+                }
+                
+                if (aValue < bValue) return ascending ? -1 : 1;
+                if (aValue > bValue) return ascending ? 1 : -1;
+                return 0;
+            });
+            
+            // Rebuild table
+            rows.forEach(row => tbody.appendChild(row));
+        }
+        
+        // PR Comments Data
+        const prCommentsData = {{ pr_comments_json }};
+        
+        // Enhanced categorization logic with confidence scoring
+        const CATEGORY_DEFINITIONS = {
+            'RxJava & Reactive Patterns': {
+                strong: [
+                    /\\b(observable|flowable|single|completable|maybe)\\b/i,
+                    /\\b(subscribe|disposable|dispose|subscription)\\b/i,
+                    /\\b(switchmap|flatmap|map|filter|combinelatest)\\b/i,
+                    /\\brxjava\\b/i,
+                    /\\breactive\\s+stream/i
+                ],
+                weak: [/\\basync\\b/i, /\\bstream\\b/i, /\\bemit\\b/i]
+            },
+            'Coroutines & Flow': {
+                strong: [
+                    /\\bcoroutine/i,
+                    /\\bsuspend\\s+fun/i,
+                    /\\bflow\\b.*\\bcollect/i,
+                    /\\blaunch\\b.*\\bscope/i,
+                    /\\bwithcontext/i,
+                    /\\bviewmodelscope/i,
+                    /\\blifecyclescope/i
+                ],
+                weak: [/\\basync/i, /\\bawait/i]
+            },
+            'Experiments & A/B Testing': {
+                strong: [
+                    /\\bexperiment/i,
+                    /\\b(treatment|control|variant)/i,
+                    /\\bgettreatment/i,
+                    /\\bcondition\\s+and\\s+treat/i,
+                    /\\bab\\s+test/i,
+                    /\\bfeature\\s+flag/i
+                ],
+                weak: [/\\btest\\s+group/i, /\\benable.*feature/i]
+            },
+            'Naming & Code Clarity': {
+                strong: [
+                    /\\b(rename|renaming|name|naming)\\b/i,
+                    /\\bshould\\s+be\\s+(called|named)/i,
+                    /\\b(confusing|unclear|misleading)\\s+(name|variable|function)/i,
+                    /\\bbetter\\s+name/i,
+                    /\\bmore\\s+(descriptive|clear|explicit)/i
+                ],
+                weak: [/\\bclarify/i, /\\bwhat\\s+is\\s+this/i]
+            },
+            'Architecture & Code Structure': {
+                strong: [
+                    /\\b(refactor|refactoring)\\b/i,
+                    /\\b(extract|move|separate)\\s+(to|into|from)/i,
+                    /\\barchitecture/i,
+                    /\\bdesign\\s+pattern/i,
+                    /\\bseparation\\s+of\\s+concerns/i,
+                    /\\b(viewmodel|repository|usecase)\\s+pattern/i
+                ],
+                weak: [/\\borganize/i, /\\bstructure/i, /\\bmodularize/i]
+            },
+            'Logic & Correctness': {
+                strong: [
+                    /\\b(bug|incorrect|wrong|error|issue)\\b/i,
+                    /\\bshould\\s+(not\\s+)?be\\b/i,
+                    /\\b(edge\\s+case|corner\\s+case)/i,
+                    /\\b(npe|nullpointerexception|crash|fail)/i,
+                    /\\bmissing\\s+(check|validation|handling)/i
+                ],
+                weak: [/\\bproblem/i, /\\bwhy\\s+(is|are|do|does)/i]
+            },
+            'Testing Strategy': {
+                strong: [
+                    /\\bunit\\s+test/i,
+                    /\\btest\\s+(case|coverage|strategy)/i,
+                    /\\b(mock|mockk|verify|assert)/i,
+                    /\\b@test\\b/i,
+                    /\\bintegration\\s+test/i,
+                    /\\bshould\\s+add\\s+test/i
+                ],
+                weak: [/\\btest\\b/i, /\\bverify/i]
+            },
+            'Documentation & Comments': {
+                strong: [
+                    /\\b(kdoc|javadoc|documentation)\\b/i,
+                    /\\badd\\s+(comment|doc)/i,
+                    /\\b@(param|return|throws|see)/i,
+                    /\\bexplain\\s+(this|why|what)/i,
+                    /\\bcomment\\s+should/i
+                ],
+                weak: [/\\bdocument/i, /\\bdescribe/i]
+            },
+            'Performance & Optimization': {
+                strong: [
+                    /\\b(performance|optimize|optimization)\\b/i,
+                    /\\bmemory\\s+(leak|usage|allocation)/i,
+                    /\\bslow|inefficient/i,
+                    /\\bcache|caching/i,
+                    /\\blazy\\s+(init|load)/i
+                ],
+                weak: [/\\bfaster/i, /\\befficient/i]
+            },
+            'Android & Lifecycle': {
+                strong: [
+                    /\\b(activity|fragment)\\s+(lifecycle|state)/i,
+                    /\\b(oncreate|onstart|onresume|onpause|onstop|ondestroy)\\b/i,
+                    /\\blifecycle\\s+(owner|observer)/i,
+                    /\\bcontext\\s+(leak|reference)/i,
+                    /\\bconfiguration\\s+change/i
+                ],
+                weak: [/\\bactivity\\b/i, /\\bfragment\\b/i, /\\bcontext\\b/i]
+            },
+            'Jetpack Compose': {
+                strong: [
+                    /\\b@composable\\b/i,
+                    /\\bremember\\s*\\{/i,
+                    /\\bcompose\\s+(state|effect)/i,
+                    /\\blaunchedeffect/i,
+                    /\\bderivedstateof/i,
+                    /\\brecomposition/i
+                ],
+                weak: [/\\bcompose\\b/i, /\\bmodifier\\b/i]
+            },
+            'Kotlin Idioms': {
+                strong: [
+                    /\\bidiomatic\\s+kotlin/i,
+                    /\\b(let|apply|also|run|with)\\s*\\{/i,
+                    /\\bdata\\s+class/i,
+                    /\\bsealed\\s+class/i,
+                    /\\bwhen\\s+expression/i,
+                    /\\bextension\\s+function/i
+                ],
+                weak: [/\\bkotlin/i, /\\bscope\\s+function/i]
+            },
+            'Code Style & Formatting': {
+                strong: [
+                    /\\blint\\s+(error|warning)/i,
+                    /\\bcode\\s+style/i,
+                    /\\bformat|formatting/i,
+                    /\\bindentation/i,
+                    /\\bunused\\s+(import|variable|parameter)/i,
+                    /\\bdeprecated/i
+                ],
+                weak: [/\\bstyle/i, /\\bspacing/i]
+            },
+            'Null Safety': {
+                strong: [
+                    /\\bnull\\s+(safety|check|handling)/i,
+                    /\\bnullable\\s+type/i,
+                    /\\belvis\\s+operator/i,
+                    /\\bsafe\\s+call/i,
+                    /\\bnon-null/i,
+                    /!!\\./,
+                    /\\?\\./
+                ],
+                weak: [/\\bnull\\b/i, /\\bnullable/i]
+            },
+            'Resource & Memory Management': {
+                strong: [
+                    /\\bresource\\s+(leak|management)/i,
+                    /\\b(close|dispose|cleanup|release)\\b.*\\bresource/i,
+                    /\\bmemory\\s+leak/i,
+                    /\\bfinalize/i
+                ],
+                weak: [/\\brelease/i, /\\bcleanup/i]
+            },
+            'UI/UX & Design': {
+                strong: [
+                    /\\buser\\s+(experience|interface)/i,
+                    /\\blayout\\s+(issue|problem)/i,
+                    /\\bdesign\\s+(spec|requirement)/i,
+                    /\\banimation|transition/i,
+                    /\\bscreen\\s+(flow|navigation)/i
+                ],
+                weak: [/\\bui\\b/i, /\\bux\\b/i, /\\bdesign\\b/i]
+            }
+        };
+        
+        function categorizeComment(commentBody) {
+            let scores = {};
+            
+            // Calculate scores for each category
+            for (const [category, patterns] of Object.entries(CATEGORY_DEFINITIONS)) {
+                let score = 0;
+                let matchCount = 0;
+                
+                // Check strong indicators (weight: 15)
+                for (const pattern of patterns.strong) {
+                    if (pattern.test(commentBody)) {
+                        score += 15;
+                        matchCount++;
+                    }
+                }
+                
+                // Check weak indicators (weight: 3)
+                for (const pattern of patterns.weak) {
+                    if (pattern.test(commentBody)) {
+                        score += 3;
+                        matchCount++;
+                    }
+                }
+                
+                if (score > 0) {
+                    scores[category] = {
+                        score: score,
+                        confidence: score >= 15 ? 'HIGH' : (score >= 8 ? 'MEDIUM' : 'LOW'),
+                        matches: matchCount
+                    };
+                }
+            }
+            
+            // Return category with highest score, or 'Needs Manual Review' if none
+            if (Object.keys(scores).length === 0) {
+                return { category: 'Needs Manual Review', confidence: 'NONE', score: 0 };
+            }
+            
+            const sorted = Object.entries(scores).sort((a, b) => b[1].score - a[1].score);
+            const best = sorted[0];
+            
+            return {
+                category: best[0],
+                confidence: best[1].confidence,
+                score: best[1].score,
+                alternateCategories: sorted.slice(1, 3).map(([cat, data]) => ({
+                    category: cat,
+                    score: data.score
+                }))
+            };
+        }
+        
+        // Open PR analysis modal
+        function openPRAnalysis(prNumber) {
+            const modal = document.getElementById('prAnalysisModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            const prData = prCommentsData[prNumber];
+            if (!prData) {
+                modalBody.innerHTML = '<p>No data available for this PR.</p>';
+                return;
+            }
+            
+            // Categorize comments with confidence
+            const categorized = {};
+            const commentDetails = [];
+            
+            prData.comments.forEach(comment => {
+                const result = categorizeComment(comment.body);
+                const category = result.category;
+                
+                if (!categorized[category]) {
+                    categorized[category] = {
+                        comments: [],
+                        highConf: 0,
+                        mediumConf: 0,
+                        lowConf: 0,
+                        noneConf: 0
+                    };
+                }
+                
+                categorized[category].comments.push({
+                    ...comment,
+                    confidence: result.confidence,
+                    score: result.score,
+                    alternates: result.alternateCategories || []
+                });
+                
+                // Track confidence distribution
+                if (result.confidence === 'HIGH') categorized[category].highConf++;
+                else if (result.confidence === 'MEDIUM') categorized[category].mediumConf++;
+                else if (result.confidence === 'LOW') categorized[category].lowConf++;
+                else categorized[category].noneConf++;
+            });
+            
+            // Sort categories by count (descending)
+            const sortedCategories = Object.entries(categorized)
+                .sort((a, b) => b[1].comments.length - a[1].comments.length);
+            
+            // Build HTML
+            modalTitle.innerHTML = `PR #${{ prNumber }} Review Analysis <small style="font-size:0.6em; opacity:0.8;">(${prData.comments.length} comments)</small>`;
+            
+            let bodyHTML = `
+                <div style="margin-bottom: 20px;">
+                    <strong>Title:</strong> ${ prData.title }<br>
+                    <strong>Link:</strong> <a href="${ prData.url }" target="_blank" style="color: #667eea;">View on GitHub →</a>
+                </div>
+                <div style="margin-bottom: 20px; padding: 15px; background: #f0f4ff; border-left: 4px solid #667eea; border-radius: 4px;">
+                    <strong>💡 Tip:</strong> Click on any category to expand and view comments
+                </div>
+            `;
+            
+            sortedCategories.forEach(([category, data]) => {
+                const categoryId = category.replace(/[^a-z0-9]/gi, '_');
+                const comments = data.comments;
+                
+                // Confidence badge
+                let confBadge = '';
+                if (data.highConf > 0) {
+                    confBadge += `<span style="background:#4caf50;color:white;padding:2px 8px;border-radius:10px;font-size:0.75em;margin-left:8px;">HIGH: ${ data.highConf }</span>`;
+                }
+                if (data.mediumConf > 0) {
+                    confBadge += `<span style="background:#ff9800;color:white;padding:2px 8px;border-radius:10px;font-size:0.75em;margin-left:8px;">MED: ${ data.mediumConf }</span>`;
+                }
+                if (data.lowConf > 0) {
+                    confBadge += `<span style="background:#9e9e9e;color:white;padding:2px 8px;border-radius:10px;font-size:0.75em;margin-left:8px;">LOW: ${ data.lowConf }</span>`;
+                }
+                
+                bodyHTML += `
+                    <div class="category-section">
+                        <div class="category-header" onclick="toggleCategory('${{ categoryId }}')">
+                            <div>
+                                <span class="category-title">${{ category }}</span>
+                                ${{ confBadge }}
+                            </div>
+                            <span class="category-count">${ comments.length }</span>
+                        </div>
+                        <div id="${{ categoryId }}" class="category-comments">
+                `;
+                
+                comments.forEach((comment, idx) => {
+                    const date = comment.created_at ? new Date(comment.created_at).toLocaleDateString() : 'Unknown';
+                    
+                    // Confidence badge for individual comment
+                    const confColors = {
+                        'HIGH': '#4caf50',
+                        'MEDIUM': '#ff9800',
+                        'LOW': '#9e9e9e',
+                        'NONE': '#757575'
+                    };
+                    const confColor = confColors[comment.confidence] || '#757575';
+                    
+                    // Alternate categories
+                    let alternates = '';
+                    if (comment.alternates && comment.alternates.length > 0) {
+                        const altText = comment.alternates.map(alt => `${ alt.category } (${ alt.score })`).join(', ');
+                        alternates = `<span style="font-size:0.85em;color:#888;margin-left:10px;">Also matches: ${{ altText }}</span>`;
+                    }
+                    
+                    bodyHTML += `
+                        <div class="comment-item">
+                            <div class="comment-meta">
+                                <strong>${ comment.author }</strong> • ${{ date }} • 
+                                <span style="background:${{ confColor }};color:white;padding:2px 6px;border-radius:3px;font-size:0.75em;margin:0 8px;">${ comment.confidence }</span>
+                                <a href="${ comment.url }" target="_blank" class="comment-link">View in GitHub</a>
+                                ${{ alternates }}
+                            </div>
+                            <div class="comment-body">${comment.body.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+                        </div>
+                    `;
+                });
+                
+                bodyHTML += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            modalBody.innerHTML = bodyHTML;
+            modal.style.display = 'block';
+        }
+        
+        // Toggle category expansion
+        function toggleCategory(categoryId) {
+            const element = document.getElementById(categoryId);
+            if (element.classList.contains('expanded')) {
+                element.classList.remove('expanded');
+            } else {
+                element.classList.add('expanded');
+            }
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('prAnalysisModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('prAnalysisModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
+"""
