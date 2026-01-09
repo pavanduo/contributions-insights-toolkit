@@ -8,10 +8,11 @@ CATEGORIES = {
             r'\b(switchmap|flatmap|map|filter|combinelatest)\b',
             r'\brxjava\b',
             r'\breactive\s+stream',
-            r'\bback\s*pressure'
+            r'\bback\s*pressure',
+            r'\.(distinctuntilchanged|doonsubscribe|observeon|subscribeon|doonnext|doonerror)\('
         ],
-        'weak': [r'\basync\b', r'\bstream\b', r'\bemit\b', r'\brx\w+'],
-        'description': 'RxJava/reactive programming patterns, observables, subscriptions'
+        'weak': [r'\basync\b', r'\bstream\b', r'\bemit\b', r'\brx\w+', r'add\s+\.'],
+        'description': 'RxJava/reactive programming patterns, observables, subscriptions, operators'
     },
     'Coroutines & Flow': {
         'strong': [
@@ -46,8 +47,8 @@ CATEGORIES = {
             r'\bbetter\s+name',
             r'\bmore\s+(descriptive|clear|explicit)'
         ],
-        'weak': [r'\bclarify', r'\bwhat\s+is\s+this'],
-        'description': 'Variable/function/class naming, code readability'
+        'weak': [r'\bclarify', r'\bwhat\s+is\s+this', r'\bparam(eter)?\b', r'\barg(ument)?\b'],
+        'description': 'Variable/function/class naming, code readability, parameters'
     },
     'Architecture & Code Structure': {
         'strong': [
@@ -58,10 +59,12 @@ CATEGORIES = {
             r'\bseparation\s+of\s+concerns',
             r'\b(viewmodel|repository|usecase)\s+pattern',
             r'\bside[\s-]effect',
-            r'\bconstructor\s+(side[\s-]effect|injection)'
+            r'\bconstructor\s+(side[\s-]effect|injection)',
+            r'\bover[\s-]engineering\b',
+            r'\bkeep it simple\b'
         ],
-        'weak': [r'\borganize', r'\bstructure', r'\bmodularize', r'\bdependenc(y|ies)'],
-        'description': 'Code architecture, design patterns, refactoring, side effects'
+        'weak': [r'\borganize', r'\bstructure', r'\bmodularize', r'\bdependenc(y|ies)', r'\bsimpler\b', r'\bpremature\b'],
+        'description': 'Code architecture, design patterns, refactoring, side effects, simplicity (YAGNI)'
     },
     'Logic & Correctness': {
         'strong': [
@@ -71,10 +74,11 @@ CATEGORIES = {
             r'\b(npe|nullpointerexception|crash|fail)',
             r'\bmissing\s+(check|validation|handling)',
             r'\bis it safe\b',
-            r'\bsafe to (change|modify|remove|delete)\b'
+            r'\bsafe to (change|modify|remove|delete)\b',
+            r'\bbreaking\s+change\b'
         ],
-        'weak': [r'\bproblem', r'\bwhy\s+(is|are|do|does)', r'\bsafe\b'],
-        'description': 'Bugs, logical errors, edge cases, crash fixes, safety checks'
+        'weak': [r'\bproblem', r'\bwhy\s+(is|are|do|does)', r'\bsafe\b', r'\bbackward\s+compat'],
+        'description': 'Bugs, logical errors, edge cases, crash fixes, safety checks, breaking changes'
     },
     'Testing Strategy': {
         'strong': [
@@ -115,10 +119,11 @@ CATEGORIES = {
             r'\b(oncreate|onstart|onresume|onpause|onstop|ondestroy)\b',
             r'\blifecycle\s+(owner|observer)',
             r'\bcontext\s+(leak|reference)',
-            r'\bconfiguration\s+change'
+            r'\bconfiguration\s+change',
+            r'\basconsumable\b'
         ],
-        'weak': [r'\bactivity\b', r'\bfragment\b', r'\bcontext\b'],
-        'description': 'Android lifecycle, Activity/Fragment management'
+        'weak': [r'\bactivity\b', r'\bfragment\b', r'\bcontext\b', r'\blivedata\b', r'\bmutablelivedata\b'],
+        'description': 'Android lifecycle, Activity/Fragment management, LiveData patterns'
     },
     'Jetpack Compose': {
         'strong': [
