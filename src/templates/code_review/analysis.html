@@ -266,12 +266,13 @@
         }
         
         .github-link {
-            color: #667eea;
+            color: #666;
             text-decoration: none;
             font-size: 0.85em;
         }
         
         .github-link:hover {
+            color: #333;
             text-decoration: underline;
         }
         
@@ -363,7 +364,7 @@
         
         /* GitHub-style @mentions */
         .comment-body .mention {
-            color: #0969da;
+            color: #666;
             font-weight: 600;
         }
         
@@ -417,10 +418,10 @@
         }
         
         .alternate-badge:hover {
-            background: #e8f4f8;
-            border-color: #667eea;
+            background: #f0f0f0;
+            border-color: #999;
             transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
         
         .alternate-badge:active {
@@ -429,7 +430,7 @@
         
         .alternate-category {
             font-weight: 500;
-            color: #667eea;
+            color: #666;
         }
         
         .alternate-score {
@@ -671,9 +672,13 @@
         }
         
         function formatMentions(html) {
-            // Match @username patterns (not inside HTML tags or code blocks)
-            // Avoid matching inside <code>, <pre>, or existing HTML attributes
-            return html.replace(/@([\w-]+)(?![^<]*>|[^<]*<\/code>|[^<]*<\/pre>)/g, 
+            // Match @username patterns (lowercase with hyphens/underscores)
+            // Avoid:
+            // - Code blocks (<code>, <pre>)
+            // - HTML attributes
+            // - Kotlin/Java annotations (capitalized: @Override, @Nullable, @Test, etc.)
+            // Only match usernames (lowercase start, with hyphens/underscores)
+            return html.replace(/@([a-z][a-z0-9_-]*)(?![^<]*>|[^<]*<\/code>|[^<]*<\/pre>)/g, 
                 '<span class="mention">@$1</span>');
         }
         
