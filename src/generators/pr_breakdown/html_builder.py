@@ -47,6 +47,12 @@ class HTMLBuilder:
         
         # Prepare PR data for table
         pr_data = []
+        
+        # Create a lookup dict for pr_list data
+        pr_list_lookup = {}
+        if ctx.pr_list:
+            pr_list_lookup = {pr['number']: pr for pr in ctx.pr_list}
+        
         for pr_num in ctx.all_prs:
             original = len(ctx.raw_by_pr.get(pr_num, []))
             valid = len(ctx.valid_by_pr.get(pr_num, []))
@@ -56,10 +62,17 @@ class HTMLBuilder:
             # Get PR title and URL
             title = 'N/A'
             url = f'https://github.com/{self.repo}/pull/{pr_num}'
+            
+            # First try to get from comments (has pr_title, pr_url)
             if ctx.raw_by_pr.get(pr_num):
                 first_comment = ctx.raw_by_pr[pr_num][0]
                 title = first_comment.get('pr_title', 'N/A')
                 url = first_comment.get('pr_url', url)
+            # Fall back to pr_list data (has title, url)
+            elif pr_num in pr_list_lookup:
+                pr_info = pr_list_lookup[pr_num]
+                title = pr_info.get('title', 'N/A')
+                url = pr_info.get('url', url)
             
             pr_data.append({
                 'number': pr_num,
@@ -74,22 +87,31 @@ class HTMLBuilder:
         # Prepare PR comments data for JavaScript
         pr_comments_data = {}
         for pr_num in ctx.all_prs:
+            # Get PR URL - try comments first, then pr_list, then generate
+            pr_url = f'https://github.com/{self.repo}/pull/{pr_num}'
+            pr_title = 'N/A'
+            
             if ctx.raw_by_pr.get(pr_num):
-                pr_url = ctx.raw_by_pr[pr_num][0].get('pr_url', f'https://github.com/{self.repo}/pull/{pr_num}')
-                pr_comments_data[str(pr_num)] = {
-                    'title': ctx.raw_by_pr[pr_num][0].get('pr_title', 'N/A'),
-                    'url': pr_url,
-                    'comments': [
-                        {
-                            'author': c.get('author') or c.get('comment_author', ''),
-                            'body': c.get('body') or c.get('comment_body', ''),
-                            # Fallback to PR URL if comment URL is missing
-                            'url': c.get('url') or c.get('comment_url', '') or pr_url,
-                            'created_at': c.get('created_at', '')
-                        }
-                        for c in ctx.valid_by_pr.get(pr_num, [])
-                    ]
-                }
+                pr_url = ctx.raw_by_pr[pr_num][0].get('pr_url', pr_url)
+                pr_title = ctx.raw_by_pr[pr_num][0].get('pr_title', 'N/A')
+            elif pr_num in pr_list_lookup:
+                pr_url = pr_list_lookup[pr_num].get('url', pr_url)
+                pr_title = pr_list_lookup[pr_num].get('title', 'N/A')
+            
+            pr_comments_data[str(pr_num)] = {
+                'title': pr_title,
+                'url': pr_url,
+                'comments': [
+                    {
+                        'author': c.get('author') or c.get('comment_author', ''),
+                        'body': c.get('body') or c.get('comment_body', ''),
+                        # Fallback to PR URL if comment URL is missing
+                        'url': c.get('url') or c.get('comment_url', '') or pr_url,
+                        'created_at': c.get('created_at', '')
+                    }
+                    for c in ctx.valid_by_pr.get(pr_num, [])
+                ]
+            }
         
         return {
             'username': ctx.username,

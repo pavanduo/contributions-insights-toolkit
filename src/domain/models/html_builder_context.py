@@ -28,3 +28,6 @@ class HTMLBuilderContext:
     tier_dist: Dict[str, int]
     acceptable: int
     unacceptable: int
+    
+    # Optional PR list with titles/URLs (for PRs with 0 comments)
+    pr_list: List[Dict] = None

@@ -17,7 +17,7 @@ class PRBreakdownGenerator:
     def generate_breakdown(self, request: BreakdownRequest) -> str:
         """Generate PR breakdown. Uncle Bob: request object groups 5 params."""
         stats = self._calculate_all_stats(request.raw_comments, request.analyzed_data, request.pr_list)
-        html = self._generate_html(request.username, stats, request.analyzed_data)
+        html = self._generate_html(request.username, stats, request.analyzed_data, request.pr_list)
         return self._save(html, request.output_path)
     
     def _calculate_all_stats(self, raw_comments: List[Dict], analyzed_data: Dict, pr_list: List[Dict] = None) -> Dict[str, Any]:
@@ -39,15 +39,15 @@ class PRBreakdownGenerator:
             'acceptable': acceptable, 'unacceptable': unacceptable
         }
     
-    def _generate_html(self, username: str, stats: Dict[str, Any], analyzed_data: Dict) -> str:
-        """Generate HTML. Uncle Bob: context object groups 11 params."""
+    def _generate_html(self, username: str, stats: Dict[str, Any], analyzed_data: Dict, pr_list: List[Dict] = None) -> str:
+        """Generate HTML. Uncle Bob: context object groups 12 params."""
         from .html_builder import HTMLBuilder
         context = HTMLBuilderContext(
             username=username, analyzed_data=analyzed_data, all_prs=stats['all_prs'],
             raw_comments=[], raw_by_pr=stats['raw_by_pr'], valid_by_pr=stats['valid_by_pr'],
             ignored_by_pr=stats['ignored_by_pr'], ai_count=stats['ai_count'],
             tier_dist=stats['tier_dist'], acceptable=stats['acceptable'],
-            unacceptable=stats['unacceptable']
+            unacceptable=stats['unacceptable'], pr_list=pr_list
         )
         builder = HTMLBuilder(self.repo)
         return builder.build(context)
