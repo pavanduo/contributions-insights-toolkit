@@ -536,28 +536,16 @@
                     </tr>
                 </thead>
                 <tbody>
-"""
-        
-        # Add table rows
-        for pr_num in all_prs:
-            original = len(raw_by_pr[pr_num])
-            valid = len(valid_by_pr[pr_num])
-            ignored = len(ignored_by_pr[pr_num])
-            percentage = round((valid / original * 100), 1) if original > 0 else 0
-            
-            title = raw_by_pr[pr_num][0].get('pr_title', 'N/A')
-            pr_url = raw_by_pr[pr_num][0].get('pr_url', f'https://github.com/duolingo/duolingo-android/pull/{{ pr_num }}')
-            
-            html += f"""                    <tr data-original="{{ original }}" data-valid="{{ valid }}" data-pr="{{ pr_num }}" class="pr-row" onclick="openPRAnalysis({{ pr_num }})">
-                        <td class="pr-number"><a href="{{ pr_url }}" target="_blank" onclick="event.stopPropagation()">#{{ pr_num }}</a></td>
-                        <td>{{ title }}</td>
-                        <td class="comment-count">{{ original }}</td>
-                        <td class="valid-count">{{ valid }}</td>
-                        <td class="ignored-count">{{ ignored }}</td>
-                        <td class="percentage">{{ percentage }}% <span style="color:#667eea;font-weight:bold;float:right;margin-right:10px;">›</span></td>
+                {% for pr in pr_data %}
+                    <tr data-original="{{ pr.original }}" data-valid="{{ pr.valid }}" data-pr="{{ pr.number }}" class="pr-row" onclick="openPRAnalysis({{ pr.number }})">
+                        <td class="pr-number"><a href="{{ pr.url }}" target="_blank" onclick="event.stopPropagation()">#{{ pr.number }}</a></td>
+                        <td>{{ pr.title }}</td>
+                        <td class="comment-count">{{ pr.original }}</td>
+                        <td class="valid-count">{{ pr.valid }}</td>
+                        <td class="ignored-count">{{ pr.ignored }}</td>
+                        <td class="percentage">{{ pr.percentage }}% <span style="color:#667eea;font-weight:bold;float:right;margin-right:10px;">›</span></td>
                     </tr>
-"""
-        
+                {% endfor %}
         html += f"""                </tbody>
             </table>
         </div>
