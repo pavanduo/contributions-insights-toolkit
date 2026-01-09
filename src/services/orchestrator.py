@@ -104,20 +104,16 @@ class Orchestrator:
         
         print(f"📊 Loaded {len(valid_comments)} valid comments")
         
-        # Categorize using code review analysis generator
-        review_gen = CodeReviewAnalysisGenerator()
-        categorized, category_stats = review_gen._categorize_all(valid_comments)
+        # Use deep context generator
+        from src.services.deep_context_checklist_generator import DeepContextChecklistGenerator
+        checklist_gen = DeepContextChecklistGenerator()
+        checklist_by_concept = checklist_gen.generate_checklist(valid_comments)
         
-        print(f"📂 Categorized into {len(categorized)} categories")
-        
-        # Extract checklist items from actual comments
-        checklist_gen = ChecklistGenerator()
-        checklist_items = checklist_gen.generate_checklist_from_comments(categorized)
-        
-        print(f"✅ Extracted {sum(len(items) for items in checklist_items.values())} checklist items")
+        total_items = sum(len(items) for items in checklist_by_concept.values())
+        print(f"✅ Generated {total_items} high-confidence items from {len(checklist_by_concept)} concepts")
         
         # Generate HTML
-        html = self._generate_checklist_html(username, categorized, checklist_items, len(valid_comments))
+        html = self._generate_deep_checklist_html(username, checklist_by_concept, len(valid_comments))
         
         # Save
         output_path = self.output_dir / username / 'coding_checklist.html'
@@ -347,6 +343,172 @@ class Orchestrator:
         <div class="footer">
             Generated on {timestamp} | Based on {total_comments} code review comments<br>
             <small>💡 Tip: Print this or keep it open while coding!</small>
+        </div>
+    </div>
+</body>
+</html>"""    
+    def _generate_deep_checklist_html(self, username: str, checklist_by_concept: Dict, total_comments: int) -> str:
+        """Generate HTML from deep context checklist analyses."""
+        from datetime import datetime
+        
+        # Sort by number of items (priority)
+        sorted_concepts = sorted(checklist_by_concept.items(), key=lambda x: -len(x[1]))
+        
+        # Build checklist HTML
+        checklist_html = ""
+        priority_num = 0
+        
+        for concept, analyses in sorted_concepts:
+            priority_num += 1
+            
+            # Determine priority
+            if priority_num <= 3:
+                priority_class = 'high-priority'
+                priority_label = '🔴 HIGH PRIORITY'
+            elif priority_num <= 6:
+                priority_class = 'medium-priority'
+                priority_label = '🟡 MEDIUM PRIORITY'
+            else:
+                priority_class = 'low-priority'
+                priority_label = '🟢 LOW PRIORITY'
+            
+            # Deduplicate advice
+            advice_map = {}
+            for analysis in analyses:
+                advice = analysis.actionable_advice
+                if advice not in advice_map:
+                    advice_map[advice] = []
+                advice_map[advice].append(analysis)
+            
+            # Build items HTML
+            items_html = ""
+            for advice, examples in advice_map.items():
+                # Aggregate context from all examples
+                example = examples[0]  # Use first as template
+                
+                # Collect all unique WHY reasons
+                why_reasons = []
+                for ex in examples:
+                    if ex.why and ex.why not in why_reasons:
+                        why_reasons.append(ex.why)
+                
+                context_parts = []
+                if example.what:
+                    context_parts.append(f"<strong>What:</strong> {example.what}")
+                if example.where:
+                    context_parts.append(f"<strong>Where:</strong> {example.where}")
+                
+                # Show aggregated WHY reasons
+                if why_reasons:
+                    if len(why_reasons) == 1:
+                        context_parts.append(f"<strong>Why:</strong> {why_reasons[0]}")
+                    else:
+                        # Multiple reasons - show top 3
+                        why_counts = {}
+                        for ex in examples:
+                            if ex.why:
+                                why_counts[ex.why] = why_counts.get(ex.why, 0) + 1
+                        
+                        top_reasons = sorted(why_counts.items(), key=lambda x: -x[1])[:3]
+                        why_text = "; ".join([f"{why}" for why, _ in top_reasons])
+                        context_parts.append(f"<strong>Why:</strong> {why_text}")
+                
+                context_html = "<br>".join(context_parts) if context_parts else ""
+                
+                frequency = f"{len(examples)} occurrence{'s' if len(examples) > 1 else ''}"
+                
+                items_html += f"""
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox">
+                            <span class="advice-text">{advice}</span>
+                        </label>
+                        {f'<div class="context-info">{context_html}</div>' if context_html else ''}
+                        <div class="frequency-info">{frequency} in {len(set(a.pr_number for a in examples))} PR{'s' if len(set(a.pr_number for a in examples)) > 1 else ''}</div>
+                    </div>
+                """
+            
+            checklist_html += f"""
+                <div class="checklist-section {priority_class}">
+                    <div class="section-header">
+                        <div>
+                            <h3>{concept.replace('_', ' ').title()}</h3>
+                            <span class="priority-label">{priority_label}</span>
+                        </div>
+                        <span class="feedback-badge">{len(analyses)} past mistakes</span>
+                    </div>
+                    <div class="checklist-items">
+                        {items_html}
+                    </div>
+                </div>
+            """
+        
+        timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Commit Checklist - {username}</title>
+    <style>
+        * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; padding: 20px; }}
+        .container {{ max-width: 900px; margin: 0 auto; }}
+        .header {{ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }}
+        .header h1 {{ font-size: 1.8em; margin-bottom: 10px; }}
+        .header .subtitle {{ font-size: 0.95em; opacity: 0.9; line-height: 1.6; }}
+        .intro {{ background: #fff3cd; border-left: 4px solid #ffc107; padding: 20px; margin-bottom: 30px; border-radius: 8px; }}
+        .intro strong {{ color: #856404; }}
+        .checklist-section {{ background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }}
+        .checklist-section.high-priority {{ border-left: 5px solid #f44336; background: #fff5f5; }}
+        .checklist-section.medium-priority {{ border-left: 5px solid #ff9800; background: #fffbf0; }}
+        .checklist-section.low-priority {{ border-left: 5px solid #4caf50; background: #f5fff5; }}
+        .section-header {{ display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }}
+        .section-header h3 {{ font-size: 1.15em; color: #333; margin-bottom: 5px; }}
+        .priority-label {{ font-size: 0.75em; font-weight: 600; color: #666; }}
+        .feedback-badge {{ background: #e3f2fd; color: #1976d2; padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.85em; }}
+        .checklist-items {{ display: flex; flex-direction: column; gap: 15px; }}
+        .checklist-item {{ padding: 12px; background: #fafafa; border-radius: 8px; }}
+        .checklist-item label {{ display: flex; align-items: flex-start; cursor: pointer; }}
+        .checklist-item input[type="checkbox"] {{ margin-right: 12px; margin-top: 3px; width: 18px; height: 18px; cursor: pointer; }}
+        .advice-text {{ flex: 1; line-height: 1.5; }}
+        .checklist-item label:hover .advice-text {{ color: #667eea; }}
+        .context-info {{ margin: 8px 0 8px 30px; font-size: 0.85em; color: #666; line-height: 1.6; }}
+        .frequency-info {{ margin: 5px 0 0 30px; font-size: 0.8em; color: #999; }}
+        .footer {{ text-align: center; margin-top: 40px; padding: 20px; color: #666; font-size: 0.9em; background: white; border-radius: 12px; }}
+        .print-btn {{ background: #667eea; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1em; cursor: pointer; margin: 20px auto; display: block; }}
+        .print-btn:hover {{ background: #5568d3; }}
+        @media print {{
+            .print-btn {{ display: none; }}
+            body {{ background: white; }}
+            .checklist-section {{ page-break-inside: avoid; }}
+        }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Pre-Commit Checklist for @{username}</h1>
+            <div class="subtitle">
+                Personalized checklist based on your code review feedback history.<br>
+                Each item includes deep context: WHAT, WHERE, WHY from actual reviews!
+            </div>
+        </div>
+        
+        <div class="intro">
+            <strong>💡 How to use this checklist:</strong><br>
+            This checklist is generated from {total_comments} code review comments using deep context analysis.
+            Items are prioritized by frequency. Check these BEFORE committing to catch issues early!
+        </div>
+        
+        {checklist_html}
+        
+        <button class="print-btn" onclick="window.print()">🖨️ Print Checklist</button>
+        
+        <div class="footer">
+            Generated on {timestamp} | Based on {total_comments} code review comments<br>
+            <small>🧠 Deep Context Analysis: Each item includes WHAT, WHERE, WHY</small>
         </div>
     </div>
 </body>

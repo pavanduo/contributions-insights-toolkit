@@ -323,12 +323,13 @@ class DeepContextChecklistGenerator:
         return ''
     
     def _generate_advice(self, what: str, where: str, why: str, how: str, concept: str) -> str:
-        """Generate actionable advice from deep context."""
+        """Generate actionable advice from deep context - WITHOUT specific WHY variations."""
         
         if not what and not how:
             return ''
         
         # Build advice based on available context
+        # IMPORTANT: Don't include WHY here to avoid duplicates!
         parts = []
         
         # Start with HOW (the action)
@@ -344,16 +345,13 @@ class DeepContextChecklistGenerator:
         if what and how:
             parts.append(f"for {what}")
         
-        # Add WHERE (the context)
-        if where:
+        # Add WHERE (the context) - only if it's substantial
+        if where and where not in ('in test', 'in constructor'):
+            # Only add WHERE if it's very specific
             parts.append(where)
         
-        # Add WHY (the reason)
-        if why:
-            if why.startswith(('avoid', 'prevent', 'delay', 'reduce', 'improve')):
-                parts.append(f"to {why}")
-            else:
-                parts.append(f"({why})")
+        # DON'T add WHY to the advice text - it creates duplicates
+        # WHY will be shown separately in the HTML display
         
         advice = ' '.join(parts)
         
