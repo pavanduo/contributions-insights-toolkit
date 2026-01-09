@@ -923,13 +923,11 @@
             
             // Build HTML
             modalTitle.innerHTML = `
-                <div style="display: flex; flex-direction: column; gap: 6px;">
-                    <div style="font-size: 1.5em; font-weight: 600;">
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <div style="font-size: 1.1em; font-weight: 600;">
                         PR #${ prNumber } Review Analysis
                     </div>
-                    <div style="font-size: 0.9em; opacity: 0.95; display: flex; align-items: center; gap: 12px;">
-                        <span>${ prData.title }</span>
-                        <span style="opacity: 0.7;">|</span>
+                    <div style="font-size: 0.85em; opacity: 0.95; display: flex; align-items: center; gap: 10px;">
                         <a href="${ prData.url }" target="_blank" style="color: white; text-decoration: underline;">
                             View on GitHub
                         </a>
@@ -940,6 +938,9 @@
             `;
             
             let bodyHTML = `
+                <div style="margin-bottom: 20px;">
+                    <strong>Title:</strong> ${ prData.title }
+                </div>
                 <div style="margin-bottom: 20px; padding: 15px; background: #f0f4ff; border-left: 4px solid #667eea; border-radius: 4px;">
                     <strong>💡 Tip:</strong> Click on any category to expand and view comments
                 </div>
