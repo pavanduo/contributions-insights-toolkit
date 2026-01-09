@@ -546,12 +546,12 @@
                         <td class="percentage">{{ pr.percentage }}% <span style="color:#667eea;font-weight:bold;float:right;margin-right:10px;">›</span></td>
                     </tr>
                 {% endfor %}
-        html += f"""                </tbody>
+                </tbody>
             </table>
         </div>
         
         <div class="footer">
-            Generated on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | Valid: {{ valid_count }} | Avg: {{ "%.1f"|format(avg_valid) }}/PR
+            Generated on {{ timestamp }} | Valid: {{ valid_count }} | Avg: {{ "%.1f"|format(avg_valid) }}/PR
         </div>
     </div>
     
