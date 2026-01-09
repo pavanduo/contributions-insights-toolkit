@@ -54,10 +54,10 @@ def main():
             print("\n❌ No PRs found. Cannot proceed.")
             return 1
         
-        # Fetch comments for first 5 PRs as test
-        print(f"\n📡 Step 2: Fetching comments (testing first 5 PRs with URL support)...")
+        # Fetch comments for ALL PRs
+        print(f"\n📡 Step 2: Fetching comments from ALL PRs with URL support...")
         all_comments = []
-        test_limit = min(5, len(prs))
+        test_limit = len(prs)
         
         for i, pr in enumerate(prs[:test_limit], 1):
             pr_num = pr['number']
@@ -127,9 +127,17 @@ def main():
         print(f"\n💾 Saved test data to: {test_file}")
         print(f"   File size: {Path(test_file).stat().st_size:,} bytes")
         
-        # Analyze comments
-        print(f"\n🧹 Step 3: Analyzing comments...")
-        analyzer = CommentAnalyzer()
+        # Analyze comments with proper bot filtering
+        print(f"\n🧹 Step 3: Analyzing comments (with bot filtering)...")
+        from src.domain.models.analyzer_config import AnalyzerConfig
+        from src.config.filter_config import BOT_AUTHORS, IGNORED_PATTERNS
+        
+        config = AnalyzerConfig(
+            ignored_authors=BOT_AUTHORS,
+            ignored_patterns=IGNORED_PATTERNS,
+            filter_ai_reviewers=True  # Filter AI reviewers (copilot, graphite)
+        )
+        analyzer = CommentAnalyzer(config)
         analysis = analyzer.analyze_comments(all_comments, pr_count=len(prs))
         
         analysis_file = f"{test_data_dir}/analyzed_with_urls.json"
@@ -137,6 +145,11 @@ def main():
             json.dump(analysis, f, indent=2)
         
         print(f"   ✅ Analysis saved to: {analysis_file}")
+        print(f"\n📊 Filtering Results:")
+        print(f"   Total comments: {len(all_comments)}")
+        print(f"   Valid comments: {len(analysis['valid'])}")
+        print(f"   Ignored comments: {len(analysis['ignored'])}")
+        print(f"   Filtered out: {len(all_comments) - len(analysis['valid'])} ({100*(len(all_comments) - len(analysis['valid']))/len(all_comments):.1f}%)")
         
         # Generate HTML
         print(f"\n📄 Step 4: Generating HTML with URL-enabled comments...")
