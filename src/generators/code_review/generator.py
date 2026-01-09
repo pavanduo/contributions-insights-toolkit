@@ -91,6 +91,18 @@ class CodeReviewAnalysisGenerator:
                 'comments': comments_list
             })
         
+        # Add "Needs Manual Review" if it exists (it's not in CATEGORIES config)
+        if 'Needs Manual Review' in categorized:
+            comments_list = categorized['Needs Manual Review']
+            stats = category_stats.get('Needs Manual Review', {'high': 0, 'medium': 0, 'low': 0, 'none': 0})
+            categories.append({
+                'name': 'Needs Manual Review',
+                'count': len(comments_list),
+                'description': 'Comments that don\'t match any predefined patterns',
+                'stats': stats,
+                'comments': comments_list
+            })
+        
         # Sort by comment count descending
         categories.sort(key=lambda c: c['count'], reverse=True)
         
