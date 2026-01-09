@@ -16,8 +16,8 @@ class ConfidenceScorer:
     def _score_all_patterns(body_lower: str, category_def: Dict) -> tuple:
         """Score both strong and weak patterns."""
         score, matched = ConfidenceScorer._score_strong_patterns(body_lower, category_def)
-        score, matched = ConfidenceScorer._score_weak_patterns(body_lower, category_def, score, matched)
-        return score, matched
+        score_delta, weak_matches = ConfidenceScorer._score_weak_patterns(body_lower, category_def)
+        return score + score_delta, matched + weak_matches
     
     @staticmethod
     def _score_strong_patterns(body_lower: str, category_def: Dict) -> tuple:
