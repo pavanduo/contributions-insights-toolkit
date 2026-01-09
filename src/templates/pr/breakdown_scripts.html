@@ -34,52 +34,45 @@ function filterPRs(filter) {
     });
 }
 
-// Sort table functionality
-let sortDirection = 1;
+// Sort functionality
+let sortDirection = {};
+
 function sortTable(columnIndex) {
     const table = document.getElementById('prTable');
     const tbody = table.querySelector('tbody');
     const rows = Array.from(tbody.querySelectorAll('tr'));
+    
+    // Toggle sort direction
+    sortDirection[columnIndex] = !sortDirection[columnIndex];
+    const ascending = sortDirection[columnIndex];
     
     rows.sort((a, b) => {
         let aValue, bValue;
         
         if (columnIndex === 0) {
             // PR number
-            aValue = parseInt(a.dataset.pr);
-            bValue = parseInt(b.dataset.pr);
-        } else if (columnIndex === 2) {
-            // Original
-            aValue = parseInt(a.dataset.original);
-            bValue = parseInt(b.dataset.original);
-        } else if (columnIndex === 3) {
-            // Valid
-            aValue = parseInt(a.dataset.valid);
-            bValue = parseInt(b.dataset.valid);
-        } else if (columnIndex === 4) {
-            // Ignored
-            aValue = parseInt(a.cells[columnIndex].textContent);
-            bValue = parseInt(b.cells[columnIndex].textContent);
-        } else if (columnIndex === 5) {
-            // Percentage
+            aValue = parseInt(a.cells[0].textContent.replace('#', ''));
+            bValue = parseInt(b.cells[0].textContent.replace('#', ''));
+        } else if (columnIndex >= 2 && columnIndex <= 5) {
+            // Numeric columns
             aValue = parseFloat(a.cells[columnIndex].textContent);
             bValue = parseFloat(b.cells[columnIndex].textContent);
         } else {
-            // Text (title)
+            // Text column
             aValue = a.cells[columnIndex].textContent.toLowerCase();
             bValue = b.cells[columnIndex].textContent.toLowerCase();
-            return sortDirection * aValue.localeCompare(bValue);
         }
         
-        return sortDirection * (aValue - bValue);
+        if (aValue < bValue) return ascending ? -1 : 1;
+        if (aValue > bValue) return ascending ? 1 : -1;
+        return 0;
     });
     
-    sortDirection *= -1;
-    
+    // Rebuild table
     rows.forEach(row => tbody.appendChild(row));
 }
 
-// Open PR Analysis Modal
+// Open PR analysis modal
 function openPRAnalysis(prNumber) {
     const modal = document.getElementById('prAnalysisModal');
     const modalTitle = document.getElementById('modalTitle');
@@ -130,11 +123,12 @@ function openPRAnalysis(prNumber) {
     modal.style.display = 'block';
 }
 
+// Close modal
 function closeModal() {
     document.getElementById('prAnalysisModal').style.display = 'none';
 }
 
-// Close modal on outside click
+// Close modal when clicking outside
 window.onclick = function(event) {
     const modal = document.getElementById('prAnalysisModal');
     if (event.target === modal) {
