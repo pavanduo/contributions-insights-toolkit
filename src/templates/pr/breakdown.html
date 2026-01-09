@@ -744,9 +744,11 @@
                     /\b(subscribe|disposable|dispose|subscription)\b/i,
                     /\b(switchmap|flatmap|map|filter|combinelatest)\b/i,
                     /\brxjava\b/i,
-                    /\breactive\s+stream/i
+                    /\breactive\s+stream/i,
+                    /\bback\s*pressure/i,
+                    /\.(distinctuntilchanged|doonsubscribe|observeon|subscribeon|doonnext|doonerror)\(/i
                 ],
-                weak: [/\basync\b/i, /\bstream\b/i, /\bemit\b/i]
+                weak: [/\basync\b/i, /\bstream\b/i, /\bemit\b/i, /\brx\w+/i, /add\s+\./i]
             },
             'Coroutines & Flow': {
                 strong: [
@@ -779,7 +781,7 @@
                     /\bbetter\s+name/i,
                     /\bmore\s+(descriptive|clear|explicit)/i
                 ],
-                weak: [/\bclarify/i, /\bwhat\s+is\s+this/i]
+                weak: [/\bclarify/i, /\bwhat\s+is\s+this/i, /\bparam(eter)?\b/i, /\barg(ument)?\b/i]
             },
             'Architecture & Code Structure': {
                 strong: [
@@ -788,9 +790,13 @@
                     /\barchitecture/i,
                     /\bdesign\s+pattern/i,
                     /\bseparation\s+of\s+concerns/i,
-                    /\b(viewmodel|repository|usecase)\s+pattern/i
+                    /\b(viewmodel|repository|usecase)\s+pattern/i,
+                    /\bside[\s-]effect/i,
+                    /\bconstructor\s+(side[\s-]effect|injection)/i,
+                    /\bover[\s-]engineering\b/i,
+                    /\bkeep it simple\b/i
                 ],
-                weak: [/\borganize/i, /\bstructure/i, /\bmodularize/i]
+                weak: [/\borganize/i, /\bstructure/i, /\bmodularize/i, /\bdependenc(y|ies)/i, /\bsimpler\b/i, /\bpremature\b/i]
             },
             'Logic & Correctness': {
                 strong: [
@@ -798,9 +804,12 @@
                     /\bshould\s+(not\s+)?be\b/i,
                     /\b(edge\s+case|corner\s+case)/i,
                     /\b(npe|nullpointerexception|crash|fail)/i,
-                    /\bmissing\s+(check|validation|handling)/i
+                    /\bmissing\s+(check|validation|handling)/i,
+                    /\bis it safe\b/i,
+                    /\bsafe to (change|modify|remove|delete)\b/i,
+                    /\bbreaking\s+change\b/i
                 ],
-                weak: [/\bproblem/i, /\bwhy\s+(is|are|do|does)/i]
+                weak: [/\bproblem/i, /\bwhy\s+(is|are|do|does)/i, /\bsafe\b/i, /\bbackward\s+compat/i]
             },
             'Testing Strategy': {
                 strong: [
@@ -839,9 +848,10 @@
                     /\b(oncreate|onstart|onresume|onpause|onstop|ondestroy)\b/i,
                     /\blifecycle\s+(owner|observer)/i,
                     /\bcontext\s+(leak|reference)/i,
-                    /\bconfiguration\s+change/i
+                    /\bconfiguration\s+change/i,
+                    /\basconsumable\b/i
                 ],
-                weak: [/\bactivity\b/i, /\bfragment\b/i, /\bcontext\b/i]
+                weak: [/\bactivity\b/i, /\bfragment\b/i, /\bcontext\b/i, /\blivedata\b/i, /\bmutablelivedata\b/i]
             },
             'Jetpack Compose': {
                 strong: [
@@ -861,9 +871,12 @@
                     /\bdata\s+class/i,
                     /\bsealed\s+class/i,
                     /\bwhen\s+expression/i,
-                    /\bextension\s+function/i
+                    /\bextension\s+function/i,
+                    /\binfix\s+operator/i,
+                    /\bvar.*to.*val\b/i,
+                    /\bswitch (by|on) the enum\b/i
                 ],
-                weak: [/\bkotlin/i, /\bscope\s+function/i]
+                weak: [/\bkotlin/i, /\bscope\s+function/i, /\binfix\b/i, /\boperator\b/i, /\bPair\(/i, /\bval\b/i, /\bvar\b/i, /\benum\b/i, /\bwhen\b/i, /\.\b(is|set)[A-Z]\w+\s*=/i]
             },
             'Code Style & Formatting': {
                 strong: [
@@ -872,9 +885,11 @@
                     /\bformat|formatting/i,
                     /\bindentation/i,
                     /\bunused\s+(import|variable|parameter)/i,
-                    /\bdeprecated/i
+                    /\bdeprecated/i,
+                    /\bno longer used\b/i,
+                    /\bunnecessary\b/i
                 ],
-                weak: [/\bstyle/i, /\bspacing/i]
+                weak: [/\bstyle/i, /\bspacing/i, /\bnit:/i, /\bsimplicity\b/i, /\bsimpler\b/i, /\bclean\b/i, /\bunused\b/i, /\bremove (it|this)\b/i, /don'?t need/i, /\bbrackets?\b/i, /\bcan just\b/i, /\bjust\s+(use|call|switch)\b/i]
             },
             'Null Safety': {
                 strong: [
@@ -905,7 +920,7 @@
                     /\banimation|transition/i,
                     /\bscreen\s+(flow|navigation)/i
                 ],
-                weak: [/\bui\b/i, /\bux\b/i, /\bdesign\b/i]
+                weak: [/\bui\b/i, /\bux\b/i, /\bdesign\b/i, /\blayout\b/i, /\bdimens\b/i]
             }
         };
         
