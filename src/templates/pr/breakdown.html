@@ -782,7 +782,7 @@
                     /\bbetter\s+name/i,
                     /\bmore\s+(descriptive|clear|explicit)/i
                 ],
-                weak: [/\bclarify/i, /\bwhat\s+is\s+this/i, /\bparam(eter)?\b/i, /\barg(ument)?\b/i]
+                weak: [/\bclarify/i, /\bwhat\s+is\s+this/i, /\bparam(eter)?\b/i, /\barg(ument)?\b/i, /\bprefix\b/i, /\btemplate\b/i, /\bshould use\b/i, /\blocalized/i]
             },
             'Architecture & Code Structure': {
                 strong: [
@@ -795,9 +795,11 @@
                     /\bside[\s-]effect/i,
                     /\bconstructor\s+(side[\s-]effect|injection)/i,
                     /\bover[\s-]engineering\b/i,
-                    /\bkeep it simple\b/i
+                    /\bkeep it simple\b/i,
+                    /\buse existing\b/i,
+                    /\binstead of adding\b/i
                 ],
-                weak: [/\borganize/i, /\bstructure/i, /\bmodularize/i, /\bdependenc(y|ies)/i, /\bsimpler\b/i, /\bpremature\b/i]
+                weak: [/\borganize/i, /\bstructure/i, /\bmodularize/i, /\bdependenc(y|ies)/i, /\bsimpler\b/i, /\bpremature\b/i, /\bview model/i, /\bprocessor\b/i, /\bgeneral logic/i]
             },
             'Logic & Correctness': {
                 strong: [
@@ -808,9 +810,11 @@
                     /\bmissing\s+(check|validation|handling)/i,
                     /\bis it safe\b/i,
                     /\bsafe to (change|modify|remove|delete)\b/i,
-                    /\bbreaking\s+change\b/i
+                    /\bbreaking\s+change\b/i,
+                    /\bcompilation\s+error/i,
+                    /\bshould\s+fix\b/i
                 ],
-                weak: [/\bproblem/i, /\bwhy\s+(is|are|do|does)/i, /\bsafe\b/i, /\bbackward\s+compat/i]
+                weak: [/\bproblem/i, /\bwhy\s+(is|are|do|does)/i, /\bsafe\b/i, /\bbackward\s+compat/i, /\bfix\b/i, /\bcheck\s+type/i]
             },
             'Testing Strategy': {
                 strong: [
@@ -829,9 +833,10 @@
                     /\badd\s+(comment|doc)/i,
                     /\b@(param|return|throws|see)/i,
                     /\bexplain\s+(this|why|what)/i,
-                    /\bcomment\s+should/i
+                    /\bcomment\s+should/i,
+                    /\bupdate\s+(the\s+)?doc\b/i
                 ],
-                weak: [/\bdocument/i, /\bdescribe/i]
+                weak: [/\bdocument/i, /\bdescribe/i, /\bdoc\b/i]
             },
             'Performance & Optimization': {
                 strong: [
@@ -887,9 +892,10 @@
                     /\bunused\s+(import|variable|parameter)/i,
                     /\bdeprecated/i,
                     /\bno longer used\b/i,
-                    /\bunnecessary\b/i
+                    /\bunnecessary\b/i,
+                    /\bmagic\s+number/i
                 ],
-                weak: [/\bstyle/i, /\bspacing/i, /\bnit:/i, /\bsimplicity\b/i, /\bsimpler\b/i, /\bclean\b/i, /\bunused\b/i, /\bremove (it|this)\b/i, /don'?t need/i, /\bbrackets?\b/i, /\bcan just\b/i, /\bjust\s+(use|call|switch)\b/i]
+                weak: [/\bstyle/i, /\bspacing/i, /\bnit:/i, /\bsimplicity\b/i, /\bsimpler\b/i, /\bclean\b/i, /\bunused\b/i, /\bremove (it|this)\b/i, /don'?t need/i, /\bbrackets?\b/i, /\bcan just\b/i, /\bjust\s+(use|call|switch)\b/i, /\bempty line/i, /\breadability/i, /\bconst\b/i, /\bconstant\b/i]
             },
             'Null Safety': {
                 strong: [
@@ -920,7 +926,7 @@
                     /\banimation|transition/i,
                     /\bscreen\s+(flow|navigation)/i
                 ],
-                weak: [/\bui\b/i, /\bux\b/i, /\bdesign\b/i, /\blayout\b/i, /\bdimens\b/i]
+                weak: [/\bui\b/i, /\bux\b/i, /\bdesign\b/i, /\blayout\b/i, /\bdimens\b/i, /\bplaintext\b/i, /\bcolored\b/i, /\bhighlighted\b/i, /\btitle\b/i]
             }
         };
         

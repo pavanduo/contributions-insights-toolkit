@@ -48,8 +48,11 @@ CATEGORIES = {
             r'\bbetter\s+name',
             r'\bmore\s+(descriptive|clear|explicit)'
         ],
-        'weak': [r'\bclarify', r'\bwhat\s+is\s+this', r'\bparam(eter)?\b', r'\barg(ument)?\b'],
-        'description': 'Variable/function/class naming, code readability, parameters'
+        'weak': [
+            r'\bclarify', r'\bwhat\s+is\s+this', r'\bparam(eter)?\b', r'\barg(ument)?\b',
+            r'\bprefix\b', r'\btemplate\b', r'\bshould use\b', r'\blocalized'
+        ],
+        'description': 'Variable/function/class naming, code readability, parameters, prefixes, localization'
     },
     'Architecture & Code Structure': {
         'strong': [
@@ -62,10 +65,15 @@ CATEGORIES = {
             r'\bside[\s-]effect',
             r'\bconstructor\s+(side[\s-]effect|injection)',
             r'\bover[\s-]engineering\b',
-            r'\bkeep it simple\b'
+            r'\bkeep it simple\b',
+            r'\buse existing\b',
+            r'\binstead of adding\b'
         ],
-        'weak': [r'\borganize', r'\bstructure', r'\bmodularize', r'\bdependenc(y|ies)', r'\bsimpler\b', r'\bpremature\b'],
-        'description': 'Code architecture, design patterns, refactoring, side effects, simplicity (YAGNI)'
+        'weak': [
+            r'\borganize', r'\bstructure', r'\bmodularize', r'\bdependenc(y|ies)', r'\bsimpler\b', r'\bpremature\b',
+            r'\bview model', r'\bprocessor\b', r'\bgeneral logic'
+        ],
+        'description': 'Code architecture, design patterns, refactoring, side effects, simplicity (YAGNI), reusability'
     },
     'Logic & Correctness': {
         'strong': [
@@ -76,10 +84,12 @@ CATEGORIES = {
             r'\bmissing\s+(check|validation|handling)',
             r'\bis it safe\b',
             r'\bsafe to (change|modify|remove|delete)\b',
-            r'\bbreaking\s+change\b'
+            r'\bbreaking\s+change\b',
+            r'\bcompilation\s+error',
+            r'\bshould\s+fix\b'
         ],
-        'weak': [r'\bproblem', r'\bwhy\s+(is|are|do|does)', r'\bsafe\b', r'\bbackward\s+compat'],
-        'description': 'Bugs, logical errors, edge cases, crash fixes, safety checks, breaking changes'
+        'weak': [r'\bproblem', r'\bwhy\s+(is|are|do|does)', r'\bsafe\b', r'\bbackward\s+compat', r'\bfix\b', r'\bcheck\s+type'],
+        'description': 'Bugs, logical errors, edge cases, crash fixes, safety checks, breaking changes, compilation errors'
     },
     'Testing Strategy': {
         'strong': [
@@ -98,10 +108,11 @@ CATEGORIES = {
             r'\badd\s+(comment|doc)',
             r'\b@(param|return|throws|see)',
             r'\bexplain\s+(this|why|what)',
-            r'\bcomment\s+should'
+            r'\bcomment\s+should',
+            r'\bupdate\s+(the\s+)?doc\b'
         ],
-        'weak': [r'\bdocument', r'\bdescribe'],
-        'description': 'Code documentation, KDoc/JavaDoc, inline comments'
+        'weak': [r'\bdocument', r'\bdescribe', r'\bdoc\b'],
+        'description': 'Code documentation, KDoc/JavaDoc, inline comments, documentation updates'
     },
     'Performance & Optimization': {
         'strong': [
@@ -164,14 +175,16 @@ CATEGORIES = {
             r'\bunused\s+(import|variable|parameter)',
             r'\bdeprecated',
             r'\bno longer used\b',
-            r'\bunnecessary\b'
+            r'\bunnecessary\b',
+            r'\bmagic\s+number'
         ],
         'weak': [
             r'\bstyle', r'\bspacing', r'\bnit:', r'\bsimplicity\b', r'\bsimpler\b', r'\bclean\b',
             r'\bunused\b', r'\bremove (it|this)\b', r"don'?t need", r'\bbrackets?\b',
-            r'\bcan just\b', r'\bjust\s+(use|call|switch)\b'
+            r'\bcan just\b', r'\bjust\s+(use|call|switch)\b', r'\bempty line', r'\breadability',
+            r'\bconst\b', r'\bconstant\b'
         ],
-        'description': 'Lint issues, code formatting, unused code, nits, unnecessary code'
+        'description': 'Lint issues, code formatting, unused code, nits, unnecessary code, magic numbers, readability'
     },
     'Null Safety': {
         'strong': [
@@ -204,7 +217,7 @@ CATEGORIES = {
             r'\banimation|transition',
             r'\bscreen\s+(flow|navigation)'
         ],
-        'weak': [r'\bui\b', r'\bux\b', r'\bdesign\b', r'\blayout\b', r'\bdimens\b'],
-        'description': 'User interface, user experience, layouts'
+        'weak': [r'\bui\b', r'\bux\b', r'\bdesign\b', r'\blayout\b', r'\bdimens\b', r'\bplaintext\b', r'\bcolored\b', r'\bhighlighted\b', r'\btitle\b'],
+        'description': 'User interface, user experience, layouts, text formatting'
     }
 }
