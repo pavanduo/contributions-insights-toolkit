@@ -531,8 +531,7 @@
                         <th onclick="sortTable(1)">Summary</th>
                         <th onclick="sortTable(2)">Original</th>
                         <th onclick="sortTable(3)">Valid</th>
-                        <th onclick="sortTable(4)">Ignored</th>
-                        <th onclick="sortTable(5)">% Valid</th>
+                        <th onclick="sortTable(4)">% Valid</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -542,7 +541,6 @@
                         <td>{{ pr.title }}</td>
                         <td class="comment-count">{{ pr.original }}</td>
                         <td class="valid-count">{{ pr.valid }}</td>
-                        <td class="ignored-count">{{ pr.ignored }}</td>
                         <td class="percentage">{{ pr.percentage }}% <span style="color:#667eea;font-weight:bold;float:right;margin-right:10px;">›</span></td>
                     </tr>
                 {% endfor %}
@@ -652,172 +650,172 @@
         const CATEGORY_DEFINITIONS = {
             'RxJava & Reactive Patterns': {
                 strong: [
-                    /\\b(observable|flowable|single|completable|maybe)\\b/i,
-                    /\\b(subscribe|disposable|dispose|subscription)\\b/i,
-                    /\\b(switchmap|flatmap|map|filter|combinelatest)\\b/i,
-                    /\\brxjava\\b/i,
-                    /\\breactive\\s+stream/i
+                    /\b(observable|flowable|single|completable|maybe)\b/i,
+                    /\b(subscribe|disposable|dispose|subscription)\b/i,
+                    /\b(switchmap|flatmap|map|filter|combinelatest)\b/i,
+                    /\brxjava\b/i,
+                    /\breactive\s+stream/i
                 ],
-                weak: [/\\basync\\b/i, /\\bstream\\b/i, /\\bemit\\b/i]
+                weak: [/\basync\b/i, /\bstream\b/i, /\bemit\b/i]
             },
             'Coroutines & Flow': {
                 strong: [
-                    /\\bcoroutine/i,
-                    /\\bsuspend\\s+fun/i,
-                    /\\bflow\\b.*\\bcollect/i,
-                    /\\blaunch\\b.*\\bscope/i,
-                    /\\bwithcontext/i,
-                    /\\bviewmodelscope/i,
-                    /\\blifecyclescope/i
+                    /\bcoroutine/i,
+                    /\bsuspend\s+fun/i,
+                    /\bflow\\b.*\\bcollect/i,
+                    /\blaunch\\b.*\\bscope/i,
+                    /\bwithcontext/i,
+                    /\bviewmodelscope/i,
+                    /\blifecyclescope/i
                 ],
-                weak: [/\\basync/i, /\\bawait/i]
+                weak: [/\basync/i, /\bawait/i]
             },
             'Experiments & A/B Testing': {
                 strong: [
-                    /\\bexperiment/i,
-                    /\\b(treatment|control|variant)/i,
-                    /\\bgettreatment/i,
-                    /\\bcondition\\s+and\\s+treat/i,
-                    /\\bab\\s+test/i,
-                    /\\bfeature\\s+flag/i
+                    /\bexperiment/i,
+                    /\b(treatment|control|variant)/i,
+                    /\bgettreatment/i,
+                    /\bcondition\s+and\s+treat/i,
+                    /\bab\s+test/i,
+                    /\bfeature\s+flag/i
                 ],
-                weak: [/\\btest\\s+group/i, /\\benable.*feature/i]
+                weak: [/\btest\s+group/i, /\benable.*feature/i]
             },
             'Naming & Code Clarity': {
                 strong: [
-                    /\\b(rename|renaming|name|naming)\\b/i,
-                    /\\bshould\\s+be\\s+(called|named)/i,
-                    /\\b(confusing|unclear|misleading)\\s+(name|variable|function)/i,
-                    /\\bbetter\\s+name/i,
-                    /\\bmore\\s+(descriptive|clear|explicit)/i
+                    /\b(rename|renaming|name|naming)\b/i,
+                    /\bshould\s+be\s+(called|named)/i,
+                    /\b(confusing|unclear|misleading)\s+(name|variable|function)/i,
+                    /\bbetter\s+name/i,
+                    /\bmore\s+(descriptive|clear|explicit)/i
                 ],
-                weak: [/\\bclarify/i, /\\bwhat\\s+is\\s+this/i]
+                weak: [/\bclarify/i, /\bwhat\s+is\s+this/i]
             },
             'Architecture & Code Structure': {
                 strong: [
-                    /\\b(refactor|refactoring)\\b/i,
-                    /\\b(extract|move|separate)\\s+(to|into|from)/i,
-                    /\\barchitecture/i,
-                    /\\bdesign\\s+pattern/i,
-                    /\\bseparation\\s+of\\s+concerns/i,
-                    /\\b(viewmodel|repository|usecase)\\s+pattern/i
+                    /\b(refactor|refactoring)\b/i,
+                    /\b(extract|move|separate)\s+(to|into|from)/i,
+                    /\barchitecture/i,
+                    /\bdesign\s+pattern/i,
+                    /\bseparation\s+of\s+concerns/i,
+                    /\b(viewmodel|repository|usecase)\s+pattern/i
                 ],
-                weak: [/\\borganize/i, /\\bstructure/i, /\\bmodularize/i]
+                weak: [/\borganize/i, /\bstructure/i, /\bmodularize/i]
             },
             'Logic & Correctness': {
                 strong: [
-                    /\\b(bug|incorrect|wrong|error|issue)\\b/i,
-                    /\\bshould\\s+(not\\s+)?be\\b/i,
-                    /\\b(edge\\s+case|corner\\s+case)/i,
-                    /\\b(npe|nullpointerexception|crash|fail)/i,
-                    /\\bmissing\\s+(check|validation|handling)/i
+                    /\b(bug|incorrect|wrong|error|issue)\b/i,
+                    /\bshould\s+(not\s+)?be\b/i,
+                    /\b(edge\s+case|corner\s+case)/i,
+                    /\b(npe|nullpointerexception|crash|fail)/i,
+                    /\bmissing\s+(check|validation|handling)/i
                 ],
-                weak: [/\\bproblem/i, /\\bwhy\\s+(is|are|do|does)/i]
+                weak: [/\bproblem/i, /\bwhy\s+(is|are|do|does)/i]
             },
             'Testing Strategy': {
                 strong: [
-                    /\\bunit\\s+test/i,
-                    /\\btest\\s+(case|coverage|strategy)/i,
-                    /\\b(mock|mockk|verify|assert)/i,
-                    /\\b@test\\b/i,
-                    /\\bintegration\\s+test/i,
-                    /\\bshould\\s+add\\s+test/i
+                    /\bunit\s+test/i,
+                    /\btest\s+(case|coverage|strategy)/i,
+                    /\b(mock|mockk|verify|assert)/i,
+                    /\b@test\b/i,
+                    /\bintegration\s+test/i,
+                    /\bshould\s+add\s+test/i
                 ],
-                weak: [/\\btest\\b/i, /\\bverify/i]
+                weak: [/\btest\b/i, /\bverify/i]
             },
             'Documentation & Comments': {
                 strong: [
-                    /\\b(kdoc|javadoc|documentation)\\b/i,
-                    /\\badd\\s+(comment|doc)/i,
-                    /\\b@(param|return|throws|see)/i,
-                    /\\bexplain\\s+(this|why|what)/i,
-                    /\\bcomment\\s+should/i
+                    /\b(kdoc|javadoc|documentation)\b/i,
+                    /\badd\s+(comment|doc)/i,
+                    /\b@(param|return|throws|see)/i,
+                    /\bexplain\s+(this|why|what)/i,
+                    /\bcomment\s+should/i
                 ],
-                weak: [/\\bdocument/i, /\\bdescribe/i]
+                weak: [/\bdocument/i, /\bdescribe/i]
             },
             'Performance & Optimization': {
                 strong: [
-                    /\\b(performance|optimize|optimization)\\b/i,
-                    /\\bmemory\\s+(leak|usage|allocation)/i,
-                    /\\bslow|inefficient/i,
-                    /\\bcache|caching/i,
-                    /\\blazy\\s+(init|load)/i
+                    /\b(performance|optimize|optimization)\b/i,
+                    /\bmemory\s+(leak|usage|allocation)/i,
+                    /\bslow|inefficient/i,
+                    /\bcache|caching/i,
+                    /\blazy\s+(init|load)/i
                 ],
-                weak: [/\\bfaster/i, /\\befficient/i]
+                weak: [/\bfaster/i, /\befficient/i]
             },
             'Android & Lifecycle': {
                 strong: [
-                    /\\b(activity|fragment)\\s+(lifecycle|state)/i,
-                    /\\b(oncreate|onstart|onresume|onpause|onstop|ondestroy)\\b/i,
-                    /\\blifecycle\\s+(owner|observer)/i,
-                    /\\bcontext\\s+(leak|reference)/i,
-                    /\\bconfiguration\\s+change/i
+                    /\b(activity|fragment)\s+(lifecycle|state)/i,
+                    /\b(oncreate|onstart|onresume|onpause|onstop|ondestroy)\b/i,
+                    /\blifecycle\s+(owner|observer)/i,
+                    /\bcontext\s+(leak|reference)/i,
+                    /\bconfiguration\s+change/i
                 ],
-                weak: [/\\bactivity\\b/i, /\\bfragment\\b/i, /\\bcontext\\b/i]
+                weak: [/\bactivity\b/i, /\bfragment\b/i, /\bcontext\b/i]
             },
             'Jetpack Compose': {
                 strong: [
-                    /\\b@composable\\b/i,
-                    /\\bremember\\s*\\{/i,
-                    /\\bcompose\\s+(state|effect)/i,
-                    /\\blaunchedeffect/i,
-                    /\\bderivedstateof/i,
-                    /\\brecomposition/i
+                    /\b@composable\b/i,
+                    /\bremember\s*\\{/i,
+                    /\bcompose\s+(state|effect)/i,
+                    /\blaunchedeffect/i,
+                    /\bderivedstateof/i,
+                    /\brecomposition/i
                 ],
-                weak: [/\\bcompose\\b/i, /\\bmodifier\\b/i]
+                weak: [/\bcompose\b/i, /\bmodifier\b/i]
             },
             'Kotlin Idioms': {
                 strong: [
-                    /\\bidiomatic\\s+kotlin/i,
-                    /\\b(let|apply|also|run|with)\\s*\\{/i,
-                    /\\bdata\\s+class/i,
-                    /\\bsealed\\s+class/i,
-                    /\\bwhen\\s+expression/i,
-                    /\\bextension\\s+function/i
+                    /\bidiomatic\s+kotlin/i,
+                    /\b(let|apply|also|run|with)\s*\\{/i,
+                    /\bdata\s+class/i,
+                    /\bsealed\s+class/i,
+                    /\bwhen\s+expression/i,
+                    /\bextension\s+function/i
                 ],
-                weak: [/\\bkotlin/i, /\\bscope\\s+function/i]
+                weak: [/\bkotlin/i, /\bscope\s+function/i]
             },
             'Code Style & Formatting': {
                 strong: [
-                    /\\blint\\s+(error|warning)/i,
-                    /\\bcode\\s+style/i,
-                    /\\bformat|formatting/i,
-                    /\\bindentation/i,
-                    /\\bunused\\s+(import|variable|parameter)/i,
-                    /\\bdeprecated/i
+                    /\blint\s+(error|warning)/i,
+                    /\bcode\s+style/i,
+                    /\bformat|formatting/i,
+                    /\bindentation/i,
+                    /\bunused\s+(import|variable|parameter)/i,
+                    /\bdeprecated/i
                 ],
-                weak: [/\\bstyle/i, /\\bspacing/i]
+                weak: [/\bstyle/i, /\bspacing/i]
             },
             'Null Safety': {
                 strong: [
-                    /\\bnull\\s+(safety|check|handling)/i,
-                    /\\bnullable\\s+type/i,
-                    /\\belvis\\s+operator/i,
-                    /\\bsafe\\s+call/i,
-                    /\\bnon-null/i,
+                    /\bnull\s+(safety|check|handling)/i,
+                    /\bnullable\s+type/i,
+                    /\belvis\s+operator/i,
+                    /\bsafe\s+call/i,
+                    /\bnon-null/i,
                     /!!\\./,
                     /\\?\\./
                 ],
-                weak: [/\\bnull\\b/i, /\\bnullable/i]
+                weak: [/\bnull\b/i, /\bnullable/i]
             },
             'Resource & Memory Management': {
                 strong: [
-                    /\\bresource\\s+(leak|management)/i,
-                    /\\b(close|dispose|cleanup|release)\\b.*\\bresource/i,
-                    /\\bmemory\\s+leak/i,
-                    /\\bfinalize/i
+                    /\bresource\s+(leak|management)/i,
+                    /\b(close|dispose|cleanup|release)\\b.*\\bresource/i,
+                    /\bmemory\s+leak/i,
+                    /\bfinalize/i
                 ],
-                weak: [/\\brelease/i, /\\bcleanup/i]
+                weak: [/\brelease/i, /\bcleanup/i]
             },
             'UI/UX & Design': {
                 strong: [
-                    /\\buser\\s+(experience|interface)/i,
-                    /\\blayout\\s+(issue|problem)/i,
-                    /\\bdesign\\s+(spec|requirement)/i,
-                    /\\banimation|transition/i,
-                    /\\bscreen\\s+(flow|navigation)/i
+                    /\buser\s+(experience|interface)/i,
+                    /\blayout\s+(issue|problem)/i,
+                    /\bdesign\s+(spec|requirement)/i,
+                    /\banimation|transition/i,
+                    /\bscreen\s+(flow|navigation)/i
                 ],
-                weak: [/\\bui\\b/i, /\\bux\\b/i, /\\bdesign\\b/i]
+                weak: [/\bui\b/i, /\bux\b/i, /\bdesign\b/i]
             }
         };
         
@@ -938,9 +936,6 @@
                     <span style="opacity: 0.5; font-weight: 300;">|</span>
                     <span style="color: #666;">${prData.comments.length} comments</span>
                 </div>
-                <div style="margin-bottom: 20px; padding: 15px; background: #f0f4ff; border-left: 4px solid #667eea; border-radius: 4px;">
-                    <strong>💡 Tip:</strong> Click on any category to expand and view comments
-                </div>
             `;
             
             sortedCategories.forEach(([category, data]) => {
@@ -963,7 +958,7 @@
                     <div class="category-section">
                         <div class="category-header" onclick="toggleCategory('${ categoryId }')">
                             <div>
-                                <span class="category-title">${ category }</span>
+                                <span class="category-title">${ category } <span style="font-size: 0.8em; opacity: 0.7;">▼</span></span>
                                 ${ confBadge }
                             </div>
                             <span class="category-count">${ comments.length }</span>

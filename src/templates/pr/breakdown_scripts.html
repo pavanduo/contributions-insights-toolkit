@@ -53,12 +53,12 @@ function sortTable(columnIndex) {
             // PR number
             aValue = parseInt(a.cells[0].textContent.replace('#', ''));
             bValue = parseInt(b.cells[0].textContent.replace('#', ''));
-        } else if (columnIndex >= 2 && columnIndex <= 5) {
-            // Numeric columns
+        } else if (columnIndex >= 2 && columnIndex <= 4) {
+            // Numeric columns (Original, Valid, % Valid)
             aValue = parseFloat(a.cells[columnIndex].textContent);
-            bValue = parseFloat(b.cells[columnIndex].textContent);
+            bValue = parseFloat(a.cells[columnIndex].textContent);
         } else {
-            // Text column
+            // Text column (Summary)
             aValue = a.cells[columnIndex].textContent.toLowerCase();
             bValue = b.cells[columnIndex].textContent.toLowerCase();
         }
