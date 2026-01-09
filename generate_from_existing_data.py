@@ -45,15 +45,22 @@ def main():
     # Generate PR Breakdown
     print(f"\n📄 Generating PR Breakdown...")
     from src.domain.models.breakdown_request import BreakdownRequest
+    import json
     
-    raw_comments = data_manager.load_raw_comments(username)
+    # Use cleaned_comments as raw input since raw_comments.json is empty
+    # For PR breakdown, we need all comments (valid + ignored) to show the full picture
+    cleaned_file = data_path / "cleaned_comments.json"
+    with open(cleaned_file) as f:
+        cleaned_comments = json.load(f)
+    print(f"   📊 Loaded {len(cleaned_comments)} cleaned comments for PR breakdown")
+    
     user_output_dir = f"{output_dir}/{username}"
     Path(user_output_dir).mkdir(parents=True, exist_ok=True)
     pr_breakdown_file = f"{user_output_dir}/pr_breakdown.html"
     
     breakdown_request = BreakdownRequest(
         username=username,
-        raw_comments=raw_comments,
+        raw_comments=cleaned_comments,  # Using cleaned as raw
         analyzed_data=analyzed_data,
         output_path=pr_breakdown_file
     )

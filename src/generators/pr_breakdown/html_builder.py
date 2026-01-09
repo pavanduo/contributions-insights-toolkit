@@ -75,14 +75,16 @@ class HTMLBuilder:
         pr_comments_data = {}
         for pr_num in ctx.all_prs:
             if ctx.raw_by_pr.get(pr_num):
+                pr_url = ctx.raw_by_pr[pr_num][0].get('pr_url', f'https://github.com/{self.repo}/pull/{pr_num}')
                 pr_comments_data[str(pr_num)] = {
                     'title': ctx.raw_by_pr[pr_num][0].get('pr_title', 'N/A'),
-                    'url': ctx.raw_by_pr[pr_num][0].get('pr_url', f'https://github.com/{self.repo}/pull/{pr_num}'),
+                    'url': pr_url,
                     'comments': [
                         {
                             'author': c.get('author') or c.get('comment_author', ''),
                             'body': c.get('body') or c.get('comment_body', ''),
-                            'url': c.get('url') or c.get('comment_url', ''),
+                            # Fallback to PR URL if comment URL is missing
+                            'url': c.get('url') or c.get('comment_url', '') or pr_url,
                             'created_at': c.get('created_at', '')
                         }
                         for c in ctx.valid_by_pr.get(pr_num, [])
