@@ -672,14 +672,37 @@
         }
         
         function formatMentions(html) {
-            // Match @username patterns (lowercase with hyphens/underscores)
+            // Common Kotlin/Java/Android annotations to exclude
+            const annotations = [
+                'Override', 'Nullable', 'NonNull', 'Test', 'Before', 'After', 'BeforeEach', 'AfterEach',
+                'Mock', 'Spy', 'InjectMocks', 'Captor', 'Volatile', 'Transient', 'Deprecated',
+                'SuppressWarnings', 'SuppressLint', 'TargetApi', 'RequiresApi', 'Keep',
+                'JvmStatic', 'JvmField', 'JvmOverloads', 'JvmName', 'Throws',
+                'Inject', 'Provides', 'Singleton', 'Module', 'Component',
+                'Composable', 'Preview', 'Stable', 'Immutable',
+                'SerializedName', 'Expose', 'JsonProperty',
+                'GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS',
+                'Query', 'Path', 'Body', 'Header', 'Field', 'FormUrlEncoded',
+                'VisibleForTesting', 'RestrictTo', 'MainThread', 'WorkerThread', 'UiThread',
+                'CallSuper', 'CheckResult', 'ColorInt', 'DrawableRes', 'StringRes'
+            ];
+            
+            // Create regex pattern for annotations
+            const annotationPattern = new RegExp(`@(${annotations.join('|')})\\b`, 'g');
+            
+            // Match @username patterns (lowercase start only)
             // Avoid:
             // - Code blocks (<code>, <pre>)
-            // - HTML attributes
-            // - Kotlin/Java annotations (capitalized: @Override, @Nullable, @Test, etc.)
-            // Only match usernames (lowercase start, with hyphens/underscores)
+            // - HTML attributes  
+            // - Common annotations (case-sensitive check)
             return html.replace(/@([a-z][a-z0-9_-]*)(?![^<]*>|[^<]*<\/code>|[^<]*<\/pre>)/g, 
-                '<span class="mention">@$1</span>');
+                (match, username) => {
+                    // Additional safety: don't format if it matches annotation pattern (case-insensitive)
+                    if (annotations.some(ann => ann.toLowerCase() === username.toLowerCase())) {
+                        return match;
+                    }
+                    return `<span class="mention">@${username}</span>`;
+                });
         }
         
         // Navigate to a category by name (from alternate matches)
