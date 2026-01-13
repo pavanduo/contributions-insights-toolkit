@@ -29,6 +29,42 @@ def init(repo, period, users, pr_compare, jira_compare, ranking, email, token, j
 
 @cli.command()
 @click.argument('username')
+def pr_breakdown(username: str) -> None:
+    """Generate PR breakdown dashboard for a user."""
+    ValidationService.validate_username(username)
+    click.echo(f"\n📊 Generating PR breakdown dashboard for {username}...")
+    
+    try:
+        _load_orch().generate_pr_breakdown(username)
+        output_path = Path('output') / username / 'pr_breakdown.html'
+        if output_path.exists():
+            click.echo(f"✅ PR breakdown generated: {output_path}")
+        else:
+            click.echo("❌ Failed to generate PR breakdown")
+    except FileNotFoundError as e:
+        click.echo(f"❌ Error: {e}")
+        click.echo(f"\n💡 First run: toolkit init {username}")
+
+@cli.command()
+@click.argument('username')
+def code_review(username: str) -> None:
+    """Generate code review analysis dashboard for a user."""
+    ValidationService.validate_username(username)
+    click.echo(f"\n📝 Generating code review analysis for {username}...")
+    
+    try:
+        _load_orch().generate_code_review_analysis(username)
+        output_path = Path('output') / 'analysis' / f'{username}_code_review_analysis.html'
+        if output_path.exists():
+            click.echo(f"✅ Code review analysis generated: {output_path}")
+        else:
+            click.echo("❌ Failed to generate code review analysis")
+    except FileNotFoundError as e:
+        click.echo(f"❌ Error: {e}")
+        click.echo(f"\n💡 First run: toolkit init {username}")
+
+@cli.command()
+@click.argument('username')
 @click.option('--auto-install', is_flag=True, help='Skip install prompt')
 def checklist(username: str, auto_install: bool) -> None:
     """

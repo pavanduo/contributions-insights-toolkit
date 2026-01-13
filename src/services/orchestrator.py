@@ -64,13 +64,36 @@ class Orchestrator:
     
     def generate_pr_breakdown(self, username: str) -> None:
         """Generate PR breakdown dashboard."""
-        analysis = self.data_manager.load_analysis(username)
-        self.pr_gen.generate(username, analysis, str(self.output_dir))
+        from src.domain.models.breakdown_request import BreakdownRequest
+        
+        # Load data files
+        raw_comments = self.data_manager.load_raw_comments(username)
+        analyzed_data = self.data_manager.load_analyzed_comments(username)
+        
+        # Try to load PR list if available
+        try:
+            pr_list_path = self.data_dir / username / "pr_list.json"
+            from src.storage.json_handler import JSONHandler
+            pr_list = JSONHandler().read(pr_list_path) if pr_list_path.exists() else None
+        except:
+            pr_list = None
+        
+        # Create request and generate
+        output_path = str(self.output_dir / username / "pr_breakdown.html")
+        request = BreakdownRequest(username, raw_comments, analyzed_data, output_path, pr_list)
+        self.pr_gen.generate_breakdown(request)
     
     def generate_code_review_analysis(self, username: str) -> None:
         """Generate code review analysis."""
-        analysis = self.data_manager.load_analysis(username)
-        self.review_gen.generate(username, analysis, str(self.output_dir))
+        # Load cleaned/analyzed comments
+        analyzed_data = self.data_manager.load_analyzed_comments(username)
+        
+        # Extract cleaned comments from analyzed data
+        cleaned_comments = analyzed_data.get('cleaned_comments', [])
+        
+        # Generate analysis
+        output_dir = str(self.output_dir / 'analysis')
+        self.review_gen.generate_analysis(username, cleaned_comments, output_dir)
     
     def generate_pr_comparison(self, usernames: list) -> None:
         """Generate PR comparison dashboard."""
