@@ -12,9 +12,9 @@ def list_prs(username: str) -> None:
     click.echo(f"\n📊 Listing PRs for {username}...")
     _try_generate_pr_listing(username)
 
-@click.command('analyze-code-review')
+@click.command('analyze-review')
 @click.argument('username')
-def analyze_code_review(username: str) -> None:
+def analyze_review(username: str) -> None:
     """Analyze code review patterns by category."""
     ValidationService.validate_username(username)
     click.echo(f"\n📝 Analyzing code reviews for {username}...")
