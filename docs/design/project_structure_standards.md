@@ -217,14 +217,15 @@ docs/
 
 ### scripts (`scripts/`)
 
-**Purpose**: Utility scripts (development, data generation, hooks)
+**Purpose**: Utility scripts (organized by feature)
 
 **Organization**:
 ```
 scripts/
-├── install_private_hook.sh
-├── uninstall_private_hook.sh
-├── update_checklist.sh
+├── pre_checks/                 ← Pre-commit checklist scripts
+│   ├── install_private_hook.sh
+│   └── uninstall_private_hook.sh
+└── deprecated/                 ← Old scripts (not used)
 └── *.py (data generation utilities)
 ```
 

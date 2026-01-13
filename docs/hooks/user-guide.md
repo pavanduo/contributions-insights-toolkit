@@ -273,7 +273,7 @@ toolkit checklist <username> --auto-install
 
 ```bash
 toolkit checklist <username>
-./scripts/update_checklist.sh
+./scripts/pre_checks/install_private_hook.sh
 ```
 
 **What the update script does:**
@@ -539,7 +539,7 @@ toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 
 # Regenerate and update checklist
 toolkit checklist <username>
-./scripts/update_checklist.sh
+./scripts/pre_checks/install_private_hook.sh
 ```
 
 ### Uninstall When Done
@@ -560,7 +560,7 @@ cd <toolkit-directory>
 | **Generate** | `toolkit checklist <username>` | Creates checklist from analysis |
 | **Install** | `./scripts/install_private_hook.sh` | Auto-merges with existing hooks |
 | **Use** | `git commit` (automatic) | Hook runs on every commit |
-| **Update Checklist** | `./scripts/update_checklist.sh` | After regenerating checklist |
+| **Update Checklist** | `./scripts/pre_checks/install_private_hook.sh` | After regenerating checklist |
 | **Update Hook** | `./scripts/install_private_hook.sh` | When toolkit is updated |
 | **Uninstall** | `./scripts/uninstall_private_hook.sh` | Restores original hooks |
 

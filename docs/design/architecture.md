@@ -131,10 +131,11 @@ contributions-insights-toolkit/
 ├── tests/                      ← Tests (141 tests, 100% pass rate)
 │   ├── unit/                   ← Unit tests
 │   └── integration/            ← Integration tests
-├── scripts/                    ← Utility scripts
-│   ├── generate_checklist.py  ← Pre-commit checklist generation
-│   ├── extract_comments_data.py
-│   └── generate_review_interface.py
+├── scripts/                    ← Utility scripts (organized by feature)
+│   ├── pre_checks/             ← Pre-commit checklist scripts
+│   │   ├── install_private_hook.sh
+│   │   └── uninstall_private_hook.sh
+│   └── deprecated/             ← Old scripts (not used)
 ├── config/                     ← YAML configurations
 │   └── default.yaml
 ├── data/                       ← Per-user data storage

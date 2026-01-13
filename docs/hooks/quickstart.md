@@ -68,7 +68,7 @@ toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 toolkit checklist <username>
 
 # Update installed checklist (with backup & diff preview!)
-./scripts/update_checklist.sh
+./scripts/pre_checks/install_private_hook.sh
 ```
 
 ✅ Hook immediately uses new checklist (no reinstall needed!)
@@ -94,7 +94,7 @@ cd <toolkit-directory>
 |------|---------|
 | Generate | `toolkit checklist <username>` |
 | Install | `./scripts/install_private_hook.sh` (auto-merges!) |
-| Update | `./scripts/update_checklist.sh` (after regenerating) |
+| Update | `./scripts/pre_checks/install_private_hook.sh` (after regenerating) |
 | Uninstall | `./scripts/uninstall_private_hook.sh` (restores originals) |
 | Bypass (emergency) | `git commit --no-verify -m "msg"` |
 
