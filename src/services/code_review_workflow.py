@@ -21,7 +21,7 @@ def _print_steps(username: str):
         ("3/3", "AI Analysis with Claude in Cursor", f"Open Cursor Chat: 'Read output/{username}/items_for_claude_analysis.txt and analyze'"),
         ("4/5", "Generate HTML", "python generate_final_checklist_html.py"),
         ("5/5", "Generate Markdown", f"python generate_markdown_checklist.py {username}"),
-        ("6/5", "Install hook (optional)", f"TARGET_REPO=/path USERNAME={username} ./scripts/install_private_hook.sh")
+        ("6/5", "Install hook (optional)", f"TARGET_REPO=/path USERNAME={username} ./scripts/pre_checks/install_private_hook.sh")
     ]
     for step, desc, cmd in steps:
         print(f"\n📊 Step {step}: {desc}...\n   Run: {cmd}")
