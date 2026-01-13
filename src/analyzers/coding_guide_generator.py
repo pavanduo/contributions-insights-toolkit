@@ -1,5 +1,16 @@
 """
 Coding Guide Generator - Refactored for <15 lines per method
+
+⚠️  DEPRECATED: This is the OLD pattern-matching based generator.
+    
+    For NEW high-quality AI-powered checklist generation, use:
+    - Cursor-native workflow (FREE, recommended):
+      See: docs/guides/team_workflow.md
+      
+    - API-based automation (for CI/CD):
+      See: docs/guides/automated_checklist.md
+    
+    This old generator is kept for reference but not recommended for new usage.
 """
 
 import re

@@ -91,30 +91,45 @@ class Orchestrator:
         self.home_gen.generate(primary_user)
     
     def generate_checklist(self, username: str) -> str:
-        """Generate pre-commit checklist from actual code review mistakes."""
+        """
+        Generate pre-commit checklist using NEW Cursor-native workflow.
+        
+        This method guides users through the new high-quality AI-powered workflow
+        instead of the old pattern-matching approach.
+        """
         
         print(f"\n{'='*80}\n📋 GENERATING PRE-COMMIT CHECKLIST FOR {username}\n{'='*80}")
+        print("\n🎯 NEW WORKFLOW: High-Quality AI Analysis with Claude in Cursor")
+        print("=" * 80)
         
-        # Load analyzed comments
-        analyzed_data = self.data_manager.load_analyzed_comments(username)
-        valid_comments = analyzed_data.get('valid', [])
+        # Check if data exists
+        data_path = self.data_dir / username
+        if not data_path.exists():
+            print(f"\n❌ No data found for {username}")
+            print(f"\n💡 First run: python fetch_fresh_data.py {username}")
+            return ""
         
-        print(f"📊 Loaded {len(valid_comments)} valid comments")
+        print(f"\n📊 Step 1/3: Ensuring 100% code coverage...")
+        print(f"   Run: python prepare_comments_100_percent_real_code.py")
         
-        # Use deep context generator (generates 458 individual analyses)
-        from src.services.deep_context_checklist_generator import DeepContextChecklistGenerator
-        checklist_gen = DeepContextChecklistGenerator()
-        analyses = checklist_gen.generate_checklist(valid_comments)
+        print(f"\n📝 Step 2/3: Formatting for Claude analysis...")
+        print(f"   Run: python claude_deep_analysis.py")
         
-        print(f"✅ Generated {len(analyses)} individual advice items")
+        print(f"\n🤖 Step 3/3: AI Analysis with Claude in Cursor")
+        print(f"   Open Cursor Chat and say:")
+        print(f"   'Please read output/{username}/items_for_claude_analysis.txt")
+        print(f"    and analyze all forests/paths. Extract high-quality advice")
+        print(f"    with WHAT/WHERE/WHY/HOW and code into generate_final_checklist_html.py'")
         
-        # Output to text file for iteration 1
-        output_path = self.output_dir / username / 'checklist_iteration1.txt'
-        output_path.parent.mkdir(parents=True, exist_ok=True)
+        print(f"\n📄 Step 4/3: Generate HTML")
+        print(f"   Run: python generate_final_checklist_html.py")
         
-        self._write_checklist_to_file(analyses, output_path)
+        output_path = self.output_dir / username / 'claude_deep_analysis_checklist.html'
         
-        print(f"💾 Saved to: {output_path}\n{'='*80}")
+        print(f"\n{'='*80}")
+        print(f"📚 Full guide: docs/guides/team_workflow.md")
+        print(f"🚀 Quick start: TEAM_QUICKSTART.md")
+        print(f"{'='*80}\n")
         
         return str(output_path)
     

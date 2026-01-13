@@ -1,5 +1,17 @@
 """
 Deep Context Checklist Generator - Extracts actionable advice from code review comments.
+
+⚠️  DEPRECATED: This is an OLD pattern-matching based generator.
+    
+    For NEW high-quality AI-powered checklist generation, use:
+    - Cursor-native workflow (FREE, recommended):
+      See: docs/guides/team_workflow.md
+      
+    - API-based automation (for CI/CD):
+      See: docs/guides/automated_checklist.md
+      See: src/services/automated_checklist_generator.py
+    
+    This old generator is kept for backward compatibility but not recommended.
 """
 import re
 from collections import defaultdict

@@ -31,12 +31,31 @@ def init(repo, period, users, pr_compare, jira_compare, ranking, email, token, j
 @click.argument('username')
 @click.option('--auto-install', is_flag=True, help='Skip install prompt')
 def checklist(username: str, auto_install: bool) -> None:
-    """Generate personal pre-commit checklist."""
+    """
+    Generate personal pre-commit checklist using AI-powered workflow.
+    
+    This command guides you through the new Cursor-native workflow for
+    generating high-quality, personalized pre-commit checklists.
+    
+    For Cursor users (FREE, recommended):
+    1. Prepares data with 100% code coverage
+    2. Formats for Claude analysis
+    3. You chat with Claude in Cursor for AI analysis
+    4. Generates beautiful HTML checklist
+    
+    See: docs/guides/team_workflow.md for full guide
+    """
     ValidationService.validate_username(username)
     path = _load_orch().generate_checklist(username)
-    _show_checklist_result(path)
-    if not auto_install:
-        _offer_install(username)
+    
+    # Only show result and offer install if checklist actually exists
+    if path and Path(path).exists():
+        _show_checklist_result(path)
+        if not auto_install:
+            _offer_install(username)
+    else:
+        click.echo("\n💡 Follow the steps above to generate your checklist!")
+        click.echo("📚 Full guide: docs/guides/team_workflow.md")
 
 def _load_orch() -> Orchestrator:
     """Load orchestrator."""
