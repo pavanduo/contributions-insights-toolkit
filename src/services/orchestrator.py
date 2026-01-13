@@ -94,5 +94,6 @@ class Orchestrator:
     
     def generate_checklist(self, username: str) -> str:
         """Generate checklist - shows AI workflow steps."""
-        from src.services.code_review_workflow import show_code_review_workflow
-        return show_code_review_workflow(username, self.data_dir, self.output_dir)
+        from src.generators.precommit_checklist import PreCommitChecklistGenerator
+        gen = PreCommitChecklistGenerator(str(self.data_dir), str(self.output_dir))
+        return gen.generate_checklist(username)
