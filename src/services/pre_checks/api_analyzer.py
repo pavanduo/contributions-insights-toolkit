@@ -246,10 +246,13 @@ Return ONLY valid JSON (even if empty []), no other text.
             
             client = anthropic.Anthropic(api_key=self.api_key)
             
+            # Deterministic API call with locked parameters
             message = client.messages.create(
-                model="claude-sonnet-4-20250514",
+                model="claude-sonnet-4-20250514",  # Locked version for reproducibility
                 max_tokens=4096,
-                temperature=0,  # Deterministic output
+                temperature=0,  # Greedy decoding (always pick highest probability token)
+                top_p=1.0,  # No nucleus sampling
+                top_k=1,  # Always pick top token
                 messages=[
                     {"role": "user", "content": prompt}
                 ]
