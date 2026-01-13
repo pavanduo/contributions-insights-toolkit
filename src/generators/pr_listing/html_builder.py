@@ -1,4 +1,4 @@
-"""PR Breakdown HTML Builder - Uses Jinja2 templates (restored functionality)"""
+"""PR Listing HTML Builder - Uses Jinja2 templates (restored functionality)"""
 import json
 from datetime import datetime
 from typing import Dict, List
@@ -8,7 +8,7 @@ from .tier_config import get_tier
 from .data_builder import build_basic_stats, build_tier_data, build_acceptability_data, build_pr_table_data, build_pr_comments_data
 
 class HTMLBuilder:
-    """Builds PR breakdown HTML using Jinja2 templates."""
+    """Builds PR listing HTML using Jinja2 templates."""
     
     def __init__(self, repo: str):
         """Initialize with repository."""
@@ -18,7 +18,7 @@ class HTMLBuilder:
     def build(self, context: HTMLBuilderContext) -> str:
         """Build HTML using Jinja2 template."""
         template_data = self._prepare_template_data(context)
-        return self.renderer.render('pr/breakdown.html', template_data)
+        return self.renderer.render('pr_listing/listing.html', template_data)
     
     def _prepare_template_data(self, ctx: HTMLBuilderContext) -> Dict:
         """Prepare data for Jinja2 template."""

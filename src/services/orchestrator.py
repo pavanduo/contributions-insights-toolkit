@@ -62,13 +62,13 @@ class Orchestrator:
         self.data_manager.save_jira_tickets(credentials.username, tickets)
         return tickets
     
-    def generate_pr_breakdown(self, username: str) -> None:
-        """Generate PR breakdown dashboard."""
+    def generate_pr_listing(self, username: str) -> None:
+        """Generate PR listing dashboard."""
         raw_comments = self.data_manager.load_raw_comments(username)
         analyzed_data = self.data_manager.load_analyzed_comments(username)
         pr_list = self._load_pr_list(username)
-        request = self._create_breakdown_request(username, raw_comments, analyzed_data, pr_list)
-        self.pr_gen.generate_breakdown(request)
+        request = self._create_listing_request(username, raw_comments, analyzed_data, pr_list)
+        self.pr_gen.generate_listing(request)
     
     def _load_pr_list(self, username: str) -> Optional[List]:
         """Load PR list if available."""
@@ -79,11 +79,11 @@ class Orchestrator:
         except:
             return None
     
-    def _create_breakdown_request(self, username: str, raw_comments: List, analyzed_data: Dict, pr_list: Optional[List]):
-        """Create breakdown request object."""
-        from src.domain.models.breakdown_request import BreakdownRequest
-        output_path = str(self.output_dir / username / "pr_breakdown.html")
-        return BreakdownRequest(username, raw_comments, analyzed_data, output_path, pr_list)
+    def _create_listing_request(self, username: str, raw_comments: List, analyzed_data: Dict, pr_list: Optional[List]):
+        """Create PR listing request object."""
+        from src.domain.models.pr_listing_request import PRListingRequest
+        output_path = str(self.output_dir / username / "pr_listing.html")
+        return PRListingRequest(username, raw_comments, analyzed_data, output_path, pr_list)
     
     def generate_code_review_analysis(self, username: str) -> None:
         """Generate code review analysis."""

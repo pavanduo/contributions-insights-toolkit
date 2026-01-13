@@ -16,10 +16,10 @@ class DependencyFactory:
         return CommentAnalyzer()
     
     @staticmethod
-    def create_pr_generator(repo) -> "PRBreakdownGenerator":
-        """Create PR breakdown generator."""
-        from src.generators.pr_breakdown import PRBreakdownGenerator
-        return PRBreakdownGenerator(repo)
+    def create_pr_generator(repo) -> "PRListingGenerator":
+        """Create PR listing generator."""
+        from src.generators.pr_listing import PRListingGenerator
+        return PRListingGenerator(repo)
     
     @staticmethod
     def create_review_generator() -> "CodeReviewAnalysisGenerator":

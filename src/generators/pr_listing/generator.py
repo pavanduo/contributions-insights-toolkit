@@ -1,21 +1,21 @@
-"""PR Breakdown Generator - Main orchestrator"""
+"""PR Listing Generator - Main orchestrator"""
 from pathlib import Path
 from typing import Dict, List, Any
-from src.domain.models.breakdown_request import BreakdownRequest
+from src.domain.models.pr_listing_request import PRListingRequest
 from src.domain.models.html_builder_context import HTMLBuilderContext
 from .stats_calculator import StatsCalculator
 from .tier_config import get_tier, calculate_acceptability
 
-class PRBreakdownGenerator:
-    """Generates PR breakdown HTML dashboard."""
+class PRListingGenerator:
+    """Generates PR listing HTML dashboard."""
     
     def __init__(self, repo: str):
         """Initialize with repository."""
         self.repo = repo
         self.stats_calc = StatsCalculator()
     
-    def generate_breakdown(self, request: BreakdownRequest) -> str:
-        """Generate PR breakdown. Uncle Bob: request object groups 5 params."""
+    def generate_listing(self, request: PRListingRequest) -> str:
+        """Generate PR listing. Uncle Bob: request object groups 5 params."""
         stats = self._calculate_all_stats(request.raw_comments, request.analyzed_data, request.pr_list)
         html = self._generate_html(request.username, stats, request.analyzed_data, request.pr_list)
         return self._save(html, request.output_path)

@@ -1,11 +1,11 @@
-"""Breakdown Request - Groups PR breakdown generation params."""
+"""PR Listing Request - Groups PR listing generation params."""
 from dataclasses import dataclass
 from typing import List, Dict, Optional
 
 @dataclass
-class BreakdownRequest:
+class PRListingRequest:
     """
-    Request for PR breakdown generation.
+    Request for PR listing generation.
     
     Uncle Bob: Groups 5 params that travel together.
     """

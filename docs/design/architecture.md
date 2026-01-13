@@ -26,7 +26,7 @@ The toolkit maintains **three separate datasets** for different purposes:
 ### 3. Analyzed Valid Comments (categorized by topic)
 - **File**: `data/{username}/analyzed_comments.json` → `valid` array
 - **Purpose**: PR quality metrics and rankings
-- **Usage**: `cit pr-breakdown --user {username}`
+- **Usage**: `cit pr-listing --user {username}`
 - **Filters Applied**:
   - ❌ Empty reviews
   - ❌ Duplicate comments
@@ -61,7 +61,7 @@ cit fetch --user {username} --since 2025-06-09
 cit analyze --user {username}
 
 # Generate PR quality breakdown (uses analyzed valid)
-cit pr-breakdown --user {username}
+cit pr-listing --user {username}
 
 # Generate coding standards guide (uses cleaned)
 cit coding-standards --user {username}

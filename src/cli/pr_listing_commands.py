@@ -1,4 +1,4 @@
-"""PR Breakdown and Code Review CLI commands."""
+"""PR Listing and Code Review CLI commands."""
 import click
 from pathlib import Path
 from src.services.validation import ValidationService
@@ -6,11 +6,11 @@ from .orchestrator_loader import load_orchestrator
 
 @click.command()
 @click.argument('username')
-def pr_breakdown(username: str) -> None:
-    """Generate PR breakdown dashboard for a user."""
+def pr_listing(username: str) -> None:
+    """Generate PR listing dashboard for a user."""
     ValidationService.validate_username(username)
-    click.echo(f"\n📊 Generating PR breakdown dashboard for {username}...")
-    _try_generate_pr_breakdown(username)
+    click.echo(f"\n📊 Generating PR listing dashboard for {username}...")
+    _try_generate_pr_listing(username)
 
 @click.command()
 @click.argument('username')
@@ -20,21 +20,21 @@ def code_review(username: str) -> None:
     click.echo(f"\n📝 Generating code review analysis for {username}...")
     _try_generate_code_review(username)
 
-def _try_generate_pr_breakdown(username: str) -> None:
-    """Try to generate PR breakdown, handle errors."""
+def _try_generate_pr_listing(username: str) -> None:
+    """Try to generate PR listing, handle errors."""
     try:
-        load_orchestrator().generate_pr_breakdown(username)
-        _show_pr_breakdown_result(username)
+        load_orchestrator().generate_pr_listing(username)
+        _show_pr_listing_result(username)
     except FileNotFoundError as e:
         _show_init_error(e, username)
 
-def _show_pr_breakdown_result(username: str) -> None:
-    """Show PR breakdown generation result."""
-    output_path = Path('output') / username / 'pr_breakdown.html'
+def _show_pr_listing_result(username: str) -> None:
+    """Show PR listing generation result."""
+    output_path = Path('output') / username / 'pr_listing.html'
     if output_path.exists():
-        click.echo(f"✅ PR breakdown generated: {output_path}")
+        click.echo(f"✅ PR listing generated: {output_path}")
     else:
-        click.echo("❌ Failed to generate PR breakdown")
+        click.echo("❌ Failed to generate PR listing")
 
 def _try_generate_code_review(username: str) -> None:
     """Try to generate code review analysis, handle errors."""

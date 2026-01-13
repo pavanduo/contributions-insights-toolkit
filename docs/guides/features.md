@@ -152,7 +152,7 @@ Flexible command-line tools.
 - `toolkit run` - Re-run analysis with saved config
 - `toolkit fetch` - Fetch PR data
 - `toolkit analyze` - Analyze comments
-- `toolkit pr-breakdown` - Generate PR breakdown
+- `toolkit pr-listing` - Generate PR listing
 - `toolkit code-review-analysis` - Generate review analysis
 - `toolkit serve` - Launch local server
 

@@ -8,7 +8,7 @@ Complete guide to setting up and using the Contributions Insights Toolkit.
 
 1. [Setup](#setup)
 2. [Quick Start](#quick-start)
-3. [Feature 1: PR Breakdown Analysis](#feature-1-pr-breakdown-analysis)
+3. [Feature 1: PR Listing Analysis](#feature-1-pr-listing-analysis)
 4. [Feature 2: Code Review Analysis](#feature-2-code-review-analysis)
 5. [Feature 3: Engineer Comparisons](#feature-3-engineer-comparisons)
 6. [Feature 4: Multi-Engineer Ranking](#feature-4-multi-engineer-ranking)
@@ -119,7 +119,7 @@ toolkit run  # Uses saved config
 toolkit fetch --user user1 --since 2025-06-09 --repo owner/repo
 
 # Generate breakdown
-toolkit pr-breakdown --user user1
+toolkit pr-listing --user user1
 ```
 
 **Output:** `output/user1/pr_breakdown.html`
@@ -132,7 +132,7 @@ toolkit pr-breakdown --user user1
 - **Bronze** (6-10 comments) - Acceptable
 - **Copper** (11+ comments) - Needs improvement
 
-**→ Deep dive:** [docs/guides/features.md#pr-breakdown](docs/guides/features.md)
+**→ Deep dive:** [docs/guides/features.md#pr-listing](docs/guides/features.md)
 
 ---
 

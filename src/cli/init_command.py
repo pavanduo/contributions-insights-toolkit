@@ -87,7 +87,7 @@ def _process_all_users(orch: Any, users: List[Dict[str, Any]]) -> None:
     for user_cfg in users:
         click.echo(f"\n{'='*60}\nProcessing {user_cfg['username']}...\n{'='*60}")
         analysis = orch.run_pr_analysis(user_cfg['username'], user_cfg['start_date'], user_cfg.get('end_date'))
-        orch.generate_pr_breakdown(user_cfg['username'])
+        orch.generate_pr_listing(user_cfg['username'])
 
 def _finalize_analysis(orch: Any, config: Dict[str, Any]) -> None:
     """Finalize analysis with comparisons."""

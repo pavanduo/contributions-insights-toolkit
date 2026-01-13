@@ -25,10 +25,10 @@ class DashboardGenerator:
         raw = self.orch.data_manager.load_raw_comments(username)
         analyzed = self.orch.data_manager.load_analyzed_comments(username)
         
-        pr_path = f"{self.orch.output_dir}/dashboards/pr_breakdown_{username}.html"
+        pr_path = f"{self.orch.output_dir}/dashboards/pr_listing_{username}.html"
         review_path = f"{self.orch.output_dir}/dashboards/code_review_{username}.html"
         
-        self.orch.pr_gen.generate_breakdown(username, raw, analyzed, pr_path)
+        self.orch.pr_gen.generate_listing(username, raw, analyzed, pr_path)
         self.orch.review_gen.generate_analysis(username, raw, analyzed, review_path)
         self._generate_essence_checklist(username)
     
