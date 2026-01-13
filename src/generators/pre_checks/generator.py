@@ -1,7 +1,7 @@
-"""Pre-Commit Checklist Generator - Main Orchestrator"""
+"""Pre-Checks Generator - Main Orchestrator"""
 from pathlib import Path
 
-class PreCommitChecklistGenerator:
+class PreChecksGenerator:
     """
     Generates pre-commit checklists from code review comments.
     
