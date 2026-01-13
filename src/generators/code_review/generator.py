@@ -5,6 +5,7 @@ from collections import defaultdict
 from src.domain.models.review_generation_request import ReviewGenerationRequest
 from .confidence_scorer import ConfidenceScorer
 from .category_config import CATEGORIES
+from .data_preparer import prepare_categories_for_template
 
 class CodeReviewAnalysisGenerator:
     """Generates code review analysis from comments."""
@@ -71,40 +72,11 @@ class CodeReviewAnalysisGenerator:
         return best['category'], best['score'], best['confidence'], best['patterns'], alternates
     
     def _generate_html(self, username: str, categorized: Dict[str, List[Dict[str, Any]]], category_stats: Dict[str, Dict[str, int]], total_comments: int) -> str:
-        """Generate HTML using Jinja2 template (restored from 67a5155)."""
+        """Generate HTML using Jinja2 template."""
         from src.services.template_renderer import TemplateRenderer
         import json
-        
         renderer = TemplateRenderer()
-        
-        # Prepare categories data for template
-        categories = []
-        for category, definition in CATEGORIES.items():
-            comments_list = categorized.get(category, [])
-            stats = category_stats.get(category, {'high': 0, 'medium': 0, 'low': 0, 'none': 0})
-            
-            categories.append({
-                'name': category,
-                'count': len(comments_list),
-                'description': definition.get('description', 'No description'),
-                'stats': stats,
-                'comments': comments_list
-            })
-        
-        # Add "Needs Manual Review" if it exists (it's not in CATEGORIES config)
-        if 'Needs Manual Review' in categorized:
-            comments_list = categorized['Needs Manual Review']
-            stats = category_stats.get('Needs Manual Review', {'high': 0, 'medium': 0, 'low': 0, 'none': 0})
-            categories.append({
-                'name': 'Needs Manual Review',
-                'count': len(comments_list),
-                'description': 'Comments that don\'t match any predefined patterns',
-                'stats': stats,
-                'comments': comments_list
-            })
-        
-        # Sort by comment count descending
-        categories.sort(key=lambda c: c['count'], reverse=True)
+        categories = prepare_categories_for_template(categorized, category_stats)
         
         template_data = {
             'username': username,
