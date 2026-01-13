@@ -33,17 +33,7 @@ def pr_breakdown(username: str) -> None:
     """Generate PR breakdown dashboard for a user."""
     ValidationService.validate_username(username)
     click.echo(f"\n📊 Generating PR breakdown dashboard for {username}...")
-    
-    try:
-        _load_orch().generate_pr_breakdown(username)
-        output_path = Path('output') / username / 'pr_breakdown.html'
-        if output_path.exists():
-            click.echo(f"✅ PR breakdown generated: {output_path}")
-        else:
-            click.echo("❌ Failed to generate PR breakdown")
-    except FileNotFoundError as e:
-        click.echo(f"❌ Error: {e}")
-        click.echo(f"\n💡 First run: toolkit init {username}")
+    _try_generate_pr_breakdown(username)
 
 @cli.command()
 @click.argument('username')
@@ -51,47 +41,67 @@ def code_review(username: str) -> None:
     """Generate code review analysis dashboard for a user."""
     ValidationService.validate_username(username)
     click.echo(f"\n📝 Generating code review analysis for {username}...")
-    
-    try:
-        _load_orch().generate_code_review_analysis(username)
-        output_path = Path('output') / 'analysis' / f'{username}_code_review_analysis.html'
-        if output_path.exists():
-            click.echo(f"✅ Code review analysis generated: {output_path}")
-        else:
-            click.echo("❌ Failed to generate code review analysis")
-    except FileNotFoundError as e:
-        click.echo(f"❌ Error: {e}")
-        click.echo(f"\n💡 First run: toolkit init {username}")
+    _try_generate_code_review(username)
 
 @cli.command()
 @click.argument('username')
 @click.option('--auto-install', is_flag=True, help='Skip install prompt')
 def checklist(username: str, auto_install: bool) -> None:
-    """
-    Generate personal pre-commit checklist using AI-powered workflow.
-    
-    This command guides you through the new Cursor-native workflow for
-    generating high-quality, personalized pre-commit checklists.
-    
-    For Cursor users (FREE, recommended):
-    1. Prepares data with 100% code coverage
-    2. Formats for Claude analysis
-    3. You chat with Claude in Cursor for AI analysis
-    4. Generates beautiful HTML checklist
-    
-    See: docs/guides/team_workflow.md for full guide
-    """
+    """Generate personal pre-commit checklist using AI-powered workflow."""
     ValidationService.validate_username(username)
     path = _load_orch().generate_checklist(username)
-    
-    # Only show result and offer install if checklist actually exists
+    _handle_checklist_result(path, username, auto_install)
+
+def _try_generate_pr_breakdown(username: str) -> None:
+    """Try to generate PR breakdown, handle errors."""
+    try:
+        _load_orch().generate_pr_breakdown(username)
+        _show_pr_breakdown_result(username)
+    except FileNotFoundError as e:
+        _show_init_error(e, username)
+
+def _show_pr_breakdown_result(username: str) -> None:
+    """Show PR breakdown generation result."""
+    output_path = Path('output') / username / 'pr_breakdown.html'
+    if output_path.exists():
+        click.echo(f"✅ PR breakdown generated: {output_path}")
+    else:
+        click.echo("❌ Failed to generate PR breakdown")
+
+def _try_generate_code_review(username: str) -> None:
+    """Try to generate code review analysis, handle errors."""
+    try:
+        _load_orch().generate_code_review_analysis(username)
+        _show_code_review_result(username)
+    except FileNotFoundError as e:
+        _show_init_error(e, username)
+
+def _show_code_review_result(username: str) -> None:
+    """Show code review generation result."""
+    output_path = Path('output') / 'analysis' / f'{username}_code_review_analysis.html'
+    if output_path.exists():
+        click.echo(f"✅ Code review analysis generated: {output_path}")
+    else:
+        click.echo("❌ Failed to generate code review analysis")
+
+def _handle_checklist_result(path: str, username: str, auto_install: bool) -> None:
+    """Handle checklist generation result."""
     if path and Path(path).exists():
         _show_checklist_result(path)
         if not auto_install:
             _offer_install(username)
     else:
-        click.echo("\n💡 Follow the steps above to generate your checklist!")
-        click.echo("📚 Full guide: docs/guides/team_workflow.md")
+        _show_checklist_guide()
+
+def _show_checklist_guide() -> None:
+    """Show checklist generation guide."""
+    click.echo("\n💡 Follow the steps above to generate your checklist!")
+    click.echo("📚 Full guide: docs/guides/team_workflow.md")
+
+def _show_init_error(error: Exception, username: str) -> None:
+    """Show initialization error message."""
+    click.echo(f"❌ Error: {error}")
+    click.echo(f"\n💡 First run: toolkit init {username}")
 
 def _load_orch() -> Orchestrator:
     """Load orchestrator."""
