@@ -4,10 +4,10 @@ from pathlib import Path
 from src.services.validation import ValidationService
 from .orchestrator_loader import load_orchestrator
 
-@click.command(name="precommit-checklist")
+@click.command(name="generate-precommit-checklist")
 @click.argument('username')
 @click.option('--auto-install', is_flag=True, help='Skip install prompt')
-def precommit_checklist(username: str, auto_install: bool) -> None:
+def generate_precommit_checklist(username: str, auto_install: bool) -> None:
     """Generate pre-commit checklist using AI-powered workflow."""
     ValidationService.validate_username(username)
     path = load_orchestrator().generate_checklist(username)

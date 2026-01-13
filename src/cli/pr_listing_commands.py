@@ -4,20 +4,20 @@ from pathlib import Path
 from src.services.validation import ValidationService
 from .orchestrator_loader import load_orchestrator
 
-@click.command()
+@click.command('list-prs')
 @click.argument('username')
-def pr_listing(username: str) -> None:
-    """Generate PR listing dashboard for a user."""
+def list_prs(username: str) -> None:
+    """List all PRs with comment statistics."""
     ValidationService.validate_username(username)
-    click.echo(f"\n📊 Generating PR listing dashboard for {username}...")
+    click.echo(f"\n📊 Listing PRs for {username}...")
     _try_generate_pr_listing(username)
 
-@click.command('code-review-analysis')
+@click.command('analyze-code-review')
 @click.argument('username')
-def code_review_analysis(username: str) -> None:
-    """Generate code review analysis dashboard for a user."""
+def analyze_code_review(username: str) -> None:
+    """Analyze code review patterns by category."""
     ValidationService.validate_username(username)
-    click.echo(f"\n📝 Generating code review analysis for {username}...")
+    click.echo(f"\n📝 Analyzing code reviews for {username}...")
     _try_generate_code_review(username)
 
 def _try_generate_pr_listing(username: str) -> None:
