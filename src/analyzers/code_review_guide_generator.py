@@ -16,7 +16,7 @@ Coding Guide Generator - Refactored for <15 lines per method
 import re
 from typing import List, Dict, Tuple
 from collections import Counter, defaultdict
-from .coding_guide_categories import CATEGORIES
+from .code_review_categories import CATEGORIES
 
 
 class CodingGuideGenerator:

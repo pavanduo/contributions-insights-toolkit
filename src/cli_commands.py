@@ -2,7 +2,7 @@
 import click
 from src.domain.models.init_config import InitConfig
 from src.cli.breakdown_commands import pr_breakdown, code_review
-from src.cli.checklist_command import checklist
+from src.cli.code_review_checklist_command import code_review_checklist
 
 @click.group()
 def cli() -> None:
@@ -28,7 +28,7 @@ def init(repo, period, users, pr_compare, jira_compare, ranking, email, token, j
 # Register commands
 cli.add_command(pr_breakdown)
 cli.add_command(code_review)
-cli.add_command(checklist)
+cli.add_command(code_review_checklist)
 
 if __name__ == '__main__':
     cli()

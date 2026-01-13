@@ -1,7 +1,7 @@
 """Checklist generation workflow display."""
 from pathlib import Path
 
-def show_checklist_workflow(username: str, data_dir: Path, output_dir: Path) -> str:
+def show_code_review_workflow(username: str, data_dir: Path, output_dir: Path) -> str:
     """Show AI workflow steps for checklist generation."""
     print(f"\n{'='*80}\n📋 GENERATING PRE-COMMIT CHECKLIST FOR {username}\n{'='*80}")
     print("\n🎯 NEW WORKFLOW: High-Quality AI Analysis with Claude in Cursor")
