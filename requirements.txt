@@ -27,6 +27,9 @@ pyyaml>=6.0
 # HTML templating engine (for presentation layer)
 jinja2>=3.1.0
 
+# AI/LLM for semantic code analysis
+anthropic>=0.40.0
+
 # JSON handling (built-in, listed for reference)
 # json - standard library
 

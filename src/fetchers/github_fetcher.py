@@ -28,6 +28,14 @@ class GitHubFetcher:
         pr_data = self._fetch_pr_data(pr_number)
         return self._parse_all_comments(pr_data)
     
+    def fetch_pr_files(self, pr_number: int) -> Dict[str, str]:
+        """Fetch PR file diffs. Returns dict of {file_path: diff_content}."""
+        result = subprocess.run(
+            ['gh', 'pr', 'diff', str(pr_number), '--repo', self.repo],
+            capture_output=True, text=True
+        )
+        return self._parse_unified_diff(result.stdout) if result.stdout else {}
+    
     def _filter_and_log(self, all_prs: List[Dict], options) -> List[Dict]:
         """Filter PRs and log results. Uncle Bob: options object."""
         filtered = filter_prs(all_prs, options)
@@ -75,3 +83,29 @@ class GitHubFetcher:
     }}
   }}
 }}'''
+    
+    def _parse_unified_diff(self, diff_text: str) -> Dict[str, str]:
+        """Parse unified diff into {file_path: diff_content}."""
+        diffs_by_file = {}
+        current_file = None
+        current_diff = []
+        
+        for line in diff_text.split('\n'):
+            if line.startswith('diff --git'):
+                # Save previous file's diff
+                if current_file:
+                    diffs_by_file[current_file] = '\n'.join(current_diff)
+                # Start new file
+                # Format: diff --git a/path/to/file b/path/to/file
+                parts = line.split(' ')
+                if len(parts) >= 4:
+                    current_file = parts[2][2:]  # Remove 'a/' prefix
+                current_diff = []
+            elif current_file:
+                current_diff.append(line)
+        
+        # Save last file
+        if current_file:
+            diffs_by_file[current_file] = '\n'.join(current_diff)
+        
+        return diffs_by_file

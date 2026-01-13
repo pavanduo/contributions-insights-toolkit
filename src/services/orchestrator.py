@@ -92,11 +92,8 @@ class Orchestrator:
     
     def generate_checklist(self, username: str) -> str:
         """Generate pre-commit checklist from actual code review mistakes."""
-        from pathlib import Path
-        from src.services.checklist_generator import ChecklistGenerator
-        from src.generators.code_review.generator import CodeReviewAnalysisGenerator
         
-        print(f"\n{'='*60}\n📋 Generating Pre-Commit Checklist for {username}\n{'='*60}")
+        print(f"\n{'='*80}\n📋 GENERATING PRE-COMMIT CHECKLIST FOR {username}\n{'='*80}")
         
         # Load analyzed comments
         analyzed_data = self.data_manager.load_analyzed_comments(username)
@@ -104,23 +101,20 @@ class Orchestrator:
         
         print(f"📊 Loaded {len(valid_comments)} valid comments")
         
-        # Use deep context generator
+        # Use deep context generator (generates 458 individual analyses)
         from src.services.deep_context_checklist_generator import DeepContextChecklistGenerator
         checklist_gen = DeepContextChecklistGenerator()
-        checklist_by_concept = checklist_gen.generate_checklist(valid_comments)
+        analyses = checklist_gen.generate_checklist(valid_comments)
         
-        total_items = sum(len(items) for items in checklist_by_concept.values())
-        print(f"✅ Generated {total_items} high-confidence items from {len(checklist_by_concept)} concepts")
+        print(f"✅ Generated {len(analyses)} individual advice items")
         
-        # Generate HTML
-        html = self._generate_deep_checklist_html(username, checklist_by_concept, len(valid_comments))
-        
-        # Save
-        output_path = self.output_dir / username / 'coding_checklist.html'
+        # Output to text file for iteration 1
+        output_path = self.output_dir / username / 'checklist_iteration1.txt'
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(html, encoding='utf-8')
         
-        print(f"💾 Saved to: {output_path}\n{'='*60}")
+        self._write_checklist_to_file(analyses, output_path)
+        
+        print(f"💾 Saved to: {output_path}\n{'='*80}")
         
         return str(output_path)
     
@@ -347,6 +341,52 @@ class Orchestrator:
     </div>
 </body>
 </html>"""    
+    def _write_checklist_to_file(self, analyses: List, output_path) -> None:
+        """Write 458 individual analyses to text file."""
+        from collections import defaultdict
+        
+        # Group by technical concept for organization
+        by_concept = defaultdict(list)
+        for analysis in analyses:
+            by_concept[analysis.technical_concept].append(analysis)
+        
+        # Sort concepts by count
+        sorted_concepts = sorted(by_concept.items(), key=lambda x: -len(x[1]))
+        
+        with open(output_path, 'w', encoding='utf-8') as f:
+            f.write("="*100 + "\n")
+            f.write(f"PRE-COMMIT CHECKLIST - ITERATION 1\n")
+            f.write(f"Total Advice Items: {len(analyses)}\n")
+            f.write(f"Technical Concepts: {len(by_concept)}\n")
+            f.write("="*100 + "\n\n")
+            
+            item_num = 1
+            for concept, items in sorted_concepts:
+                f.write(f"\n{'='*100}\n")
+                f.write(f"📌 {concept.upper()} ({len(items)} items)\n")
+                f.write(f"{'='*100}\n\n")
+                
+                for analysis in items:
+                    f.write(f"{item_num}. ")
+                    f.write(f"✅ {analysis.actionable_advice}\n")
+                    f.write(f"   PR #{analysis.pr_number}: {analysis.pr_title[:70]}\n")
+                    f.write(f"   📁 {analysis.file_path}\n")
+                    f.write(f"   WHAT: {analysis.what}\n")
+                    f.write(f"   WHERE: {analysis.where}\n")
+                    f.write(f"   WHY: {analysis.why}\n")
+                    f.write(f"   HOW: {analysis.how}\n")
+                    f.write(f"   Confidence: {analysis.confidence}\n")
+                    f.write(f"\n   Original Comment:\n")
+                    # Indent the comment
+                    for line in analysis.comment_text.split('\n'):
+                        f.write(f"   {line}\n")
+                    f.write(f"\n{'-'*100}\n\n")
+                    item_num += 1
+            
+            f.write(f"\n{'='*100}\n")
+            f.write(f"END OF CHECKLIST - {len(analyses)} items\n")
+            f.write(f"{'='*100}\n")
+    
     def _generate_deep_checklist_html(self, username: str, checklist_by_concept: Dict, total_comments: int) -> str:
         """Generate HTML from deep context checklist analyses."""
         from datetime import datetime
