@@ -125,8 +125,9 @@ class AutomatedChecklistGenerator:
         forests = [(k, v) for k, v in by_pr_file.items() if len(v) > 1]
         single_paths = [(k, v) for k, v in by_pr_file.items() if len(v) == 1]
         
-        # Sort forests by size (largest first for better analysis)
-        forests.sort(key=lambda x: -len(x[1]))
+        # Sort deterministically: by (pr_number, file_path) for consistent ordering
+        forests.sort(key=lambda x: x[0])  # x[0] is (pr_number, file_path) tuple
+        single_paths.sort(key=lambda x: x[0])
         
         return forests, single_paths
     

@@ -249,6 +249,7 @@ Return ONLY valid JSON (even if empty []), no other text.
             message = client.messages.create(
                 model="claude-sonnet-4-20250514",
                 max_tokens=4096,
+                temperature=0,  # Deterministic output
                 messages=[
                     {"role": "user", "content": prompt}
                 ]
@@ -323,7 +324,7 @@ def deduplicate_advice(advice_items: List[AnalyzedAdvice]) -> List[AnalyzedAdvic
         advice_items: List of advice items from multiple analyses
         
     Returns:
-        Deduplicated list with occurrence counts
+        Deduplicated list with occurrence counts (sorted deterministically)
     """
     # Group by (category, title) - assumes similar advice has similar titles
     grouped = {}
@@ -340,10 +341,11 @@ def deduplicate_advice(advice_items: List[AnalyzedAdvice]) -> List[AnalyzedAdvic
             existing.source_prs = sorted(set(existing.source_prs))
             existing.occurrence_count += 1
             
-            # Keep longer explanations
+            # Keep longer explanations (deterministic: always same choice)
             if len(item.why) > len(existing.why):
                 existing.why = item.why
             if len(item.how) > len(existing.how):
                 existing.how = item.how
     
-    return list(grouped.values())
+    # Sort by (category, title) for deterministic output order
+    return sorted(grouped.values(), key=lambda x: (x.category, x.title))
