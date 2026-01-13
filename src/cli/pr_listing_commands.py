@@ -46,7 +46,7 @@ def _try_generate_code_review(username: str) -> None:
 
 def _show_code_review_result(username: str) -> None:
     """Show code review generation result."""
-    output_path = Path('output') / 'analysis' / f'{username}_code_review_analysis.html'
+    output_path = Path('output') / username / 'code_review_analysis.html'
     if output_path.exists():
         click.echo(f"✅ Code review analysis generated: {output_path}")
     else:

@@ -24,7 +24,7 @@ class CodeReviewAnalysisGenerator:
     def _generate_and_save_html(self, request: ReviewGenerationRequest) -> str:
         """Generate and save HTML. Uncle Bob: request object groups 5 params."""
         html = self._generate_html(request.username, request.categorized, request.category_stats, request.total_comments)
-        index_file = Path(request.output_path) / f'{request.username}_code_review_analysis.html'
+        index_file = Path(request.output_path) / 'code_review_analysis.html'
         index_file.write_text(html, encoding='utf-8')
         return str(index_file)
     

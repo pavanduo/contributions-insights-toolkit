@@ -89,7 +89,7 @@ class Orchestrator:
         """Generate code review analysis."""
         analyzed_data = self.data_manager.load_analyzed_comments(username)
         cleaned_comments = analyzed_data.get('cleaned_comments', [])
-        output_dir = str(self.output_dir / 'analysis')
+        output_dir = str(self.output_dir / username)
         self.review_gen.generate_analysis(username, cleaned_comments, output_dir)
     
     def generate_checklist(self, username: str) -> str:
