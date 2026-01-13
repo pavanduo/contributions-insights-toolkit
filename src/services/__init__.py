@@ -12,7 +12,14 @@ from src.services.core import (
 # Feature-specific services
 from src.services.pr_listing import TierCalculator
 from src.services.code_review import DashboardGenerator
-from src.services.pre_checks import AnalysisRunner, show_code_review_workflow
+from src.services.pre_checks import (
+    AnalysisRunner,
+    show_code_review_workflow,
+    AutomatedChecklistGenerator,
+    ClaudeAnalyzer,
+    AnalyzedAdvice,
+    deduplicate_advice,
+)
 
 __all__ = [
     # Core
@@ -26,4 +33,9 @@ __all__ = [
     'DashboardGenerator',
     'AnalysisRunner',
     'show_code_review_workflow',
+    # API-based workflow
+    'AutomatedChecklistGenerator',
+    'ClaudeAnalyzer',
+    'AnalyzedAdvice',
+    'deduplicate_advice',
 ]

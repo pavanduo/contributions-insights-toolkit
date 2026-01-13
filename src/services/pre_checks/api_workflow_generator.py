@@ -17,7 +17,7 @@ from typing import List, Dict, Tuple
 from collections import defaultdict
 from dataclasses import asdict
 
-from src.services.claude_analyzer import ClaudeAnalyzer, AnalyzedAdvice, deduplicate_advice
+from src.services.pre_checks.api_analyzer import ClaudeAnalyzer, AnalyzedAdvice, deduplicate_advice
 
 
 class AutomatedChecklistGenerator:
