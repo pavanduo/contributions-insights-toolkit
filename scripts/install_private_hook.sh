@@ -92,16 +92,139 @@ fi
 echo "🪝 Installing pre-commit hook..."
 
 if [ -n "$EXISTING_HOOK_CONTENT" ]; then
-    # Create merged hook
+    # Create merged hook that runs BOTH personal checklist AND existing project hooks
     cat > "$TARGET_REPO/.git/hooks/pre-commit" << 'HOOK'
 #!/bin/bash
 # MERGED PRE-COMMIT HOOK
 # Part 1: Personal checklist (optional, can be skipped)
-# Part 2: Project hooks (required)
+# Part 2: Project hooks (required, always runs)
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # PART 1: Personal Pre-Commit Checklist
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHECKLIST="$HOME/duolingo-checklists/USERNAME_PLACEHOLDER_precommit_checklist.md"
+
+# Only show checklist if it exists
+if [ -f "$CHECKLIST" ]; then
+    # Get staged files
+    STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+
+    # Only proceed if files are staged
+    if [ -n "$STAGED_FILES" ]; then
+        # Smart detection: Only show relevant sections
+        show_section() {
+            local section="$1"
+            # Use awk instead of sed for better special character handling
+            if grep -qF "## $section" "$CHECKLIST"; then
+                echo ""
+                echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+                awk -v section="$section" '
+                    $0 ~ "^## " section {flag=1; print; next}
+                    /^## / && flag {exit}
+                    flag {print}
+                ' "$CHECKLIST"
+            fi
+        }
+
+        # Detect what's being changed
+        HAS_TESTS=$(echo "$STAGED_FILES" | grep -i "test")
+        HAS_EXPERIMENTS=$(git diff --cached | grep -iE "experiment|treatment|getConditionAndTreat|ExperimentsRepository")
+        HAS_RXJAVA=$(git diff --cached | grep -iE "flowable|observable|subscribe|\.rx\.|switchMap|flatMap")
+        HAS_UI=$(echo "$STAGED_FILES" | grep -E "\.xml$|compose|View\.kt|Fragment\.kt|Activity\.kt")
+        HAS_KOTLIN=$(echo "$STAGED_FILES" | grep "\.kt$")
+
+        # Show relevant sections only
+        SHOW_CHECKLIST=false
+
+        if [ -n "$HAS_EXPERIMENTS" ]; then
+            show_section "Experiment Best Practices"
+            SHOW_CHECKLIST=true
+        fi
+
+        if [ -n "$HAS_TESTS" ]; then
+            show_section "Testing Principles"
+            SHOW_CHECKLIST=true
+        fi
+
+        if [ -n "$HAS_RXJAVA" ]; then
+            show_section "RxJava & Reactive Patterns"
+            SHOW_CHECKLIST=true
+        fi
+
+        if [ -n "$HAS_UI" ]; then
+            show_section "UI/UX & Android Best Practices"
+            SHOW_CHECKLIST=true
+        fi
+
+        if [ -n "$HAS_KOTLIN" ] && [ -z "$HAS_TESTS" ]; then
+            # Only show Kotlin section if not already showing tests
+            show_section "Kotlin Idioms & Best Practices"
+            SHOW_CHECKLIST=true
+        fi
+
+        if [ "$SHOW_CHECKLIST" = true ]; then
+            echo ""
+            echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            echo "📋 PERSONAL PRE-COMMIT CHECKLIST"
+            echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            echo ""
+            echo "Based on YOUR past code review patterns."
+            echo ""
+            
+            # Check if running interactively
+            if [ -t 0 ]; then
+                # Interactive mode: prompt user
+                read -p "Did you review the relevant items above? (y/n) " -n 1 -r
+                echo ""
+                if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+                    echo ""
+                    echo "❌ Commit aborted. Please review the checklist and try again."
+                    echo ""
+                    exit 1
+                fi
+                echo ""
+                echo "✅ Checklist reviewed. Proceeding with project hooks..."
+                echo ""
+            else
+                # Non-interactive mode (IDE/GUI): just show checklist, don't block
+                echo "⚠️  Running in non-interactive mode (IDE/GUI detected)"
+                echo "📋 Please review the checklist above before committing."
+                echo "✅ Proceeding with project hooks..."
+                echo ""
+            fi
+        fi
+    fi
+fi
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# PART 2: Existing Project Hooks (REQUIRED - ALWAYS RUNS)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+EXISTING_HOOK_START_MARKER
+HOOK
+
+    # Append the existing hook content after the marker
+    sed -i.bak '/EXISTING_HOOK_START_MARKER/r /dev/stdin' "$TARGET_REPO/.git/hooks/pre-commit" <<< "$EXISTING_HOOK_CONTENT"
+    
+    # Remove the marker line
+    sed -i.bak2 '/EXISTING_HOOK_START_MARKER/d' "$TARGET_REPO/.git/hooks/pre-commit"
+    
+    # Replace placeholder with actual username
+    sed -i.bak3 "s/USERNAME_PLACEHOLDER/$USERNAME/g" "$TARGET_REPO/.git/hooks/pre-commit"
+    
+    # Clean up backup files
+    rm -f "$TARGET_REPO/.git/hooks/pre-commit.bak" "$TARGET_REPO/.git/hooks/pre-commit.bak2" "$TARGET_REPO/.git/hooks/pre-commit.bak3"
+    
+    chmod +x "$TARGET_REPO/.git/hooks/pre-commit"
+    
+    echo "✅ Merged hook installed (personal checklist + existing project hooks)"
+    echo "✅ Hook location: $TARGET_REPO/.git/hooks/pre-commit"
+else
+    # No existing hook - install standalone personal checklist hook
+    cat > "$TARGET_REPO/.git/hooks/pre-commit" << 'HOOK'
+#!/bin/bash
+# Personal Pre-Commit Checklist Hook
 
 CHECKLIST="$HOME/duolingo-checklists/USERNAME_PLACEHOLDER_precommit_checklist.md"
 
@@ -121,7 +244,6 @@ fi
 # Smart detection: Only show relevant sections
 show_section() {
     local section="$1"
-    # Use awk instead of sed for better special character handling
     if grep -qF "## $section" "$CHECKLIST"; then
         echo ""
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -164,7 +286,6 @@ if [ -n "$HAS_UI" ]; then
 fi
 
 if [ -n "$HAS_KOTLIN" ] && [ -z "$HAS_TESTS" ]; then
-    # Only show Kotlin section if not already showing tests
     show_section "Kotlin Idioms & Best Practices"
     SHOW_CHECKLIST=true
 fi
@@ -178,9 +299,7 @@ if [ "$SHOW_CHECKLIST" = true ]; then
     echo "Based on YOUR past code review patterns."
     echo ""
     
-    # Check if running interactively
     if [ -t 0 ]; then
-        # Interactive mode: prompt user
         read -p "Did you review the relevant items above? (y/n) " -n 1 -r
         echo ""
         if [[ ! $REPLY =~ ^[Yy]$ ]]; then
@@ -193,7 +312,6 @@ if [ "$SHOW_CHECKLIST" = true ]; then
         echo "✅ Checklist reviewed. Proceeding with commit..."
         echo ""
     else
-        # Non-interactive mode (IDE/GUI): just show checklist, don't block
         echo "⚠️  Running in non-interactive mode (IDE/GUI detected)"
         echo "📋 Please review the checklist above before committing."
         echo "✅ Proceeding with commit..."
@@ -203,14 +321,16 @@ fi
 
 exit 0
 HOOK
-
-# Replace placeholder with actual username
-sed -i.bak "s/USERNAME_PLACEHOLDER/$USERNAME/g" "$TARGET_REPO/.git/hooks/pre-commit"
-rm "$TARGET_REPO/.git/hooks/pre-commit.bak"
-
-chmod +x "$TARGET_REPO/.git/hooks/pre-commit"
-
-echo "✅ Hook installed at: $TARGET_REPO/.git/hooks/pre-commit"
+    
+    # Replace placeholder with actual username
+    sed -i.bak "s/USERNAME_PLACEHOLDER/$USERNAME/g" "$TARGET_REPO/.git/hooks/pre-commit"
+    rm "$TARGET_REPO/.git/hooks/pre-commit.bak"
+    
+    chmod +x "$TARGET_REPO/.git/hooks/pre-commit"
+    
+    echo "✅ Personal checklist hook installed (no existing hooks found)"
+    echo "✅ Hook location: $TARGET_REPO/.git/hooks/pre-commit"
+fi
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo "✅ INSTALLATION COMPLETE"
@@ -219,6 +339,13 @@ echo ""
 echo "📍 Your checklist: $CHECKLIST_DIR/$CHECKLIST_FILE"
 echo "🪝 Hook location: $TARGET_REPO/.git/hooks/pre-commit"
 echo ""
+if [ -n "$EXISTING_HOOK_CONTENT" ]; then
+    echo "🔗 HOOK EXECUTION ORDER:"
+    echo "   1️⃣  Your personal checklist (optional, can skip)"
+    echo "   2️⃣  Existing project hooks (required, always runs)"
+    echo "   ✅ All existing pre-commit checks are preserved!"
+    echo ""
+fi
 echo "🔒 PRIVACY GUARANTEED:"
 echo "   ✅ Hook lives in .git/hooks/ (NEVER tracked by git)"
 echo "   ✅ Checklist stored outside repo"
@@ -229,7 +356,7 @@ echo ""
 echo "🎯 SMART FEATURES:"
 echo "   ✅ Only shows sections relevant to your changes"
 echo "   ✅ Detects: Experiments, Tests, RxJava, UI, Kotlin"
-echo "   ✅ Interactive confirmation before commit"
+echo "   ✅ Interactive confirmation before running project hooks"
 echo "   ✅ Silent when no relevant changes detected"
 echo ""
 echo "💡 TIP: To temporarily bypass (emergencies only):"
