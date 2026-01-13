@@ -19,8 +19,8 @@ from collections import Counter, defaultdict
 from .code_review_categories import CATEGORIES
 
 
-class CodeReviewPreCommitGenerator:
-    """Generates code review pre-commit checklist. All methods ≤5 lines (SLAP)."""
+class CodeReviewPreCommitChecklistGenerator:
+    """Generates code review pre-commit checklist from comments. All methods ≤5 lines (SLAP)."""
     
     CATEGORIES = CATEGORIES
     
