@@ -1,3 +1,4 @@
+# @deprecated - Use AI workflow instead
 """Deprecated checklist methods - use AI workflow instead."""
 from typing import List, Dict
 from pathlib import Path

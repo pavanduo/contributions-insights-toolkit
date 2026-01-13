@@ -1,3 +1,4 @@
+# @deprecated - Use AI workflow instead
 #!/usr/bin/env python3
 """
 Automated Checklist Generator - Fully automated AI-powered checklist generation.

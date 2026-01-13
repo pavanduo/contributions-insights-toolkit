@@ -1,3 +1,4 @@
+# @deprecated - Use AI workflow instead
 #!/usr/bin/env python3
 """
 Claude Analyzer - Uses Claude API to perform deep semantic analysis of code review comments.

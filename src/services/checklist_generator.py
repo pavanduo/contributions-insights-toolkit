@@ -1,3 +1,4 @@
+# @deprecated - Use AI workflow instead
 """
 Pre-Commit Checklist Generator
 Extracts actual mistakes from code review history to create actionable checklist.

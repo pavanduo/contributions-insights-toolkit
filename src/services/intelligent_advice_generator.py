@@ -1,3 +1,4 @@
+# @deprecated - Use AI workflow instead
 """
 Intelligent Advice Generator - Understands Comments + Code Context
 

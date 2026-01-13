@@ -1,3 +1,4 @@
+# @deprecated - Use AI workflow instead
 """
 Deep Context Checklist Generator - Extracts actionable advice from code review comments.
 
