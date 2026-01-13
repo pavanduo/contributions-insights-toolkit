@@ -92,3 +92,7 @@ class Orchestrator:
         output_dir = str(self.output_dir / 'analysis')
         self.review_gen.generate_analysis(username, cleaned_comments, output_dir)
     
+    def generate_checklist(self, username: str) -> str:
+        """Generate checklist - shows AI workflow steps."""
+        from src.services.checklist_workflow import show_checklist_workflow
+        return show_checklist_workflow(username, self.data_dir, self.output_dir)
