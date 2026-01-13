@@ -5,7 +5,7 @@ Achieves 100% coverage for tier calculation logic.
 """
 
 import pytest
-from src.services.tier_calculator import TierCalculator
+from src.services.pr_listing.tier_calculator import TierCalculator
 from src.domain.models.quality_tier import TierLevel
 
 

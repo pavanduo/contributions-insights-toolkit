@@ -73,7 +73,7 @@ class CodeReviewAnalysisGenerator:
     
     def _generate_html(self, username: str, categorized: Dict[str, List[Dict[str, Any]]], category_stats: Dict[str, Dict[str, int]], total_comments: int) -> str:
         """Generate HTML using Jinja2 template."""
-        from src.services.template_renderer import TemplateRenderer
+        from src.services.core.template_renderer import TemplateRenderer
         import json
         renderer = TemplateRenderer()
         categories = prepare_categories_for_template(categorized, category_stats)

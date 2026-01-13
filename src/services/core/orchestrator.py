@@ -1,7 +1,7 @@
 """Orchestrator - Dependency Injection Pattern"""
 from pathlib import Path
 from typing import Optional, List, Dict, Any
-from src.services.dependency_factory import DependencyFactory
+from src.services.core.dependency_factory import DependencyFactory
 from src.domain.models.fetch_options import FetchOptions
 from src.domain.models.orchestrator_config import OrchestratorConfig
 from src.domain.models.jira_credentials import JiraCredentials

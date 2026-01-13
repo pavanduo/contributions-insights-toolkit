@@ -1,7 +1,7 @@
 """Checklist CLI command."""
 import click
 from pathlib import Path
-from src.services.validation import ValidationService
+from src.services.core.validation import ValidationService
 from .orchestrator_loader import load_orchestrator
 
 @click.command(name="generate-pre-checks")

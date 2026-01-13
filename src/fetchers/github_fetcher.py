@@ -6,7 +6,6 @@ from typing import List, Dict, Optional
 from src.domain.models.fetch_options import FetchOptions
 from src.fetchers.pr_parser import parse_reviews, parse_inline_comments, parse_general_comments
 from src.fetchers.pr_filters import filter_prs, build_pr_count_message
-from src.fetchers.diff_parser import parse_unified_diff
 
 class GitHubFetcher:
     """Fetches GitHub data. All methods ≤5 lines (SLAP)."""
@@ -35,7 +34,7 @@ class GitHubFetcher:
             ['gh', 'pr', 'diff', str(pr_number), '--repo', self.repo],
             capture_output=True, text=True
         )
-        return parse_unified_diff(result.stdout) if result.stdout else {}
+        return self._parse_unified_diff(result.stdout) if result.stdout else {}
     
     def _filter_and_log(self, all_prs: List[Dict], options) -> List[Dict]:
         """Filter PRs and log results. Uncle Bob: options object."""
@@ -69,7 +68,44 @@ class GitHubFetcher:
         return data['data']['repository']['pullRequest']
     
     def _build_graphql_query(self, pr_number: int) -> str:
-        """Build GraphQL query for PR."""
+        """Build GraphQL query for PR. SLAP: split repo, build query."""
         owner, repo_name = self.repo.split('/')
-        return f'query {{ repository(owner: "{owner}", name: "{repo_name}") {{ pullRequest(number: {pr_number}) {{ reviews(first: 100) {{ nodes {{ author {{ login }} body createdAt commit {{ oid }} url }} }} reviewThreads(first: 100) {{ nodes {{ comments(first: 100) {{ nodes {{ author {{ login }} body createdAt path line originalCommit {{ oid }} url }} }} }} }} comments(first: 100) {{ nodes {{ author {{ login }} body createdAt url }} }} }} }} }}'
+        return self._create_query_string(owner, repo_name, pr_number)
     
+    def _create_query_string(self, owner: str, repo_name: str, pr_number: int) -> str:
+        """Create GraphQL query string."""
+        return f'''query {{
+  repository(owner: "{owner}", name: "{repo_name}") {{
+    pullRequest(number: {pr_number}) {{
+      reviews(first: 100) {{ nodes {{ author {{ login }} body createdAt commit {{ oid }} url }} }}
+      reviewThreads(first: 100) {{ nodes {{ comments(first: 100) {{ nodes {{ author {{ login }} body createdAt path line originalCommit {{ oid }} url }} }} }} }}
+      comments(first: 100) {{ nodes {{ author {{ login }} body createdAt url }} }}
+    }}
+  }}
+}}'''
+    
+    def _parse_unified_diff(self, diff_text: str) -> Dict[str, str]:
+        """Parse unified diff into {file_path: diff_content}."""
+        diffs_by_file = {}
+        current_file = None
+        current_diff = []
+        
+        for line in diff_text.split('\n'):
+            if line.startswith('diff --git'):
+                # Save previous file's diff
+                if current_file:
+                    diffs_by_file[current_file] = '\n'.join(current_diff)
+                # Start new file
+                # Format: diff --git a/path/to/file b/path/to/file
+                parts = line.split(' ')
+                if len(parts) >= 4:
+                    current_file = parts[2][2:]  # Remove 'a/' prefix
+                current_diff = []
+            elif current_file:
+                current_diff.append(line)
+        
+        # Save last file
+        if current_file:
+            diffs_by_file[current_file] = '\n'.join(current_diff)
+        
+        return diffs_by_file

@@ -3,7 +3,7 @@ Multi-Engineer Comparison Generator - Refactored to use Jinja2 templates
 """
 
 from pathlib import Path
-from src.services.template_renderer import TemplateRenderer
+from src.services.core.template_renderer import TemplateRenderer
 
 
 class MultiEngineerComparisonGenerator:

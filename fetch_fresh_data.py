@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from src.fetchers.github_fetcher import GitHubFetcher
 from src.analyzers.comment_analyzer import CommentAnalyzer
 from src.storage.user_data_manager import UserDataManager
-from src.services.dependency_factory import DependencyFactory
+from src.services.core.dependency_factory import DependencyFactory
 import json
 
 def main():

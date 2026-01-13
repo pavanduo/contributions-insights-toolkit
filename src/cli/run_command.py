@@ -3,7 +3,7 @@ from typing import Any, Dict, List
 import click
 import yaml
 from pathlib import Path
-from src.services.validation import ValidationService
+from src.services.core.validation import ValidationService
 from src.exceptions import ValidationError, ToolkitError
 
 validator = ValidationService()
@@ -60,7 +60,7 @@ def _execute_analysis(config: Dict[str, Any]) -> None:
 
 def _create_orchestrator(repo: str) -> Any:
     """Create orchestrator instance."""
-    from src.services.orchestrator import Orchestrator
+    from src.services.core.orchestrator import Orchestrator
     return Orchestrator(repo)
 
 def _process_all_users(orch: Any, users: List[Dict[str, Any]]) -> None:

@@ -1,7 +1,7 @@
 """PR Listing and Code Review CLI commands."""
 import click
 from pathlib import Path
-from src.services.validation import ValidationService
+from src.services.core.validation import ValidationService
 from .orchestrator_loader import load_orchestrator
 
 @click.command('list-prs')

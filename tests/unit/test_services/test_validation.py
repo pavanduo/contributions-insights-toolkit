@@ -1,7 +1,7 @@
 """Tests for ValidationService - Updated for exception-based API."""
 
 import pytest
-from src.services.validation import ValidationService
+from src.services.core.validation import ValidationService
 from src.exceptions import ValidationError
 
 

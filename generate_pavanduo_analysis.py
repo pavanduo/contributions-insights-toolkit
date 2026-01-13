@@ -7,7 +7,7 @@ Bypasses buggy CLI to test restored functionality with real data
 import os
 from pathlib import Path
 from datetime import datetime, timedelta
-from src.services.orchestrator import Orchestrator
+from src.services.core.orchestrator import Orchestrator
 from src.domain.models.orchestrator_config import OrchestratorConfig
 from src.domain.models.fetch_options import FetchOptions
 

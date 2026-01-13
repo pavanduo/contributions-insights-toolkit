@@ -1,7 +1,7 @@
 """Orchestrator loader utility."""
 import yaml
 from pathlib import Path
-from src.services.orchestrator import Orchestrator
+from src.services.core.orchestrator import Orchestrator
 from src.domain.models.orchestrator_config import OrchestratorConfig
 
 def load_orchestrator() -> Orchestrator:

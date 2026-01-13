@@ -2,6 +2,7 @@
 
 import click
 from datetime import datetime, timedelta
+from typing import Any, Dict
 
 
 class AnalysisRunner:

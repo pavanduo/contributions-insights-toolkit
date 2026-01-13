@@ -1,7 +1,7 @@
 """Validation Service - Type-safe with custom exceptions."""
 
-from src.services.validation_checkers import *
-from src.services.validation_helpers import *
+from src.services.core.validation_checkers import *
+from src.services.core.validation_helpers import *
 from src.exceptions import ValidationError
 
 

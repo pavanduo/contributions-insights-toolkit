@@ -1,6 +1,6 @@
 """Comparison and ranking generation service."""
 from typing import List, Dict
-from src.services.dependency_factory import DependencyFactory
+from src.services.core.dependency_factory import DependencyFactory
 
 class ComparisonService:
     """Handles comparison and ranking generation."""
@@ -29,5 +29,5 @@ class ComparisonService:
     
     def generate_checklist(self, username: str) -> str:
         """Generate checklist - shows AI workflow steps."""
-        from src.services.checklist_workflow import show_checklist_workflow
-        return show_checklist_workflow(username, self.data_dir, self.output_dir)
+        from src.services.pre_checks.code_review_workflow import show_code_review_workflow
+        return show_code_review_workflow(username, self.data_dir, self.output_dir)

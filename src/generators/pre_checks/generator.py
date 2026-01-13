@@ -19,5 +19,5 @@ class PreChecksGenerator:
         
         Returns path to the workflow guide that shows next steps.
         """
-        from src.services.code_review_workflow import show_code_review_workflow
+        from src.services.pre_checks.code_review_workflow import show_code_review_workflow
         return show_code_review_workflow(username, self.data_dir, self.output_dir)

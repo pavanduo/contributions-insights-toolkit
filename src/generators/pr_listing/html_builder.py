@@ -2,7 +2,7 @@
 import json
 from datetime import datetime
 from typing import Dict, List
-from src.services.template_renderer import TemplateRenderer
+from src.services.core.template_renderer import TemplateRenderer
 from src.domain.models.html_builder_context import HTMLBuilderContext
 from .tier_config import get_tier
 from .data_builder import build_basic_stats, build_tier_data, build_acceptability_data, build_pr_table_data, build_pr_comments_data

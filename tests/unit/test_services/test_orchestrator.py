@@ -4,7 +4,7 @@ Tests for Orchestrator - Dependency Injection Pattern
 
 import pytest
 from unittest.mock import Mock
-from src.services.orchestrator import Orchestrator
+from src.services.core.orchestrator import Orchestrator
 from src.domain.models.orchestrator_config import OrchestratorConfig
 
 

@@ -5,7 +5,7 @@ Uses the data fetched yesterday to generate reports with restored templates
 """
 
 from pathlib import Path
-from src.services.dependency_factory import DependencyFactory
+from src.services.core.dependency_factory import DependencyFactory
 
 def main():
     print("=" * 60)
