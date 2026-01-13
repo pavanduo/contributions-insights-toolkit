@@ -73,28 +73,3 @@ class GitHubFetcher:
         owner, repo_name = self.repo.split('/')
         return f'query {{ repository(owner: "{owner}", name: "{repo_name}") {{ pullRequest(number: {pr_number}) {{ reviews(first: 100) {{ nodes {{ author {{ login }} body createdAt commit {{ oid }} url }} }} reviewThreads(first: 100) {{ nodes {{ comments(first: 100) {{ nodes {{ author {{ login }} body createdAt path line originalCommit {{ oid }} url }} }} }} }} comments(first: 100) {{ nodes {{ author {{ login }} body createdAt url }} }} }} }} }}'
     
-    def _parse_unified_diff(self, diff_text: str) -> Dict[str, str]:
-        """Parse unified diff into {file_path: diff_content}."""
-        diffs_by_file = {}
-        current_file = None
-        current_diff = []
-        
-        for line in diff_text.split('\n'):
-            if line.startswith('diff --git'):
-                # Save previous file's diff
-                if current_file:
-                    diffs_by_file[current_file] = '\n'.join(current_diff)
-                # Start new file
-                # Format: diff --git a/path/to/file b/path/to/file
-                parts = line.split(' ')
-                if len(parts) >= 4:
-                    current_file = parts[2][2:]  # Remove 'a/' prefix
-                current_diff = []
-            elif current_file:
-                current_diff.append(line)
-        
-        # Save last file
-        if current_file:
-            diffs_by_file[current_file] = '\n'.join(current_diff)
-        
-        return diffs_by_file

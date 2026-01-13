@@ -2,7 +2,7 @@
 from typing import Dict
 
 def parse_unified_diff(diff_text: str) -> Dict[str, str]:
-    """Parse unified diff into {file_path: diff_content}."""
+    """Parse unified diff."""
     diffs, file, lines = {}, None, []
     for line in diff_text.split('\n'):
         if line.startswith('diff --git'):

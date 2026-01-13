@@ -4,24 +4,17 @@ from .tier_config import get_tier
 
 def build_basic_stats(ctx) -> Dict:
     """Build basic statistics."""
-    pr_count = len(ctx.all_prs)
-    valid_count = len(ctx.analyzed_data['valid'])
-    ignored_count = len(ctx.analyzed_data['ignored'])
-    original_count = sum(len(ctx.raw_by_pr.get(pr, [])) for pr in ctx.all_prs)
-    avg_valid = valid_count / pr_count if pr_count > 0 else 0
-    return {'pr_count': pr_count, 'valid_count': valid_count, 'ignored_count': ignored_count, 
-            'original_count': original_count, 'avg_valid': avg_valid}
+    pc = len(ctx.all_prs)
+    vc, ic = len(ctx.analyzed_data['valid']), len(ctx.analyzed_data['ignored'])
+    oc = sum(len(ctx.raw_by_pr.get(pr, [])) for pr in ctx.all_prs)
+    return {'pr_count': pc, 'valid_count': vc, 'ignored_count': ic, 'original_count': oc, 'avg_valid': vc / pc if pc > 0 else 0}
 
 def build_tier_data(ctx, pr_count: int, avg_valid: float) -> Dict:
     """Build tier-related data."""
-    tier_percentages = {tier: (count / pr_count * 100) if pr_count > 0 else 0 
-                        for tier, count in ctx.tier_dist.items()}
-    avg_tier_info = get_tier(int(avg_valid))
-    tier_emoji_map = {'diamond': '💎', 'gold': '🥇', 'silver': '🥈', 'copper': '🥉',
-                      'low': '📊', 'medium': '⚠️', 'bad': '⛔', 'worst': '🚨'}
-    avg_tier_emoji = tier_emoji_map.get(avg_tier_info['tier'], '📊')
-    return {'tier_percentages': tier_percentages, 'avg_tier_info': avg_tier_info, 
-            'avg_tier_emoji': avg_tier_emoji}
+    tp = {t: (c / pr_count * 100) if pr_count > 0 else 0 for t, c in ctx.tier_dist.items()}
+    ati = get_tier(int(avg_valid))
+    em = {'diamond': '💎', 'gold': '🥇', 'silver': '🥈', 'copper': '🥉', 'low': '📊', 'medium': '⚠️', 'bad': '⛔', 'worst': '🚨'}
+    return {'tier_percentages': tp, 'avg_tier_info': ati, 'avg_tier_emoji': em.get(ati['tier'], '📊')}
 
 def build_acceptability_data(ctx, pr_count: int) -> Dict:
     """Build acceptable/unacceptable percentages."""
