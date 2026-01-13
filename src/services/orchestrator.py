@@ -121,8 +121,15 @@ class Orchestrator:
         print(f"    and analyze all forests/paths. Extract high-quality advice")
         print(f"    with WHAT/WHERE/WHY/HOW and code into generate_final_checklist_html.py'")
         
-        print(f"\n📄 Step 4/3: Generate HTML")
+        print(f"\n📄 Step 4/5: Generate HTML (for viewing)")
         print(f"   Run: python generate_final_checklist_html.py")
+        
+        print(f"\n📝 Step 5/5: Generate Markdown (for pre-commit hook)")
+        print(f"   Run: python generate_markdown_checklist.py {username}")
+        
+        print(f"\n🪝 Step 6/5: Install pre-commit hook (optional)")
+        print(f"   Run: TARGET_REPO=/path/to/duolingo-android USERNAME={username} ./scripts/install_private_hook.sh")
+        print(f"   Or: toolkit checklist {username} --auto-install")
         
         output_path = self.output_dir / username / 'claude_deep_analysis_checklist.html'
         

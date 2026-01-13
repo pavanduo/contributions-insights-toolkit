@@ -113,7 +113,7 @@ every item gets the deep semantic analysis it deserves.
 
 ---
 
-### **Step 5: Generate Your HTML Checklist**
+### **Step 5: Generate Your HTML Checklist (for viewing)**
 
 ```bash
 python generate_final_checklist_html.py
@@ -128,7 +128,63 @@ python generate_final_checklist_html.py
 
 ---
 
-### **Step 6: View Your Checklist**
+### **Step 6: Generate Markdown Checklist (for pre-commit hook)**
+
+```bash
+python generate_markdown_checklist.py <your-username>
+```
+
+**Example:**
+```bash
+python generate_markdown_checklist.py pavanduo
+```
+
+**What it does:**
+- Converts your 138 HTML advice items to Markdown format
+- Creates a checklist compatible with the pre-commit hook
+- Saves to `output/<username>_precommit_checklist.md`
+
+**Output:**
+```
+✅ Markdown checklist generated!
+📄 Saved to: output/pavanduo_precommit_checklist.md
+📊 Total items: 138
+   - 🔴 HIGH: 33
+   - 🟡 MEDIUM: 63
+   - 🟢 LOW: 42
+```
+
+---
+
+### **Step 7: Install Pre-Commit Hook (Optional but Recommended)**
+
+```bash
+TARGET_REPO=/path/to/duolingo-android USERNAME=<your-username> ./scripts/install_private_hook.sh
+```
+
+**Example:**
+```bash
+TARGET_REPO=~/Workspace/Android/duolingo-android USERNAME=pavanduo ./scripts/install_private_hook.sh
+```
+
+**What it does:**
+- ✅ Copies markdown checklist to `$HOME/duolingo-checklists/`
+- ✅ Installs smart pre-commit hook in `duolingo-android/.git/hooks/`
+- ✅ Hook shows relevant sections before each commit
+- ✅ Interactive confirmation before allowing commit
+- ✅ Completely private (not tracked by git)
+
+**Hook Features:**
+- 🎯 **Smart Section Detection**: Only shows sections relevant to your changes
+  - Detects: RxJava, Experiments, Tests, UI, Kotlin, etc.
+- 🚦 **Confidence Badges**: 🔴 HIGH, 🟡 MEDIUM, 🟢 LOW
+- ✋ **Interactive Confirmation**: Asks if you've reviewed before commit
+- 🔇 **Silent Mode**: Only activates when relevant patterns detected
+- 🚫 **Emergency Bypass**: Use `--no-verify` flag if needed
+
+---
+
+### **Step 8: View Your HTML Checklist**
 
 ```bash
 open output/<username>/claude_deep_analysis_checklist.html

@@ -21,10 +21,16 @@ python claude_deep_analysis.py
 and analyze all items. Extract high-quality advice with 
 WHAT/WHERE/WHY/HOW and code into generate_final_checklist_html.py"
 
-# 5. Generate HTML
+# 5. Generate HTML (for viewing)
 python generate_final_checklist_html.py
 
-# 6. Open it!
+# 6. Generate Markdown (for pre-commit hook)
+python generate_markdown_checklist.py <your-username>
+
+# 7. Install pre-commit hook (optional, recommended)
+TARGET_REPO=/path/to/duolingo-android USERNAME=<your-username> ./scripts/install_private_hook.sh
+
+# 8. Open the HTML!
 open output/<your-username>/claude_deep_analysis_checklist.html
 ```
 
