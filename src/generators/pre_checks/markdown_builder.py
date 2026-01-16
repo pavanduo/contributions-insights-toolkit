@@ -147,6 +147,7 @@ _Generated with ❤️ by Claude in Cursor_
 
 
 def main():
+    """Generate markdown pre-commit checklist from JSON advice items."""
     if len(sys.argv) < 2:
         print("Usage: python generate_markdown_checklist.py <username>")
         print("\nExample:")
