@@ -58,7 +58,12 @@ class GitHubFetcher:
     
     def _build_gh_command(self, github_username: str, limit: int) -> str:
         """Build gh CLI command."""
-        return f'gh pr list --repo {self.repo} --author {github_username} --limit {limit} --state all --json number,title,author,createdAt,mergedAt,url'
+        fields = 'number,title,author,createdAt,mergedAt,url'
+        return (
+            f'gh pr list --repo {self.repo} '
+            f'--author {github_username} --limit {limit} '
+            f'--state all --json {fields}'
+        )
     
     def _fetch_pr_data(self, pr_number: int) -> Dict:
         """Fetch PR data including comments."""
@@ -74,12 +79,26 @@ class GitHubFetcher:
     
     def _create_query_string(self, owner: str, repo_name: str, pr_number: int) -> str:
         """Create GraphQL query string."""
+        # Build GraphQL parts separately to stay under 120 chars per line
+        reviews_part = (
+            'reviews(first: 100) { nodes { '
+            'author { login } body createdAt commit { oid } url } }'
+        )
+        threads_part = (
+            'reviewThreads(first: 100) { nodes { comments(first: 100) { nodes { '
+            'author { login } body createdAt path line originalCommit { oid } url } } } }'
+        )
+        comments_part = (
+            'comments(first: 100) { nodes { '
+            'author { login } body createdAt url } }'
+        )
+        
         return f'''query {{
   repository(owner: "{owner}", name: "{repo_name}") {{
     pullRequest(number: {pr_number}) {{
-      reviews(first: 100) {{ nodes {{ author {{ login }} body createdAt commit {{ oid }} url }} }}
-      reviewThreads(first: 100) {{ nodes {{ comments(first: 100) {{ nodes {{ author {{ login }} body createdAt path line originalCommit {{ oid }} url }} }} }} }}
-      comments(first: 100) {{ nodes {{ author {{ login }} body createdAt url }} }}
+      {reviews_part}
+      {threads_part}
+      {comments_part}
     }}
   }}
 }}'''
