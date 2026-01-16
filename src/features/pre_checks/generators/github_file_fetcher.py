@@ -1,10 +1,11 @@
 """GitHub file content fetching utilities."""
+from typing import Any
 import json
 import subprocess
 import base64
 
 
-def _run_gh_api_command(repo: str, file_path: str, commit_sha: str):
+def _run_gh_api_command(repo: str, file_path: str, commit_sha: str) -> Any:
     """Run gh api command to fetch file content."""
     return subprocess.run(
         ['gh', 'api', f'repos/{repo}/contents/{file_path}', '-f', f'ref={commit_sha}'],
@@ -26,7 +27,7 @@ class _GitHubFetchContext:
         self.base_sha = base_sha
 
 
-def _fetch_at_commit(file_path, context):
+def _fetch_at_commit(file_path, context) -> Any:
     """Fetch file content from GitHub at commit SHA."""
     try:
         result = _run_gh_api_command(context.repo, file_path, context.commit_sha)
@@ -38,13 +39,13 @@ def _fetch_at_commit(file_path, context):
         return None
 
 
-def _calculate_line_range(lines, line_number, context_lines):
+def _calculate_line_range(lines, line_number, context_lines) -> Any:
     """Calculate start and end line range."""
     start = max(0, line_number - context_lines - 1)
     end = min(len(lines), line_number + context_lines)
     return start, end
 
-def extract_code_from_file_content(file_content, line_number, context_lines=15):
+def extract_code_from_file_content(file_content, line_number, context_lines=15) -> Any:
     """Extract code around specific line number from file content."""
     if not file_content or not line_number:
         return ""
@@ -53,13 +54,13 @@ def extract_code_from_file_content(file_content, line_number, context_lines=15):
     return '\n'.join(lines[start:end])
 
 
-def _try_fetch_from_sha(file_path, ctx, sha, sha_type):
+def _try_fetch_from_sha(file_path, ctx, sha, sha_type) -> Any:
     """Try fetching from specific SHA."""
     print(f"\n   📥 Fetching {file_path} from {sha_type} {sha[:8]}...")
     fetch_ctx = _GitHubFetchContext(ctx.repo, sha, None)
     return _fetch_at_commit(file_path, fetch_ctx)
 
-def _fetch_from_commits(file_path, ctx):
+def _fetch_from_commits(file_path, ctx) -> Any:
     """Try fetching file from HEAD, then BASE commit."""
     if ctx.commit_sha:
         content = _try_fetch_from_sha(file_path, ctx, ctx.commit_sha, "HEAD")
@@ -70,7 +71,7 @@ def _fetch_from_commits(file_path, ctx):
     return None
 
 
-def fetch_full_file(file_path, commit_sha, base_sha):
+def fetch_full_file(file_path, commit_sha, base_sha) -> Any:
     """Fetch full file content from GitHub. SLAP: fetch → return."""
     ctx = _GitHubFetchContext("duolingo/duolingo-android", commit_sha, base_sha)
     file_content = _fetch_from_commits(file_path, ctx)

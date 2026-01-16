@@ -1,4 +1,5 @@
 """Fallback code extraction strategies."""
+from typing import Any
 import re
 
 
@@ -34,18 +35,18 @@ class _FallbackContext:
         self.body = body
 
 
-def _final_fallback(ctx):
+def _final_fallback(ctx) -> Any:
     """Final fallback: use comment text or generate error message."""
     if ctx.body and len(ctx.body) > 10:
         return f"[CONTEXT FROM COMMENT]\n{ctx.body}"
     return f"[NO CODE AVAILABLE] File: {ctx.file_path}, Line: {ctx.line_number}, Comment: {ctx.body}"
 
 
-def _try_code_blocks(body):
+def _try_code_blocks(body) -> Any:
     """Try extracting code blocks from comment."""
     return _extract_code_blocks_from_comment(body)
 
-def try_fallback_strategies(file_path, line_number, body):
+def try_fallback_strategies(file_path, line_number, body) -> Any:
     """Try fallback strategies: code blocks → inline → comment."""
     result = _try_code_blocks(body) or _extract_inline_code(body)
     return result if result else _final_fallback(_FallbackContext(file_path, line_number, body))

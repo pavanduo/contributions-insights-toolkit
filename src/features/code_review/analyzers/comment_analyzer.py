@@ -22,7 +22,7 @@ class CommentAnalyzer:
         filtered, categorized, metrics = self._process_comments(comments, pr_count)
         return self._build_result(filtered, categorized, metrics)
     
-    def _process_comments(self, comments: List[Dict], pr_count: int):
+    def _process_comments(self, comments: List[Dict], pr_count: int) -> Any:
         """Process comments through filter, categorizer, metrics."""
         filtered = self.filter.filter_comments(comments)
         categorized = self.categorizer.categorize_all(filtered['valid'])

@@ -26,7 +26,7 @@ class HTMLBuilder:
         template_data = self._prepare_template_data(context)
         return self.renderer.render('pr_listing/listing.html', template_data)
     
-    def _build_all_data_components(self, ctx, stats):
+    def _build_all_data_components(self, ctx, stats) -> Any:
         """Build all data components."""
         tier_data = build_tier_data(ctx, stats['pr_count'], stats['avg_valid'])
         accept_data = build_acceptability_data(ctx, stats['pr_count'])
@@ -34,7 +34,7 @@ class HTMLBuilder:
         pr_comments_data = build_pr_comments_data(ctx, self.repo)
         return tier_data, accept_data, pr_data, pr_comments_data
 
-    def _prepare_template_data(self, ctx):
+    def _prepare_template_data(self, ctx) -> Any:
         """Prepare data for Jinja2 template."""
         stats = build_basic_stats(ctx)
         tier_data, accept_data, pr_data, pr_comments_data = self._build_all_data_components(ctx, stats)

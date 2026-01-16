@@ -25,14 +25,14 @@ def format_field(field_name: str, value: str) -> str:
     return f"  - **{field_name}**: {truncated}\n"
 
 
-def _build_checklist_line(badge, title, item):
+def _build_checklist_line(badge, title, item) -> Any:
     """Build checklist markdown line with fields."""
     md = f"- [ ] {badge} **{title}**\n"
     md += format_field("What", item.get('what', ''))
     md += format_field("Why", item.get('why', ''))
     return md + "\n"
 
-def format_advice_as_checklist_item(item, idx):
+def format_advice_as_checklist_item(item, idx) -> Any:
     """Format advice item as markdown."""
     title = truncate_text(item['title'], 80)
     badge = get_confidence_badge(item['confidence'])

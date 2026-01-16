@@ -49,6 +49,6 @@ class UserDataManager:
         """Write data to file."""
         self.json_handler.write(path, data)
     
-    def _read(self, path: Path):
+    def _read(self, path: Path) -> Any:
         """Read data from file."""
         return self.json_handler.read(path)

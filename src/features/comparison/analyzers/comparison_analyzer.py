@@ -36,10 +36,10 @@ class ComparisonAnalyzer:
         end = start + timedelta(weeks=weeks)
         return [c for c in comments if start <= datetime.strptime(c['created_at'][:10], '%Y-%m-%d') < end]
     
-    def _analyze_single_engineer(self, cfg):
+    def _analyze_single_engineer(self, cfg) -> Any:
         """Analyze single engineer from config."""
         return self.analyze_engineer(cfg['username'], cfg.get('start_date'), cfg.get('weeks', 26))
 
-    def compare_engineers(self, engineer_configs):
+    def compare_engineers(self, engineer_configs) -> Any:
         """Compare engineers."""
         return {cfg['username']: self._analyze_single_engineer(cfg) for cfg in engineer_configs}

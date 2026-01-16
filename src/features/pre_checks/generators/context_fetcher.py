@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Prepare comments with 100% REAL CODE (≤100 lines)."""
+from typing import Any
 from .diff_extractor import extract_code_from_diff
 from .github_file_fetcher import fetch_full_file, extract_code_from_file_content
 from .fallback_strategies import try_fallback_strategies
@@ -14,7 +15,7 @@ from .comment_processor import (
 )
 
 
-def _strategy_from_diff(file_path, line_number, pr_diff):
+def _strategy_from_diff(file_path, line_number, pr_diff) -> Any:
     """Strategy 1: Extract from PR diff."""
     if file_path and file_path in pr_diff:
         diff_content = pr_diff[file_path]
@@ -26,7 +27,7 @@ def _strategy_from_diff(file_path, line_number, pr_diff):
     return ""
 
 
-def _strategy_from_full_file(file_path, line_number, context):
+def _strategy_from_full_file(file_path, line_number, context) -> Any:
     """Strategy 2&3: Fetch full file from GitHub."""
     if not file_path:
         return ""
@@ -36,7 +37,7 @@ def _strategy_from_full_file(file_path, line_number, context):
     return extract_code_from_file_content(file_content, line_number, 15) if line_number else file_content
 
 
-def _fetch_code_for_comment(comment, pr_diff, context):
+def _fetch_code_for_comment(comment, pr_diff, context) -> Any:
     """Fetch code using strategies. SLAP: params → diff → file → fallback."""
     file_path = comment.get('file_path', comment.get('path', ''))
     line_number = comment.get('line') or comment.get('original_line')
@@ -50,7 +51,7 @@ def _fetch_code_for_comment(comment, pr_diff, context):
     return try_fallback_strategies(file_path, line_number, body)
 
 
-def _process_pr(pr_num, pr_comments, ctx):
+def _process_pr(pr_num, pr_comments, ctx) -> Any:
     """Process all comments in a PR."""
     pr_diff = ctx.fetcher.fetch_pr_files(pr_num) if pr_num else {}
     if pr_num not in ctx.commit_cache:
@@ -64,19 +65,19 @@ def _process_pr(pr_num, pr_comments, ctx):
     return results
 
 
-def _setup_context(repo):
+def _setup_context(repo) -> Any:
     """Setup processing context."""
     from src.infrastructure.github.github_fetcher import GitHubFetcher
     return GitHubFetcher(repo=repo)
 
-def _process_all_prs(by_pr, ctx):
+def _process_all_prs(by_pr, ctx) -> Any:
     """Process all PRs and collect results."""
     results = []
     for pr_num, pr_comments in by_pr.items():
         results.extend(_process_pr(pr_num, pr_comments, ctx))
     return results
 
-def main():
+def main() -> Any:
     """Prepare comments with 100% REAL code."""
     username, repo = "pavanduo", "duolingo/duolingo-android"
     valid_comments, pr_lookup = load_comments_data(username)

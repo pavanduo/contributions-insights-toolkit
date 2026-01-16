@@ -3,20 +3,20 @@ from typing import Any, Dict, List
 import click
 
 
-def execute_analysis(config):
+def execute_analysis(config) -> Any:
     """Execute the analysis."""
     orch = _create_orchestrator(config['repo'])
     _process_all_users(orch, config['users'])
     _finalize_analysis(orch, config)
 
 
-def _create_orchestrator(repo):
+def _create_orchestrator(repo) -> Any:
     """Create orchestrator instance."""
     from src.services.core.orchestrator import Orchestrator
     return Orchestrator(repo)
 
 
-def _process_all_users(orch, users):
+def _process_all_users(orch, users) -> Any:
     """Process all users."""
     for user_cfg in users:
         click.echo(f"\n{'='*60}\nProcessing {user_cfg['username']}...\n{'='*60}")
@@ -24,7 +24,7 @@ def _process_all_users(orch, users):
         orch.generate_pr_listing(user_cfg['username'])
 
 
-def _finalize_analysis(orch, config):
+def _finalize_analysis(orch, config) -> Any:
     """Finalize analysis with comparisons."""
     if config.get('pr_comparison'):
         orch.generate_pr_comparison(config['pr_comparison'])

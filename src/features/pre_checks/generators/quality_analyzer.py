@@ -37,7 +37,7 @@ def _print_quality_stats(counts: dict, total: int) -> None:
     print(f"\n✅ TOTAL USABLE CONTEXT: {total_usable}/{total} ({total_usable/total*100:.1f}%)")
 
 
-def analyze_code_quality(comments_with_real_code):
+def analyze_code_quality(comments_with_real_code) -> Any:
     """Analyze and print code quality statistics. SLAP: count → print → return."""
     counts = _count_by_category(comments_with_real_code)
     _print_quality_stats(counts, len(comments_with_real_code))

@@ -1,4 +1,5 @@
 """Markdown section generators for checklist."""
+from typing import Any
 from datetime import datetime
 from .markdown_formatter import format_advice_as_checklist_item
 
@@ -31,7 +32,7 @@ This checklist is **automatically shown before each commit** based on what you'r
 """
 
 
-def _build_category_section(category, items):
+def _build_category_section(category, items) -> Any:
     """Build markdown for single category."""
     md = f"## {category}\n\n"
     md += f"**{len(items)} items** | Based on your past code reviews\n\n"
@@ -39,7 +40,7 @@ def _build_category_section(category, items):
         md += format_advice_as_checklist_item(item, idx)
     return md + "---\n\n"
 
-def generate_categories_markdown(by_category):
+def generate_categories_markdown(by_category) -> Any:
     """Generate markdown for all categories."""
     return "".join(_build_category_section(cat, items) for cat, items in by_category)
 

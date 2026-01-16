@@ -16,11 +16,11 @@ def get_tier(valid_count: int) -> dict:
     tier_info = _find_tier_info(valid_count)
     return tier_info or _get_worst_tier()
 
-def _sum_tiers(tier_dist, tier_names):
+def _sum_tiers(tier_dist, tier_names) -> Any:
     """Sum counts for given tier names."""
     return sum(tier_dist.get(name, 0) for name in tier_names)
 
-def calculate_acceptability(tier_dist):
+def calculate_acceptability(tier_dist) -> Any:
     """Calculate acceptable vs unacceptable."""
     acceptable = _sum_tiers(tier_dist, ['diamond', 'gold', 'silver', 'copper'])
     unacceptable = _sum_tiers(tier_dist, ['low', 'medium', 'bad', 'worst'])
@@ -28,7 +28,7 @@ def calculate_acceptability(tier_dist):
 
 # Private helpers
 
-def _find_tier_info(valid_count: int):
+def _find_tier_info(valid_count: int) -> Any:
     """Find matching tier info."""
     for min_c, max_c, tier, label, color, emoji, desc in TIERS:
         if min_c <= valid_count <= max_c:

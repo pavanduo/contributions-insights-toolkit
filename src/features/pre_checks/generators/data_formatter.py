@@ -3,6 +3,7 @@
 Claude Deep Analysis - Every forest/path analyzed by Claude intelligence.
 NO pattern matching, only deep semantic understanding.
 """
+from typing import Any
 import json
 from pathlib import Path
 from collections import defaultdict
@@ -28,7 +29,7 @@ def _separate_forests_and_paths(by_pr_file: defaultdict) -> tuple:
     return forests, single_paths
 
 
-def load_data():
+def load_data() -> Any:
     """Load all comments grouped by forest/path. SLAP: load → group → separate."""
     with open('output/pavanduo/comments_with_full_code.json', 'r') as f:
         comments = json.load(f)
@@ -66,7 +67,7 @@ def _print_summary(output_file: Path, forests: list) -> None:
     _print_preview(forests)
 
 
-def main():
+def main() -> Any:
     """Display items in batches for Claude to analyze. SLAP: load → write → summarize."""
     forests, single_paths = load_data()
     _print_stats(forests, single_paths)

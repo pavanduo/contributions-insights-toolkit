@@ -7,13 +7,13 @@ class StatsCalculator:
     """Calculates PR breakdown statistics. All methods ≤5 lines (SLAP)."""
     
     @staticmethod
-    def _is_ai_author(comment):
+    def _is_ai_author(comment) -> Any:
         """Check if comment author is AI."""
         author = (comment.get('author', '') or comment.get('comment_author', '')).lower()
         return any(ai in author for ai in ['graphite', 'copilot'])
 
     @staticmethod
-    def count_ai_reviews(comments):
+    def count_ai_reviews(comments) -> Any:
         """Count AI review comments."""
         return sum(1 for c in comments if StatsCalculator._is_ai_author(c))
     

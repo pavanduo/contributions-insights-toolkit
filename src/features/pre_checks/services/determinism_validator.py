@@ -12,13 +12,13 @@ from .hash_computer import compute_advice_hash
 from .cache_comparator import compare_with_cached
 
 
-def _write_hash_file(hash_file, advice_hash):
+def _write_hash_file(hash_file, advice_hash) -> Any:
     """Write hash to file and print confirmation."""
     hash_file.write_text(f"{advice_hash}\n")
     print(f"   ✅ Saved determinism hash: {advice_hash[:16]}...")
 
 
-def save_determinism_check(advice_items, username, output_dir):
+def save_determinism_check(advice_items, username, output_dir) -> Any:
     """Save hash for determinism verification."""
     advice_hash = compute_advice_hash(advice_items)
     hash_file = output_dir / f"{username}_advice_hash.txt"
@@ -42,7 +42,7 @@ def _print_mismatch_result(previous_hash: str, current_hash: str) -> None:
     print(f"      - Non-deterministic behavior")
 
 
-def _check_hashes(current_hash, previous_hash):
+def _check_hashes(current_hash, previous_hash) -> Any:
     """Compare hashes and print result."""
     if current_hash == previous_hash:
         _print_match_result(current_hash)
@@ -51,7 +51,7 @@ def _check_hashes(current_hash, previous_hash):
     return False
 
 
-def verify_determinism(advice_items, username, output_dir):
+def verify_determinism(advice_items, username, output_dir) -> Any:
     """Verify advice matches previous run."""
     hash_file = output_dir / f"{username}_advice_hash.txt"
     if not hash_file.exists():
