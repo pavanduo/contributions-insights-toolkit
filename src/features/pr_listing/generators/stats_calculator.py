@@ -7,15 +7,15 @@ class StatsCalculator:
     """Calculates PR breakdown statistics. All methods ≤5 lines (SLAP)."""
     
     @staticmethod
-    def count_ai_reviews(comments: List[Dict]) -> int:
+    def _is_ai_author(comment):
+        """Check if comment author is AI."""
+        author = (comment.get('author', '') or comment.get('comment_author', '')).lower()
+        return any(ai in author for ai in ['graphite', 'copilot'])
+
+    @staticmethod
+    def count_ai_reviews(comments):
         """Count AI review comments."""
-        return sum(
-            1 for c in comments
-            if any(
-                ai in (c.get('author', '') or c.get('comment_author', '')).lower()
-                for ai in ['graphite', 'copilot']
-            )
-        )
+        return sum(1 for c in comments if StatsCalculator._is_ai_author(c))
     
     @staticmethod
     def group_by_pr(raw: List[Dict], analyzed: Dict) -> Tuple[Dict, Dict, Dict]:

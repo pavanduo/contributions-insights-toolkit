@@ -79,17 +79,25 @@ def _process_pr(pr_num, pr_comments, ctx):
     return results
 
 
+def _setup_context(repo):
+    """Setup processing context."""
+    from src.infrastructure.github.github_fetcher import GitHubFetcher
+    return GitHubFetcher(repo=repo)
+
+def _process_all_prs(by_pr, ctx):
+    """Process all PRs and collect results."""
+    results = []
+    for pr_num, pr_comments in by_pr.items():
+        results.extend(_process_pr(pr_num, pr_comments, ctx))
+    return results
+
 def main():
     """Prepare comments with 100% REAL code."""
     username, repo = "pavanduo", "duolingo/duolingo-android"
     valid_comments, pr_lookup = load_comments_data(username)
-    from src.infrastructure.github.github_fetcher import GitHubFetcher
-    fetcher = GitHubFetcher(repo=repo)
     by_pr = group_comments_by_pr(valid_comments)
-    ctx, results = _ProcessContext(fetcher, repo, pr_lookup), []
-    for pr_num, pr_comments in by_pr.items():
-        results.extend(_process_pr(pr_num, pr_comments, ctx))
-    save_processed_comments(username, results)
+    ctx = _ProcessContext(_setup_context(repo), repo, pr_lookup)
+    save_processed_comments(username, _process_all_prs(by_pr, ctx))
 
 
 if __name__ == '__main__':
