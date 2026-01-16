@@ -67,18 +67,19 @@ def group_by_category(advice_items):
     return sorted(by_category.items(), key=lambda x: (-len(x[1]), x[0]))
 
 
-def generate_html(username, advice_items):
-    """Generate beautiful HTML checklist with master-detail design."""
+def _format_text_with_markdown(text):
+    """Convert markdown backticks to HTML code tags."""
     import html as html_module
-    
-    categories = group_by_category(advice_items)
-    total_items = len(advice_items)
-    
-    # Count by confidence
-    from collections import Counter
-    confidence_counts = Counter(item['confidence'] for item in advice_items)
-    
-    # Build category list for master panel
+    import re
+    # First escape HTML entities
+    text = html_module.escape(text)
+    # Then convert `code` to <code>code</code>
+    text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+    return text
+
+
+def _build_category_list_html(categories):
+    """Generate HTML for category list in master panel."""
     category_list_html = ""
     for i, (category, items) in enumerate(categories):
         high_count = sum(1 for item in items if item['confidence'] == 'HIGH')
@@ -100,110 +101,129 @@ def generate_html(username, advice_items):
             </div>
         </div>
         """
+    return category_list_html
+
+
+def _build_advice_item_html(item):
+    """Generate HTML for a single advice item."""
+    import html as html_module
     
-    # Build detail content for each category (backup HTML style)
+    confidence_class = {
+        'HIGH': 'confidence-high',
+        'MEDIUM': 'confidence-medium',
+        'LOW': 'confidence-low'
+    }.get(item['confidence'], 'confidence-low')
+    
+    confidence_label = {
+        'HIGH': 'High',
+        'MEDIUM': 'Medium',
+        'LOW': 'Low'
+    }.get(item['confidence'], 'Low')
+    
+    # Handle code example
+    code_example_html = ""
+    if item.get('code_example'):
+        code_example = item['code_example']
+        code_example = code_example.replace('```kotlin', '').replace('```', '').strip()
+        code_example = code_example.replace('❌ BAD:', 'BAD:').replace('✅ GOOD:', 'GOOD:')
+        code_example = code_example.replace('// ❌ BAD:', '// BAD:').replace('// ✅ GOOD:', '// GOOD:')
+        code_example = html_module.escape(code_example)
+        
+        code_example_html = f"""
+        <div class="code-example">
+            <pre><code>{code_example}</code></pre>
+        </div>
+        """
+    
+    # Format text with markdown
+    title_escaped = _format_text_with_markdown(item['title'])
+    what_escaped = _format_text_with_markdown(item['what'])
+    where_escaped = _format_text_with_markdown(item['where'])
+    why_escaped = _format_text_with_markdown(item['why'])
+    how_escaped = _format_text_with_markdown(item['how'])
+    
+    return f"""
+    <div class="advice-item">
+        <div class="advice-title">
+            <div class="advice-title-text">{title_escaped}</div>
+            <span class="confidence {confidence_class}">{confidence_label}</span>
+        </div>
+        <div class="advice-section">
+            <span class="advice-label">WHAT</span>
+            <span class="advice-text">{what_escaped}</span>
+        </div>
+        <div class="advice-section">
+            <span class="advice-label">WHERE</span>
+            <span class="advice-text">{where_escaped}</span>
+        </div>
+        <div class="advice-section">
+            <span class="advice-label">WHY</span>
+            <span class="advice-text">{why_escaped}</span>
+        </div>
+        <div class="advice-section">
+            <span class="advice-label">HOW</span>
+            <span class="advice-text">{how_escaped}</span>
+        </div>
+        {code_example_html}
+    </div>
+    """
+
+
+def _build_detail_content_html(categories):
+    """Generate HTML for detail panel content."""
     detail_content_html = ""
     for i, (category, items) in enumerate(categories):
         display_style = "block" if i == 0 else "none"
         
         items_html = ""
         for item in items:
-            confidence_class = {
-                'HIGH': 'confidence-high',
-                'MEDIUM': 'confidence-medium',
-                'LOW': 'confidence-low'
-            }.get(item['confidence'], 'confidence-low')
-            
-            confidence_label = {
-                'HIGH': 'High',
-                'MEDIUM': 'Medium',
-                'LOW': 'Low'
-            }.get(item['confidence'], 'Low')
-            
-            code_example_html = ""
-            if item.get('code_example'):
-                # Clean up code example: remove markdown code fences and escape HTML
-                code_example = item['code_example']
-                # Remove ```kotlin or ``` markers
-                code_example = code_example.replace('```kotlin', '').replace('```', '').strip()
-                # Remove emoji icons and clean up BAD/GOOD markers
-                code_example = code_example.replace('❌ BAD:', 'BAD:').replace('✅ GOOD:', 'GOOD:')
-                code_example = code_example.replace('// ❌ BAD:', '// BAD:').replace('// ✅ GOOD:', '// GOOD:')
-                # Escape HTML entities
-                code_example = html_module.escape(code_example)
-                
-                code_example_html = f"""
-                <div class="code-example">
-                    <pre><code>{code_example}</code></pre>
-                </div>
-                """
-            
-            # Escape HTML in text content and convert markdown inline code
-            def format_text_with_code(text):
-                """Convert markdown backticks to HTML code tags."""
-                import re
-                # First escape HTML entities
-                text = html_module.escape(text)
-                # Then convert `code` to <code>code</code>
-                text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
-                return text
-            
-            title_escaped = format_text_with_code(item['title'])
-            what_escaped = format_text_with_code(item['what'])
-            where_escaped = format_text_with_code(item['where'])
-            why_escaped = format_text_with_code(item['why'])
-            how_escaped = format_text_with_code(item['how'])
-            
-            items_html += f"""
-            <div class="advice-item">
-                <div class="advice-title">
-                    <div class="advice-title-text">{title_escaped}</div>
-                    <span class="confidence {confidence_class}">{confidence_label}</span>
-                </div>
-                <div class="advice-section">
-                    <span class="advice-label">WHAT</span>
-                    <span class="advice-text">{what_escaped}</span>
-                </div>
-                <div class="advice-section">
-                    <span class="advice-label">WHERE</span>
-                    <span class="advice-text">{where_escaped}</span>
-                </div>
-                <div class="advice-section">
-                    <span class="advice-label">WHY</span>
-                    <span class="advice-text">{why_escaped}</span>
-                </div>
-                <div class="advice-section">
-                    <span class="advice-label">HOW</span>
-                    <span class="advice-text">{how_escaped}</span>
-                </div>
-                {code_example_html}
-            </div>
-            """
+            items_html += _build_advice_item_html(item)
         
         detail_content_html += f"""
-        <div class="detail-category-content" data-category="{i}" style="display: {display_style};">
+        <div class="category-detail" id="category-{i}" style="display: {display_style};">
             <div class="detail-category-header">
                 <h2>{category}</h2>
-                <p class="detail-category-count">{len(items)} items</p>
+                <div class="detail-category-count">{len(items)} items</div>
             </div>
-            {items_html}
+            <div class="category-content">
+                {items_html}
+            </div>
         </div>
         """
+    return detail_content_html
+
+
+def generate_html(username, advice_items):
+    """Generate beautiful HTML checklist with master-detail design."""
+    categories = group_by_category(advice_items)
+    total_items = len(advice_items)
     
-    return f"""<!DOCTYPE html>
+    # Count by confidence
+    from collections import Counter
+    confidence_counts = Counter(item['confidence'] for item in advice_items)
+    
+    # Build HTML components using extracted methods
+    category_list_html = _build_category_list_html(categories)
+    detail_content_html = _build_detail_content_html(categories)
+    
+    # Generate complete HTML page
+    html_content = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Duolingo Android Pre-Commit Checklist - {username}</title>
+    <title>Pre-Commit Checklist - {username}</title>
     <style>
-        * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        /* Technical Minimalism Design (developer.android.com style) */
+        * {{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }}
         
         body {{
-            font-family: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-family: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
             background: #f8f9fa;
-            height: 100vh;
-            overflow: hidden;
             color: #202124;
         }}
         
@@ -404,7 +424,10 @@ def generate_html(username, advice_items):
             font-weight: 400;
         }}
         
-        /* Advice Item - Clean Material Design */
+        .category-detail {{
+            display: none;
+        }}
+        
         .advice-item {{
             background: #fff;
             border: 1px solid #e8eaed;
@@ -504,18 +527,18 @@ def generate_html(username, advice_items):
         /* Scrollbar styling - Subtle Material Design */
         .category-list::-webkit-scrollbar,
         .detail-content::-webkit-scrollbar {{
-            width: 6px;
+            width: 12px;
         }}
         
         .category-list::-webkit-scrollbar-track,
         .detail-content::-webkit-scrollbar-track {{
-            background: transparent;
+            background: #f1f3f4;
         }}
         
         .category-list::-webkit-scrollbar-thumb,
         .detail-content::-webkit-scrollbar-thumb {{
             background: #dadce0;
-            border-radius: 3px;
+            border-radius: 6px;
         }}
         
         .category-list::-webkit-scrollbar-thumb:hover,
@@ -554,7 +577,7 @@ def generate_html(username, advice_items):
                 </div>
             </div>
             
-            <!-- Detail Panel (Right) - Rich backup style -->
+            <!-- Detail Panel (Right) -->
             <div class="detail-panel">
                 <div class="detail-content">
                     {detail_content_html}
@@ -565,27 +588,26 @@ def generate_html(username, advice_items):
     
     <script>
         // Category navigation
-        document.querySelectorAll('.category-item').forEach(item => {{
+        const categoryItems = document.querySelectorAll('.category-item');
+        const categoryDetails = document.querySelectorAll('.category-detail');
+        
+        categoryItems.forEach((item, index) => {{
             item.addEventListener('click', () => {{
-                // Update active state
-                document.querySelectorAll('.category-item').forEach(i => i.classList.remove('active'));
+                // Update active category
+                categoryItems.forEach(c => c.classList.remove('active'));
                 item.classList.add('active');
                 
-                // Show corresponding detail content
-                const categoryIndex = item.dataset.category;
-                document.querySelectorAll('.detail-category-content').forEach(content => {{
-                    content.style.display = content.dataset.category === categoryIndex ? 'block' : 'none';
-                }});
-                
-                // Scroll to top of detail panel
-                document.querySelector('.detail-content').scrollTop = 0;
+                // Show corresponding detail
+                categoryDetails.forEach(d => d.style.display = 'none');
+                document.getElementById(`category-${{index}}`).style.display = 'block';
             }});
         }});
     </script>
 </body>
-</html>"""
-
-
+</html>
+    """
+    
+    return html_content
 
 
 def main():
@@ -594,39 +616,38 @@ def main():
     
     print(f"\n{'='*80}")
     print(f"📋 GENERATING HTML CHECKLIST FOR {username}")
-    print(f"{'='*80}\n")
-    
-    # Load advice items from JSON (created by Claude in Cursor)
-    print("📂 Loading advice items from JSON...")
-    advice_items = load_advice_items(username)
-    print(f"✅ Loaded {len(advice_items)} advice items\n")
-    
-    # Generate HTML
-    print("🎨 Generating HTML...")
-    html = generate_html(username, advice_items)
-    
-    # Save to output
-    output_dir = Path(f"output/{username}")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / "claude_deep_analysis_checklist.html"
-    
-    with open(output_file, 'w', encoding='utf-8') as f:
-        f.write(html)
-    
-    print(f"✅ HTML generated!\n")
     print(f"{'='*80}")
-    print(f"📄 Saved to: {output_file}")
-    print(f"📊 Total items: {len(advice_items)}")
     
-    # Count by confidence
+    advice_items = load_advice_items(username)
+    
+    if not advice_items:
+        return
+    
+    print(f"\n📂 Loading advice items from JSON...")
+    print(f"✅ Loaded {len(advice_items)} advice items")
+    
+    print(f"\n🎨 Generating HTML...")
+    html_content = generate_html(username, advice_items)
+    
+    # Save HTML
+    output_file = Path(f"output/{username}/claude_deep_analysis_checklist.html")
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    output_file.write_text(html_content)
+    
+    print(f"✅ HTML generated!")
+    
+    # Show stats
     from collections import Counter
     confidence_counts = Counter(item['confidence'] for item in advice_items)
+    
+    print(f"\n{'='*80}")
+    print(f"📄 Saved to: {output_file}")
+    print(f"📊 Total items: {len(advice_items)}")
     print(f"   - 🔴 HIGH: {confidence_counts.get('HIGH', 0)}")
     print(f"   - 🟡 MEDIUM: {confidence_counts.get('MEDIUM', 0)}")
     print(f"   - 🟢 LOW: {confidence_counts.get('LOW', 0)}")
-    print(f"{'='*80}\n")
-    
-    print("📝 Next step:")
+    print(f"{'='*80}")
+    print(f"\n📝 Next step:")
     print(f"   python generate_markdown_checklist.py {username}")
     print()
 
