@@ -7,24 +7,29 @@ import json
 from pathlib import Path
 from collections import defaultdict
 
-def load_data():
-    """Load all comments grouped by forest/path."""
-    with open('output/pavanduo/comments_with_full_code.json', 'r') as f:
-        comments = json.load(f)
-    
-    # Group by (PR, File)
+def _group_comments_by_pr_file(comments: list) -> defaultdict:
+    """Group comments by (PR, File) key."""
     by_pr_file = defaultdict(list)
     for c in comments:
         key = (c['pr_number'], c['file_path'])
         by_pr_file[key].append(c)
-    
+    return by_pr_file
+
+
+def _separate_forests_and_paths(by_pr_file: defaultdict) -> tuple:
+    """Separate grouped comments into forests (>1) and single paths (=1)."""
     forests = [(k, v) for k, v in by_pr_file.items() if len(v) > 1]
     single_paths = [(k, v) for k, v in by_pr_file.items() if len(v) == 1]
-    
-    # Sort forests by size (largest first for better analysis)
-    forests.sort(key=lambda x: -len(x[1]))
-    
+    forests.sort(key=lambda x: -len(x[1]))  # Largest first
     return forests, single_paths
+
+
+def load_data():
+    """Load all comments grouped by forest/path. SLAP: load → group → separate."""
+    with open('output/pavanduo/comments_with_full_code.json', 'r') as f:
+        comments = json.load(f)
+    by_pr_file = _group_comments_by_pr_file(comments)
+    return _separate_forests_and_paths(by_pr_file)
 
 
 def _format_header(item_type: str, pr_num: int, file_path: str, comment_count: int) -> list:

@@ -7,18 +7,27 @@ import re
 import subprocess
 
 
+def _run_gh_api_command(repo: str, file_path: str, commit_sha: str):
+    """Run gh api command to fetch file content."""
+    return subprocess.run(
+        ['gh', 'api', f'repos/{repo}/contents/{file_path}', '-f', f'ref={commit_sha}'],
+        capture_output=True, text=True, timeout=10
+    )
+
+
+def _decode_github_content(result_stdout: str) -> str:
+    """Decode base64 content from GitHub API response."""
+    import base64
+    data = json.loads(result_stdout)
+    return base64.b64decode(data.get('content', '')).decode('utf-8', errors='ignore')
+
+
 def fetch_file_content_at_commit(repo, file_path, commit_sha):
-    """Fetch file content from GitHub at specific commit."""
+    """Fetch file content from GitHub at specific commit. SLAP: run → decode → return."""
     try:
-        result = subprocess.run(
-            ['gh', 'api', f'repos/{repo}/contents/{file_path}', '-f', f'ref={commit_sha}'],
-            capture_output=True, text=True, timeout=10
-        )
+        result = _run_gh_api_command(repo, file_path, commit_sha)
         if result.returncode == 0:
-            data = json.loads(result.stdout)
-            import base64
-            content = base64.b64decode(data.get('content', '')).decode('utf-8', errors='ignore')
-            return content
+            return _decode_github_content(result.stdout)
         return None
     except Exception as e:
         print(f"   ⚠️  Failed to fetch {file_path} at {commit_sha[:8]}: {e}")
@@ -114,17 +123,24 @@ def _group_by_pr(comments):
     return by_pr
 
 
+def _fetch_from_commits(file_path: str, repo: str, commit_sha: str, base_sha: str):
+    """Try fetching file from HEAD, then BASE commit."""
+    if commit_sha:
+        print(f"\n   📥 Fetching {file_path} from HEAD {commit_sha[:8]}...")
+        content = fetch_file_content_at_commit(repo, file_path, commit_sha)
+        if content:
+            return content
+    if base_sha:
+        print(f"\n   📥 Fetching {file_path} from BASE {base_sha[:8]}...")
+        return fetch_file_content_at_commit(repo, file_path, base_sha)
+    return None
+
+
 def _fetch_full_file(file_path, pr_num, commit_sha, base_sha, repo, file_content_cache):
-    """Fetch full file content from GitHub with caching."""
+    """Fetch full file content from GitHub with caching. SLAP: check cache → fetch → cache."""
     cache_key = f"{pr_num}:{file_path}"
     if cache_key not in file_content_cache:
-        file_content = None
-        if commit_sha:
-            print(f"\n   📥 Fetching {file_path} from HEAD {commit_sha[:8]}...")
-            file_content = fetch_file_content_at_commit(repo, file_path, commit_sha)
-        if not file_content and base_sha:
-            print(f"\n   📥 Fetching {file_path} from BASE {base_sha[:8]}...")
-            file_content = fetch_file_content_at_commit(repo, file_path, base_sha)
+        file_content = _fetch_from_commits(file_path, repo, commit_sha, base_sha)
         file_content_cache[cache_key] = file_content
     else:
         file_content = file_content_cache[cache_key]
@@ -285,23 +301,29 @@ def _get_commit_shas_cached(pr_num: int, repo: str, cache: dict) -> tuple:
     return commit_sha, base_sha
 
 
+def _build_comment_result(pr_num: int, comment: dict, code_snippet: str, pr_lookup: dict) -> dict:
+    """Build result dict for a single comment."""
+    return {
+        'pr_number': pr_num,
+        'pr_title': pr_lookup.get(pr_num, {}).get('title', ''),
+        'file_path': comment.get('file_path', comment.get('path', '')),
+        'comment_text': comment.get('body', ''),
+        'code_snippet': code_snippet,
+        'reviewer': comment.get('user', {}).get('login', 'unknown'),
+        'line': comment.get('line') or comment.get('original_line'),
+        'start_line': comment.get('start_line')
+    }
+
+
 def _process_pr_comments(pr_num, pr_comments, pr_diff, commit_sha, base_sha, repo, file_cache, pr_lookup):
-    """Process all comments for a single PR."""
+    """Process all comments for a single PR. SLAP: fetch → build → collect."""
     results = []
     for comment in pr_comments:
         code_snippet = _fetch_code_for_comment(
             comment, pr_num, pr_diff, commit_sha, base_sha, repo, file_cache
         )
-        results.append({
-            'pr_number': pr_num,
-            'pr_title': pr_lookup.get(pr_num, {}).get('title', ''),
-            'file_path': comment.get('file_path', comment.get('path', '')),
-            'comment_text': comment.get('body', ''),
-            'code_snippet': code_snippet,
-            'reviewer': comment.get('user', {}).get('login', 'unknown'),
-            'line': comment.get('line') or comment.get('original_line'),
-            'start_line': comment.get('start_line')
-        })
+        result = _build_comment_result(pr_num, comment, code_snippet, pr_lookup)
+        results.append(result)
     return results
 
 
