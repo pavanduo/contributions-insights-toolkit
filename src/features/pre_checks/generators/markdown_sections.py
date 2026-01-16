@@ -31,18 +31,17 @@ This checklist is **automatically shown before each commit** based on what you'r
 """
 
 
-def generate_categories_markdown(by_category: list) -> str:
+def _build_category_section(category, items):
+    """Build markdown for single category."""
+    md = f"## {category}\n\n"
+    md += f"**{len(items)} items** | Based on your past code reviews\n\n"
+    for idx, item in enumerate(items, 1):
+        md += format_advice_as_checklist_item(item, idx)
+    return md + "---\n\n"
+
+def generate_categories_markdown(by_category):
     """Generate markdown for all categories."""
-    md = ""
-    for category, items in by_category:
-        md += f"## {category}\n\n"
-        md += f"**{len(items)} items** | Based on your past code reviews\n\n"
-        
-        for idx, item in enumerate(items, 1):
-            md += format_advice_as_checklist_item(item, idx)
-        
-        md += "---\n\n"
-    return md
+    return "".join(_build_category_section(cat, items) for cat, items in by_category)
 
 
 def generate_markdown_footer() -> str:
