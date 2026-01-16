@@ -16,14 +16,13 @@ from .checklist_printer import (
 )
 
 
+def _build_sections(username, advice_items, by_category):
+    """Build all markdown sections."""
+    return generate_markdown_header(username, len(advice_items)) + generate_categories_markdown(by_category) + generate_markdown_footer()
+
 def generate_markdown_checklist(username, advice_items):
     """Generate complete markdown checklist."""
-    by_category = group_by_category(advice_items)
-    return (
-        generate_markdown_header(username, len(advice_items)) +
-        generate_categories_markdown(by_category) +
-        generate_markdown_footer()
-    )
+    return _build_sections(username, advice_items, group_by_category(advice_items))
 
 
 def _validate_args():
@@ -59,13 +58,18 @@ def _generate_and_save(username, advice_items):
     return output_file
 
 
+def _execute_generation(username):
+    """Execute the generation workflow."""
+    advice_items = _load_advice_items(username)
+    output_file = _generate_and_save(username, advice_items)
+    print_generation_stats(output_file, advice_items)
+    return advice_items
+
 def main():
     """Generate markdown pre-commit checklist."""
     username = _validate_args()
     print_generation_header(username)
-    advice_items = _load_advice_items(username)
-    output_file = _generate_and_save(username, advice_items)
-    print_generation_stats(output_file, advice_items)
+    _execute_generation(username)
     print_next_steps(username)
 
 
