@@ -27,13 +27,17 @@ def _print_workflow_footer():
     print(f"{'='*80}\n")
 
 
+def _print_workflow_content(username):
+    """Print workflow steps and footer."""
+    _print_steps(username)
+    _print_workflow_footer()
+
 def show_code_review_workflow(username, data_dir, output_dir):
     """Show Cursor-native workflow steps."""
     _print_workflow_header(username)
     if not _check_data_exists(username, data_dir):
         return ""
-    _print_steps(username)
-    _print_workflow_footer()
+    _print_workflow_content(username)
     return str(output_dir / username / 'claude_deep_analysis_checklist.html')
 
 def _print_step_1():

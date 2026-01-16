@@ -12,11 +12,15 @@ def _extract_shas(result):
     data = json.loads(result.stdout)
     return {'head': data['head']['sha'], 'base': data['base']['sha']}
 
+def _handle_error(pr_number, e):
+    """Handle API fetch error."""
+    print(f"   ⚠️  Failed to get commit SHAs for PR #{pr_number}: {e}")
+    return None
+
 def get_commit_sha_from_pr(pr_number, repo):
     """Get the HEAD and BASE commit SHAs from a PR."""
     try:
         result = _fetch_pr_api(pr_number, repo)
         return _extract_shas(result) if result.returncode == 0 else None
     except Exception as e:
-        print(f"   ⚠️  Failed to get commit SHAs for PR #{pr_number}: {e}")
-        return None
+        return _handle_error(pr_number, e)
