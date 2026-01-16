@@ -75,14 +75,12 @@ def format_advice_as_checklist_item(item, idx):
     return md
 
 
-def generate_markdown_checklist(username, advice_items):
-    """Generate complete markdown checklist."""
-    
-    # Header
-    md = f"""# 🚀 Personal Pre-Commit Checklist - {username}
+def _generate_markdown_header(username: str, item_count: int) -> str:
+    """Generate markdown checklist header."""
+    return f"""# 🚀 Personal Pre-Commit Checklist - {username}
 
 **Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M')}  
-**Source:** AI analysis of {len(advice_items)} patterns from your code reviews  
+**Source:** AI analysis of {item_count} patterns from your code reviews  
 **Quality:** "Flowable.defer {{}}" standard - WHAT/WHERE/WHY/HOW for each item
 
 ---
@@ -103,26 +101,25 @@ This checklist is **automatically shown before each commit** based on what you'r
 ---
 
 """
-    
-    # Group by category
-    by_category = group_by_category(advice_items)
-    
-    # Generate each category
+
+
+def _generate_categories_markdown(by_category: list) -> str:
+    """Generate markdown for all categories."""
+    md = ""
     for category, items in by_category:
-        # Map category names to hook-friendly names
-        category_name = category
-        
-        md += f"## {category_name}\n\n"
+        md += f"## {category}\n\n"
         md += f"**{len(items)} items** | Based on your past code reviews\n\n"
         
-        # Add items
         for idx, item in enumerate(items, 1):
             md += format_advice_as_checklist_item(item, idx)
         
         md += "---\n\n"
-    
-    # Footer
-    md += """
+    return md
+
+
+def _generate_markdown_footer() -> str:
+    """Generate markdown checklist footer."""
+    return """
 ## 💡 Tips
 
 - **To bypass** (emergencies only): `git commit --no-verify`
@@ -142,8 +139,17 @@ This checklist is **automatically shown before each commit** based on what you'r
 
 _Generated with ❤️ by Claude in Cursor_
 """
+
+
+def generate_markdown_checklist(username, advice_items):
+    """Generate complete markdown checklist. SLAP: header + categories + footer."""
+    by_category = group_by_category(advice_items)
     
-    return md
+    return (
+        _generate_markdown_header(username, len(advice_items)) +
+        _generate_categories_markdown(by_category) +
+        _generate_markdown_footer()
+    )
 
 
 def main():
