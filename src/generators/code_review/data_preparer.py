@@ -2,9 +2,20 @@
 from typing import Dict, List, Any
 from .category_config import CATEGORIES
 
-def prepare_categories_for_template(categorized: Dict[str, List[Dict[str, Any]]], 
-                                     category_stats: Dict[str, Dict[str, int]]) -> List[Dict]:
-    """Prepare categories data for template."""
+def prepare_categories_for_template(
+    categorized: Dict[str, List[Dict[str, Any]]], 
+    category_stats: Dict[str, Dict[str, int]]
+) -> List[Dict]:
+    """
+    Prepare categories data for Jinja2 template rendering.
+    
+    Args:
+        categorized: Comments grouped by category
+        category_stats: Confidence level counts per category
+        
+    Returns:
+        List of category dicts with metadata for template
+    """
     categories = []
     for category, definition in CATEGORIES.items():
         comments_list = categorized.get(category, [])
