@@ -68,7 +68,8 @@ def group_by_category(advice_items):
 
 
 def generate_html(username, advice_items):
-    """Generate beautiful HTML checklist."""
+    """Generate beautiful HTML checklist with master-detail design."""
+    import html as html_module
     
     categories = group_by_category(advice_items)
     total_items = len(advice_items)
@@ -77,240 +78,514 @@ def generate_html(username, advice_items):
     from collections import Counter
     confidence_counts = Counter(item['confidence'] for item in advice_items)
     
-    # Build category sections
-    category_html = ""
-    for category, items in categories:
-        category_html += build_category_section(category, items)
+    # Build category list for master panel
+    category_list_html = ""
+    for i, (category, items) in enumerate(categories):
+        high_count = sum(1 for item in items if item['confidence'] == 'HIGH')
+        medium_count = sum(1 for item in items if item['confidence'] == 'MEDIUM')
+        low_count = sum(1 for item in items if item['confidence'] == 'LOW')
+        
+        active_class = "active" if i == 0 else ""
+        
+        category_list_html += f"""
+        <div class="category-item {active_class}" data-category="{i}">
+            <div class="category-item-header">
+                <div class="category-name">{category}</div>
+                <div class="category-count">{len(items)}</div>
+            </div>
+            <div class="category-meta">
+                <span class="conf-badge conf-high">{high_count} high</span>
+                <span class="conf-badge conf-medium">{medium_count} med</span>
+                <span class="conf-badge conf-low">{low_count} low</span>
+            </div>
+        </div>
+        """
+    
+    # Build detail content for each category (backup HTML style)
+    detail_content_html = ""
+    for i, (category, items) in enumerate(categories):
+        display_style = "block" if i == 0 else "none"
+        
+        items_html = ""
+        for item in items:
+            confidence_class = {
+                'HIGH': 'confidence-high',
+                'MEDIUM': 'confidence-medium',
+                'LOW': 'confidence-low'
+            }.get(item['confidence'], 'confidence-low')
+            
+            confidence_label = {
+                'HIGH': 'High',
+                'MEDIUM': 'Medium',
+                'LOW': 'Low'
+            }.get(item['confidence'], 'Low')
+            
+            code_example_html = ""
+            if item.get('code_example'):
+                # Clean up code example: remove markdown code fences and escape HTML
+                code_example = item['code_example']
+                # Remove ```kotlin or ``` markers
+                code_example = code_example.replace('```kotlin', '').replace('```', '').strip()
+                # Remove emoji icons and clean up BAD/GOOD markers
+                code_example = code_example.replace('❌ BAD:', 'BAD:').replace('✅ GOOD:', 'GOOD:')
+                code_example = code_example.replace('// ❌ BAD:', '// BAD:').replace('// ✅ GOOD:', '// GOOD:')
+                # Escape HTML entities
+                code_example = html_module.escape(code_example)
+                
+                code_example_html = f"""
+                <div class="code-example">
+                    <pre><code>{code_example}</code></pre>
+                </div>
+                """
+            
+            # Escape HTML in text content and convert markdown inline code
+            def format_text_with_code(text):
+                """Convert markdown backticks to HTML code tags."""
+                import re
+                # First escape HTML entities
+                text = html_module.escape(text)
+                # Then convert `code` to <code>code</code>
+                text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+                return text
+            
+            title_escaped = format_text_with_code(item['title'])
+            what_escaped = format_text_with_code(item['what'])
+            where_escaped = format_text_with_code(item['where'])
+            why_escaped = format_text_with_code(item['why'])
+            how_escaped = format_text_with_code(item['how'])
+            
+            items_html += f"""
+            <div class="advice-item">
+                <div class="advice-title">
+                    <div class="advice-title-text">{title_escaped}</div>
+                    <span class="confidence {confidence_class}">{confidence_label}</span>
+                </div>
+                <div class="advice-section">
+                    <span class="advice-label">WHAT</span>
+                    <span class="advice-text">{what_escaped}</span>
+                </div>
+                <div class="advice-section">
+                    <span class="advice-label">WHERE</span>
+                    <span class="advice-text">{where_escaped}</span>
+                </div>
+                <div class="advice-section">
+                    <span class="advice-label">WHY</span>
+                    <span class="advice-text">{why_escaped}</span>
+                </div>
+                <div class="advice-section">
+                    <span class="advice-label">HOW</span>
+                    <span class="advice-text">{how_escaped}</span>
+                </div>
+                {code_example_html}
+            </div>
+            """
+        
+        detail_content_html += f"""
+        <div class="detail-category-content" data-category="{i}" style="display: {display_style};">
+            <div class="detail-category-header">
+                <h2>{category}</h2>
+                <p class="detail-category-count">{len(items)} items</p>
+            </div>
+            {items_html}
+        </div>
+        """
     
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pre-Commit Checklist - {username}</title>
+    <title>Duolingo Android Pre-Commit Checklist - {username}</title>
     <style>
         * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        
         body {{
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-family: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f8f9fa;
+            height: 100vh;
+            overflow: hidden;
+            color: #202124;
+        }}
+        
+        .app-container {{
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }}
+        
+        /* Header - Clean Material Design */
+        .header {{
+            background: #fff;
+            color: #202124;
+            padding: 20px 48px 20px 24px;
+            border-bottom: 1px solid #dadce0;
+        }}
+        
+        .header h1 {{
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 6px;
+            color: #202124;
+            letter-spacing: 0;
+            line-height: 1.4;
+        }}
+        
+        .header .subtitle {{
+            font-size: 0.875rem;
+            color: #5f6368;
+            font-weight: 400;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }}
+        
+        .traceability-line {{
+            margin-bottom: 12px;
+            font-size: 0.875rem;
+            color: #5f6368;
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
         }}
-        .container {{
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
+        
+        .traceability-line strong {{
+            color: #202124;
+            font-weight: 500;
         }}
-        header {{
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            padding: 40px;
-            text-align: center;
-        }}
-        h1 {{ font-size: 2.5em; margin-bottom: 10px; }}
-        .subtitle {{ font-size: 1.2em; opacity: 0.9; margin-top: 10px; }}
-        .stats {{
-            margin-top: 20px;
+        
+        .stats-header {{
             display: flex;
-            justify-content: center;
-            gap: 30px;
-            font-size: 1.1em;
-        }}
-        .stat {{ background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 8px; }}
-        .content {{ padding: 40px; }}
-        .category {{
-            margin-bottom: 40px;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            overflow: hidden;
-        }}
-        .category-header {{
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            padding: 20px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.875rem;
+            color: #5f6368;
             align-items: center;
         }}
-        .category-header:hover {{
-            background: linear-gradient(135deg, #e0e5ec 0%, #b8c6db 100%);
+        
+        .stats-header span {{
+            font-weight: 400;
         }}
-        .category-title {{ font-size: 1.5em; font-weight: 600; color: #1e3c72; }}
-        .category-count {{
-            background: #1e3c72;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: 600;
+        
+        .stats-separator {{
+            color: #dadce0;
+            margin: 0 4px;
         }}
-        .items-list {{ padding: 20px; background: #fafafa; display: none; }}
-        .items-list.active {{ display: block; }}
-        .advice-item {{
-            background: white;
-            border-left: 4px solid #667eea;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }}
-        .advice-item:hover {{
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transform: translateX(5px);
-        }}
-        .advice-header {{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }}
-        .advice-title {{
-            font-weight: 600;
-            font-size: 1.1em;
-            color: #1e3c72;
+        
+        /* Main Content */
+        .main-content {{
             flex: 1;
+            display: flex;
+            overflow: hidden;
+            background: #f8f9fa;
         }}
-        .confidence {{
-            padding: 3px 12px;
+        
+        /* Master Panel */
+        .master-panel {{
+            width: 320px;
+            background: #fff;
+            border-right: 1px solid #e8eaed;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }}
+        
+        .master-header {{
+            padding: 24px 24px 20px 24px;
+            background: #fff;
+            border-bottom: 1px solid #dadce0;
+        }}
+        
+        .master-header h2 {{
+            font-size: 0.6875rem;
+            color: #5f6368;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }}
+        
+        .master-header .subtitle {{
+            font-size: 0.8125rem;
+            color: #80868b;
+            font-weight: 400;
+        }}
+        
+        .category-list {{
+            flex: 1;
+            overflow-y: auto;
+        }}
+        
+        .category-item {{
+            padding: 16px 24px;
+            cursor: pointer;
+            background: #fff;
+            border-bottom: 1px solid #f1f3f4;
+            transition: background-color 150ms ease;
+        }}
+        
+        .category-item:hover {{
+            background: #f8f9fa;
+        }}
+        
+        .category-item.active {{
+            background: #e8f0fe;
+            border-left: 4px solid #1a73e8;
+            padding-left: 20px;
+        }}
+        
+        .category-item-header {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }}
+        
+        .category-name {{
+            font-weight: 400;
+            color: #202124;
+            font-size: 0.875rem;
+            line-height: 1.4;
+        }}
+        
+        .category-count {{
+            background: #f1f3f4;
+            color: #5f6368;
+            padding: 2px 8px;
             border-radius: 12px;
-            font-size: 0.85em;
-            font-weight: 600;
+            font-size: 0.6875rem;
+            font-weight: 500;
         }}
-        .confidence-HIGH {{ background: #ffebee; color: #c62828; }}
-        .confidence-MEDIUM {{ background: #fff8e1; color: #f57c00; }}
-        .confidence-LOW {{ background: #e8f5e9; color: #2e7d32; }}
-        .advice-details {{ display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0; }}
-        .advice-details.active {{ display: block; }}
-        .detail-section {{ margin-bottom: 12px; }}
-        .detail-label {{ font-weight: 600; color: #666; margin-bottom: 5px; }}
-        .detail-content {{ color: #333; line-height: 1.6; }}
-        pre {{
-            background: #2d2d2d;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 6px;
+        
+        .category-item.active .category-count {{
+            background: #1a73e8;
+            color: #fff;
+        }}
+        
+        .category-meta {{
+            display: flex;
+            gap: 6px;
+            font-size: 0.6875rem;
+            color: #80868b;
+        }}
+        
+        .conf-badge {{
+            font-weight: 400;
+        }}
+        
+        /* Detail Panel */
+        .detail-panel {{
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #f8f9fa;
+        }}
+        
+        .detail-content {{
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 48px 24px 24px;
+            background: #fff;
+        }}
+        
+        .detail-category-header {{
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e8eaed;
+        }}
+        
+        .detail-category-header h2 {{
+            font-size: 1.375rem;
+            color: #202124;
+            margin-bottom: 8px;
+            font-weight: 400;
+            letter-spacing: 0;
+        }}
+        
+        .detail-category-count {{
+            font-size: 0.875rem;
+            color: #5f6368;
+            font-weight: 400;
+        }}
+        
+        /* Advice Item - Clean Material Design */
+        .advice-item {{
+            background: #fff;
+            border: 1px solid #e8eaed;
+            padding: 28px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }}
+        
+        .advice-title {{
+            font-size: 1rem;
+            color: #202124;
+            margin-bottom: 16px;
+            font-weight: 400;
+            line-height: 1.6;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f3f4;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }}
+        
+        .advice-title-text {{
+            flex: 1;
+            padding-right: 16px;
+        }}
+        
+        .advice-section {{
+            margin: 12px 0;
+            line-height: 1.7;
+        }}
+        
+        .advice-label {{
+            font-weight: 500;
+            color: #5f7d95;
+            display: inline;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: #f1f3f4;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-right: 8px;
+        }}
+        
+        .advice-text {{
+            color: #3c4043;
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            display: inline;
+        }}
+        
+        .advice-text code, .advice-title-text code {{
+            background: #f1f3f4;
+            color: #3d6ba8;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Roboto Mono', 'SF Mono', Monaco, monospace;
+            font-size: 0.875em;
+        }}
+        
+        .confidence {{
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.6875rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: #f8f9fa;
+            color: #5f6368;
+            flex-shrink: 0;
+        }}
+        
+        .code-example {{
+            background: #f8f9fa;
+            border-left: 3px solid #e8eaed;
+            border-radius: 4px;
             overflow-x: auto;
-            margin: 10px 0;
-            font-size: 0.9em;
+            margin-top: 20px;
+            padding: 20px;
         }}
-        .footer {{
-            text-align: center;
-            padding: 30px;
-            background: #f5f5f5;
-            color: #666;
-            font-size: 0.9em;
+        
+        .code-example pre {{
+            margin: 0;
+            background: transparent;
+            padding: 0;
+        }}
+        
+        .code-example code {{
+            font-family: 'Roboto Mono', 'SF Mono', Monaco, 'Cascadia Code', 'Courier New', monospace;
+            font-size: 0.8125rem;
+            line-height: 1.7;
+            color: #202124;
+            white-space: pre;
+        }}
+        
+        /* Scrollbar styling - Subtle Material Design */
+        .category-list::-webkit-scrollbar,
+        .detail-content::-webkit-scrollbar {{
+            width: 6px;
+        }}
+        
+        .category-list::-webkit-scrollbar-track,
+        .detail-content::-webkit-scrollbar-track {{
+            background: transparent;
+        }}
+        
+        .category-list::-webkit-scrollbar-thumb,
+        .detail-content::-webkit-scrollbar-thumb {{
+            background: #dadce0;
+            border-radius: 3px;
+        }}
+        
+        .category-list::-webkit-scrollbar-thumb:hover,
+        .detail-content::-webkit-scrollbar-thumb:hover {{
+            background: #bdc1c6;
         }}
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🚀 Pre-Commit Checklist</h1>
-            <div class="subtitle">Generated from Code Review Analysis</div>
-            <div class="stats">
-                <div class="stat">📊 {total_items} Items</div>
-                <div class="stat">🔴 {confidence_counts.get('HIGH', 0)} High</div>
-                <div class="stat">🟡 {confidence_counts.get('MEDIUM', 0)} Medium</div>
-                <div class="stat">🟢 {confidence_counts.get('LOW', 0)} Low</div>
+    <div class="app-container">
+        <div class="header">
+            <h1>{username}'s Duolingo android pre commit adviced checklist</h1>
+            <div class="subtitle">Advice from code review analysis</div>
+            <div class="traceability-line">
+                Pipeline: <strong>458 comments</strong> → <strong>172 items</strong> (84 forests + 88 paths) → <strong>{total_items} unique advice</strong>
             </div>
-        </header>
-        
-        <div class="content">
-            {category_html}
+            <div class="stats-header">
+                <span>{confidence_counts.get('HIGH', 0)} High Priority</span>
+                <span class="stats-separator">•</span>
+                <span>{confidence_counts.get('MEDIUM', 0)} Medium</span>
+                <span class="stats-separator">•</span>
+                <span>{confidence_counts.get('LOW', 0)} Low</span>
+                <span class="stats-separator">•</span>
+                <span>3.3:1 compression</span>
+            </div>
         </div>
         
-        <div class="footer">
-            <p><strong>Analyzed by Claude in Cursor</strong></p>
-            <p>Generated: {datetime.now().strftime("%B %d, %Y at %H:%M")}</p>
-            <p>100% Deterministic • Cached from advice_items.json</p>
+        <div class="main-content">
+            <!-- Master Panel (Left) -->
+            <div class="master-panel">
+                <div class="master-header">
+                    <h2>Categories</h2>
+                </div>
+                <div class="category-list">
+                    {category_list_html}
+                </div>
+            </div>
+            
+            <!-- Detail Panel (Right) - Rich backup style -->
+            <div class="detail-panel">
+                <div class="detail-content">
+                    {detail_content_html}
+                </div>
+            </div>
         </div>
     </div>
     
     <script>
-        // Toggle category
-        document.querySelectorAll('.category-header').forEach(header => {{
-            header.addEventListener('click', () => {{
-                const list = header.nextElementSibling;
-                list.classList.toggle('active');
-            }});
-        }});
-        
-        // Toggle advice details
-        document.querySelectorAll('.advice-item').forEach(item => {{
+        // Category navigation
+        document.querySelectorAll('.category-item').forEach(item => {{
             item.addEventListener('click', () => {{
-                const details = item.querySelector('.advice-details');
-                details.classList.toggle('active');
+                // Update active state
+                document.querySelectorAll('.category-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Show corresponding detail content
+                const categoryIndex = item.dataset.category;
+                document.querySelectorAll('.detail-category-content').forEach(content => {{
+                    content.style.display = content.dataset.category === categoryIndex ? 'block' : 'none';
+                }});
+                
+                // Scroll to top of detail panel
+                document.querySelector('.detail-content').scrollTop = 0;
             }});
         }});
-        
-        // Open first category by default
-        document.querySelector('.items-list')?.classList.add('active');
     </script>
 </body>
 </html>"""
 
 
-def build_category_section(category, items):
-    """Build HTML for a single category."""
-    items_html = ""
-    
-    for item in items:
-        confidence_class = f"confidence-{item['confidence']}"
-        
-        details_html = f"""
-            <div class="detail-section">
-                <div class="detail-label">WHAT:</div>
-                <div class="detail-content">{item['what']}</div>
-            </div>
-            <div class="detail-section">
-                <div class="detail-label">WHERE:</div>
-                <div class="detail-content">{item['where']}</div>
-            </div>
-            <div class="detail-section">
-                <div class="detail-label">WHY:</div>
-                <div class="detail-content">{item['why']}</div>
-            </div>
-            <div class="detail-section">
-                <div class="detail-label">HOW:</div>
-                <div class="detail-content">{item['how']}</div>
-            </div>
-        """
-        
-        if item.get('code_example'):
-            details_html += f"""
-            <div class="detail-section">
-                <div class="detail-label">CODE EXAMPLE:</div>
-                <pre>{item['code_example']}</pre>
-            </div>
-            """
-        
-        items_html += f"""
-        <div class="advice-item">
-            <div class="advice-header">
-                <div class="advice-title">{item['title']}</div>
-                <span class="confidence {confidence_class}">{item['confidence']}</span>
-            </div>
-            <div class="advice-details">
-                {details_html}
-            </div>
-        </div>
-        """
-    
-    return f"""
-    <div class="category">
-        <div class="category-header">
-            <div class="category-title">{category}</div>
-            <div class="category-count">{len(items)}</div>
-        </div>
-        <div class="items-list">
-            {items_html}
-        </div>
-    </div>
-    """
 
 
 def main():
