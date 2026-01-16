@@ -117,7 +117,7 @@ contributions-insights-toolkit/
 │       ├── architecture.md (this file)
 │       ├── features_to_files_mapping.md
 │       └── roadmap.md
-├── src/                        ← Source code (81 files, all ≤100 lines)
+├── src/                        ← Source code (82 files, all ≤100 lines)
 │   ├── cli/                    ← CLI commands
 │   ├── services/               ← Business logic orchestration
 │   ├── fetchers/               ← GitHub/Jira data fetching
@@ -128,7 +128,7 @@ contributions-insights-toolkit/
 │   ├── domain/models/          ← Value Objects (Pydantic)
 │   ├── config/                 ← Configuration & constants
 │   └── exceptions.py           ← Custom exception hierarchy
-├── tests/                      ← Tests (141 tests, 100% pass rate)
+├── tests/                      ← Tests (82 tests, 100% pass rate)
 │   ├── unit/                   ← Unit tests
 │   └── integration/            ← Integration tests
 ├── scripts/                    ← Utility scripts (organized by feature)

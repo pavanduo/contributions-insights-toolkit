@@ -54,7 +54,7 @@ Categorize code review comments into actionable themes.
 
 **Usage:**
 ```bash
-toolkit checklist <username>
+cit generate-pre-checks <username>
 ```
 
 **Output:** `output/{username}_precommit_checklist.md`
@@ -148,12 +148,12 @@ Flexible command-line tools.
 
 **Commands:**
 - `toolkit init` - One-command setup for entire team
-- `toolkit checklist` - Generate personal pre-commit checklist
+- `cit generate-pre-checks` - Generate personal pre-commit checklist
 - `toolkit run` - Re-run analysis with saved config
 - `toolkit fetch` - Fetch PR data
 - `toolkit analyze` - Analyze comments
-- `toolkit pr-listing` - Generate PR listing
-- `toolkit code-review-analysis` - Generate review analysis
+- `cit list-prs` - Generate PR listing
+- `cit analyze-reviews` - Generate review analysis
 - `toolkit serve` - Launch local server
 
 ---

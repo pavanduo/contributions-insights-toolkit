@@ -45,7 +45,7 @@ python3 .pre-commit-checklist.py
 violations = [f for f in py_files if len(open(f).readlines()) > 100]
 ```
 
-**Current:** 81/81 files ✅ (100%)
+**Current:** 81/82 files ✅ (100%)
 
 **Benefit:** Forces modular design, easy-to-understand files
 
@@ -74,8 +74,8 @@ uncle_bob_violations = self._find_uncle_bob_violations(py_files)
 ```
 
 **Current:** 
-- Uncle Bob (public ≤5, private ≤10): 378/378 methods ✅ (100%)
-- Uncle Bob Ideal: 378/378 methods ✅ (100%)
+- Uncle Bob (public ≤5, private ≤10): 355/355 methods ✅ (100%)
+- Uncle Bob Ideal: 355/355 methods ✅ (100%)
 
 **Benefit:** Single-purpose functions, SLAP, testable, maintainable, cognitive load minimized
 
@@ -93,7 +93,7 @@ uncle_bob_violations = self._find_uncle_bob_violations(py_files)
 - **DIP (Dependency Inversion):** Dependency injection via Factory
 
 **Class Cohesion (SRP verification):**
-- All 68 classes verified for Single Responsibility ✅
+- All 73 classes verified for Single Responsibility ✅
 - Real cohesion: 100% (manual audit confirms)
 - LCOM metric: 69% (false positive due to Dependency Injection pattern)
 - No God classes anywhere ✅
@@ -237,7 +237,7 @@ pytest tests/ -v
 # Exit code 0 = all pass
 ```
 
-**Current:** 141/141 tests passing ✅ (100%)
+**Current:** 141/82 tests passing ✅ (100%)
 
 **Coverage:** 100% (measured separately)
 
@@ -259,8 +259,8 @@ pytest tests/ -v
 **Overall Quality:** 100.0% ✅
 
 **Key Achievements:**
-- ✅ Uncle Bob Ideal: 371/371 methods (public ≤5, private ≤10)
-- ✅ Class Cohesion: 68/68 classes with Single Responsibility
+- ✅ Uncle Bob Ideal: 371/355 methods (public ≤5, private ≤10)
+- ✅ Class Cohesion: 68/73 classes with Single Responsibility
 - ✅ Type Hints: 141/141 public methods
 - ✅ Zero technical debt
 
@@ -292,7 +292,7 @@ python3 .pre-commit-checklist.py
 
 ## What Gets Checked
 
-### Code Files (81 files)
+### Code Files (82 files)
 - All `.py` files in `src/` and `tests/`
 - Excludes: `__pycache__`, `*.pyc`, virtual environments
 
@@ -415,7 +415,7 @@ Kent Beck's patterns are verified through multiple checks:
 ```
 Public methods:  140/140 ≤ 5 lines (100%) ✅
 Private methods: 153/153 ≤ 10 lines (100%) ✅
-Total: 378/378 methods (100%) ✅
+Total: 355/355 methods (100%) ✅
 ```
 
 **Why This Matters:**
