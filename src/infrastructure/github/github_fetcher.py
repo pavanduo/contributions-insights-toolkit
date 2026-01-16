@@ -103,28 +103,31 @@ class GitHubFetcher:
   }}
 }}'''
     
+    def _extract_filepath_from_diff_header(self, line: str) -> str:
+        """Extract filepath from diff header line."""
+        parts = line.split(' ')
+        if len(parts) >= 4:
+            return parts[2][2:]  # Remove 'a/' prefix
+        return None
+    
+    def _save_previous_diff(self, diffs_by_file: dict, current_file: str, current_diff: list):
+        """Save accumulated diff for previous file."""
+        if current_file:
+            diffs_by_file[current_file] = '\n'.join(current_diff)
+    
     def _parse_unified_diff(self, diff_text: str) -> Dict[str, str]:
-        """Parse unified diff into {file_path: diff_content}."""
+        """Parse unified diff into {file_path: diff_content}. SLAP: iterate → accumulate → save."""
         diffs_by_file = {}
         current_file = None
         current_diff = []
         
         for line in diff_text.split('\n'):
             if line.startswith('diff --git'):
-                # Save previous file's diff
-                if current_file:
-                    diffs_by_file[current_file] = '\n'.join(current_diff)
-                # Start new file
-                # Format: diff --git a/path/to/file b/path/to/file
-                parts = line.split(' ')
-                if len(parts) >= 4:
-                    current_file = parts[2][2:]  # Remove 'a/' prefix
+                self._save_previous_diff(diffs_by_file, current_file, current_diff)
+                current_file = self._extract_filepath_from_diff_header(line)
                 current_diff = []
             elif current_file:
                 current_diff.append(line)
         
-        # Save last file
-        if current_file:
-            diffs_by_file[current_file] = '\n'.join(current_diff)
-        
+        self._save_previous_diff(diffs_by_file, current_file, current_diff)
         return diffs_by_file

@@ -35,29 +35,43 @@ def extract_code_from_file_content(file_content, line_number, context_lines=15):
     return '\n'.join(lines[start:end])
 
 
+def _is_within_context(current_line: int, target_line: int, context_lines: int) -> bool:
+    """Check if current line is within context range of target."""
+    return current_line and abs(current_line - target_line) <= context_lines
+
+
+def _process_diff_line(diff_line: str, current_line: int, target_line: int, context_lines: int) -> tuple:
+    """Process single diff line. Returns (code_line, new_current_line)."""
+    if diff_line.startswith('+'):
+        code = diff_line[1:] if _is_within_context(current_line, target_line, context_lines) else None
+        return code, current_line + 1
+    elif diff_line.startswith('-'):
+        code = diff_line[1:] if _is_within_context(current_line, target_line, context_lines) else None
+        return code, current_line
+    elif diff_line.startswith(' '):
+        code = diff_line[1:] if _is_within_context(current_line, target_line, context_lines) else None
+        return code, current_line + 1
+    return None, current_line
+
+
 def extract_code_from_diff(diff_content, line_number, context_lines=10):
-    """Extract code from diff at specific line number with context."""
+    """Extract code from diff at specific line number. SLAP: parse → filter → join."""
     if not diff_content or not line_number:
         return ""
+    
     lines = diff_content.split('\n')
     current_line = 0
     code_lines = []
-    for i, diff_line in enumerate(lines):
+    
+    for diff_line in lines:
         hunk_match = re.match(r'@@ -\d+,?\d* \+(\d+),?\d* @@', diff_line)
         if hunk_match:
             current_line = int(hunk_match.group(1))
             continue
-        if diff_line.startswith('+'):
-            if current_line and abs(current_line - line_number) <= context_lines:
-                code_lines.append(diff_line[1:])
-            current_line += 1
-        elif diff_line.startswith('-'):
-            if current_line and abs(current_line - line_number) <= context_lines:
-                code_lines.append(diff_line[1:])
-        elif diff_line.startswith(' '):
-            if current_line and abs(current_line - line_number) <= context_lines:
-                code_lines.append(diff_line[1:])
-            current_line += 1
+        code, current_line = _process_diff_line(diff_line, current_line, line_number, context_lines)
+        if code is not None:
+            code_lines.append(code)
+    
     return '\n'.join(code_lines) if code_lines else ""
 
 
@@ -117,32 +131,48 @@ def _fetch_full_file(file_path, pr_num, commit_sha, base_sha, repo, file_content
     return file_content[:2000] if file_content else ""
 
 
-def _try_fallback_strategies(file_path, line_number, pr_num, body, pr_diff):
-    """Try fallback strategies: code blocks, top files, inline code, or comment text."""
-    # Strategy 4: Extract code blocks from comment
+def _extract_code_blocks_from_comment(body: str) -> str:
+    """Strategy 4: Extract code blocks from comment."""
     code_blocks = re.findall(r'```[\w]*\n(.*?)```', body, re.DOTALL)
     if code_blocks:
         return '\n\n'.join(code_blocks)[:1500]
-    
-    # Strategy 5: No file path (general PR comment) - get top changed files
-    if not file_path and pr_diff:
-        sorted_files = sorted(pr_diff.items(), key=lambda x: len(x[1]), reverse=True)[:3]
-        samples = [f"=== {fname} ===\n{fcontent[:600]}" for fname, fcontent in sorted_files]
-        if samples:
-            return '\n\n'.join(samples)
-    
-    # Strategy 6: Inline code from comment
+    return ""
+
+
+def _get_top_changed_files(pr_diff: dict) -> str:
+    """Strategy 5: Get samples from top changed files."""
+    sorted_files = sorted(pr_diff.items(), key=lambda x: len(x[1]), reverse=True)[:3]
+    samples = [f"=== {fname} ===\n{fcontent[:600]}" for fname, fcontent in sorted_files]
+    return '\n\n'.join(samples) if samples else ""
+
+
+def _extract_inline_code(body: str) -> str:
+    """Strategy 6: Extract substantial inline code snippets."""
     inline_codes = re.findall(r'`([^`]+)`', body)
     if inline_codes and any(len(c) > 10 for c in inline_codes):
         substantial = [c for c in inline_codes if len(c) > 10][:10]
-        if substantial:
-            return '\n'.join(substantial)
+        return '\n'.join(substantial) if substantial else ""
+    return ""
+
+
+def _try_fallback_strategies(file_path, line_number, pr_num, body, pr_diff):
+    """Try fallback strategies. SLAP: test each strategy sequentially."""
+    result = _extract_code_blocks_from_comment(body)
+    if result:
+        return result
     
-    # Final fallback: Use comment text as context
+    if not file_path and pr_diff:
+        result = _get_top_changed_files(pr_diff)
+        if result:
+            return result
+    
+    result = _extract_inline_code(body)
+    if result:
+        return result
+    
     if body and len(body) > 10:
         return f"[CONTEXT FROM COMMENT]\n{body}"
-    else:
-        return f"[NO CODE AVAILABLE] File: {file_path}, Line: {line_number}, PR: #{pr_num}, Comment: {body}"
+    return f"[NO CODE AVAILABLE] File: {file_path}, Line: {line_number}, PR: #{pr_num}, Comment: {body}"
 
 
 def _fetch_code_for_comment(comment, pr_num, pr_diff, commit_sha, base_sha, repo, file_content_cache):
@@ -177,32 +207,47 @@ def _fetch_code_for_comment(comment, pr_num, pr_diff, commit_sha, base_sha, repo
     return code_snippet
 
 
-def _analyze_code_quality(comments_with_real_code):
-    """Analyze and print code quality statistics."""
-    real_code = comment_context = inline_code = failed = 0
+def _categorize_code_snippet(code: str) -> str:
+    """Categorize code snippet by type."""
+    if code.startswith('[NO CODE AVAILABLE]'):
+        return 'failed'
+    elif code.startswith('[CONTEXT FROM COMMENT]'):
+        return 'comment_context'
+    elif '```' in code or ('\n' in code and len(code) > 100 and not code.startswith('[')):
+        return 'real_code'
+    elif '`' in code:
+        return 'inline_code'
+    else:
+        return 'real_code'
+
+
+def _count_by_category(comments_with_real_code: list) -> dict:
+    """Count comments by code quality category."""
+    counts = {'real_code': 0, 'comment_context': 0, 'inline_code': 0, 'failed': 0}
     for c in comments_with_real_code:
-        code = c['code_snippet']
-        if code.startswith('[NO CODE AVAILABLE]'):
-            failed += 1
-        elif code.startswith('[CONTEXT FROM COMMENT]'):
-            comment_context += 1
-        elif '```' in code or ('\n' in code and len(code) > 100 and not code.startswith('[')):
-            real_code += 1
-        elif '`' in code:
-            inline_code += 1
-        else:
-            real_code += 1
-    total = len(comments_with_real_code)
+        category = _categorize_code_snippet(c['code_snippet'])
+        counts[category] += 1
+    return counts
+
+
+def _print_quality_stats(counts: dict, total: int) -> None:
+    """Print code quality statistics."""
     print(f"\n📊 Code Quality:")
-    print(f"   ✅ Real code from GitHub: {real_code} ({real_code/total*100:.1f}%)")
-    print(f"   📝 Comment-based context: {comment_context} ({comment_context/total*100:.1f}%)")
-    if inline_code > 0:
-        print(f"   💬 Inline code snippets: {inline_code} ({inline_code/total*100:.1f}%)")
-    if failed > 0:
-        print(f"   ❌ No context available: {failed} ({failed/total*100:.1f}%)")
-    total_usable = real_code + comment_context + inline_code
+    print(f"   ✅ Real code from GitHub: {counts['real_code']} ({counts['real_code']/total*100:.1f}%)")
+    print(f"   📝 Comment-based context: {counts['comment_context']} ({counts['comment_context']/total*100:.1f}%)")
+    if counts['inline_code'] > 0:
+        print(f"   💬 Inline code snippets: {counts['inline_code']} ({counts['inline_code']/total*100:.1f}%)")
+    if counts['failed'] > 0:
+        print(f"   ❌ No context available: {counts['failed']} ({counts['failed']/total*100:.1f}%)")
+    total_usable = counts['real_code'] + counts['comment_context'] + counts['inline_code']
     print(f"\n✅ TOTAL USABLE CONTEXT: {total_usable}/{total} ({total_usable/total*100:.1f}%)")
-    return failed
+
+
+def _analyze_code_quality(comments_with_real_code):
+    """Analyze and print code quality statistics. SLAP: count → print → return."""
+    counts = _count_by_category(comments_with_real_code)
+    _print_quality_stats(counts, len(comments_with_real_code))
+    return counts['failed']
 
 
 def _save_results(comments_with_real_code, username, failed_count):
