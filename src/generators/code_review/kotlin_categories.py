@@ -2,9 +2,31 @@
 
 KOTLIN_CATEGORIES = {
     'Kotlin Idioms': {
-        'strong': ['\\bidiomatic\\s+kotlin', '\\b(let|apply|also|run|with)\\s*\\{', '\\bdata\\s+class', '\\bsealed\\s+class', '\\bwhen\\s+expression', '\\bextension\\s+function', '\\binfix\\s+operator', '\\bvar.*to.*val\\b', '\\bswitch (by|on) the enum\\b'],
-        'weak': ['\\bkotlin', '\\bscope\\s+function', '\\binfix\\b', '\\boperator\\b', '\\bPair\\(', '\\bval\\b', '\\bvar\\b', '\\benum\\b', '\\bwhen\\b', '\\.\\b(is|set)[A-Z]\\w+\\s*='],
-        'description': 'Kotlin-specific patterns, scope functions, operators, val/var, properties'
+        'strong': [
+            '\\bidiomatic\\s+kotlin',
+            '\\b(let|apply|also|run|with)\\s*\\{',
+            '\\bdata\\s+class',
+            '\\bsealed\\s+class',
+            '\\bwhen\\s+expression',
+            '\\bextension\\s+function',
+            '\\binfix\\s+operator',
+            '\\bvar.*to.*val\\b',
+            '\\bswitch (by|on) the enum\\b'
+        ],
+        'weak': [
+            '\\bkotlin',
+            '\\bscope\\s+function',
+            '\\binfix\\b',
+            '\\boperator\\b',
+            '\\bPair\\(',
+            '\\bval\\b',
+            '\\bvar\\b',
+            '\\benum\\b',
+            '\\bwhen\\b',
+            '\\.\\b(is|set)[A-Z]\\w+\\s*='
+        ],
+        'description': 'Kotlin-specific patterns, scope functions, '
+                      'operators, val/var, properties'
     },
     'Coroutines & Flow': {
         'strong': ['\\bcoroutine', '\\bsuspend\\s+fun', '\\bflow\\b.*\\bcollect', '\\blaunch\\b.*\\bscope', '\\bwithcontext', '\\bviewmodelscope', '\\blifecyclescope'],
