@@ -70,7 +70,12 @@ def _run_install(username: str, repo_path: str) -> None:
     click.echo("\n🔧 Installing private hook...")
     try:
         env = {**os.environ, 'TARGET_REPO': os.path.expanduser(repo_path), 'USERNAME': username}
-        result = subprocess.run(['./scripts/pre_checks/install_private_hook.sh'], env=env, capture_output=True, text=True)
+        result = subprocess.run(
+            ['./scripts/pre_checks/install_private_hook.sh'],
+            env=env,
+            capture_output=True,
+            text=True
+        )
         output = result.stdout if result.returncode == 0 else f"❌ Failed: {result.stderr}"
         click.echo(output)
     except Exception as e:

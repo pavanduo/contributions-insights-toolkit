@@ -20,7 +20,12 @@ class PRListingGenerator:
         html = self._generate_html(request.username, stats, request.analyzed_data, request.pr_list)
         return self._save(html, request.output_path)
     
-    def _calculate_all_stats(self, raw_comments: List[Dict], analyzed_data: Dict, pr_list: List[Dict] = None) -> Dict[str, Any]:
+    def _calculate_all_stats(
+        self,
+        raw_comments: List[Dict],
+        analyzed_data: Dict,
+        pr_list: List[Dict] = None
+    ) -> Dict[str, Any]:
         """Calculate all statistics."""
         ai_count = self.stats_calc.count_ai_reviews(raw_comments)
         raw_by_pr, valid_by_pr, ignored_by_pr = self.stats_calc.group_by_pr(raw_comments, analyzed_data)
@@ -39,7 +44,13 @@ class PRListingGenerator:
             'acceptable': acceptable, 'unacceptable': unacceptable
         }
     
-    def _generate_html(self, username: str, stats: Dict[str, Any], analyzed_data: Dict, pr_list: List[Dict] = None) -> str:
+    def _generate_html(
+        self,
+        username: str,
+        stats: Dict[str, Any],
+        analyzed_data: Dict,
+        pr_list: List[Dict] = None
+    ) -> str:
         """Generate HTML. Uncle Bob: context object groups 12 params."""
         from .html_builder import HTMLBuilder
         context = HTMLBuilderContext(
