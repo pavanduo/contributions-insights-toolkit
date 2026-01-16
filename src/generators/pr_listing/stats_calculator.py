@@ -9,7 +9,13 @@ class StatsCalculator:
     @staticmethod
     def count_ai_reviews(comments: List[Dict]) -> int:
         """Count AI review comments."""
-        return sum(1 for c in comments if any(ai in (c.get('author', '') or c.get('comment_author', '')).lower() for ai in ['graphite', 'copilot']))
+        return sum(
+            1 for c in comments
+            if any(
+                ai in (c.get('author', '') or c.get('comment_author', '')).lower()
+                for ai in ['graphite', 'copilot']
+            )
+        )
     
     @staticmethod
     def group_by_pr(raw: List[Dict], analyzed: Dict) -> Tuple[Dict, Dict, Dict]:

@@ -73,8 +73,17 @@ CODE_QUALITY_CATEGORIES = {
                       'documentation updates'
     },
     'Performance & Optimization': {
-        'strong': ['\\b(performance|optimize|optimization)\\b', '\\bmemory\\s+(leak|usage|allocation)', '\\bslow|inefficient', '\\bcache|caching', '\\blazy\\s+(init|load)'],
-        'weak': ['\\bfaster', '\\befficient'],
+        'strong': [
+            '\\b(performance|optimize|optimization)\\b',
+            '\\bmemory\\s+(leak|usage|allocation)',
+            '\\bslow|inefficient',
+            '\\bcache|caching',
+            '\\blazy\\s+(init|load)'
+        ],
+        'weak': [
+            '\\bfaster',
+            '\\befficient'
+        ],
         'description': 'Performance issues, memory leaks, optimization'
     }
 }

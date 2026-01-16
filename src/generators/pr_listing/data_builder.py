@@ -7,13 +7,22 @@ def build_basic_stats(ctx) -> Dict:
     pc = len(ctx.all_prs)
     vc, ic = len(ctx.analyzed_data['valid']), len(ctx.analyzed_data['ignored'])
     oc = sum(len(ctx.raw_by_pr.get(pr, [])) for pr in ctx.all_prs)
-    return {'pr_count': pc, 'valid_count': vc, 'ignored_count': ic, 'original_count': oc, 'avg_valid': vc / pc if pc > 0 else 0}
+    return {
+        'pr_count': pc,
+        'valid_count': vc,
+        'ignored_count': ic,
+        'original_count': oc,
+        'avg_valid': vc / pc if pc > 0 else 0
+    }
 
 def build_tier_data(ctx, pr_count: int, avg_valid: float) -> Dict:
     """Build tier-related data."""
     tp = {t: (c / pr_count * 100) if pr_count > 0 else 0 for t, c in ctx.tier_dist.items()}
     ati = get_tier(int(avg_valid))
-    em = {'diamond': '💎', 'gold': '🥇', 'silver': '🥈', 'copper': '🥉', 'low': '📊', 'medium': '⚠️', 'bad': '⛔', 'worst': '🚨'}
+    em = {
+        'diamond': '💎', 'gold': '🥇', 'silver': '🥈', 'copper': '🥉',
+        'low': '📊', 'medium': '⚠️', 'bad': '⛔', 'worst': '🚨'
+    }
     return {'tier_percentages': tp, 'avg_tier_info': ati, 'avg_tier_emoji': em.get(ati['tier'], '📊')}
 
 def build_acceptability_data(ctx, pr_count: int) -> Dict:
