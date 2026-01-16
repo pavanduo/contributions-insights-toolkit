@@ -4,6 +4,8 @@
 
 All 5 SOLID principles are **automatically verified** in the pre-commit checklist. This document explains each principle, how it's implemented in the codebase, and how the checklist verifies compliance.
 
+> **Architecture Reference:** For current project structure, see [Architecture Guide](../design/architecture.md). This document uses codebase examples to illustrate SOLID principles.
+
 ---
 
 ## 1. Single Responsibility Principle (SRP)

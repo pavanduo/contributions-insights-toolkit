@@ -13,6 +13,8 @@ This document demonstrates how the codebase adheres to every principle from Uncl
 **Total Chapters Analyzed:** 17  
 **Compliance Score:** 100% across all applicable chapters
 
+> **Architecture Reference:** For current project structure, see [Architecture Guide](../design/architecture.md). This document uses codebase examples to illustrate Clean Code principles.
+
 ---
 
 ## Table of Contents

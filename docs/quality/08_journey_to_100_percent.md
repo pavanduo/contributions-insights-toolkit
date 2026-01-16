@@ -12,22 +12,21 @@ This document tells the **story of how** this codebase achieved **100% quality**
 
 ### Module Structure
 
+**Current Architecture:** Feature-based organization with clear separation of concerns.
+
+> **Full Structure:** See [Architecture Guide](../design/architecture.md) for the complete feature-based structure (src/features/, src/infrastructure/, src/domain/).
+
 ```
 src/
-├── cli/
-│   ├── __init__.py
-│   ├── init_command.py (81 lines)
-│   ├── run_command.py (44 lines)
-│   └── user_parser.py (50 lines)
-├── services/
-│   ├── orchestrator.py (79 lines)
-│   ├── dependency_factory.py (58 lines)
-│   ├── analysis_runner.py (72 lines)
-│   ├── dashboard_generator.py (49 lines)
-│   ├── validation.py (88 lines)
-│   └── template_renderer.py (45 lines)
-├── fetchers/
-│   ├── github_fetcher.py (94 lines)
+├── features/           # Business features
+│   ├── code_review/
+│   ├── pr_listing/
+│   ├── pre_checks/
+│   ├── comparison/
+│   └── home/
+├── infrastructure/     # Technical infrastructure
+│   ├── cli/
+│   ├── github/
 │   ├── pr_parser.py (42 lines)
 │   └── jira_fetcher.py (77 lines)
 ├── analyzers/

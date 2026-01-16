@@ -4,6 +4,8 @@
 
 This codebase implements **11 GoF Design Patterns** and **5 Architectural Patterns**. The pre-commit checklist automatically verifies that at least 3 core patterns are present.
 
+> **Architecture Reference:** For current project structure, see [Architecture Guide](../design/architecture.md). This document uses codebase examples to illustrate design patterns.
+
 ---
 
 ## GoF Design Patterns (Gang of Four)

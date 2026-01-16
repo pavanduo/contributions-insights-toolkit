@@ -4,6 +4,8 @@
 
 Beyond SOLID and Design Patterns, this codebase enforces **5 critical quality metrics** automatically verified in every commit.
 
+> **Architecture Reference:** For current project structure, see [Architecture Guide](../design/architecture.md). This document uses codebase examples to illustrate quality metrics.
+
 ---
 
 ## 1. DRY (Don't Repeat Yourself) ✅

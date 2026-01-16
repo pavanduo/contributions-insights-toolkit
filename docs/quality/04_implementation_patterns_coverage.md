@@ -12,6 +12,8 @@
 
 **Kent Beck's "Implementation Patterns"** provides 77 foundational patterns for writing clear, maintainable code. We implement **28 core patterns** (36.4%) that are Python-applicable and architecture-relevant, achieving **100% quality** on all tracked patterns.
 
+> **Architecture Reference:** For project structure and organization, see [Architecture Guide](../design/architecture.md). This document uses codebase examples to illustrate patterns.
+
 ---
 
 ## Why 36.4% Coverage is Excellent
