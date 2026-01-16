@@ -176,8 +176,15 @@ def _extract_inline_code(body: str) -> str:
     return ""
 
 
+def _final_fallback(file_path: str, line_number: int, pr_num: int, body: str) -> str:
+    """Final fallback: use comment text or generate error message."""
+    if body and len(body) > 10:
+        return f"[CONTEXT FROM COMMENT]\n{body}"
+    return f"[NO CODE AVAILABLE] File: {file_path}, Line: {line_number}, PR: #{pr_num}, Comment: {body}"
+
+
 def _try_fallback_strategies(file_path, line_number, pr_num, body, pr_diff):
-    """Try fallback strategies. SLAP: test each strategy sequentially."""
+    """Try fallback strategies. SLAP: code blocks → files → inline → comment."""
     result = _extract_code_blocks_from_comment(body)
     if result:
         return result
@@ -191,9 +198,7 @@ def _try_fallback_strategies(file_path, line_number, pr_num, body, pr_diff):
     if result:
         return result
     
-    if body and len(body) > 10:
-        return f"[CONTEXT FROM COMMENT]\n{body}"
-    return f"[NO CODE AVAILABLE] File: {file_path}, Line: {line_number}, PR: #{pr_num}, Comment: {body}"
+    return _final_fallback(file_path, line_number, pr_num, body)
 
 
 def _strategy_from_diff(file_path: str, line_number: int, pr_diff: dict) -> str:
