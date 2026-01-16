@@ -14,15 +14,19 @@ def _extract_filepath(line: str) -> str:
     return parts[2][2:] if len(parts) >= 4 else None
 
 
-def parse_unified_diff(diff_text: str) -> Dict[str, str]:
-    """Parse unified diff. SLAP: iterate → accumulate → save."""
+def _process_diff_line(line, diffs, file, lines):
+    """Process single diff line."""
+    if line.startswith('diff --git'):
+        _save_file_diff(diffs, file, lines)
+        return _extract_filepath(line), []
+    if file:
+        lines.append(line)
+    return file, lines
+
+def parse_unified_diff(diff_text):
+    """Parse unified diff into file dictionary."""
     diffs, file, lines = {}, None, []
     for line in diff_text.split('\n'):
-        if line.startswith('diff --git'):
-            _save_file_diff(diffs, file, lines)
-            file = _extract_filepath(line)
-            lines = []
-        elif file:
-            lines.append(line)
+        file, lines = _process_diff_line(line, diffs, file, lines)
     _save_file_diff(diffs, file, lines)
     return diffs

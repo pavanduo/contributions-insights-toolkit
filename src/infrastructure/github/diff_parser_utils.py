@@ -2,20 +2,20 @@
 from typing import Dict
 
 
+def _process_line(line, diffs_by_file, current_file, current_diff):
+    """Process single diff line."""
+    if line.startswith('diff --git'):
+        _save_previous_diff(diffs_by_file, current_file, current_diff)
+        return _extract_filepath_from_diff_header(line), []
+    if current_file:
+        current_diff.append(line)
+    return current_file, current_diff
+
 def parse_unified_diff(diff_text):
     """Parse unified diff into {file_path: diff_content}."""
-    diffs_by_file = {}
-    current_file = None
-    current_diff = []
-    
+    diffs_by_file, current_file, current_diff = {}, None, []
     for line in diff_text.split('\n'):
-        if line.startswith('diff --git'):
-            _save_previous_diff(diffs_by_file, current_file, current_diff)
-            current_file = _extract_filepath_from_diff_header(line)
-            current_diff = []
-        elif current_file:
-            current_diff.append(line)
-    
+        current_file, current_diff = _process_line(line, diffs_by_file, current_file, current_diff)
     _save_previous_diff(diffs_by_file, current_file, current_diff)
     return diffs_by_file
 
