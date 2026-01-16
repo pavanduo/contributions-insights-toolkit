@@ -191,36 +191,45 @@ def _try_fallback_strategies(file_path, line_number, pr_num, body, pr_diff):
     return f"[NO CODE AVAILABLE] File: {file_path}, Line: {line_number}, PR: #{pr_num}, Comment: {body}"
 
 
-def _fetch_code_for_comment(comment, pr_num, pr_diff, commit_sha, base_sha, repo, file_content_cache):
-    """Fetch code for a single comment using multiple strategies."""
-    file_path = comment.get('file_path', comment.get('path', ''))
-    line_number = comment.get('line') or comment.get('original_line')
-    body = comment.get('body', '')
-    code_snippet = ""
-    
-    # Strategy 1: File is in PR diff
+def _strategy_from_diff(file_path: str, line_number: int, pr_diff: dict) -> str:
+    """Strategy 1: Extract from PR diff."""
     if file_path and file_path in pr_diff:
         diff_content = pr_diff[file_path]
         if line_number:
-            code_snippet = extract_code_from_diff(diff_content, line_number, context_lines=15)
-        if not code_snippet:
-            code_snippet = diff_content[:2000]
+            code = extract_code_from_diff(diff_content, line_number, context_lines=15)
+            if code:
+                return code
+        return diff_content[:2000]
+    return ""
+
+
+def _strategy_from_full_file(file_path: str, line_number: int, pr_num: int, commit_sha: str, base_sha: str, repo: str, cache: dict) -> str:
+    """Strategy 2&3: Fetch full file from GitHub."""
+    if not file_path:
+        return ""
+    file_content = _fetch_full_file(file_path, pr_num, commit_sha, base_sha, repo, cache)
+    if not file_content:
+        return ""
+    if line_number:
+        return extract_code_from_file_content(file_content, line_number, context_lines=15)
+    return file_content
+
+
+def _fetch_code_for_comment(comment, pr_num, pr_diff, commit_sha, base_sha, repo, file_content_cache):
+    """Fetch code using multiple strategies. SLAP: extract params → try strategies."""
+    file_path = comment.get('file_path', comment.get('path', ''))
+    line_number = comment.get('line') or comment.get('original_line')
+    body = comment.get('body', '')
     
-    # Strategy 2: No line number but has file path
-    if not code_snippet and file_path and not line_number:
-        code_snippet = _fetch_full_file(file_path, pr_num, commit_sha, base_sha, repo, file_content_cache)
+    code = _strategy_from_diff(file_path, line_number, pr_diff)
+    if code:
+        return code
     
-    # Strategy 3: Has line number but file not in diff
-    if not code_snippet and file_path and line_number:
-        file_content = _fetch_full_file(file_path, pr_num, commit_sha, base_sha, repo, file_content_cache)
-        if file_content:
-            code_snippet = extract_code_from_file_content(file_content, line_number, context_lines=15)
+    code = _strategy_from_full_file(file_path, line_number, pr_num, commit_sha, base_sha, repo, file_content_cache)
+    if code:
+        return code
     
-    # Strategies 4-6: Fallback strategies
-    if not code_snippet:
-        code_snippet = _try_fallback_strategies(file_path, line_number, pr_num, body, pr_diff)
-    
-    return code_snippet
+    return _try_fallback_strategies(file_path, line_number, pr_num, body, pr_diff)
 
 
 def _categorize_code_snippet(code: str) -> str:
@@ -344,22 +353,35 @@ def _process_all_prs(by_pr, fetcher, repo, pr_lookup):
     return comments_with_real_code
 
 
-def main():
-    """Prepare comments with 100% REAL code."""
-    username = "pavanduo"
-    repo = "duolingo/duolingo-android"
+def _print_main_header():
+    """Print preparation header."""
     print("="*100)
     print("PREPARING COMMENTS WITH 100% REAL CODE - NO FALLBACKS")
     print("="*100)
-    
-    valid_comments, pr_lookup = _load_pr_data(username)
-    
-    print("\n📥 Fetching REAL code for 100% of comments...")
+
+
+def _create_fetcher(repo: str):
+    """Create GitHub fetcher."""
     from src.infrastructure.github.github_fetcher import GitHubFetcher
-    fetcher = GitHubFetcher(repo=repo)
-    
+    return GitHubFetcher(repo=repo)
+
+
+def _process_comments(valid_comments: list, fetcher, repo: str, pr_lookup: dict) -> list:
+    """Process all comments to add code context."""
+    print("\n📥 Fetching REAL code for 100% of comments...")
     by_pr = _group_by_pr(valid_comments)
-    comments_with_real_code = _process_all_prs(by_pr, fetcher, repo, pr_lookup)
+    return _process_all_prs(by_pr, fetcher, repo, pr_lookup)
+
+
+def main():
+    """Prepare comments with 100% REAL code. SLAP: load → fetch → analyze → save."""
+    username = "pavanduo"
+    repo = "duolingo/duolingo-android"
+    
+    _print_main_header()
+    valid_comments, pr_lookup = _load_pr_data(username)
+    fetcher = _create_fetcher(repo)
+    comments_with_real_code = _process_comments(valid_comments, fetcher, repo, pr_lookup)
     
     print(f"\n✅ Prepared {len(comments_with_real_code)} comments")
     failed_count = _analyze_code_quality(comments_with_real_code)

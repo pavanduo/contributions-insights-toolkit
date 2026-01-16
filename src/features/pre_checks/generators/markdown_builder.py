@@ -41,36 +41,38 @@ def group_by_category(advice_items):
     return sorted(by_category.items(), key=lambda x: -len(x[1]))
 
 
-def format_advice_as_checklist_item(item, idx):
-    """Format a single advice item as a markdown checklist item."""
-    # Truncate title if too long
-    title = item['title']
-    if len(title) > 80:
-        title = title[:77] + "..."
-    
-    # Format confidence badge
-    confidence_badge = {
+def _truncate_text(text: str, max_len: int) -> str:
+    """Truncate text to max length."""
+    if len(text) > max_len:
+        return text[:max_len - 3] + "..."
+    return text
+
+
+def _get_confidence_badge(confidence: str) -> str:
+    """Get emoji badge for confidence level."""
+    return {
         'HIGH': '🔴',
         'MEDIUM': '🟡',
         'LOW': '🟢'
-    }.get(item['confidence'], '⚪')
+    }.get(confidence, '⚪')
+
+
+def _format_field(field_name: str, value: str) -> str:
+    """Format WHAT/WHY field with truncation."""
+    if not value:
+        return ""
+    truncated = _truncate_text(value, 150)
+    return f"  - **{field_name}**: {truncated}\n"
+
+
+def format_advice_as_checklist_item(item, idx):
+    """Format advice item as markdown. SLAP: badge → title → fields."""
+    title = _truncate_text(item['title'], 80)
+    badge = _get_confidence_badge(item['confidence'])
     
-    # Main checklist item
-    md = f"- [ ] {confidence_badge} **{title}**\n"
-    
-    # Add WHAT/WHY as sub-bullets (concise)
-    if item.get('what'):
-        what = item['what'][:150]
-        if len(item['what']) > 150:
-            what += "..."
-        md += f"  - **What**: {what}\n"
-    
-    if item.get('why'):
-        why = item['why'][:150]
-        if len(item['why']) > 150:
-            why += "..."
-        md += f"  - **Why**: {why}\n"
-    
+    md = f"- [ ] {badge} **{title}**\n"
+    md += _format_field("What", item.get('what', ''))
+    md += _format_field("Why", item.get('why', ''))
     md += "\n"
     return md
 
