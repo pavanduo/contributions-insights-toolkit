@@ -19,53 +19,36 @@ def _find_field_differences(gen_items: List[Dict], cached_items: List[Dict]) -> 
     return differences
 
 
-def compare_with_cached(
-    generated_items: List[Dict],
-    cached_file: Path
-) -> Dict[str, any]:
-    """
-    Compare generated advice with cached version.
-    
-    Args:
-        generated_items: Newly generated advice
-        cached_file: Path to cached JSON file
-        
-    Returns:
-        Comparison results with differences
-    """
-    if not cached_file.exists():
-        return {
-            'cache_exists': False,
-            'identical': False,
-            'message': 'No cached version found'
-        }
-    
-    cached_items = json.loads(cached_file.read_text())
-    
-    gen_hash = compute_advice_hash(generated_items)
-    cached_hash = compute_advice_hash(cached_items)
-    
-    if gen_hash == cached_hash:
-        return {
-            'cache_exists': True,
-            'identical': True,
-            'message': 'Generated advice is identical to cached version',
-            'hash': gen_hash
-        }
-    
-    # Find differences
+def _no_cache_result():
+    """Return result when cache doesn't exist."""
+    return {'cache_exists': False, 'identical': False, 'message': 'No cached version found'}
+
+
+def _identical_result(gen_hash):
+    """Return result when generated matches cached."""
+    return {'cache_exists': True, 'identical': True, 'message': 'Generated advice is identical to cached version', 'hash': gen_hash}
+
+
+def _compute_differences(generated_items, cached_items):
+    """Compute all differences between generated and cached items."""
     differences = []
-    
     if len(generated_items) != len(cached_items):
         differences.append(f"Different count: {len(generated_items)} vs {len(cached_items)}")
-    
     differences.extend(_find_field_differences(generated_items, cached_items))
-    
-    return {
-        'cache_exists': True,
-        'identical': False,
-        'message': f'Found {len(differences)} differences',
-        'differences': differences[:10],  # First 10
-        'gen_hash': gen_hash,
-        'cached_hash': cached_hash
-    }
+    return differences
+
+
+def _different_result(differences, gen_hash, cached_hash):
+    """Return result when items differ."""
+    return {'cache_exists': True, 'identical': False, 'message': f'Found {len(differences)} differences', 'differences': differences[:10], 'gen_hash': gen_hash, 'cached_hash': cached_hash}
+
+
+def compare_with_cached(generated_items, cached_file):
+    """Compare generated advice with cached version."""
+    if not cached_file.exists():
+        return _no_cache_result()
+    cached_items = json.loads(cached_file.read_text())
+    gen_hash, cached_hash = compute_advice_hash(generated_items), compute_advice_hash(cached_items)
+    if gen_hash == cached_hash:
+        return _identical_result(gen_hash)
+    return _different_result(_compute_differences(generated_items, cached_items), gen_hash, cached_hash)
