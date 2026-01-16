@@ -37,4 +37,11 @@ class ComparisonAnalyzer:
     
     def compare_engineers(self, engineer_configs: list) -> dict:
         """Compare engineers."""
-        return {cfg['username']: self.analyze_engineer(cfg['username'], cfg.get('start_date'), cfg.get('weeks', 26)) for cfg in engineer_configs}
+        return {
+            cfg['username']: self.analyze_engineer(
+                cfg['username'], 
+                cfg.get('start_date'), 
+                cfg.get('weeks', 26)
+            ) 
+            for cfg in engineer_configs
+        }

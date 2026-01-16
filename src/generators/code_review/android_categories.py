@@ -20,8 +20,18 @@ ANDROID_CATEGORIES = {
                       'LiveData patterns'
     },
     'Jetpack Compose': {
-        'strong': ['\\b@composable\\b', '\\bremember\\s*\\{', '\\bcompose\\s+(state|effect)', '\\blaunchedeffect', '\\bderivedstateof', '\\brecomposition'],
-        'weak': ['\\bcompose\\b', '\\bmodifier\\b'],
+        'strong': [
+            '\\b@composable\\b',
+            '\\bremember\\s*\\{',
+            '\\bcompose\\s+(state|effect)',
+            '\\blaunchedeffect',
+            '\\bderivedstateof',
+            '\\brecomposition'
+        ],
+        'weak': [
+            '\\bcompose\\b',
+            '\\bmodifier\\b'
+        ],
         'description': 'Jetpack Compose UI, composables, state management'
     },
     'UI/UX & Design': {
@@ -47,8 +57,16 @@ ANDROID_CATEGORIES = {
                       'text formatting'
     },
     'Resource & Memory Management': {
-        'strong': ['\\bresource\\s+(leak|management)', '\\b(close|dispose|cleanup|release)\\b.*\\bresource', '\\bmemory\\s+leak', '\\bfinalize'],
-        'weak': ['\\brelease', '\\bcleanup'],
+        'strong': [
+            '\\bresource\\s+(leak|management)',
+            '\\b(close|dispose|cleanup|release)\\b.*\\bresource',
+            '\\bmemory\\s+leak',
+            '\\bfinalize'
+        ],
+        'weak': [
+            '\\brelease',
+            '\\bcleanup'
+        ],
         'description': 'Resource management, cleanup, memory leaks'
     }
 }
