@@ -32,11 +32,15 @@ def _format_code_snippet(code_snippet: str) -> list:
     return lines
 
 
-def format_for_analysis(item_type, key, comments):
-    """Format a forest/path for Claude analysis. SLAP: assembly only."""
-    pr_num, file_path = key
-    output = _format_header(item_type, pr_num, file_path, len(comments))
+def _assemble_sections(output, comments):
+    """Assemble all sections into output."""
     output.append(f"\n📋 PR TITLE: {comments[0]['pr_title']}")
     output.extend(_format_comments(comments))
     output.extend(_format_code_snippet(comments[0]['code_snippet']))
+
+def format_for_analysis(item_type, key, comments):
+    """Format a forest/path for Claude analysis."""
+    pr_num, file_path = key
+    output = _format_header(item_type, pr_num, file_path, len(comments))
+    _assemble_sections(output, comments)
     return "\n".join(output)

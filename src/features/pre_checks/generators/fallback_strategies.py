@@ -41,12 +41,11 @@ def _final_fallback(ctx):
     return f"[NO CODE AVAILABLE] File: {ctx.file_path}, Line: {ctx.line_number}, Comment: {ctx.body}"
 
 
+def _try_code_blocks(body):
+    """Try extracting code blocks from comment."""
+    return _extract_code_blocks_from_comment(body)
+
 def try_fallback_strategies(file_path, line_number, body):
-    """Try fallback strategies. SLAP: code blocks → inline → comment."""
-    result = _extract_code_blocks_from_comment(body)
-    if result:
-        return result
-    result = _extract_inline_code(body)
-    if result:
-        return result
-    return _final_fallback(_FallbackContext(file_path, line_number, body))
+    """Try fallback strategies: code blocks → inline → comment."""
+    result = _try_code_blocks(body) or _extract_inline_code(body)
+    return result if result else _final_fallback(_FallbackContext(file_path, line_number, body))
