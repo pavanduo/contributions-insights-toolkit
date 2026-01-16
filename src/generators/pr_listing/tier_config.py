@@ -18,8 +18,14 @@ def get_tier(valid_count: int) -> dict:
 
 def calculate_acceptability(tier_dist) -> dict:
     """Calculate acceptable vs unacceptable."""
-    acceptable = tier_dist.get('diamond', 0) + tier_dist.get('gold', 0) + tier_dist.get('silver', 0) + tier_dist.get('copper', 0)
-    unacceptable = tier_dist.get('low', 0) + tier_dist.get('medium', 0) + tier_dist.get('bad', 0) + tier_dist.get('worst', 0)
+    acceptable = (
+        tier_dist.get('diamond', 0) + tier_dist.get('gold', 0) +
+        tier_dist.get('silver', 0) + tier_dist.get('copper', 0)
+    )
+    unacceptable = (
+        tier_dist.get('low', 0) + tier_dist.get('medium', 0) +
+        tier_dist.get('bad', 0) + tier_dist.get('worst', 0)
+    )
     return acceptable, unacceptable
 
 # Private helpers

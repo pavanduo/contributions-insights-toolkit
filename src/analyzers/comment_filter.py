@@ -9,7 +9,12 @@ import re
 class CommentFilter:
     """Filters comments. All methods ≤5 lines (SLAP)."""
     
-    def __init__(self, ignored_authors: List[str] = None, ignored_patterns: List[str] = None, filter_ai_reviewers: bool = False):
+    def __init__(
+        self,
+        ignored_authors: List[str] = None,
+        ignored_patterns: List[str] = None,
+        filter_ai_reviewers: bool = False
+    ):
         """Initialize filter. SLAP: set fields, compile patterns."""
         self._set_filter_config(ignored_authors, ignored_patterns, filter_ai_reviewers)
         self._compiled_patterns = [re.compile(p, re.IGNORECASE) for p in self._ignored_patterns]
@@ -26,7 +31,12 @@ class CommentFilter:
     
     # Private helpers
     
-    def _set_filter_config(self, ignored_authors: Optional[List[str]], ignored_patterns: Optional[List[str]], filter_ai: bool) -> None:
+    def _set_filter_config(
+        self,
+        ignored_authors: Optional[List[str]],
+        ignored_patterns: Optional[List[str]],
+        filter_ai: bool
+    ) -> None:
         """Set filter configuration."""
         self._ignored_authors = ignored_authors or []
         self._ignored_patterns = ignored_patterns or []

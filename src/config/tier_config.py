@@ -41,7 +41,15 @@ def get_tier_data(tier: str) -> Dict[str, any]:
     min_val, max_val = TIER_RANGES[tier]
     return _build_tier_dict(tier, emoji, label, color, desc, min_val, max_val)
 
-def _build_tier_dict(tier: str, emoji: str, label: str, color: str, desc: str, min_val: int, max_val: int) -> Dict[str, Any]:
+def _build_tier_dict(
+    tier: str,
+    emoji: str,
+    label: str,
+    color: str,
+    desc: str,
+    min_val: int,
+    max_val: int
+) -> Dict[str, Any]:
     """Build tier dictionary with correct key names."""
     return {
         'tier': tier,

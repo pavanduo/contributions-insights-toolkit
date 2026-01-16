@@ -201,7 +201,10 @@ def main():
     print("📝 Next steps:")
     print("   1. Review the markdown checklist")
     print("   2. Install pre-commit hook:")
-    print(f"      TARGET_REPO=/path/to/duolingo-android USERNAME={username} ./scripts/pre_checks/install_private_hook.sh")
+    print(
+        f"      TARGET_REPO=/path/to/duolingo-android USERNAME={username} "
+        f"./scripts/pre_checks/install_private_hook.sh"
+    )
     print("   3. Or use CLI:")
     print(f"      toolkit checklist {username}")
     print()

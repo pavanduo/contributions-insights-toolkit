@@ -270,7 +270,10 @@ def main():
                     # Comment has some content - use it as context
                     code_snippet = f"[CONTEXT FROM COMMENT]\n{body}"
                 else:
-                    code_snippet = f"[NO CODE AVAILABLE] File: {file_path}, Line: {line_number}, PR: #{pr_num}, Comment: {body}"
+                    code_snippet = (
+                        f"[NO CODE AVAILABLE] File: {file_path}, "
+                        f"Line: {line_number}, PR: #{pr_num}, Comment: {body}"
+                    )
                     print(f"\n   ⚠️  No code for: PR #{pr_num}, {file_path}, line {line_number}")
             
             # Add to list

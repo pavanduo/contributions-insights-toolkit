@@ -7,4 +7,12 @@ from .home_generator import HomeGenerator
 from .multi_engineer_comparison_generator import MultiEngineerComparisonGenerator
 from .html_generator import HTMLGenerator
 
-__all__ = ['PRListingGenerator', 'CodeReviewAnalysisGenerator', 'PreChecksGenerator', 'ComparisonGenerator', 'HomeGenerator', 'StaffComparisonGenerator', 'HTMLGenerator']
+__all__ = [
+    'PRListingGenerator',
+    'CodeReviewAnalysisGenerator',
+    'PreChecksGenerator',
+    'ComparisonGenerator',
+    'HomeGenerator',
+    'StaffComparisonGenerator',
+    'HTMLGenerator'
+]

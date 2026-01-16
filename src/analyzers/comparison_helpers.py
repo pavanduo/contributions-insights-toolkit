@@ -15,7 +15,11 @@ def _create_and_populate(comments: List[Dict[str, Any]], start_date: datetime) -
     _populate_weekly_data(comments, start_date, weekly_data)
     return weekly_data
 
-def _populate_weekly_data(comments: List[Dict[str, Any]], start_date: datetime, weekly_data: Dict[int, Dict[str, Any]]) -> None:
+def _populate_weekly_data(
+    comments: List[Dict[str, Any]],
+    start_date: datetime,
+    weekly_data: Dict[int, Dict[str, Any]]
+) -> None:
     """Populate weekly data from comments."""
     for comment in comments:
         week_num = _get_week_number(comment, start_date)

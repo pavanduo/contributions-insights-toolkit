@@ -57,7 +57,11 @@ class Orchestrator:
     def run_jira_analysis(self, credentials: JiraCredentials) -> List[Dict]:
         """Run Jira analysis. Uncle Bob: credentials object reduces 4 params to 1."""
         print(f"\n{'='*60}\nFetching Jira tickets for {credentials.username}...\n{'='*60}")
-        jira_fetcher = DependencyFactory.create_jira_fetcher(credentials.email, credentials.api_token, credentials.base_url)
+        jira_fetcher = DependencyFactory.create_jira_fetcher(
+            credentials.email,
+            credentials.api_token,
+            credentials.base_url
+        )
         tickets = jira_fetcher.fetch_tickets(credentials.username)
         self.data_manager.save_jira_tickets(credentials.username, tickets)
         return tickets

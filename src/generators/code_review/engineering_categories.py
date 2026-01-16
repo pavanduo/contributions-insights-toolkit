@@ -55,8 +55,17 @@ ENGINEERING_CATEGORIES = {
                       'safety checks, breaking changes, compilation errors'
     },
     'Testing Strategy': {
-        'strong': ['\\bunit\\s+test', '\\btest\\s+(case|coverage|strategy)', '\\b(mock|mockk|verify|assert)', '\\b@test\\b', '\\bintegration\\s+test'],
-        'weak': ['\\btest\\b', '\\bverify'],
+        'strong': [
+            '\\bunit\\s+test',
+            '\\btest\\s+(case|coverage|strategy)',
+            '\\b(mock|mockk|verify|assert)',
+            '\\b@test\\b',
+            '\\bintegration\\s+test'
+        ],
+        'weak': [
+            '\\btest\\b',
+            '\\bverify'
+        ],
         'description': 'Unit tests, test coverage, mocking, assertions'
     }
 }
