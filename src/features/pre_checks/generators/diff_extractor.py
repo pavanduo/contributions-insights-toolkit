@@ -27,20 +27,21 @@ def _extract_hunk_line_number(diff_line: str) -> int:
     return int(hunk_match.group(1)) if hunk_match else None
 
 
-def _parse_diff_lines(lines: list, target_line: int, context_lines: int) -> list:
-    """Parse diff lines and collect code within context. SLAP: iterate → extract → collect."""
-    current_line = 0
-    code_lines = []
-    
+def _handle_diff_line(diff_line, current_line, target_line, context_lines, code_lines):
+    """Handle single diff line."""
+    hunk_line = _extract_hunk_line_number(diff_line)
+    if hunk_line is not None:
+        return hunk_line
+    code, new_line = _process_diff_line(diff_line, current_line, target_line, context_lines)
+    if code is not None:
+        code_lines.append(code)
+    return new_line
+
+def _parse_diff_lines(lines, target_line, context_lines):
+    """Parse diff lines and collect code within context."""
+    current_line, code_lines = 0, []
     for diff_line in lines:
-        hunk_line = _extract_hunk_line_number(diff_line)
-        if hunk_line is not None:
-            current_line = hunk_line
-            continue
-        code, current_line = _process_diff_line(diff_line, current_line, target_line, context_lines)
-        if code is not None:
-            code_lines.append(code)
-    
+        current_line = _handle_diff_line(diff_line, current_line, target_line, context_lines, code_lines)
     return code_lines
 
 

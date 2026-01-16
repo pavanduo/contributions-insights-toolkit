@@ -18,20 +18,22 @@ class CommentCategorizer:
         self._process_comments(comments, categorized, category_stats)
         return categorized, category_stats
     
+    def _build_category_entry(self, comment, result):
+        """Build category entry for comment."""
+        return {'comment': comment, 'score': result['score'], 'confidence': result['confidence'], 'patterns': result['patterns'], 'alternates': result['alternates']}
+
+    def _process_single_comment(self, comment, categorized, category_stats):
+        """Process single comment."""
+        body = comment.get('body') or comment.get('comment_body', '')
+        if body and len(body.strip()) >= 10:
+            result = self._find_best_category(body)
+            categorized[result['category']].append(self._build_category_entry(comment, result))
+            category_stats[result['category']][result['confidence'].lower()] += 1
+
     def _process_comments(self, comments, categorized, category_stats):
         """Process each comment for categorization."""
         for comment in comments:
-            body = comment.get('body') or comment.get('comment_body', '')
-            if body and len(body.strip()) >= 10:
-                result = self._find_best_category(body)
-                categorized[result['category']].append({
-                    'comment': comment,
-                    'score': result['score'],
-                    'confidence': result['confidence'],
-                    'patterns': result['patterns'],
-                    'alternates': result['alternates']
-                })
-                category_stats[result['category']][result['confidence'].lower()] += 1
+            self._process_single_comment(comment, categorized, category_stats)
     
     def _find_best_category(self, body):
         """Find best category match."""

@@ -26,17 +26,16 @@ class HTMLBuilder:
         template_data = self._prepare_template_data(context)
         return self.renderer.render('pr_listing/listing.html', template_data)
     
-    def _prepare_template_data(self, ctx: HTMLBuilderContext) -> Dict:
-        """Prepare data for Jinja2 template."""
-        stats = build_basic_stats(ctx)
+    def _build_all_data_components(self, ctx, stats):
+        """Build all data components."""
         tier_data = build_tier_data(ctx, stats['pr_count'], stats['avg_valid'])
         accept_data = build_acceptability_data(ctx, stats['pr_count'])
         pr_data = build_pr_table_data(ctx, self.repo)
         pr_comments_data = build_pr_comments_data(ctx, self.repo)
-        
-        return {
-            'username': ctx.username, 'repo': self.repo, **stats, **tier_data, **accept_data,
-            'acceptable': ctx.acceptable, 'unacceptable': ctx.unacceptable,
-            'tier_dist': ctx.tier_dist, 'ai_count': ctx.ai_count, 'pr_data': pr_data,
-            'pr_comments_json': __import__('json').dumps(pr_comments_data)
-        }
+        return tier_data, accept_data, pr_data, pr_comments_data
+
+    def _prepare_template_data(self, ctx):
+        """Prepare data for Jinja2 template."""
+        stats = build_basic_stats(ctx)
+        tier_data, accept_data, pr_data, pr_comments_data = self._build_all_data_components(ctx, stats)
+        return {'username': ctx.username, 'repo': self.repo, **stats, **tier_data, **accept_data, 'acceptable': ctx.acceptable, 'unacceptable': ctx.unacceptable, 'tier_dist': ctx.tier_dist, 'ai_count': ctx.ai_count, 'pr_data': pr_data, 'pr_comments_json': __import__('json').dumps(pr_comments_data)}

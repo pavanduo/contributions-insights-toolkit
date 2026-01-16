@@ -28,13 +28,14 @@ class GitHubFetcher:
         pr_data = self._fetch_pr_data(pr_number)
         return self._parse_all_comments(pr_data)
     
-    def fetch_pr_files(self, pr_number: int) -> Dict[str, str]:
+    def _run_pr_diff_command(self, pr_number):
+        """Run gh pr diff command."""
+        return subprocess.run(['gh', 'pr', 'diff', str(pr_number), '--repo', self.repo], capture_output=True, text=True)
+
+    def fetch_pr_files(self, pr_number):
         """Fetch PR file diffs. Returns dict of {file_path: diff_content}."""
-        result = subprocess.run(
-            ['gh', 'pr', 'diff', str(pr_number), '--repo', self.repo],
-            capture_output=True, text=True
-        )
         from .diff_parser_utils import parse_unified_diff
+        result = self._run_pr_diff_command(pr_number)
         return parse_unified_diff(result.stdout) if result.stdout else {}
     
     def _filter_and_log(self, all_prs: List[Dict], options) -> List[Dict]:

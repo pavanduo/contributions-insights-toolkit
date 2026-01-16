@@ -26,16 +26,14 @@ class CodeReviewAnalysisGenerator:
         index_file.write_text(html, encoding='utf-8')
         return str(index_file)
     
+    def _build_template_data(self, request, categories):
+        """Build template data dictionary."""
+        import json
+        return {'username': request.username, 'total_comments': request.total_comments, 'categories': categories, 'categories_json': json.dumps(categories)}
+
     def _generate_html(self, request):
         """Generate HTML using Jinja2 template."""
         from src.services.core.template_renderer import TemplateRenderer
-        import json
-        renderer = TemplateRenderer()
         categories = prepare_categories_for_template(request.categorized, request.category_stats)
-        template_data = {
-            'username': request.username,
-            'total_comments': request.total_comments,
-            'categories': categories,
-            'categories_json': json.dumps(categories)
-        }
-        return renderer.render('code_review/analysis.html', template_data)
+        template_data = self._build_template_data(request, categories)
+        return TemplateRenderer().render('code_review/analysis.html', template_data)
