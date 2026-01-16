@@ -5,45 +5,11 @@ This module provides hash-based verification to detect any drift
 in generated advice over multiple runs.
 """
 
-import hashlib
-import json
 from typing import List, Dict
 from pathlib import Path
 
-
-def _normalize_item(item: Dict) -> Dict:
-    """Normalize single advice item for hashing."""
-    return {
-        'category': item.get('category', '').strip(),
-        'title': item.get('title', '').strip(),
-        'what': item.get('what', '').strip(),
-        'where': item.get('where', '').strip(),
-        'why': item.get('why', '').strip(),
-        'how': item.get('how', '').strip(),
-        'confidence': item.get('confidence', '').strip(),
-    }
-
-
-def _to_canonical_json(items: List[Dict]) -> str:
-    """Convert items to canonical JSON string."""
-    return json.dumps(items, sort_keys=True, ensure_ascii=True)
-
-
-def compute_advice_hash(advice_items: List[Dict]) -> str:
-    """
-    Compute deterministic hash of advice items.
-    
-    SLAP: Normalize → Canonicalize → Hash
-    
-    Args:
-        advice_items: List of advice dictionaries
-        
-    Returns:
-        SHA256 hash of normalized advice
-    """
-    normalized = [_normalize_item(item) for item in advice_items]
-    canonical = _to_canonical_json(normalized)
-    return hashlib.sha256(canonical.encode('utf-8')).hexdigest()
+from .hash_computer import compute_advice_hash
+from .cache_comparator import compare_with_cached
 
 
 def save_determinism_check(
@@ -54,7 +20,7 @@ def save_determinism_check(
     """
     Save hash for determinism verification.
     
-    This allows comparing future runs to detect drift.
+    This allows comparing future runs to detect any drift.
     
     Args:
         advice_items: Generated advice items
@@ -67,6 +33,23 @@ def save_determinism_check(
     hash_file.write_text(f"{advice_hash}\n")
     
     print(f"   ✅ Saved determinism hash: {advice_hash[:16]}...")
+
+
+def _print_match_result(current_hash: str) -> None:
+    """Print successful match result."""
+    print(f"   ✅ DETERMINISM VERIFIED: Hash matches previous run")
+    print(f"      {current_hash[:16]}... (identical)")
+
+
+def _print_mismatch_result(previous_hash: str, current_hash: str) -> None:
+    """Print mismatch warning and diagnostic info."""
+    print(f"   ⚠️  DETERMINISM WARNING: Hash differs from previous run")
+    print(f"      Previous: {previous_hash[:16]}...")
+    print(f"      Current:  {current_hash[:16]}...")
+    print(f"      This might indicate:")
+    print(f"      - Input data changed")
+    print(f"      - Model version changed")
+    print(f"      - Non-deterministic behavior")
 
 
 def verify_determinism(
@@ -95,72 +78,17 @@ def verify_determinism(
     previous_hash = hash_file.read_text().strip()
     
     if current_hash == previous_hash:
-        print(f"   ✅ DETERMINISM VERIFIED: Hash matches previous run")
-        print(f"      {current_hash[:16]}... (identical)")
+        _print_match_result(current_hash)
         return True
     else:
-        print(f"   ⚠️  DETERMINISM WARNING: Hash differs from previous run")
-        print(f"      Previous: {previous_hash[:16]}...")
-        print(f"      Current:  {current_hash[:16]}...")
-        print(f"      This might indicate:")
-        print(f"      - Input data changed")
-        print(f"      - Model version changed")
-        print(f"      - Non-deterministic behavior")
+        _print_mismatch_result(previous_hash, current_hash)
         return False
 
 
-def compare_with_cached(
-    generated_items: List[Dict],
-    cached_file: Path
-) -> Dict[str, any]:
-    """
-    Compare generated advice with cached version.
-    
-    Args:
-        generated_items: Newly generated advice
-        cached_file: Path to cached JSON file
-        
-    Returns:
-        Comparison results with differences
-    """
-    if not cached_file.exists():
-        return {
-            'cache_exists': False,
-            'identical': False,
-            'message': 'No cached version found'
-        }
-    
-    cached_items = json.loads(cached_file.read_text())
-    
-    gen_hash = compute_advice_hash(generated_items)
-    cached_hash = compute_advice_hash(cached_items)
-    
-    if gen_hash == cached_hash:
-        return {
-            'cache_exists': True,
-            'identical': True,
-            'message': 'Generated advice is identical to cached version',
-            'hash': gen_hash
-        }
-    
-    # Find differences
-    differences = []
-    
-    if len(generated_items) != len(cached_items):
-        differences.append(f"Different count: {len(generated_items)} vs {len(cached_items)}")
-    
-    for i, (gen, cached) in enumerate(zip(generated_items, cached_items)):
-        for field in ['category', 'title', 'what', 'where', 'why', 'how']:
-            gen_val = gen.get(field, '').strip()
-            cached_val = cached.get(field, '').strip()
-            if gen_val != cached_val:
-                differences.append(f"Item {i+1}, field '{field}' differs")
-    
-    return {
-        'cache_exists': True,
-        'identical': False,
-        'message': f'Found {len(differences)} differences',
-        'differences': differences[:10],  # First 10
-        'gen_hash': gen_hash,
-        'cached_hash': cached_hash
-    }
+# Re-export for backwards compatibility
+__all__ = [
+    'compute_advice_hash',
+    'save_determinism_check',
+    'verify_determinism',
+    'compare_with_cached'
+]
