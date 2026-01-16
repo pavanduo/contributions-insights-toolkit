@@ -30,7 +30,15 @@ def _handle_init_error(e: Exception) -> None:
     click.echo(f"❌ {e.message}", err=True)
     raise SystemExit(1)
 
-def _build_and_validate_config(repo: str, period: str, users: tuple, pr_compare: Optional[str], jira_compare: Optional[str], ranking: Optional[str], jira_url: Optional[str]) -> Dict[str, Any]:
+def _build_and_validate_config(
+    repo: str, 
+    period: str, 
+    users: tuple, 
+    pr_compare: Optional[str], 
+    jira_compare: Optional[str], 
+    ranking: Optional[str], 
+    jira_url: Optional[str]
+) -> Dict[str, Any]:
     """Build and validate configuration."""
     config = _build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url)
     _validate_and_save(config)
@@ -41,21 +49,48 @@ def _execute_and_complete(config: Dict[str, Any]) -> None:
     _execute_analysis(config)
     click.echo("\n✅ Complete! Open output/index.html")
 
-def _build_config(repo: str, period: str, users: tuple, pr_compare: Optional[str], jira_compare: Optional[str], ranking: Optional[str], jira_url: Optional[str]) -> Dict[str, Any]:
+def _build_config(
+    repo: str, 
+    period: str, 
+    users: tuple, 
+    pr_compare: Optional[str], 
+    jira_compare: Optional[str], 
+    ranking: Optional[str], 
+    jira_url: Optional[str]
+) -> Dict[str, Any]:
     """Build configuration dict. SLAP: build and return."""
     parsed_users = parse_users(users, period)
     comparison_lists = _parse_comparison_lists(pr_compare, jira_compare, ranking)
     return _create_config_dict(repo, period, parsed_users, comparison_lists, jira_url)
 
-def _parse_comparison_lists(pr_compare: Optional[str], jira_compare: Optional[str], ranking: Optional[str]) -> Dict[str, List[str]]:
+def _parse_comparison_lists(
+    pr_compare: Optional[str], 
+    jira_compare: Optional[str], 
+    ranking: Optional[str]
+) -> Dict[str, List[str]]:
     """Parse all comparison lists."""
-    return {'pr': parse_user_list(pr_compare), 'jira': parse_user_list(jira_compare), 'ranking': parse_user_list(ranking)}
+    return {
+        'pr': parse_user_list(pr_compare), 
+        'jira': parse_user_list(jira_compare), 
+        'ranking': parse_user_list(ranking)
+    }
 
-def _create_config_dict(repo: str, period: str, parsed_users: List[Dict[str, Any]], comparison_lists: Dict[str, List[str]], jira_url: Optional[str]) -> Dict[str, Any]:
+def _create_config_dict(
+    repo: str, 
+    period: str, 
+    parsed_users: List[Dict[str, Any]], 
+    comparison_lists: Dict[str, List[str]], 
+    jira_url: Optional[str]
+) -> Dict[str, Any]:
     """Create configuration dictionary."""
     return {
-        'repo': repo, 'period': period, 'users': parsed_users, 'pr_comparison': comparison_lists['pr'],
-        'jira_comparison': comparison_lists['jira'], 'ranking': comparison_lists['ranking'], 'jira_url': jira_url
+        'repo': repo, 
+        'period': period, 
+        'users': parsed_users, 
+        'pr_comparison': comparison_lists['pr'],
+        'jira_comparison': comparison_lists['jira'], 
+        'ranking': comparison_lists['ranking'], 
+        'jira_url': jira_url
     }
 
 def _validate_and_save(config: Dict[str, Any]) -> None:

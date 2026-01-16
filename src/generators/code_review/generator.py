@@ -23,25 +23,44 @@ class CodeReviewAnalysisGenerator:
     
     def _generate_and_save_html(self, request: ReviewGenerationRequest) -> str:
         """Generate and save HTML. Uncle Bob: request object groups 5 params."""
-        html = self._generate_html(request.username, request.categorized, request.category_stats, request.total_comments)
+        html = self._generate_html(
+            request.username, 
+            request.categorized, 
+            request.category_stats, 
+            request.total_comments
+        )
         index_file = Path(request.output_path) / 'code_review_analysis.html'
         index_file.write_text(html, encoding='utf-8')
         return str(index_file)
     
-    def _categorize_all(self, comments: List[Dict]) -> Tuple[Dict[str, List[Dict[str, Any]]], Dict[str, Dict[str, int]]]:
+    def _categorize_all(
+        self, 
+        comments: List[Dict]
+    ) -> Tuple[Dict[str, List[Dict[str, Any]]], Dict[str, Dict[str, int]]]:
         """Categorize all comments. SLAP: init then process."""
         categorized = defaultdict(list)
         category_stats = defaultdict(lambda: {'high': 0, 'medium': 0, 'low': 0, 'none': 0})
         self._process_comments(comments, categorized, category_stats)
         return categorized, category_stats
     
-    def _process_comments(self, comments: List[Dict], categorized: Dict[str, List[Dict[str, Any]]], category_stats: Dict[str, Dict[str, int]]) -> None:
+    def _process_comments(
+        self, 
+        comments: List[Dict], 
+        categorized: Dict[str, List[Dict[str, Any]]], 
+        category_stats: Dict[str, Dict[str, int]]
+    ) -> None:
         """Process each comment for categorization."""
         for comment in comments:
             body = comment.get('body') or comment.get('comment_body', '')
             if body and len(body.strip()) >= 10:
                 category, score, confidence, patterns, alternates = self._find_best_category(body)
-                categorized[category].append({'comment': comment, 'score': score, 'confidence': confidence, 'patterns': patterns, 'alternates': alternates})
+                categorized[category].append({
+                    'comment': comment, 
+                    'score': score, 
+                    'confidence': confidence, 
+                    'patterns': patterns, 
+                    'alternates': alternates
+                })
                 category_stats[category][confidence.lower()] += 1
     
     def _find_best_category(self, body: str) -> Tuple[str, int, str, List[str], List[Dict[str, Any]]]:
@@ -65,13 +84,23 @@ class CodeReviewAnalysisGenerator:
                 best.update({'score': score, 'category': category, 'confidence': confidence, 'patterns': patterns})
         return all_matches
     
-    def _extract_best_with_alternates(self, best: Dict[str, Any], all_matches: List[Dict[str, Any]]) -> Tuple[str, int, str, List[str], List[Dict[str, Any]]]:
+    def _extract_best_with_alternates(
+        self, 
+        best: Dict[str, Any], 
+        all_matches: List[Dict[str, Any]]
+    ) -> Tuple[str, int, str, List[str], List[Dict[str, Any]]]:
         """Extract best match with alternates."""
         all_matches.sort(key=lambda m: m['score'], reverse=True)
         alternates = all_matches[1:3] if len(all_matches) > 1 else []
         return best['category'], best['score'], best['confidence'], best['patterns'], alternates
     
-    def _generate_html(self, username: str, categorized: Dict[str, List[Dict[str, Any]]], category_stats: Dict[str, Dict[str, int]], total_comments: int) -> str:
+    def _generate_html(
+        self, 
+        username: str, 
+        categorized: Dict[str, List[Dict[str, Any]]], 
+        category_stats: Dict[str, Dict[str, int]], 
+        total_comments: int
+    ) -> str:
         """Generate HTML using Jinja2 template."""
         from src.services.core.template_renderer import TemplateRenderer
         import json
