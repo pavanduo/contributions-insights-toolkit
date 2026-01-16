@@ -152,52 +152,65 @@ def generate_markdown_checklist(username, advice_items):
     )
 
 
-def main():
-    """Generate markdown pre-commit checklist from JSON advice items."""
+def _validate_args() -> str:
+    """Validate command-line arguments and return username."""
     if len(sys.argv) < 2:
         print("Usage: python generate_markdown_checklist.py <username>")
         print("\nExample:")
         print("  python generate_markdown_checklist.py pavanduo")
         sys.exit(1)
-    
-    username = sys.argv[1]
-    
+    return sys.argv[1]
+
+
+def _print_header(username: str) -> None:
+    """Print generation header."""
     print(f"\n{'='*80}")
     print(f"📋 GENERATING MARKDOWN PRE-COMMIT CHECKLIST FOR {username}")
     print(f"{'='*80}\n")
-    
-    # Load advice items from the HTML generator
+
+
+def _load_advice_items(username: str) -> list:
+    """Load advice items from HTML generator."""
     print("📂 Loading advice items from generate_final_checklist_html.py...")
     try:
         advice_items = load_advice_items_from_html(username)
         print(f"✅ Loaded {len(advice_items)} high-quality advice items\n")
+        return advice_items
     except Exception as e:
         print(f"❌ Error loading advice items: {e}")
         print("\n💡 Make sure you've run generate_final_checklist_html.py first!")
         sys.exit(1)
-    
-    # Generate markdown
+
+
+def _generate_and_save(username: str, advice_items: list) -> Path:
+    """Generate markdown and save to file."""
     print("📝 Generating markdown checklist...")
     markdown = generate_markdown_checklist(username, advice_items)
     
-    # Save to output/
     output_file = Path(f"output/{username}_precommit_checklist.md")
     output_file.parent.mkdir(parents=True, exist_ok=True)
     output_file.write_text(markdown, encoding='utf-8')
+    return output_file
+
+
+def _print_stats(output_file: Path, advice_items: list) -> None:
+    """Print generation statistics."""
+    from collections import Counter
     
     print(f"✅ Markdown checklist generated!\n")
     print(f"{'='*80}")
     print(f"📄 Saved to: {output_file}")
     print(f"📊 Total items: {len(advice_items)}")
     
-    # Count by confidence
-    from collections import Counter
     confidence_counts = Counter(item['confidence'] for item in advice_items)
     print(f"   - 🔴 HIGH: {confidence_counts.get('HIGH', 0)}")
     print(f"   - 🟡 MEDIUM: {confidence_counts.get('MEDIUM', 0)}")
     print(f"   - 🟢 LOW: {confidence_counts.get('LOW', 0)}")
     print(f"{'='*80}\n")
-    
+
+
+def _print_next_steps(username: str) -> None:
+    """Print next steps for user."""
     print("📝 Next steps:")
     print("   1. Review the markdown checklist")
     print("   2. Install pre-commit hook:")
@@ -208,6 +221,16 @@ def main():
     print("   3. Or use CLI:")
     print(f"      toolkit checklist {username}")
     print()
+
+
+def main():
+    """Generate markdown pre-commit checklist. SLAP: orchestration only."""
+    username = _validate_args()
+    _print_header(username)
+    advice_items = _load_advice_items(username)
+    output_file = _generate_and_save(username, advice_items)
+    _print_stats(output_file, advice_items)
+    _print_next_steps(username)
 
 
 if __name__ == "__main__":

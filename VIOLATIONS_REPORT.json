@@ -1,0 +1,27 @@
+{
+  "total_violations": 3,
+  "violations": [
+    {
+      "book": "Clean Code",
+      "chapter": "3 - Functions",
+      "rule": "Functions should be \u226415 lines",
+      "count": 16,
+      "severity": "HIGH"
+    },
+    {
+      "book": "Clean Code",
+      "chapter": "5 - Formatting",
+      "rule": "Files should be \u2264100 lines",
+      "count": 8,
+      "severity": "MEDIUM"
+    },
+    {
+      "book": "Refactoring",
+      "smell": "Long Parameter List",
+      "rule": "Functions should have \u22645 parameters",
+      "count": 5,
+      "severity": "MEDIUM"
+    }
+  ],
+  "files_analyzed": 128
+}

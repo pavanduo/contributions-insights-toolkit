@@ -220,41 +220,59 @@ def _save_results(comments_with_real_code, username, failed_count):
     print("="*100)
 
 
+def _fetch_pr_diff_safe(fetcher, pr_num: int, i: int, total: int) -> dict:
+    """Fetch PR diff with error handling."""
+    print(f"   Processing PR #{pr_num} ({i}/{total})...", end='\r')
+    try:
+        return fetcher.fetch_pr_files(pr_num)
+    except Exception as e:
+        print(f"\n   ⚠️  Failed to fetch PR #{pr_num}: {e}")
+        return {}
+
+
+def _get_commit_shas_cached(pr_num: int, repo: str, cache: dict) -> tuple:
+    """Get commit SHAs with caching."""
+    if pr_num not in cache:
+        cache[pr_num] = get_commit_sha_from_pr(pr_num, repo)
+    commit_shas = cache[pr_num]
+    commit_sha = commit_shas.get('head') if commit_shas else None
+    base_sha = commit_shas.get('base') if commit_shas else None
+    return commit_sha, base_sha
+
+
+def _process_pr_comments(pr_num, pr_comments, pr_diff, commit_sha, base_sha, repo, file_cache, pr_lookup):
+    """Process all comments for a single PR."""
+    results = []
+    for comment in pr_comments:
+        code_snippet = _fetch_code_for_comment(
+            comment, pr_num, pr_diff, commit_sha, base_sha, repo, file_cache
+        )
+        results.append({
+            'pr_number': pr_num,
+            'pr_title': pr_lookup.get(pr_num, {}).get('title', ''),
+            'file_path': comment.get('file_path', comment.get('path', '')),
+            'comment_text': comment.get('body', ''),
+            'code_snippet': code_snippet,
+            'reviewer': comment.get('user', {}).get('login', 'unknown'),
+            'line': comment.get('line') or comment.get('original_line'),
+            'start_line': comment.get('start_line')
+        })
+    return results
+
+
 def _process_all_prs(by_pr, fetcher, repo, pr_lookup):
-    """Process all PRs and extract code for comments."""
+    """Process all PRs and extract code for comments. SLAP: orchestration only."""
     comments_with_real_code = []
-    total_prs = len(by_pr)
     commit_sha_cache = {}
     file_content_cache = {}
     
     for i, (pr_num, pr_comments) in enumerate(by_pr.items(), 1):
-        print(f"   Processing PR #{pr_num} ({i}/{total_prs})...", end='\r')
-        try:
-            pr_diff = fetcher.fetch_pr_files(pr_num)
-        except Exception as e:
-            print(f"\n   ⚠️  Failed to fetch PR #{pr_num}: {e}")
-            pr_diff = {}
-        
-        if pr_num not in commit_sha_cache:
-            commit_sha_cache[pr_num] = get_commit_sha_from_pr(pr_num, repo)
-        commit_shas = commit_sha_cache[pr_num]
-        commit_sha = commit_shas.get('head') if commit_shas else None
-        base_sha = commit_shas.get('base') if commit_shas else None
-        
-        for comment in pr_comments:
-            code_snippet = _fetch_code_for_comment(
-                comment, pr_num, pr_diff, commit_sha, base_sha, repo, file_content_cache
-            )
-            comments_with_real_code.append({
-                'pr_number': pr_num,
-                'pr_title': pr_lookup.get(pr_num, {}).get('title', ''),
-                'file_path': comment.get('file_path', comment.get('path', '')),
-                'comment_text': comment.get('body', ''),
-                'code_snippet': code_snippet,
-                'reviewer': comment.get('user', {}).get('login', 'unknown'),
-                'line': comment.get('line') or comment.get('original_line'),
-                'start_line': comment.get('start_line')
-            })
+        pr_diff = _fetch_pr_diff_safe(fetcher, pr_num, i, len(by_pr))
+        commit_sha, base_sha = _get_commit_shas_cached(pr_num, repo, commit_sha_cache)
+        pr_results = _process_pr_comments(
+            pr_num, pr_comments, pr_diff, commit_sha, base_sha, repo, file_content_cache, pr_lookup
+        )
+        comments_with_real_code.extend(pr_results)
     
     return comments_with_real_code
 

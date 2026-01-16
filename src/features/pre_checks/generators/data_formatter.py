@@ -27,45 +27,49 @@ def load_data():
     return forests, single_paths
 
 
-def format_for_analysis(item_type, key, comments):
-    """Format a forest/path for Claude analysis."""
-    pr_num, file_path = key
-    
-    output = []
-    output.append("="*100)
+def _format_header(item_type: str, pr_num: int, file_path: str, comment_count: int) -> list:
+    """Format item header."""
+    header = ["="*100]
     if item_type == "forest":
-        output.append(f"🌳 FOREST: PR #{pr_num} - {file_path}")
-        output.append(f"   {len(comments)} comments discussing the same code/file")
+        header.append(f"🌳 FOREST: PR #{pr_num} - {file_path}")
+        header.append(f"   {comment_count} comments discussing the same code/file")
     else:
-        output.append(f"📍 SINGLE PATH: PR #{pr_num} - {file_path}")
-        output.append(f"   1 standalone comment")
-    output.append("="*100)
-    
-    # PR Title
-    output.append(f"\n📋 PR TITLE: {comments[0]['pr_title']}")
-    
-    # All comments
-    output.append(f"\n💬 COMMENT(S):")
+        header.append(f"📍 SINGLE PATH: PR #{pr_num} - {file_path}")
+        header.append(f"   1 standalone comment")
+    header.append("="*100)
+    return header
+
+
+def _format_comments(comments: list) -> list:
+    """Format comment texts."""
+    lines = ["\n💬 COMMENT(S):"]
     for i, c in enumerate(comments, 1):
-        output.append(f"\n{i}. {c['comment_text']}")
-    
-    # Code context
-    code_snippet = comments[0]['code_snippet']
-    output.append(f"\n💻 CODE CONTEXT ({len(code_snippet)} chars):")
-    output.append("-"*100)
-    # Truncate to 2000 chars for readability
-    output.append(code_snippet[:2000])
+        lines.append(f"\n{i}. {c['comment_text']}")
+    return lines
+
+
+def _format_code_snippet(code_snippet: str) -> list:
+    """Format code context with truncation."""
+    lines = [f"\n💻 CODE CONTEXT ({len(code_snippet)} chars):", "-"*100]
+    lines.append(code_snippet[:2000])
     if len(code_snippet) > 2000:
-        output.append(f"\n... (truncated, {len(code_snippet) - 2000} more chars)")
-    output.append("-"*100)
-    
+        lines.append(f"\n... (truncated, {len(code_snippet) - 2000} more chars)")
+    lines.append("-"*100)
+    return lines
+
+
+def format_for_analysis(item_type, key, comments):
+    """Format a forest/path for Claude analysis. SLAP: assembly only."""
+    pr_num, file_path = key
+    output = _format_header(item_type, pr_num, file_path, len(comments))
+    output.append(f"\n📋 PR TITLE: {comments[0]['pr_title']}")
+    output.extend(_format_comments(comments))
+    output.extend(_format_code_snippet(comments[0]['code_snippet']))
     return "\n".join(output)
 
 
-def main():
-    """Display items in batches for Claude to analyze."""
-    forests, single_paths = load_data()
-    
+def _print_stats(forests: list, single_paths: list) -> None:
+    """Print analysis statistics."""
     print("="*100)
     print("CLAUDE DEEP ANALYSIS - All 172 items")
     print("="*100)
@@ -73,38 +77,34 @@ def main():
     print(f"  - Forests (discussions): {len(forests)}")
     print(f"  - Single paths: {len(single_paths)}")
     print("\nStarting with FORESTS (largest first)...\n")
-    
-    # Save all formatted items to a file for batch processing
-    output_file = Path("output/pavanduo/items_for_claude_analysis.txt")
-    
-    with open(output_file, 'w') as f:
-        # Process forests
-        f.write("\n\n")
-        f.write("█"*100 + "\n")
-        f.write("PART 1: FORESTS (84 items - discussions with multiple comments)\n")
-        f.write("█"*100 + "\n\n")
-        
-        for i, (key, comments) in enumerate(forests, 1):
-            f.write(f"\n\nFOREST #{i}/{len(forests)}\n")
-            f.write(format_for_analysis("forest", key, comments))
-            f.write("\n\n")
-        
-        # Process single paths
-        f.write("\n\n")
-        f.write("█"*100 + "\n")
-        f.write("PART 2: SINGLE PATHS (88 items - standalone comments)\n")
-        f.write("█"*100 + "\n\n")
-        
-        for i, (key, comments) in enumerate(single_paths, 1):
-            f.write(f"\n\nSINGLE PATH #{i}/{len(single_paths)}\n")
-            f.write(format_for_analysis("path", key, comments))
-            f.write("\n\n")
-    
-    print(f"✅ All 172 items formatted for analysis")
-    print(f"📄 Saved to: {output_file}")
-    print(f"\nNow I (Claude) will read this file and analyze each item deeply...")
-    
-    # Show first 3 for preview
+
+
+def _write_forests(file, forests: list) -> None:
+    """Write forests section to file."""
+    file.write("\n\n")
+    file.write("█"*100 + "\n")
+    file.write("PART 1: FORESTS (84 items - discussions with multiple comments)\n")
+    file.write("█"*100 + "\n\n")
+    for i, (key, comments) in enumerate(forests, 1):
+        file.write(f"\n\nFOREST #{i}/{len(forests)}\n")
+        file.write(format_for_analysis("forest", key, comments))
+        file.write("\n\n")
+
+
+def _write_single_paths(file, single_paths: list) -> None:
+    """Write single paths section to file."""
+    file.write("\n\n")
+    file.write("█"*100 + "\n")
+    file.write("PART 2: SINGLE PATHS (88 items - standalone comments)\n")
+    file.write("█"*100 + "\n\n")
+    for i, (key, comments) in enumerate(single_paths, 1):
+        file.write(f"\n\nSINGLE PATH #{i}/{len(single_paths)}\n")
+        file.write(format_for_analysis("path", key, comments))
+        file.write("\n\n")
+
+
+def _print_preview(forests: list) -> None:
+    """Print preview of first 3 forests."""
     print("\n" + "="*100)
     print("PREVIEW: First 3 forests")
     print("="*100)
@@ -112,6 +112,22 @@ def main():
         print(f"\n\nFOREST #{i}:")
         print(format_for_analysis("forest", key, comments)[:800])
         print("\n... (truncated for preview)")
+
+
+def main():
+    """Display items in batches for Claude to analyze. SLAP: orchestration only."""
+    forests, single_paths = load_data()
+    _print_stats(forests, single_paths)
+    
+    output_file = Path("output/pavanduo/items_for_claude_analysis.txt")
+    with open(output_file, 'w') as f:
+        _write_forests(f, forests)
+        _write_single_paths(f, single_paths)
+    
+    print(f"✅ All 172 items formatted for analysis")
+    print(f"📄 Saved to: {output_file}")
+    print(f"\nNow I (Claude) will read this file and analyze each item deeply...")
+    _print_preview(forests)
 
 
 if __name__ == '__main__':
