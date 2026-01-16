@@ -3,9 +3,9 @@ from typing import Any, Dict, List, Optional
 import click
 import yaml
 from pathlib import Path
-from src.cli.user_parser import parse_users, parse_user_list
+from src.infrastructure.cli.user_parser import parse_users, parse_user_list
 from src.services.core.validation import ValidationService
-from src.exceptions import ValidationError, ToolkitError
+from src.infrastructure.exceptions import ValidationError, ToolkitError
 
 validator = ValidationService()
 

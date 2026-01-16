@@ -1,8 +1,8 @@
 """CLI Commands - Main entry point."""
 import click
 from src.domain.models.init_config import InitConfig
-from src.cli.pr_listing_commands import list_prs, analyze_reviews
-from src.cli.code_review_checklist_command import generate_pre_checks
+from src.infrastructure.cli.pr_listing_commands import list_prs, analyze_reviews
+from src.infrastructure.cli.code_review_checklist_command import generate_pre_checks
 
 @click.group()
 def cli() -> None:
@@ -21,7 +21,7 @@ def cli() -> None:
 @click.option('--jira-url', default='https://duolingo.atlassian.net')
 def init(repo, period, users, pr_compare, jira_compare, ranking, email, token, jira_url) -> None:
     """Initialize analysis."""
-    from src.cli.init_command import init as init_impl
+    from src.infrastructure.cli.init_command import init as init_impl
     config = InitConfig(repo, period, users, pr_compare, jira_compare, ranking, email, token, jira_url)
     init_impl(config)
 

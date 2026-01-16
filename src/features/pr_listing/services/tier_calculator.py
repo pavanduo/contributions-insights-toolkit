@@ -6,7 +6,7 @@ All methods work with instance state.
 
 from typing import Dict, Any
 from src.domain.models.quality_tier import QualityTier, TierLevel
-from src.config.tier_config import get_tier_for_count, get_tier_data
+from src.infrastructure.config.tier_config import get_tier_for_count, get_tier_data
 
 
 class TierCalculator:

@@ -130,7 +130,7 @@ def main():
         # Analyze comments with proper bot filtering
         print(f"\n🧹 Step 3: Analyzing comments (with bot filtering)...")
         from src.domain.models.analyzer_config import AnalyzerConfig
-        from src.config.filter_config import BOT_AUTHORS, IGNORED_PATTERNS
+        from src.infrastructure.config.filter_config import BOT_AUTHORS, IGNORED_PATTERNS
         
         config = AnalyzerConfig(
             ignored_authors=BOT_AUTHORS,

@@ -1,7 +1,7 @@
 """Chain of Responsibility pattern for comment filters."""
 from typing import List
 from src.domain.models.comment import Comment
-from src.interfaces.analyzer import IFilter
+from src.infrastructure.interfaces.analyzer import IFilter
 
 
 class FilterChain:

@@ -1,9 +1,9 @@
 """Filter Factory - OCP Compliant."""
 from typing import Callable, Dict, List
 from src.domain.models.comment import Comment
-from src.interfaces.analyzer import IFilter
+from src.infrastructure.interfaces.analyzer import IFilter
 from src.features.code_review.filters.comment_filter import CommentFilter
-from src.config.filter_config import BOT_AUTHORS, IGNORED_PATTERNS, AI_AUTHORS
+from src.infrastructure.config.filter_config import BOT_AUTHORS, IGNORED_PATTERNS, AI_AUTHORS
 
 # Extractors: Pure functions
 def extract_author(comment: Comment) -> str:

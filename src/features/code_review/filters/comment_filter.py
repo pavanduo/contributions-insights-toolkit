@@ -4,7 +4,7 @@ Generic Comment Filter - OCP Compliant. Refactored for <15 lines per method.
 
 from typing import List, Callable
 from src.domain.models.comment import Comment
-from src.interfaces.analyzer import IFilter
+from src.infrastructure.interfaces.analyzer import IFilter
 
 
 class CommentFilter(IFilter):

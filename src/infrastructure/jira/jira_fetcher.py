@@ -1,7 +1,7 @@
 """Jira Fetcher - All methods ≤ 15 lines."""
 from typing import List, Dict, Any
 from jira import JIRA
-from src.exceptions import ToolkitError
+from src.infrastructure.exceptions import ToolkitError
 
 class JiraFetcher:
     """Fetches Jira tickets. All methods ≤5 lines (SLAP)."""

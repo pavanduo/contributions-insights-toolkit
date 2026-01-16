@@ -1,5 +1,5 @@
 """CLI Entry Point - Minimal orchestration"""
-from src.cli_commands import cli
+from src.infrastructure.cli.cli_commands import cli
 
 def main():
     """Main entry point for console scripts."""

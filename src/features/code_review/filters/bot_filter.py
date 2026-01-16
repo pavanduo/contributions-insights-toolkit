@@ -2,8 +2,8 @@
 
 from typing import List
 from src.domain.models.comment import Comment
-from src.interfaces.analyzer import IFilter
-from src.config.filter_config import BOT_AUTHORS
+from src.infrastructure.interfaces.analyzer import IFilter
+from src.infrastructure.config.filter_config import BOT_AUTHORS
 
 
 class BotFilter(IFilter):
