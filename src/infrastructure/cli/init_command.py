@@ -1,23 +1,13 @@
 """Init command (≤100 lines)."""
 import click
 from src.infrastructure.exceptions import ValidationError, ToolkitError
+from .init_params import InitParams, ComparisonParams
 
 
-class _InitParams:
-    """Parameter object for init command (≤3 params via Parameter Object)."""
-    def __init__(self, repo, period, users):
-        self.repo = repo
-        self.period = period
-        self.users = users
-
-
-class _ComparisonParams:
-    """Parameter object for comparison lists (≤3 params via Parameter Object)."""
-    def __init__(self, pr_compare, jira_compare, ranking):
-        self.pr_compare = pr_compare
-        self.jira_compare = jira_compare
-        self.ranking = ranking
-
+def _build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url):
+    """Build and validate config from parameters."""
+    from .init_config_builder import build_and_validate_config
+    return build_and_validate_config(InitParams(repo, period, users), ComparisonParams(pr_compare, jira_compare, ranking), jira_url)
 
 @click.command()
 @click.argument('repo')
@@ -30,11 +20,7 @@ class _ComparisonParams:
 def init(repo, period, users, pr_compare, jira_compare, ranking, jira_url):
     """Initialize complete analysis."""
     try:
-        params = _InitParams(repo, period, users)
-        cmp_params = _ComparisonParams(pr_compare, jira_compare, ranking)
-        from .init_config_builder import build_and_validate_config
-        config = build_and_validate_config(params, cmp_params, jira_url)
-        _execute_and_complete(config)
+        _execute_and_complete(_build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url))
     except (ValidationError, ToolkitError) as e:
         _handle_init_error(e)
 

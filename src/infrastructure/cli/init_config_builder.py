@@ -32,14 +32,7 @@ def parse_comparison_lists(cmp_params):
 
 def create_config_dict(params, parsed_users, comparison_lists):
     """Create configuration dictionary."""
-    return {
-        'repo': params.repo,
-        'period': params.period,
-        'users': parsed_users,
-        'pr_comparison': comparison_lists['pr'],
-        'jira_comparison': comparison_lists['jira'],
-        'ranking': comparison_lists['ranking']
-    }
+    return {'repo': params.repo, 'period': params.period, 'users': parsed_users, 'pr_comparison': comparison_lists['pr'], 'jira_comparison': comparison_lists['jira'], 'ranking': comparison_lists['ranking']}
 
 
 def validate_and_save(config):
