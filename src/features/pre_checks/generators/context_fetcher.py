@@ -63,12 +63,8 @@ def _process_diff_line(diff_line: str, current_line: int, target_line: int, cont
     return None, current_line
 
 
-def extract_code_from_diff(diff_content, line_number, context_lines=10):
-    """Extract code from diff at specific line number. SLAP: parse → filter → join."""
-    if not diff_content or not line_number:
-        return ""
-    
-    lines = diff_content.split('\n')
+def _parse_diff_lines(lines: list, target_line: int, context_lines: int) -> list:
+    """Parse diff lines and collect code within context."""
     current_line = 0
     code_lines = []
     
@@ -77,10 +73,19 @@ def extract_code_from_diff(diff_content, line_number, context_lines=10):
         if hunk_match:
             current_line = int(hunk_match.group(1))
             continue
-        code, current_line = _process_diff_line(diff_line, current_line, line_number, context_lines)
+        code, current_line = _process_diff_line(diff_line, current_line, target_line, context_lines)
         if code is not None:
             code_lines.append(code)
     
+    return code_lines
+
+
+def extract_code_from_diff(diff_content, line_number, context_lines=10):
+    """Extract code from diff. SLAP: validate → parse → join."""
+    if not diff_content or not line_number:
+        return ""
+    lines = diff_content.split('\n')
+    code_lines = _parse_diff_lines(lines, line_number, context_lines)
     return '\n'.join(code_lines) if code_lines else ""
 
 
