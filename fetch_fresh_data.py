@@ -7,9 +7,9 @@ This will test the updated GraphQL query and parsers
 import os
 from pathlib import Path
 from datetime import datetime, timedelta
-from src.fetchers.github_fetcher import GitHubFetcher
-from src.analyzers.comment_analyzer import CommentAnalyzer
-from src.storage.user_data_manager import UserDataManager
+from src.infrastructure.github.github_fetcher import GitHubFetcher
+from src.features.code_review.analyzers.comment_analyzer import CommentAnalyzer
+from src.infrastructure.storage.user_data_manager import UserDataManager
 from src.services.core.dependency_factory import DependencyFactory
 import json
 

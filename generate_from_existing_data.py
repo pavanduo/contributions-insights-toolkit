@@ -35,7 +35,7 @@ def main():
     review_gen = factory.create_review_generator()
     
     # Load analyzed data
-    from src.storage.user_data_manager import UserDataManager
+    from src.infrastructure.storage.user_data_manager import UserDataManager
     data_manager = UserDataManager(data_dir)
     
     print(f"\n📊 Loading analyzed data...")

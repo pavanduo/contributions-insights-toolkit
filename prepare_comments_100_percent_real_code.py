@@ -130,7 +130,7 @@ def main():
     
     # Initialize GitHub fetcher
     print("\n📥 Fetching REAL code for 100% of comments...")
-    from src.fetchers.github_fetcher import GitHubFetcher
+    from src.infrastructure.github.github_fetcher import GitHubFetcher
     fetcher = GitHubFetcher(repo=repo)
     
     # Group comments by PR

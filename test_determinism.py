@@ -12,7 +12,7 @@ from pathlib import Path
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from src.services.pre_checks.api_analyzer import ClaudeAnalyzer, AnalyzedAdvice, deduplicate_advice
+from src.features.pre_checks.services.api_analyzer import ClaudeAnalyzer, AnalyzedAdvice, deduplicate_advice
 
 
 def test_deduplication_determinism():
