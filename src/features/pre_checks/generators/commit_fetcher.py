@@ -3,16 +3,20 @@ import json
 import subprocess
 
 
+def _fetch_pr_api(pr_number, repo):
+    """Fetch PR data from GitHub API."""
+    return subprocess.run(['gh', 'api', f'repos/{repo}/pulls/{pr_number}'], capture_output=True, text=True, timeout=10)
+
+def _extract_shas(result):
+    """Extract HEAD and BASE SHAs from API result."""
+    data = json.loads(result.stdout)
+    return {'head': data['head']['sha'], 'base': data['base']['sha']}
+
 def get_commit_sha_from_pr(pr_number, repo):
     """Get the HEAD and BASE commit SHAs from a PR."""
     try:
-        result = subprocess.run(
-            ['gh', 'api', f'repos/{repo}/pulls/{pr_number}'],
-            capture_output=True, text=True, timeout=10
-        )
-        if result.returncode == 0:
-            data = json.loads(result.stdout)
-            return {'head': data['head']['sha'], 'base': data['base']['sha']}
+        result = _fetch_pr_api(pr_number, repo)
+        return _extract_shas(result) if result.returncode == 0 else None
     except Exception as e:
         print(f"   ⚠️  Failed to get commit SHAs for PR #{pr_number}: {e}")
-    return None
+        return None

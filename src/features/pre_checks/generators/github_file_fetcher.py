@@ -38,28 +38,35 @@ def _fetch_at_commit(file_path, context):
         return None
 
 
+def _calculate_line_range(lines, line_number, context_lines):
+    """Calculate start and end line range."""
+    start = max(0, line_number - context_lines - 1)
+    end = min(len(lines), line_number + context_lines)
+    return start, end
+
 def extract_code_from_file_content(file_content, line_number, context_lines=15):
     """Extract code around specific line number from file content."""
     if not file_content or not line_number:
         return ""
     lines = file_content.split('\n')
-    start = max(0, line_number - context_lines - 1)
-    end = min(len(lines), line_number + context_lines)
+    start, end = _calculate_line_range(lines, line_number, context_lines)
     return '\n'.join(lines[start:end])
 
+
+def _try_fetch_from_sha(file_path, ctx, sha, sha_type):
+    """Try fetching from specific SHA."""
+    print(f"\n   📥 Fetching {file_path} from {sha_type} {sha[:8]}...")
+    fetch_ctx = _GitHubFetchContext(ctx.repo, sha, None)
+    return _fetch_at_commit(file_path, fetch_ctx)
 
 def _fetch_from_commits(file_path, ctx):
     """Try fetching file from HEAD, then BASE commit."""
     if ctx.commit_sha:
-        print(f"\n   📥 Fetching {file_path} from HEAD {ctx.commit_sha[:8]}...")
-        head_ctx = _GitHubFetchContext(ctx.repo, ctx.commit_sha, None)
-        content = _fetch_at_commit(file_path, head_ctx)
+        content = _try_fetch_from_sha(file_path, ctx, ctx.commit_sha, "HEAD")
         if content:
             return content
     if ctx.base_sha:
-        print(f"\n   📥 Fetching {file_path} from BASE {ctx.base_sha[:8]}...")
-        base_ctx = _GitHubFetchContext(ctx.repo, ctx.base_sha, None)
-        return _fetch_at_commit(file_path, base_ctx)
+        return _try_fetch_from_sha(file_path, ctx, ctx.base_sha, "BASE")
     return None
 
 
