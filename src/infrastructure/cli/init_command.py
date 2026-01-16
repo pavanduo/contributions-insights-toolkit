@@ -1,7 +1,8 @@
 """Init command (≤100 lines)."""
 import click
 from src.infrastructure.exceptions import ValidationError, ToolkitError
-from .init_params import InitParams, ComparisonParams
+from .init_params import InitParams
+from .comparison_params import ComparisonParams
 
 
 def _build_config(repo, period, users, pr_compare, jira_compare, ranking, jira_url):

@@ -24,17 +24,7 @@ def _to_canonical_json(items: List[Dict]) -> str:
 
 
 def compute_advice_hash(advice_items: List[Dict]) -> str:
-    """
-    Compute deterministic hash of advice items.
-    
-    SLAP: Normalize → Canonicalize → Hash
-    
-    Args:
-        advice_items: List of advice dictionaries
-        
-    Returns:
-        SHA256 hash of normalized advice
-    """
+    """Compute deterministic SHA256 hash of advice items."""
     normalized = [_normalize_item(item) for item in advice_items]
     canonical = _to_canonical_json(normalized)
     return hashlib.sha256(canonical.encode('utf-8')).hexdigest()
