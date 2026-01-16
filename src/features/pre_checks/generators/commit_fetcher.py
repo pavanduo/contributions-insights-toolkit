@@ -1,0 +1,18 @@
+"""GitHub commit SHA fetching utilities (≤100 lines)."""
+import json
+import subprocess
+
+
+def get_commit_sha_from_pr(pr_number, repo):
+    """Get the HEAD and BASE commit SHAs from a PR."""
+    try:
+        result = subprocess.run(
+            ['gh', 'api', f'repos/{repo}/pulls/{pr_number}'],
+            capture_output=True, text=True, timeout=10
+        )
+        if result.returncode == 0:
+            data = json.loads(result.stdout)
+            return {'head': data['head']['sha'], 'base': data['base']['sha']}
+    except Exception as e:
+        print(f"   ⚠️  Failed to get commit SHAs for PR #{pr_number}: {e}")
+    return None

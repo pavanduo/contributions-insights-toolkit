@@ -39,13 +39,35 @@ def count_function_lines(lines, start_idx):
     return func_lines
 
 def extract_params(line):
-    """Extract parameters from function definition."""
+    """Extract parameters from function definition (handles type hints)."""
     if '(' not in line or ')' not in line:
         return []
     
-    # Handle multi-line params (just get first line for now)
+    # Extract param section
     param_part = line.split('(', 1)[1].split(')', 1)[0]
-    params = [p.strip() for p in param_part.split(',') if p.strip()]
+    
+    # Split by comma, but respect brackets (for type hints like Dict[int, str])
+    params = []
+    current_param = ""
+    bracket_depth = 0
+    
+    for char in param_part:
+        if char == '[':
+            bracket_depth += 1
+            current_param += char
+        elif char == ']':
+            bracket_depth -= 1
+            current_param += char
+        elif char == ',' and bracket_depth == 0:
+            if current_param.strip():
+                params.append(current_param.strip())
+            current_param = ""
+        else:
+            current_param += char
+    
+    # Add last param
+    if current_param.strip():
+        params.append(current_param.strip())
     
     # Filter out self, cls
     params = [p for p in params if not p.startswith('self') and not p.startswith('cls')]
@@ -72,9 +94,9 @@ def scan_file(filepath):
                 if func_lines > 15:
                     long_funcs.append((func_name, func_lines))
                 
-                # Check parameter count
+                # Check parameter count (Uncle Bob ideal: ≤3)
                 params = extract_params(stripped)
-                if len(params) > 5:
+                if len(params) > 3:
                     long_params.append((func_name, len(params), params))
         
         return {
@@ -123,7 +145,7 @@ def main():
     print()
     print(f"   Long functions (>15 lines): {len(all_long_funcs)}")
     print(f"   Large files (>100 lines): {len(all_large_files)}")
-    print(f"   Long param lists (>5 params): {len(all_long_params)}")
+    print(f"   Long param lists (>3 params - Uncle Bob ideal): {len(all_long_params)}")
     print()
     
     # Show violations
@@ -142,7 +164,7 @@ def main():
     if all_long_params:
         print("❌ LONG PARAMETER LISTS:")
         for path, func, count, params in sorted(all_long_params, key=lambda x: x[2], reverse=True):
-            print(f"   {path}::{func}() = {count} params")
+            print(f"   {path}::{func}() = {count} params (Uncle Bob ideal: ≤3)")
             print(f"      {params[:3]}...")
         print()
     
@@ -151,14 +173,14 @@ def main():
     
     if total_violations == 0:
         print("="*80)
-        print("🎉🎉🎉 100% COMPLIANCE ACHIEVED! 🎉🎉🎉")
+        print("🎉🎉🎉 100% UNCLE BOB IDEAL ACHIEVED! 🎉🎉🎉")
         print("="*80)
         print()
         print("✅ Every function ≤15 lines")
         print("✅ Every file ≤100 lines (or pure data)")
-        print("✅ Every parameter list ≤5 params")
+        print("✅ Every parameter list ≤3 params (Uncle Bob ideal)")
         print()
-        print("🏆 THEORETICAL PERFECTION! 🏆")
+        print("🏆 ABSOLUTE PERFECTION! 🏆")
     else:
         compliance = 100 * (1 - total_violations / 100)
         print(f"📈 Current Compliance: {compliance:.1f}%")

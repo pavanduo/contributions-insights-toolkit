@@ -34,7 +34,8 @@ class GitHubFetcher:
             ['gh', 'pr', 'diff', str(pr_number), '--repo', self.repo],
             capture_output=True, text=True
         )
-        return self._parse_unified_diff(result.stdout) if result.stdout else {}
+        from .diff_parser_utils import parse_unified_diff
+        return parse_unified_diff(result.stdout) if result.stdout else {}
     
     def _filter_and_log(self, all_prs: List[Dict], options) -> List[Dict]:
         """Filter PRs and log results. Uncle Bob: options object."""
@@ -67,67 +68,8 @@ class GitHubFetcher:
     
     def _fetch_pr_data(self, pr_number: int) -> Dict:
         """Fetch PR data including comments."""
-        query = self._build_graphql_query(pr_number)
+        from .graphql_builder import build_pr_graphql_query
+        query = build_pr_graphql_query(self.repo, pr_number)
         result = subprocess.run(['gh', 'api', 'graphql', '-f', f'query={query}'], capture_output=True, text=True)
         data = json.loads(result.stdout)
         return data['data']['repository']['pullRequest']
-    
-    def _build_graphql_query(self, pr_number: int) -> str:
-        """Build GraphQL query for PR. SLAP: split repo, build query."""
-        owner, repo_name = self.repo.split('/')
-        return self._create_query_string(owner, repo_name, pr_number)
-    
-    def _create_query_string(self, owner: str, repo_name: str, pr_number: int) -> str:
-        """Create GraphQL query string."""
-        # Build GraphQL parts separately to stay under 120 chars per line
-        reviews_part = (
-            'reviews(first: 100) { nodes { '
-            'author { login } body createdAt commit { oid } url } }'
-        )
-        threads_part = (
-            'reviewThreads(first: 100) { nodes { comments(first: 100) { nodes { '
-            'author { login } body createdAt path line originalCommit { oid } url } } } }'
-        )
-        comments_part = (
-            'comments(first: 100) { nodes { '
-            'author { login } body createdAt url } }'
-        )
-        
-        return f'''query {{
-  repository(owner: "{owner}", name: "{repo_name}") {{
-    pullRequest(number: {pr_number}) {{
-      {reviews_part}
-      {threads_part}
-      {comments_part}
-    }}
-  }}
-}}'''
-    
-    def _extract_filepath_from_diff_header(self, line: str) -> str:
-        """Extract filepath from diff header line."""
-        parts = line.split(' ')
-        if len(parts) >= 4:
-            return parts[2][2:]  # Remove 'a/' prefix
-        return None
-    
-    def _save_previous_diff(self, diffs_by_file: dict, current_file: str, current_diff: list):
-        """Save accumulated diff for previous file."""
-        if current_file:
-            diffs_by_file[current_file] = '\n'.join(current_diff)
-    
-    def _parse_unified_diff(self, diff_text: str) -> Dict[str, str]:
-        """Parse unified diff into {file_path: diff_content}. SLAP: iterate → accumulate → save."""
-        diffs_by_file = {}
-        current_file = None
-        current_diff = []
-        
-        for line in diff_text.split('\n'):
-            if line.startswith('diff --git'):
-                self._save_previous_diff(diffs_by_file, current_file, current_diff)
-                current_file = self._extract_filepath_from_diff_header(line)
-                current_diff = []
-            elif current_file:
-                current_diff.append(line)
-        
-        self._save_previous_diff(diffs_by_file, current_file, current_diff)
-        return diffs_by_file

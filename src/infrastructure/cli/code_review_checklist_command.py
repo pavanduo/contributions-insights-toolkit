@@ -64,19 +64,30 @@ def _validate_repo(repo_path: str) -> bool:
         return False
     return True
 
+def _build_install_env(username: str, repo_path: str) -> dict:
+    """Build environment for installation script."""
+    import os
+    return {**os.environ, 'TARGET_REPO': os.path.expanduser(repo_path), 'USERNAME': username}
+
+
+def _execute_install_script(env: dict) -> str:
+    """Execute installation script and return output."""
+    import subprocess
+    result = subprocess.run(
+        ['./scripts/pre_checks/install_private_hook.sh'],
+        env=env,
+        capture_output=True,
+        text=True
+    )
+    return result.stdout if result.returncode == 0 else f"❌ Failed: {result.stderr}"
+
+
 def _run_install(username: str, repo_path: str) -> None:
-    """Run installation script."""
-    import subprocess, os
+    """Run installation script. SLAP: build env → execute → output."""
     click.echo("\n🔧 Installing private hook...")
     try:
-        env = {**os.environ, 'TARGET_REPO': os.path.expanduser(repo_path), 'USERNAME': username}
-        result = subprocess.run(
-            ['./scripts/pre_checks/install_private_hook.sh'],
-            env=env,
-            capture_output=True,
-            text=True
-        )
-        output = result.stdout if result.returncode == 0 else f"❌ Failed: {result.stderr}"
+        env = _build_install_env(username, repo_path)
+        output = _execute_install_script(env)
         click.echo(output)
     except Exception as e:
         click.echo(f"❌ Error: {e}\n\nℹ️  Install manually: ./scripts/pre_checks/install_private_hook.sh")
