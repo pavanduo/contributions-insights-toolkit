@@ -1,6 +1,6 @@
 """Code Review Analysis Generator (≤100 lines)."""
 from pathlib import Path
-from typing import List, Dict
+from typing import Any, List, Dict
 from src.domain.models.review_generation_request import ReviewGenerationRequest
 from .comment_categorizer import CommentCategorizer
 from .data_preparer import prepare_categories_for_template

@@ -1,7 +1,7 @@
 """Cache comparison utilities for determinism checking."""
 
 import json
-from typing import List, Dict
+from typing import Any, List, Dict
 from pathlib import Path
 
 from .hash_computer import compute_advice_hash

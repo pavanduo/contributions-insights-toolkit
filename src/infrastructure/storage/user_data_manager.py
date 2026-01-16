@@ -1,6 +1,6 @@
 """User data manager - Repository pattern."""
 from pathlib import Path
-from typing import List, Dict
+from typing import Any, List, Dict
 from src.infrastructure.storage.json_handler import JSONHandler
 
 

@@ -1,7 +1,7 @@
 """PR Listing HTML Builder - Uses Jinja2 templates (restored functionality)"""
 import json
 from datetime import datetime
-from typing import Dict, List
+from typing import Any, Dict, List
 from src.services.core.template_renderer import TemplateRenderer
 from src.domain.models.html_builder_context import HTMLBuilderContext
 from .tier_config import get_tier

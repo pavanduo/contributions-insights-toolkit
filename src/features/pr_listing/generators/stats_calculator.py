@@ -1,6 +1,6 @@
 """PR Statistics Calculator"""
 from collections import defaultdict
-from typing import Dict, List, Tuple
+from typing import Any, Dict, List, Tuple
 from .tier_config import get_tier, TIERS
 
 class StatsCalculator:

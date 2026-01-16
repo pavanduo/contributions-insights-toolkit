@@ -2,7 +2,7 @@
 Comment Analyzer - Refactored for <15 lines per method
 """
 
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 from src.domain.models.analyzer_config import AnalyzerConfig
 from src.features.code_review.analyzers.comment_filter import CommentFilter
 from src.features.code_review.analyzers.comment_categorizer import CommentCategorizer

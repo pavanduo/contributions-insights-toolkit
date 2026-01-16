@@ -5,7 +5,7 @@ This module provides hash-based verification to detect any drift
 in generated advice over multiple runs.
 """
 
-from typing import List, Dict
+from typing import Any, List, Dict
 from pathlib import Path
 
 from .hash_computer import compute_advice_hash

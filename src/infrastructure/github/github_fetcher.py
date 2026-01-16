@@ -2,7 +2,7 @@
 import json
 import subprocess
 from datetime import datetime, timezone
-from typing import List, Dict, Optional
+from typing import Any, List, Dict, Optional
 from src.domain.models.fetch_options import FetchOptions
 from src.infrastructure.github.pr_parser import parse_reviews, parse_inline_comments, parse_general_comments
 from src.infrastructure.github.pr_filters import filter_prs, build_pr_count_message

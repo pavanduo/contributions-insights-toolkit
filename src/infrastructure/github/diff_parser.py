@@ -1,5 +1,5 @@
 """Unified diff parser."""
-from typing import Dict
+from typing import Any, Dict
 
 
 def _save_file_diff(diffs: dict, file: str, lines: list) -> None:

@@ -1,5 +1,5 @@
 """Unified diff parsing utilities (≤100 lines)."""
-from typing import Dict
+from typing import Any, Dict
 
 
 def _process_line(line, diffs_by_file, current_file, current_diff) -> Any:

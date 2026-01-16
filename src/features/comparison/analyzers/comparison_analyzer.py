@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 from datetime import datetime, timedelta
-from typing import List, Dict
+from typing import Any, List, Dict
 from .comparison_helpers import calculate_week_data, calculate_score, calculate_milestones
 
 class ComparisonAnalyzer:
