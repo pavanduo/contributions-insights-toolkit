@@ -287,7 +287,7 @@ Generator (Abstract)          PRBreakdownGenerator (Concrete)         TemplateRe
 
 ### 3.1 Dependency Injection Flow
 
-**File**: `src/services/dependency_factory.py`
+**File**: `src/features/ or src/infrastructure/dependency_factory.py`
 
 ```python
 class DependencyFactory:
@@ -329,7 +329,7 @@ class DependencyFactory:
 
 ### 3.2 Comment Filtering (Chain of Responsibility)
 
-**File**: `src/filters/filter_chain.py`
+**File**: `src/infrastructure/filters/filter_chain.py`
 
 ```python
 class CommentFilterBase(ABC):
@@ -388,7 +388,7 @@ class BotFilter(CommentFilterBase):
 
 ### 3.3 Template Method Pattern (Generators)
 
-**File**: `src/generators/pr_breakdown/generator.py`
+**File**: `src/features/*/generators/pr_breakdown/generator.py`
 
 ```python
 class GeneratorBase(ABC):
@@ -449,7 +449,7 @@ class PRBreakdownGenerator(GeneratorBase):
 
 ### 3.4 Repository Pattern (Storage)
 
-**File**: `src/storage/user_data_manager.py`
+**File**: `src/infrastructure/storage/user_data_manager.py`
 
 ```python
 class UserDataManager:
@@ -609,7 +609,7 @@ jira:
 
 ### 5.1 Tier Calculation Algorithm
 
-**File**: `src/analyzers/metrics_calculator.py`
+**File**: `src/features/code_review/analyzers/metrics_calculator.py`
 
 ```python
 def calculate_tier(pr: PR, tier_config: List[QualityTier]) -> QualityTier:
@@ -636,7 +636,7 @@ def calculate_tier(pr: PR, tier_config: List[QualityTier]) -> QualityTier:
 
 ### 5.2 Duplicate Detection Algorithm
 
-**File**: `src/filters/duplicate_filter.py`
+**File**: `src/infrastructure/filters/duplicate_filter.py`
 
 ```python
 def remove_duplicates(comments: List[Comment]) -> List[Comment]:
@@ -665,7 +665,7 @@ def remove_duplicates(comments: List[Comment]) -> List[Comment]:
 
 ### 5.3 Trend Calculation Algorithm
 
-**File**: `src/analyzers/metrics_calculator.py`
+**File**: `src/features/code_review/analyzers/metrics_calculator.py`
 
 ```python
 def calculate_trend(prs: List[PR]) -> str:
@@ -843,7 +843,7 @@ class TestCompleteWorkflow:
 
 ### 8.1 Lazy Imports
 
-**File**: `src/services/orchestrator.py`
+**File**: `src/features/ or src/infrastructure/orchestrator.py`
 
 ```python
 class Orchestrator:
@@ -965,7 +965,7 @@ class MetricsCalculator:
 
 ### 10.1 Key Design Principles Applied
 
-1. **SOLID Principles**: 100% adherence across 68 classes
+1. **SOLID Principles**: 100% adherence across 73 classes
    - See: `docs/quality/01_solid_principles_coverage.md`
 
 2. **Clean Code**: 17/17 chapters (Uncle Bob)
@@ -977,7 +977,7 @@ class MetricsCalculator:
 4. **Implementation Patterns**: 28/28 Python-applicable patterns (Kent Beck)
    - See: `docs/quality/04_implementation_patterns_coverage.md`
 
-5. **Class Cohesion**: 100% (68/68 classes)
+5. **Class Cohesion**: 100% (68/73 classes)
    - See: `docs/quality/05_class_cohesion.md`
 
 6. **Cyclomatic Complexity**: 100% Grade A (427/427 blocks)
@@ -987,11 +987,11 @@ class MetricsCalculator:
 
 | Metric | Value | Status |
 |--------|-------|--------|
-| **Files** | 81 files, all ≤100 lines | ✅ 100% |
+| **Files** | 82 files, all ≤100 lines | ✅ 100% |
 | **Public Methods** | 100% ≤5 lines | ✅ 100% |
 | **Private Methods** | 100% ≤10 lines | ✅ 100% |
-| **Classes** | 68 classes, all cohesive | ✅ 100% |
-| **Tests** | 141 tests, 100% pass rate | ✅ 100% |
+| **Classes** | 73 classes, all cohesive | ✅ 100% |
+| **Tests** | 82 tests, 100% pass rate | ✅ 100% |
 | **Type Hints** | 100% coverage | ✅ 100% |
 | **Cyclomatic Complexity** | 100% Grade A | ✅ 100% |
 

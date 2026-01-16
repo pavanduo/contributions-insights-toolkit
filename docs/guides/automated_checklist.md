@@ -83,7 +83,7 @@ The **Automated Checklist Generator** is a fully AI-powered system that analyzes
 
 ## 📦 **Key Components**
 
-### **1. ClaudeAnalyzer** (`src/services/claude_analyzer.py`)
+### **1. ClaudeAnalyzer** (`src/features/ or src/infrastructure/claude_analyzer.py`)
 
 Core AI analysis engine.
 
@@ -144,7 +144,7 @@ class AnalyzedAdvice:
 
 ---
 
-### **2. AutomatedChecklistGenerator** (`src/services/automated_checklist_generator.py`)
+### **2. AutomatedChecklistGenerator** (`src/features/ or src/infrastructure/automated_checklist_generator.py`)
 
 Orchestrates the entire pipeline.
 
@@ -414,7 +414,7 @@ Categories (collapsible)
 Edit categories in `ClaudeAnalyzer` prompt:
 
 ```python
-# In src/services/claude_analyzer.py
+# In src/features/ or src/infrastructure/claude_analyzer.py
 CATEGORIES = [
     "RxJava & Reactive Patterns",
     "Architecture & Separation of Concerns",

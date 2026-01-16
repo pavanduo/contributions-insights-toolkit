@@ -8,9 +8,9 @@ Now that we have a **100% quality** foundation, here are high-value additions:
 
 ### 1. ~~**Direct Checklist Command**~~ ✅ **COMPLETED**
 **Was:** Personal pre-commit checklist required running standalone script  
-**Now:** Direct `toolkit checklist` command available
+**Now:** Direct `cit generate-pre-checks` command available
 ```bash
-$ toolkit checklist alice
+$ cit generate-pre-checks alice
 ✓ Checklist generated: output/alice_precommit_checklist.md
 ```
 **Status:** ✅ Implemented  

@@ -75,7 +75,7 @@ def check_dry(self) -> Tuple[bool, float]:
 
 **✅ Good (High Cohesion):**
 ```python
-# src/analyzers/comment_filter.py
+# src/features/code_review/analyzers/comment_filter.py
 # ALL methods related to filtering
 class CommentFilter:
     def filter_comments(self, comments): ...
@@ -122,7 +122,7 @@ def check_cohesion(self) -> Tuple[bool, float]:
 
 **✅ Good (Low Coupling):**
 ```python
-# src/services/orchestrator.py - 8 imports
+# src/features/ or src/infrastructure/orchestrator.py - 8 imports
 from pathlib import Path
 from typing import Optional
 from src.services.dependency_factory import DependencyFactory

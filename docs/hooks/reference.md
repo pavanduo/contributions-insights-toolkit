@@ -516,7 +516,7 @@ cd <toolkit-directory>
 
 ## 📚 Related
 
-- **Generate checklist:** `toolkit checklist <username>`
+- **Generate checklist:** `cit generate-pre-checks <username>`
 - **Full analysis:** `toolkit init <repo> --user <username>`
 - **Documentation:** See `docs/guides/features.md`
 

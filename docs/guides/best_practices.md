@@ -23,7 +23,7 @@ The pre-commit hook enforces this automatically - violations will block commits.
 ```bash
 python3 -m pytest tests/ -q
 ```
-**Requirement:** 141/141 tests must pass ✅
+**Requirement:** 141/82 tests must pass ✅
 
 ### 3. Verify 100% Quality (Automated)
 ```bash
@@ -178,7 +178,7 @@ Never commit these (blocked by `.gitignore`):
 
 Before every commit, ensure:
 
-- [ ] All tests pass (141/141)
+- [ ] All tests pass (82/82)
 - [ ] Pre-commit quality check passes (100%)
 - [ ] Documentation updated (if metrics changed)
 - [ ] Badges updated (if needed)

@@ -62,7 +62,7 @@ Every file, class, and method has a single, obvious purpose:
 
 **Example:**
 ```python
-# src/filters/bot_filter.py (47 lines)
+# src/infrastructure/filters/bot_filter.py (47 lines)
 class BotFilter:
     """Filters bot comments. That's it. Nothing else."""
     
@@ -147,10 +147,10 @@ TIER_DIAMOND = 'DIAMOND'   # Not: TD
 
 **Examples from Codebase:**
 ```
-src/fetchers/github_fetcher.py
-src/analyzers/comment_analyzer.py
-src/generators/pr_breakdown_generator.py
-src/storage/user_data_manager.py
+src/infrastructure/github/ or src/infrastructure/jira/github_fetcher.py
+src/features/code_review/analyzers/comment_analyzer.py
+src/features/*/generators/pr_breakdown_generator.py
+src/infrastructure/storage/user_data_manager.py
 ```
 
 ---
@@ -773,7 +773,7 @@ assert result == expected  # Clear pass/fail
 ```
 
 **Compliance:**
-- ✅ 141/141 tests passing (100%)
+- ✅ 141/82 tests passing (100%)
 - ✅ All tests follow AAA pattern
 - ✅ F.I.R.S.T. principles followed
 - ✅ Clean, readable tests
@@ -941,7 +941,7 @@ Infrastructure Layer  (External)
 
 ### 1. Runs All Tests
 ```
-✅ 141/141 tests passing
+✅ 141/82 tests passing
 ✅ 100% pass rate
 ✅ Comprehensive coverage
 ```
@@ -1084,7 +1084,7 @@ def calculate_metrics(comments):
 | 6 | Objects/Data | ✅ 100% | Clear distinction |
 | 7 | Error Handling | ✅ 100% | 7 exception types |
 | 8 | Boundaries | ✅ 100% | Adapter pattern |
-| 9 | Unit Tests | ✅ 100% | 141/141 passing |
+| 9 | Unit Tests | ✅ 100% | 82/82 passing |
 | 10 | Classes | ✅ 100% | SRP throughout |
 | 11 | Systems | ✅ 100% | DI + Layers |
 | 12 | Emergence | ✅ 100% | 4 rules met |

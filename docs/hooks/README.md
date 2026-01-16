@@ -31,7 +31,7 @@ Analyzes your past code review comments and generates a **personal pre-commit ch
 
 ```bash
 # Generate your checklist
-toolkit checklist <username>
+cit generate-pre-checks <username>
 
 # Install (auto-merges with existing hooks)
 TARGET_REPO=~/code/my-project USERNAME=<username> ./scripts/install_private_hook.sh

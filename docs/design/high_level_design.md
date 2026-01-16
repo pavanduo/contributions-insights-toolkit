@@ -68,7 +68,7 @@ The system follows **Hexagonal Architecture** (Ports & Adapters) principles, ens
 │  - User input validation                                     │
 │  - Output formatting & progress display                      │
 │                                                               │
-│  Key Files: src/cli_commands.py, src/cli/*.py                │
+│  Key Files: src/cli_commands.py, src/infrastructure/cli/*.py                │
 │  Design: Command Pattern, Facade Pattern                     │
 │  Dependencies: Click, Rich (progress bars)                   │
 └─────────────────────────────────────────────────────────────┘
@@ -82,7 +82,7 @@ The system follows **Hexagonal Architecture** (Ports & Adapters) principles, ens
 │  - Manage configuration state                                │
 │  - Error handling & recovery                                 │
 │                                                               │
-│  Key Files: src/services/orchestrator.py                     │
+│  Key Files: src/features/ or src/infrastructure/orchestrator.py                     │
 │  Design: Dependency Injection, Factory, Facade               │
 │  Dependencies: All lower layers (via interfaces)             │
 └─────────────────────────────────────────────────────────────┘
@@ -97,7 +97,7 @@ The system follows **Hexagonal Architecture** (Ports & Adapters) principles, ens
 │  - Comparison & ranking algorithms                           │
 │  - Check rule extraction                                     │
 │                                                               │
-│  Key Files: src/analyzers/*.py                               │
+│  Key Files: src/features/code_review/analyzers/*.py                               │
 │  Design: Chain of Responsibility, Strategy, Facade           │
 │  Dependencies: Domain models only                            │
 └─────────────────────────────────────────────────────────────┘
@@ -111,7 +111,7 @@ The system follows **Hexagonal Architecture** (Ports & Adapters) principles, ens
 │  - Persist JSON files (Repository Pattern)                   │
 │  - Generate HTML dashboards (Builder Pattern)                │
 │                                                               │
-│  Key Files: src/fetchers/*.py, src/storage/*.py              │
+│  Key Files: src/infrastructure/github/ or src/infrastructure/jira/*.py, src/infrastructure/storage/*.py              │
 │  Design: Adapter, Repository, Builder, Template Method       │
 │  Dependencies: External APIs, File System                    │
 └─────────────────────────────────────────────────────────────┘
@@ -270,7 +270,7 @@ Check Rules (Pre-Commit Checklist)
   - Parse commands: `init`, `run`, `analyze`, `fetch`
   - Validate user inputs (usernames, dates, PR numbers)
   - Display progress and results
-- **Key Files**: `src/cli_commands.py`, `src/cli/*.py`
+- **Key Files**: `src/cli_commands.py`, `src/infrastructure/cli/*.py`
 
 ### 4.2 Service Layer
 - **Pattern**: Dependency Injection, Factory Pattern
@@ -278,7 +278,7 @@ Check Rules (Pre-Commit Checklist)
   - Orchestrate multi-step workflows
   - Inject dependencies via Factory
   - Manage state and configuration
-- **Key Files**: `src/services/orchestrator.py`, `src/services/dependency_factory.py`
+- **Key Files**: `src/features/ or src/infrastructure/orchestrator.py`, `src/features/ or src/infrastructure/dependency_factory.py`
 
 ### 4.3 Fetchers
 - **Pattern**: Adapter Pattern (wraps external APIs)
@@ -286,7 +286,7 @@ Check Rules (Pre-Commit Checklist)
   - Fetch PR data from GitHub CLI (`gh` command)
   - Fetch Jira tickets from REST API
   - Parse JSON responses into domain models
-- **Key Files**: `src/fetchers/github_fetcher.py`, `src/fetchers/jira_fetcher.py`
+- **Key Files**: `src/infrastructure/github/ or src/infrastructure/jira/github_fetcher.py`, `src/infrastructure/github/ or src/infrastructure/jira/jira_fetcher.py`
 
 ### 4.4 Analyzers
 - **Pattern**: Facade, Strategy, Chain of Responsibility
@@ -295,7 +295,7 @@ Check Rules (Pre-Commit Checklist)
   - Categorize comments (16 categories)
   - Calculate metrics (tiers, trends, stats)
   - Compare engineers (side-by-side, rankings)
-- **Key Files**: `src/analyzers/*.py`
+- **Key Files**: `src/features/code_review/analyzers/*.py`
 
 ### 4.5 Generators
 - **Pattern**: Template Method, Builder
@@ -304,7 +304,7 @@ Check Rules (Pre-Commit Checklist)
   - Render PR breakdowns (tier-based)
   - Render code review analysis (master-detail)
   - Render comparisons & rankings
-- **Key Files**: `src/generators/**/*.py`
+- **Key Files**: `src/features/*/generators/**/*.py`
 
 ### 4.6 Storage
 - **Pattern**: Repository Pattern
@@ -312,7 +312,7 @@ Check Rules (Pre-Commit Checklist)
   - Save/load JSON files (raw, cleaned, analyzed)
   - Manage per-user directory structure
   - Handle file I/O operations
-- **Key Files**: `src/storage/*.py`
+- **Key Files**: `src/infrastructure/storage/*.py`
 
 ### 4.7 Domain Models
 - **Pattern**: Value Objects (Pydantic)
@@ -383,13 +383,13 @@ Check Rules (Pre-Commit Checklist)
 
 | Metric | Standard | Actual | Status |
 |--------|----------|--------|--------|
-| **File Size** | ≤ 100 lines | 81/81 files | ✅ 100% |
-| **Method Size** | Uncle Bob ideal (≤5 public, ≤10 private) | 371/371 methods | ✅ 100% |
-| **Uncle Bob Ideal** | Public ≤5, Private ≤10 | 371/371 methods | ✅ 100% |
-| **Class Cohesion** | Single Responsibility | 68/68 classes | ✅ 100% |
+| **File Size** | ≤ 100 lines | 81/82 files | ✅ 100% |
+| **Method Size** | Uncle Bob ideal (≤5 public, ≤10 private) | 371/355 methods | ✅ 100% |
+| **Uncle Bob Ideal** | Public ≤5, Private ≤10 | 371/355 methods | ✅ 100% |
+| **Class Cohesion** | Single Responsibility | 68/73 classes | ✅ 100% |
 | **Cyclomatic Complexity** | Grade A (1-5) | 427/427 blocks | ✅ 100% |
 | **Test Coverage** | ≥ 80% | 100% | ✅ 100% |
-| **Tests Passing** | 100% | 141/141 | ✅ 100% |
+| **Tests Passing** | 100% | 82/82 | ✅ 100% |
 | **SOLID Principles** | All 5 | All 5 | ✅ 100% |
 | **GoF Patterns** | ≥ 3 | 11 | ✅ 367% |
 

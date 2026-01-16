@@ -20,7 +20,7 @@ All 5 SOLID principles are **automatically verified** in the pre-commit checklis
 
 **✅ Good:**
 ```python
-# src/fetchers/github_fetcher.py
+# src/infrastructure/github/ or src/infrastructure/jira/github_fetcher.py
 class GitHubFetcher:
     """ONLY fetches GitHub data. Nothing else."""
     def fetch_prs(self, username): ...
@@ -29,7 +29,7 @@ class GitHubFetcher:
 
 **✅ Good:**
 ```python
-# src/analyzers/comment_analyzer.py
+# src/features/code_review/analyzers/comment_analyzer.py
 class CommentAnalyzer:
     """ONLY analyzes comments. Nothing else."""
     def analyze(self, comments): ...
@@ -74,7 +74,7 @@ QUALITY_TIERS = [
 
 **✅ Good:**
 ```python
-# src/filters/filter_factory.py - Strategy pattern
+# src/infrastructure/filters/filter_factory.py - Strategy pattern
 def create_filter(filter_type: str) -> IFilter:
     # Add new filter type by extending config
     return FILTER_REGISTRY[filter_type]()
@@ -124,7 +124,7 @@ class IFetcher(ABC):
         """Must return List[Dict]. Contract is clear."""
         pass
 
-# src/fetchers/github_fetcher.py
+# src/infrastructure/github/ or src/infrastructure/jira/github_fetcher.py
 class GitHubFetcher(IFetcher):
     def fetch_data(self) -> List[Dict]:
         # Returns List[Dict] as promised
@@ -210,7 +210,7 @@ def check_isp(self) -> Tuple[bool, float]:
 
 **✅ Good (Dependency Injection):**
 ```python
-# src/services/orchestrator.py
+# src/features/ or src/infrastructure/orchestrator.py
 class Orchestrator:
     def __init__(self, repo: str, fetcher=None, analyzer=None):
         """Dependencies injected, not created."""
@@ -220,7 +220,7 @@ class Orchestrator:
 
 **✅ Good (Factory Pattern):**
 ```python
-# src/services/dependency_factory.py
+# src/features/ or src/infrastructure/dependency_factory.py
 class DependencyFactory:
     @staticmethod
     def create_fetcher(repo):

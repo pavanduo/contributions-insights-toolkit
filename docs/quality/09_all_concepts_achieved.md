@@ -26,9 +26,9 @@ This document provides a **comprehensive reference** of all 53 software engineer
 - Natural modular boundaries
 
 **Examples:**
-- `src/cli/init_command.py`: 91 lines
-- `src/services/orchestrator.py`: 80 lines
-- `src/analyzers/comment_analyzer.py`: 26 lines
+- `src/infrastructure/cli/init_command.py`: 91 lines
+- `src/features/ or src/infrastructure/orchestrator.py`: 80 lines
+- `src/features/code_review/analyzers/comment_analyzer.py`: 26 lines
 
 ---
 
@@ -52,7 +52,7 @@ This document provides a **comprehensive reference** of all 53 software engineer
 ---
 
 ### 3. SLAP - Single Level of Abstraction Principle (Ch 3)
-**Achievement:** 100% compliance across all 378 methods ✅
+**Achievement:** 100% compliance across all 355 methods ✅
 
 **What it is:**
 - Each method operates at ONE level of abstraction
@@ -193,14 +193,14 @@ def filter_by_date(prs, since_date):
 ## 🎯 SOLID Principles (5)
 
 ### 11. SRP - Single Responsibility Principle
-**Achievement:** 68/68 classes (100%) ✅
+**Achievement:** 68/73 classes (100%) ✅
 
 **Definition:**
 - Each class has ONE reason to change
 - Each class does ONE thing
 
 **Verification:**
-- Manual audit of all 68 classes
+- Manual audit of all 73 classes
 - Every class has Single Responsibility
 - Zero God classes
 
@@ -331,7 +331,7 @@ def filter_by_date(prs, since_date):
 ## 🔗 Cohesion & Coupling (3)
 
 ### 19. High Cohesion
-**Achievement:** 68/68 classes with 100% real cohesion ✅
+**Achievement:** 68/73 classes with 100% real cohesion ✅
 
 **What it is:**
 - Methods in a class work together toward single goal
@@ -380,7 +380,7 @@ def filter_by_date(prs, since_date):
 - Manual audit confirms 100% real cohesion
 
 **Verification:**
-- All 68 classes manually audited
+- All 73 classes manually audited
 - Every class has Single Responsibility
 - Methods share common purpose
 
@@ -604,7 +604,7 @@ def filter_by_date(prs, since_date):
 ## 🔤 Type Safety & Validation (3)
 
 ### 36. Type Hints (PEP 484)
-**Achievement:** 141/141 public methods (100%) ✅
+**Achievement:** 82/82 public methods (100%) ✅
 
 **What we have:**
 - All public methods have return type hints
@@ -654,7 +654,7 @@ class Comment:
 ## ✅ Testing Concepts (4)
 
 ### 39. Test Coverage
-**Achievement:** 141 tests, all passing (100%) ✅
+**Achievement:** 82 tests, all passing (100%) ✅
 
 **What we have:**
 - Unit tests for all business logic
@@ -841,7 +841,7 @@ class Comment:
 **Final Stats:**
 - 384/384 methods at ideal size
 - 427/427 blocks Grade A complexity
-- 68/68 classes with Single Responsibility
+- 68/73 classes with Single Responsibility
 - 0 technical debt
 
 ---

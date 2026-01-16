@@ -42,7 +42,7 @@ toolkit init <org>/<repo> \
 **Step 2:** Generate your personal checklist
 
 ```bash
-toolkit checklist <username>
+cit generate-pre-checks <username>
 ```
 
 **What this does:**
@@ -266,13 +266,13 @@ toolkit init <org>/<repo> \
 **Step 2:** Regenerate checklist
 
 ```bash
-toolkit checklist <username> --auto-install
+cit generate-pre-checks <username> --auto-install
 ```
 
 **Or manually update:**
 
 ```bash
-toolkit checklist <username>
+cit generate-pre-checks <username>
 ./scripts/pre_checks/install_private_hook.sh
 ```
 
@@ -506,7 +506,7 @@ Now it's back!
 # 1. Generate your checklist
 cd <toolkit-directory>
 toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
-toolkit checklist <username>
+cit generate-pre-checks <username>
 
 # 2. Install the hook
 ./scripts/install_private_hook.sh
@@ -538,7 +538,7 @@ cd <toolkit-directory>
 toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 
 # Regenerate and update checklist
-toolkit checklist <username>
+cit generate-pre-checks <username>
 ./scripts/pre_checks/install_private_hook.sh
 ```
 
@@ -557,7 +557,7 @@ cd <toolkit-directory>
 
 | Task | Command | Notes |
 |------|---------|-------|
-| **Generate** | `toolkit checklist <username>` | Creates checklist from analysis |
+| **Generate** | `cit generate-pre-checks <username>` | Creates checklist from analysis |
 | **Install** | `./scripts/install_private_hook.sh` | Auto-merges with existing hooks |
 | **Use** | `git commit` (automatic) | Hook runs on every commit |
 | **Update Checklist** | `./scripts/pre_checks/install_private_hook.sh` | After regenerating checklist |

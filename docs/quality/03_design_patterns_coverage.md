@@ -10,13 +10,13 @@ This codebase implements **11 GoF Design Patterns** and **5 Architectural Patter
 
 ### 1. Factory Pattern ✅
 
-**Location:** `src/filters/filter_factory.py`, `src/services/dependency_factory.py`
+**Location:** `src/infrastructure/filters/filter_factory.py`, `src/features/ or src/infrastructure/dependency_factory.py`
 
 **Purpose:** Create objects without specifying exact class
 
 **Implementation:**
 ```python
-# src/filters/filter_factory.py
+# src/infrastructure/filters/filter_factory.py
 class FilterFactory:
     @staticmethod
     def create_filter(filter_type: str) -> IFilter:
@@ -36,13 +36,13 @@ class FilterFactory:
 
 ### 2. Builder Pattern ✅
 
-**Location:** `src/generators/pr_breakdown/html_builder.py`
+**Location:** `src/features/*/generators/pr_breakdown/html_builder.py`
 
 **Purpose:** Construct complex objects step-by-step
 
 **Implementation:**
 ```python
-# src/generators/pr_breakdown/html_builder.py
+# src/features/*/generators/pr_breakdown/html_builder.py
 class HTMLBuilder:
     def build_header(self): ...
     def build_stats(self): ...
@@ -60,13 +60,13 @@ class HTMLBuilder:
 
 ### 3. Facade Pattern ✅
 
-**Location:** `src/analyzers/comment_analyzer.py`
+**Location:** `src/features/code_review/analyzers/comment_analyzer.py`
 
 **Purpose:** Provide simple interface to complex subsystem
 
 **Implementation:**
 ```python
-# src/analyzers/comment_analyzer.py
+# src/features/code_review/analyzers/comment_analyzer.py
 class CommentAnalyzer:
     """Facade for comment analysis subsystem."""
     def __init__(self):
@@ -91,7 +91,7 @@ class CommentAnalyzer:
 
 ### 4. Strategy Pattern ✅
 
-**Location:** `src/filters/`, `src/interfaces/filter.py`
+**Location:** `src/infrastructure/filters/`, `src/interfaces/filter.py`
 
 **Purpose:** Define family of algorithms, make them interchangeable
 
@@ -102,11 +102,11 @@ class IFilter(ABC):
     @abstractmethod
     def filter(self, items: List) -> List: pass
 
-# src/filters/bot_filter.py
+# src/infrastructure/filters/bot_filter.py
 class BotFilter(IFilter):
     def filter(self, items): ...
 
-# src/filters/pattern_filter.py
+# src/infrastructure/filters/pattern_filter.py
 class PatternFilter(IFilter):
     def filter(self, items): ...
 ```
@@ -120,13 +120,13 @@ class PatternFilter(IFilter):
 
 ### 5. Chain of Responsibility ✅
 
-**Location:** `src/filters/filter_chain.py`
+**Location:** `src/infrastructure/filters/filter_chain.py`
 
 **Purpose:** Pass request along chain of handlers
 
 **Implementation:**
 ```python
-# src/filters/filter_chain.py
+# src/infrastructure/filters/filter_chain.py
 class FilterChain:
     def __init__(self):
         self.filters = []
@@ -160,13 +160,13 @@ filtered = chain.apply(comments)
 
 ### 6. Adapter Pattern ✅
 
-**Location:** `src/fetchers/pr_parser.py`
+**Location:** `src/infrastructure/github/ or src/infrastructure/jira/pr_parser.py`
 
 **Purpose:** Convert one interface to another
 
 **Implementation:**
 ```python
-# src/fetchers/pr_parser.py
+# src/infrastructure/github/ or src/infrastructure/jira/pr_parser.py
 class PRParser:
     """Adapts GitHub API response to internal PR model."""
     def parse_pr(self, github_pr: Dict) -> PullRequest:
@@ -186,7 +186,7 @@ class PRParser:
 
 ### 7. Decorator Pattern ✅
 
-**Location:** `src/filters/` (filter composition)
+**Location:** `src/infrastructure/filters/` (filter composition)
 
 **Purpose:** Add behavior dynamically
 
@@ -218,7 +218,7 @@ enhanced_filter = CaseInsensitiveDecorator(base_filter)
 
 ### 9. Template Method ✅
 
-**Location:** `src/generators/` (base generator pattern)
+**Location:** `src/features/*/generators/` (base generator pattern)
 
 **Purpose:** Define skeleton, let subclasses override steps
 
@@ -241,7 +241,7 @@ class BaseGenerator(ABC):
 
 ### 10. Dependency Injection ✅
 
-**Location:** `src/services/orchestrator.py`
+**Location:** `src/features/ or src/infrastructure/orchestrator.py`
 
 **Purpose:** Inject dependencies instead of creating them
 
@@ -262,7 +262,7 @@ class Orchestrator:
 
 ### 11. Fluent Interface ✅
 
-**Location:** `src/filters/filter_chain.py`
+**Location:** `src/infrastructure/filters/filter_chain.py`
 
 **Purpose:** Method chaining for readable code
 
@@ -283,17 +283,17 @@ chain = FilterChain() \
 **Structure:**
 ```
 CLI Layer          → src/cli_commands.py
-Service Layer      → src/services/
+Service Layer      → src/features/ or src/infrastructure/
 Domain Layer       → src/domain/
-Data Access Layer  → src/storage/
-Infrastructure     → src/fetchers/
+Data Access Layer  → src/infrastructure/storage/
+Infrastructure     → src/infrastructure/github/ or src/infrastructure/jira/
 ```
 
 ---
 
 ### 2. Repository Pattern ✅
 
-**Location:** `src/storage/user_data_manager.py`
+**Location:** `src/infrastructure/storage/user_data_manager.py`
 
 **Purpose:** Abstract data access
 
@@ -301,7 +301,7 @@ Infrastructure     → src/fetchers/
 
 ### 3. Service Layer ✅
 
-**Location:** `src/services/orchestrator.py`
+**Location:** `src/features/ or src/infrastructure/orchestrator.py`
 
 **Purpose:** Coordinate business logic
 

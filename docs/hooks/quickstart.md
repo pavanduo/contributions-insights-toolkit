@@ -17,7 +17,7 @@ toolkit init <org>/<repo> \
   --user <username>:2024-06-09
 
 # Generate personal checklist (with interactive install prompt!)
-toolkit checklist <username>
+cit generate-pre-checks <username>
 
 # → It will ask: "Install hook now? [Y/n]"
 # → Just say "y" and enter target repo path!
@@ -65,7 +65,7 @@ cd <toolkit-directory>
 toolkit init <org>/<repo> --period 26W --user <username>:2024-06-09
 
 # Regenerate checklist
-toolkit checklist <username>
+cit generate-pre-checks <username>
 
 # Update installed checklist (with backup & diff preview!)
 ./scripts/pre_checks/install_private_hook.sh
@@ -92,7 +92,7 @@ cd <toolkit-directory>
 
 | Task | Command |
 |------|---------|
-| Generate | `toolkit checklist <username>` |
+| Generate | `cit generate-pre-checks <username>` |
 | Install | `./scripts/install_private_hook.sh` (auto-merges!) |
 | Update | `./scripts/pre_checks/install_private_hook.sh` (after regenerating) |
 | Uninstall | `./scripts/uninstall_private_hook.sh` (restores originals) |

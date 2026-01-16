@@ -77,7 +77,7 @@ class BotFilter(CommentFilterBase):
 class PatternFilter(CommentFilterBase):
 ```
 
-**Location:** `src/generators/**/*.py`, `src/filters/*.py`
+**Location:** `src/features/*/generators/**/*.py`, `src/infrastructure/filters/*.py`
 
 ---
 
@@ -130,7 +130,7 @@ class GeneratorBase(ABC):
         self.output_dir = "output"    # Common state
 ```
 
-**Location:** `src/generators/base.py`
+**Location:** `src/features/*/generators/base.py`
 
 ---
 
@@ -169,7 +169,7 @@ def calculate_tier(pr: PR) -> QualityTier:
     return find_tier_for_count(len(pr.comments))
 ```
 
-**Location:** `src/analyzers/metrics_calculator.py`
+**Location:** `src/features/code_review/analyzers/metrics_calculator.py`
 
 ---
 
@@ -191,7 +191,7 @@ class GeneratorBase(ABC):
         pass
 ```
 
-**Location:** `src/generators/base.py`
+**Location:** `src/features/*/generators/base.py`
 
 ---
 
@@ -229,7 +229,7 @@ class CommentCategorizer:
         return "Uncategorized"
 ```
 
-**Location:** `src/analyzers/comment_categorizer.py`
+**Location:** `src/features/code_review/analyzers/comment_categorizer.py`
 
 ---
 
@@ -269,7 +269,7 @@ class UserDataManager:
     # Pairs: save/load, to_dict/from_dict
 ```
 
-**Location:** `src/storage/user_data_manager.py`
+**Location:** `src/infrastructure/storage/user_data_manager.py`
 
 ---
 
@@ -285,7 +285,7 @@ chain = FilterChain() \
     .add_filter(DuplicateFilter())
 ```
 
-**Location:** `src/filters/filter_chain.py`
+**Location:** `src/infrastructure/filters/filter_chain.py`
 
 ---
 
@@ -307,7 +307,7 @@ def calculate_trend(self, prs: List[PR]) -> str:
     # Each helper explains intent
 ```
 
-**Location:** `src/analyzers/metrics_calculator.py`
+**Location:** `src/features/code_review/analyzers/metrics_calculator.py`
 
 ---
 
@@ -372,7 +372,7 @@ class MetricsCalculator:
         }
 ```
 
-**Location:** `src/analyzers/metrics_calculator.py`
+**Location:** `src/features/code_review/analyzers/metrics_calculator.py`
 
 ---
 
@@ -391,7 +391,7 @@ class PRBreakdownGenerator(GeneratorBase):
         }
 ```
 
-**Location:** `src/generators/**/*.py`
+**Location:** `src/features/*/generators/**/*.py`
 
 ---
 
@@ -410,7 +410,7 @@ class CommentFilterBase(ABC):
         pass
 ```
 
-**Location:** `src/filters/*.py`, `src/generators/base.py`
+**Location:** `src/infrastructure/filters/*.py`, `src/features/*/generators/base.py`
 
 ---
 
@@ -570,7 +570,7 @@ def remove_duplicates(self, comments: List[Comment]) -> List[Comment]:
     return result
 ```
 
-**Location:** `src/filters/duplicate_filter.py`
+**Location:** `src/infrastructure/filters/duplicate_filter.py`
 
 ---
 
@@ -594,7 +594,7 @@ class FilterChain:
         return result
 ```
 
-**Location:** `src/filters/filter_chain.py`
+**Location:** `src/infrastructure/filters/filter_chain.py`
 
 ---
 
@@ -618,7 +618,7 @@ class DependencyFactory:
         return CommentAnalyzer()
 ```
 
-**Location:** `src/services/dependency_factory.py`
+**Location:** `src/features/ or src/infrastructure/dependency_factory.py`
 
 ---
 
@@ -640,7 +640,7 @@ class FilterChain:
 # Can nest: FilterChain([Filter1(), FilterChain([Filter2(), Filter3()])])
 ```
 
-**Location:** `src/filters/filter_chain.py`
+**Location:** `src/infrastructure/filters/filter_chain.py`
 
 ---
 
