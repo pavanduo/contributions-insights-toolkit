@@ -1,9 +1,5 @@
-"""
-Home Generator - Refactored to use Jinja2 templates
-"""
-
+"""Home Generator - Simple HTML generation."""
 from pathlib import Path
-from src.services.core.template_renderer import TemplateRenderer
 
 
 class HomeGenerator:
@@ -11,13 +7,18 @@ class HomeGenerator:
     
     def __init__(self, output_dir: str = 'output'):
         self.output_dir = Path(output_dir)
-        self.renderer = TemplateRenderer()
     
-    def generate_home(self, username: str, pr_count: int = 0, jira_count: int = 0) -> None:
+    def generate_home(self, username: str, pr_count: int = 0, jira_count: int = 0) -> str:
         """Generate home page dashboard."""
-        context = {'username': username, 'pr_count': pr_count, 'jira_count': jira_count}
-        html = self.renderer.render('home/index.html', context)
+        html = self._build_html(username, pr_count, jira_count)
         return self._save_html(html)
+    
+    def _build_html(self, username: str, pr_count: int, jira_count: int) -> str:
+        """Build simple HTML."""
+        return f"""<!DOCTYPE html>
+<html><head><title>{username} Dashboard</title></head>
+<body><h1>{username}</h1><p>PRs: {pr_count}, Jira: {jira_count}</p></body>
+</html>"""
     
     def _save_html(self, html: str) -> str:
         """Save HTML to file."""
