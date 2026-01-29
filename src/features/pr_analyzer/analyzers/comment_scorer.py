@@ -1,11 +1,11 @@
-"""Comment Scorer - Calculates quality scores for comments."""
-
+"""Comment Scorer - Applies domain quality rules to score comments."""
 from typing import Dict, List, Tuple
 import re
+from src.features.pr_analyzer.domain.score_adjustments import DEFAULT_ADJUSTMENTS as ADJ
 
 
 class CommentScorer:
-    """Scores comment quality based on content analysis."""
+    """Scores comment quality using domain business rules."""
 
     def __init__(self, config: Dict):
         """Initialize scorer with config."""
@@ -26,44 +26,44 @@ class CommentScorer:
         self._ack_max = config.get('ack_max_length', 100)
 
     def score(self, body: str, ctype: str) -> Tuple[int, List]:
-        """Compute score with deductions and boosts."""
-        s, f, ln = 50, [], len(body)
+        """Compute score using domain rules."""
+        s, f, ln = ADJ.base_score, [], len(body)
         s, f = self._len_deduct(s, f, body, ln)
         s, f = self._type_deduct(s, f, body, ctype, ln)
         s, f = self._boost(s, f, body, ln)
         return max(0, min(100, s)), f
 
     def _len_deduct(self, s: int, f: List, body: str, ln: int) -> Tuple[int, List]:
-        """Deductions for length."""
+        """Apply domain length deductions."""
         if ln < self._very_short:
-            return s - 35, f + ['VERY_SHORT']
+            return s - ADJ.very_short_deduct, f + ['VERY_SHORT']
         if ln < self._short and '`' not in body:
-            return s - 15, f + ['SHORT']
+            return s - ADJ.short_deduct, f + ['SHORT']
         return s, f
 
     def _type_deduct(self, s: int, f: List, body: str, ct: str, ln: int) -> Tuple[int, List]:
-        """Deductions for type and patterns."""
+        """Apply domain type deductions."""
         bl, act = body.lower(), self._is_act(body.lower())
         if ct == 'review' and any(m in body for m in self._ai_markers):
-            s, f = s - 40, f + ['AI_SUMMARY']
+            s, f = s - ADJ.ai_summary_deduct, f + ['AI_SUMMARY']
         if ln < self._ack_max and not act and any(p.search(bl) for p in self._re_ack):
-            s, f = s - 30, f + ['ACK_ONLY']
+            s, f = s - ADJ.ack_only_deduct, f + ['ACK_ONLY']
         if ct == 'review' and not act:
-            s, f = s - 20, f + ['REVIEW_NO_ACTION']
+            s, f = s - ADJ.review_no_action_deduct, f + ['REVIEW_NO_ACTION']
         if ct == 'general':
-            s, f = s - 10, f + ['GENERAL']
+            s, f = s - ADJ.general_deduct, f + ['GENERAL']
         return s, f
 
     def _boost(self, s: int, f: List, body: str, ln: int) -> Tuple[int, List]:
-        """Apply boosts for positive indicators."""
+        """Apply domain boosts for positive indicators."""
         if self._is_act(body.lower()) and ln > 30:
-            s, f = s + 30, f + ['+ACTIONABLE']
+            s, f = s + ADJ.actionable_boost, f + ['+ACTIONABLE']
         if '?' in body and ln > 20:
-            s, f = s + 15, f + ['+QUESTION']
+            s, f = s + ADJ.question_boost, f + ['+QUESTION']
         if '`' in body and ln > 15:
-            s, f = s + 10, f + ['+CODE_REF']
+            s, f = s + ADJ.code_ref_boost, f + ['+CODE_REF']
         if ln > 80:
-            s, f = s + 10, f + ['+SUBSTANTIVE']
+            s, f = s + ADJ.substantive_boost, f + ['+SUBSTANTIVE']
         return s, f
 
     def _is_act(self, body: str) -> bool:
