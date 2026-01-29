@@ -1,4 +1,4 @@
-"""PR Listing and Code Review CLI commands."""
+"""PR Analyzer and Code Review CLI commands."""
 import click
 from pathlib import Path
 from src.services.core.validation import ValidationService
@@ -21,7 +21,7 @@ def analyze_reviews(username: str) -> None:
     _try_generate_code_review(username)
 
 def _try_generate_pr_analyzer(username: str) -> None:
-    """Try to generate PR listing, handle errors."""
+    """Try to generate PR analysis, handle errors."""
     try:
         load_orchestrator().generate_pr_analyzer(username)
         _show_pr_analyzer_result(username)
@@ -29,12 +29,12 @@ def _try_generate_pr_analyzer(username: str) -> None:
         _show_init_error(e, username)
 
 def _show_pr_analyzer_result(username: str) -> None:
-    """Show PR listing generation result."""
+    """Show PR analysis generation result."""
     output_path = Path('output') / username / 'pr_analyzer.html'
     if output_path.exists():
-        click.echo(f"✅ PR listing generated: {output_path}")
+        click.echo(f"✅ PR analysis generated: {output_path}")
     else:
-        click.echo("❌ Failed to generate PR listing")
+        click.echo("❌ Failed to generate PR analysis")
 
 def _try_generate_code_review(username: str) -> None:
     """Try to generate code review analysis, handle errors."""

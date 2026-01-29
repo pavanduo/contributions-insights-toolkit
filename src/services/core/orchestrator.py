@@ -40,11 +40,11 @@ class Orchestrator:
         return data
 
     def generate_pr_analyzer(self, username: str) -> str:
-        """Generate PR listing HTML for user."""
+        """Generate PR analyzer HTML for user."""
         return self._generate_pr_analyzer_impl(username)
 
     def _generate_pr_analyzer_impl(self, username: str) -> str:
-        """Actually generate PR listing using the generator."""
+        """Generate PR analysis using the generator."""
         import json
         from src.features.pr_analyzer.generators.generator import PRAnalyzerGenerator
         from src.domain.models.pr_analyzer_request import PRAnalyzerRequest

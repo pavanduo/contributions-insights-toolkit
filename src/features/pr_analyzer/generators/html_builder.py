@@ -1,4 +1,4 @@
-"""PR Listing HTML Builder - Uses Jinja2 templates (restored functionality)"""
+"""PR Analyzer HTML Builder - Uses Jinja2 templates"""
 import json
 from datetime import datetime
 from typing import Any, Dict, List
@@ -14,7 +14,7 @@ from .data_builder import (
 )
 
 class HTMLBuilder:
-    """Builds PR listing HTML using Jinja2 templates."""
+    """Builds PR Analyzer HTML using Jinja2 templates."""
     
     def __init__(self, repo: str):
         """Initialize with repository."""
