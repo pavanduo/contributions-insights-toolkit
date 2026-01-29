@@ -1,7 +1,7 @@
 """Factory for creating comment filters with default config."""
 
 from typing import Dict
-from src.features.code_review.analyzers.comment_filter import CommentFilter
+from src.features.pr_analyzer.analyzers.comment_filter import CommentFilter
 
 
 def create_default_filter() -> CommentFilter:

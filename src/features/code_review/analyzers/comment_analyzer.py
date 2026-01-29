@@ -2,10 +2,10 @@
 
 from typing import Any, Dict, List
 from src.domain.models.analyzer_config import AnalyzerConfig
-from src.features.code_review.analyzers.comment_filter import CommentFilter
-from src.features.code_review.analyzers.filter_factory import create_default_filter
+from src.features.pr_analyzer.analyzers.comment_filter import CommentFilter
+from src.features.pr_analyzer.filters.filter_factory import create_default_filter
+from src.features.pr_analyzer.analyzers.metrics_calculator import MetricsCalculator
 from src.features.code_review.analyzers.comment_categorizer import CommentCategorizer
-from src.features.code_review.analyzers.metrics_calculator import MetricsCalculator
 
 
 class CommentAnalyzer:
@@ -46,7 +46,7 @@ class CommentAnalyzer:
 
     def _legacy_filter(self, config: AnalyzerConfig) -> CommentFilter:
         """Create filter from legacy config."""
-        from src.features.code_review.analyzers.filter_factory import _build_config
+        from src.features.pr_analyzer.filters.filter_factory import _build_config
         cfg = _build_config()
         cfg['ignored_authors'] = config.ignored_authors
         cfg['ignored_patterns'] = config.ignored_patterns

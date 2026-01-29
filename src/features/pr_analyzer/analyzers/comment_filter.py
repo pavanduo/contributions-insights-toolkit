@@ -2,7 +2,7 @@
 
 from typing import Dict, List
 import re
-from src.features.code_review.analyzers.comment_scorer import CommentScorer
+from src.features.pr_analyzer.analyzers.comment_scorer import CommentScorer
 
 
 class CommentFilter:
