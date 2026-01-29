@@ -1,10 +1,10 @@
-"""Integration tests for PR listing workflow."""
+"""Integration tests for PR analyser workflow."""
 import pytest
 from pathlib import Path
 
 
-class TestPRListingWorkflow:
-    """Test complete PR listing workflow."""
+class TestPRAnalyserWorkflow:
+    """Test complete PR analyser workflow."""
     
     def test_fetch_and_generate_workflow(self):
         """Test fetching PRs and generating HTML."""

@@ -1,9 +1,9 @@
-"""Tests for PR listing generator."""
+"""Tests for PR analyser generator."""
 import pytest
 
 
-class TestPRListingGenerator:
-    """Test PR listing HTML generator."""
+class TestPRAnalyserGenerator:
+    """Test PR analyser HTML generator."""
     
     def test_generate_pr_list_html(self):
         """Test generating PR list HTML."""

@@ -39,26 +39,26 @@ class Orchestrator:
         (user_dir / 'raw_comments.json').write_text(json.dumps(data['comments'], indent=2))
         return data
 
-    def generate_pr_listing(self, username: str) -> str:
+    def generate_pr_analyser(self, username: str) -> str:
         """Generate PR listing HTML for user."""
-        return self._generate_pr_listing_impl(username)
+        return self._generate_pr_analyser_impl(username)
 
-    def _generate_pr_listing_impl(self, username: str) -> str:
+    def _generate_pr_analyser_impl(self, username: str) -> str:
         """Actually generate PR listing using the generator."""
         import json
-        from src.features.pr_listing.generators.generator import PRListingGenerator
-        from src.domain.models.pr_listing_request import PRListingRequest
+        from src.features.pr_analyser.generators.generator import PRAnalyserGenerator
+        from src.domain.models.pr_analyser_request import PRAnalyserRequest
         data_dir, output_dir = Path(self.config.data_dir), Path(self.config.output_dir)
         raw = json.loads((data_dir / username / 'raw_comments.json').read_text())
         analyzed = json.loads((data_dir / username / 'analyzed_comments.json').read_text())
         pr_list = json.loads((data_dir / username / 'pr_list.json').read_text())
-        output_path = str(output_dir / username / 'pr_listing.html')
-        request = PRListingRequest(username, raw, analyzed, output_path, pr_list)
-        return PRListingGenerator(self.repo).generate_listing(request)
+        output_path = str(output_dir / username / 'pr_analyser.html')
+        request = PRAnalyserRequest(username, raw, analyzed, output_path, pr_list)
+        return PRAnalyserGenerator(self.repo).generate_listing(request)
 
     def generate_pr_breakdown(self, username: str) -> str:
         """Generate PR breakdown HTML for user."""
-        return self.generate_pr_listing(username)
+        return self.generate_pr_analyser(username)
 
     def generate_pr_comparison(self, users: List[str]) -> str:
         """Generate comparison report for multiple users."""

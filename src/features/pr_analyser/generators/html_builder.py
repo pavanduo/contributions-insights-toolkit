@@ -24,7 +24,7 @@ class HTMLBuilder:
     def build(self, context: HTMLBuilderContext) -> str:
         """Build HTML using Jinja2 template."""
         template_data = self._prepare_template_data(context)
-        return self.renderer.render('pr_listing/listing.html', template_data)
+        return self.renderer.render('pr_analyser/listing.html', template_data)
     
     def _build_all_data_components(self, ctx, stats) -> Any:
         """Build all data components."""

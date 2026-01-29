@@ -1,9 +1,9 @@
-"""Tests for PR listing HTML builder."""
+"""Tests for PR analyser HTML builder."""
 import pytest
 
 
-class TestPRListingHTMLBuilder:
-    """Test HTML building for PR listing."""
+class TestPRAnalyserHTMLBuilder:
+    """Test HTML building for PR analyser."""
     
     def test_build_pr_card_html(self):
         """Test building PR card HTML."""
