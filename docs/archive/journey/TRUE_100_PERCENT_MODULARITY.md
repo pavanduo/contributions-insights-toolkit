@@ -46,7 +46,7 @@ TOTAL:              100.0% (128 files)
 
 1. **CLI Layer** (7 files) → `infrastructure/cli/`
    ```
-   ✅ cli/pr_listing_commands.py
+   ✅ cli/analyse_pr_commands.py
    ✅ cli/run_command.py
    ✅ cli/user_parser.py
    ✅ cli/orchestrator_loader.py
