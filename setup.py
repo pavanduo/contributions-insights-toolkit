@@ -29,7 +29,8 @@ setup(
     entry_points={
         "console_scripts": [
             "contributions-insights=src.cli:main",
-            "cit=src.cli:main",  # Short alias
+            "cit=src.cli:main",
+            "toolkit=src.cli:main",
         ],
     },
     include_package_data=True,

@@ -160,7 +160,7 @@ Flexible command-line tools.
 
 ## Usage & Configuration
 
-**Setup & Usage:** See [Getting Started Guide](../../getting_started.md)
+**Setup & Usage:** See [Getting Started Guide](getting_started.md)
 
 **Quality Standards:** See [Documentation Hub](../README.md)
 

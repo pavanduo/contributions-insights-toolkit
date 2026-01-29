@@ -288,7 +288,7 @@ Correlate PR quality with ticket load, identify bottlenecks.
 toolkit init owner/repo --user user1:2025-06-09
 
 # Or generate manually
-python3 scripts/generate_checklist.py user1
+cit generate-pre-checks user1
 ```
 
 **Output:** `output/user1_precommit_checklist.md`
