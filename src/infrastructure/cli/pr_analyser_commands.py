@@ -4,12 +4,12 @@ from pathlib import Path
 from src.services.core.validation import ValidationService
 from .orchestrator_loader import load_orchestrator
 
-@click.command('analyse-prs')
+@click.command('analyze-prs')
 @click.argument('username')
-def analyse_prs(username: str) -> None:
-    """Analyse PR feedback received from code reviews."""
+def analyze_prs(username: str) -> None:
+    """Analyze PR feedback received from code reviews."""
     ValidationService.validate_username(username)
-    click.echo(f"\n📊 Analysing PRs for {username}...")
+    click.echo(f"\n📊 Analyzing PRs for {username}...")
     _try_generate_pr_analyser(username)
 
 @click.command('analyze-reviews')
