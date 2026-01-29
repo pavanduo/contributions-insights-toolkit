@@ -1,43 +1,38 @@
-"""Filter configuration for comment filtering."""
+"""Filter configuration - patterns for comment filtering."""
 
-# Bot account patterns to filter
-# These are common bot account names. Add your company-specific bots here.
 BOT_AUTHORS = [
-    'bot',
-    '[bot]',
-    'jenkins',
-    'sentry',
-    'emerge-tools',
-    # Example company-specific bots (included as examples, remove if not applicable):
-    'duolingo',
-    'duolingo-jenkins',
-    'duolingo-wiz[bot]',
-    'duolingo-wiz',
-    # Add your company-specific bots below:
-    # 'your-company-bot',
+    'bot', '[bot]', 'jenkins', 'sentry', 'emerge-tools',
+    'duolingo', 'duolingo-jenkins', 'duolingo-wiz[bot]',
+    'duolingo-wiz', 'duo-nitpicker-bot',
 ]
 
-# Comment patterns to ignore (automated/non-actionable comments)
 IGNORED_PATTERNS = [
-    'seems legit',
-    'seemslegit',
-    'risk assessment changed',
-    'no longer seems like you need my review',
-    'removing myself',
-    "i'll unassign",
-    'perhaps you can reroll',
-    'seems valid',
+    'seems legit', 'seemslegit', 'risk assessment changed',
+    'no longer seems like you need my review', 'removing myself',
+    "i'll unassign", 'perhaps you can reroll', 'seems valid',
     'we are past the patch deadline',
 ]
 
-# AI reviewer patterns
-AI_PATTERNS = [
-    'copilot',
-    'graphite',
+AI_AUTHORS = ['copilot-pull-request-reviewer', 'graphite-app']
+
+AI_SUMMARY_MARKERS = ['## Pull Request Overview']
+
+ACKNOWLEDGMENT_PATTERNS = [
+    'lgtm', 'looks good', 'looks great', 'looks fine',
+    'nice', 'great', 'awesome', 'perfect', 'thanks', 'thank you',
+    'done', 'fixed', 'addressed', 'updated', 'approved',
+    'agreed', 'agree', 'sounds good', '+1', 'same', 'same here',
+    'cool', 'ship it',
 ]
 
-# AI reviewer account names (for AI-specific filtering)
-AI_AUTHORS = [
-    'copilot',
-    'graphite-app',
+ACTIONABLE_KEYWORDS = [
+    'should', 'could', 'can you', 'please', 'consider', 'suggest',
+    'recommend', 'try', 'use', 'change', 'rename', 'move', 'add',
+    'remove', 'fix', 'update', 'instead', 'rather', 'better',
+    'prefer', 'avoid', 'nit:', 'nit ', 'suggestion:', 'minor:', 'note:',
+]
+
+REVIEW_PLACEHOLDER_PATTERNS = [
+    'some comments to follow', 'comments to follow',
+    'deferring to', 'defer to', 'will leave', 'leaving to',
 ]
