@@ -30,7 +30,7 @@ def _try_generate_pr_listing(username: str) -> None:
 
 def _show_pr_listing_result(username: str) -> None:
     """Show PR listing generation result."""
-    output_path = Path('output') / username / 'pr_breakdown.html'
+    output_path = Path('output') / username / 'pr_listing.html'
     if output_path.exists():
         click.echo(f"✅ PR breakdown generated: {output_path}")
     else:

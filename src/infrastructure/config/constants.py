@@ -18,7 +18,7 @@ class Limits:
 class FilePatterns:
     """File naming patterns."""
     
-    PR_BREAKDOWN_PREFIX = 'pr_breakdown_'
+    PR_LISTING_PREFIX = 'pr_listing_'
     CODE_REVIEW_PREFIX = 'code_review_analysis_'
     JIRA_DASHBOARD_PREFIX = 'jira_'
     COMPARISON_FILE = 'comparison.html'

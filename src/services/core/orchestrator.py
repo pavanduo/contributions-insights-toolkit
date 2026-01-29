@@ -52,7 +52,7 @@ class Orchestrator:
         raw = json.loads((data_dir / username / 'raw_comments.json').read_text())
         analyzed = json.loads((data_dir / username / 'analyzed_comments.json').read_text())
         pr_list = json.loads((data_dir / username / 'pr_list.json').read_text())
-        output_path = str(output_dir / username / 'pr_breakdown.html')
+        output_path = str(output_dir / username / 'pr_listing.html')
         request = PRListingRequest(username, raw, analyzed, output_path, pr_list)
         return PRListingGenerator(self.repo).generate_listing(request)
 
