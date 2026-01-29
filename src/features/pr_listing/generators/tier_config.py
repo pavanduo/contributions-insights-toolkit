@@ -1,4 +1,5 @@
 """PR Quality Tier Configuration"""
+from typing import Any
 
 TIERS = [
     (0, 0, 'diamond', 'Diamond', '#e8f4f8', '💎', 'Perfect'),

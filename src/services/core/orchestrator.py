@@ -41,7 +41,20 @@ class Orchestrator:
 
     def generate_pr_listing(self, username: str) -> str:
         """Generate PR listing HTML for user."""
-        return self._generate_feature('pr_listing', username)
+        return self._generate_pr_listing_impl(username)
+
+    def _generate_pr_listing_impl(self, username: str) -> str:
+        """Actually generate PR listing using the generator."""
+        import json
+        from src.features.pr_listing.generators.generator import PRListingGenerator
+        from src.domain.models.pr_listing_request import PRListingRequest
+        data_dir, output_dir = Path(self.config.data_dir), Path(self.config.output_dir)
+        raw = json.loads((data_dir / username / 'raw_comments.json').read_text())
+        analyzed = json.loads((data_dir / username / 'analyzed_comments.json').read_text())
+        pr_list = json.loads((data_dir / username / 'pr_list.json').read_text())
+        output_path = str(output_dir / username / 'pr_breakdown.html')
+        request = PRListingRequest(username, raw, analyzed, output_path, pr_list)
+        return PRListingGenerator(self.repo).generate_listing(request)
 
     def generate_pr_breakdown(self, username: str) -> str:
         """Generate PR breakdown HTML for user."""

@@ -30,11 +30,11 @@ def _try_generate_pr_listing(username: str) -> None:
 
 def _show_pr_listing_result(username: str) -> None:
     """Show PR listing generation result."""
-    output_path = Path('output') / username / 'pr_listing.html'
+    output_path = Path('output') / username / 'pr_breakdown.html'
     if output_path.exists():
-        click.echo(f"✅ PR listing generated: {output_path}")
+        click.echo(f"✅ PR breakdown generated: {output_path}")
     else:
-        click.echo("❌ Failed to generate PR listing")
+        click.echo("❌ Failed to generate PR breakdown")
 
 def _try_generate_code_review(username: str) -> None:
     """Try to generate code review analysis, handle errors."""
