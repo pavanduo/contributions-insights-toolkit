@@ -65,7 +65,7 @@
             <div class="section-header">{{ role_titles[role_key] }}</div>
             <div class="grid">
                 {% for engineer in engineers %}
-                <a href="{% if engineer.special %}dashboards/pr_analyser_{{ engineer.github }}.html{% else %}#{% endif %}" class="user-card{% if engineer.special %} special{% endif %}">
+                <a href="{% if engineer.special %}dashboards/pr_analyzer_{{ engineer.github }}.html{% else %}#{% endif %}" class="user-card{% if engineer.special %} special{% endif %}">
                     {% if engineer.rank %}
                     <span class="rank-badge{% if engineer.rank <= 3 %} top{% endif %}">
                         #{{ engineer.rank }} • {{ "%.2f"|format(engineer.avg) if engineer.avg is not integer else engineer.avg }} comments/PR

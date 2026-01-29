@@ -25,7 +25,7 @@ class DashboardGenerator:
         raw = self.orch.data_manager.load_raw_comments(username)
         analyzed = self.orch.data_manager.load_analyzed_comments(username)
         
-        pr_path = f"{self.orch.output_dir}/dashboards/pr_analyser_{username}.html"
+        pr_path = f"{self.orch.output_dir}/dashboards/pr_analyzer_{username}.html"
         review_path = f"{self.orch.output_dir}/dashboards/code_review_{username}.html"
         
         self.orch.pr_gen.generate_listing(username, raw, analyzed, pr_path)

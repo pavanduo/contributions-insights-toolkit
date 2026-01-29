@@ -10,7 +10,7 @@ def analyze_prs(username: str) -> None:
     """Analyze PR feedback received from code reviews."""
     ValidationService.validate_username(username)
     click.echo(f"\n📊 Analyzing PRs for {username}...")
-    _try_generate_pr_analyser(username)
+    _try_generate_pr_analyzer(username)
 
 @click.command('analyze-reviews')
 @click.argument('username')
@@ -20,17 +20,17 @@ def analyze_reviews(username: str) -> None:
     click.echo(f"\n📝 Analyzing code reviews for {username}...")
     _try_generate_code_review(username)
 
-def _try_generate_pr_analyser(username: str) -> None:
+def _try_generate_pr_analyzer(username: str) -> None:
     """Try to generate PR listing, handle errors."""
     try:
-        load_orchestrator().generate_pr_analyser(username)
-        _show_pr_analyser_result(username)
+        load_orchestrator().generate_pr_analyzer(username)
+        _show_pr_analyzer_result(username)
     except FileNotFoundError as e:
         _show_init_error(e, username)
 
-def _show_pr_analyser_result(username: str) -> None:
+def _show_pr_analyzer_result(username: str) -> None:
     """Show PR listing generation result."""
-    output_path = Path('output') / username / 'pr_analyser.html'
+    output_path = Path('output') / username / 'pr_analyzer.html'
     if output_path.exists():
         click.echo(f"✅ PR listing generated: {output_path}")
     else:

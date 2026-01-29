@@ -21,7 +21,7 @@ def _process_all_users(orch, users) -> Any:
     for user_cfg in users:
         click.echo(f"\n{'='*60}\nProcessing {user_cfg['username']}...\n{'='*60}")
         orch.run_pr_analysis(user_cfg['username'], user_cfg['start_date'], user_cfg.get('end_date'))
-        orch.generate_pr_analyser(user_cfg['username'])
+        orch.generate_pr_analyzer(user_cfg['username'])
 
 
 def _finalize_analysis(orch, config) -> Any:

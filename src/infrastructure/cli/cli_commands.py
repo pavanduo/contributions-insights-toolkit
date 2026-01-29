@@ -1,7 +1,7 @@
 """CLI Commands - Main entry point."""
 import click
 from src.domain.models.init_config import InitConfig
-from src.infrastructure.cli.pr_analyser_commands import analyze_prs, analyze_reviews
+from src.infrastructure.cli.pr_analyzer_commands import analyze_prs, analyze_reviews
 from src.infrastructure.cli.code_review_checklist_command import generate_pre_checks
 
 @click.group()

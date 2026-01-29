@@ -1,12 +1,12 @@
 """PR Listing Generator - Main orchestrator"""
 from pathlib import Path
 from typing import Dict, List, Any
-from src.domain.models.pr_analyser_request import PRAnalyserRequest
+from src.domain.models.pr_analyzer_request import PRAnalyzerRequest
 from src.domain.models.html_builder_context import HTMLBuilderContext
 from .stats_calculator import StatsCalculator
 from .tier_config import get_tier, calculate_acceptability
 
-class PRAnalyserGenerator:
+class PRAnalyzerGenerator:
     """Generates PR listing HTML dashboard."""
     
     def __init__(self, repo: str):
@@ -14,7 +14,7 @@ class PRAnalyserGenerator:
         self.repo = repo
         self.stats_calc = StatsCalculator()
     
-    def generate_listing(self, request: PRAnalyserRequest) -> str:
+    def generate_listing(self, request: PRAnalyzerRequest) -> str:
         """Generate PR listing. Uncle Bob: request object groups 5 params."""
         stats = self._calculate_all_stats(request.raw_comments, request.analyzed_data, request.pr_list)
         html = self._generate_html(request.username, stats, request.analyzed_data, request.pr_list)

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import List, Dict, Optional
 
 @dataclass
-class PRAnalyserRequest:
+class PRAnalyzerRequest:
     """
     Request for PR listing generation.
     
