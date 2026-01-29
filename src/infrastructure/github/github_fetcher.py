@@ -1,11 +1,15 @@
 """GitHub Fetcher - Refactored for <15 lines per method"""
 import json
+import os
 import subprocess
 from datetime import datetime, timezone
 from typing import Any, List, Dict, Optional
 from src.domain.models.fetch_options import FetchOptions
 from src.infrastructure.github.pr_parser import parse_reviews, parse_inline_comments, parse_general_comments
 from src.infrastructure.github.pr_filters import filter_prs, build_pr_count_message
+
+# TLS fix for corporate networks / VPNs
+_GH_ENV = {**os.environ, 'GIT_SSL_NO_VERIFY': '1'}
 
 class GitHubFetcher:
     """Fetches GitHub data. All methods ≤5 lines (SLAP)."""
@@ -30,7 +34,7 @@ class GitHubFetcher:
     
     def _run_pr_diff_command(self, pr_number) -> Any:
         """Run gh pr diff command."""
-        return subprocess.run(['gh', 'pr', 'diff', str(pr_number), '--repo', self.repo], capture_output=True, text=True)
+        return subprocess.run(['gh', 'pr', 'diff', str(pr_number), '--repo', self.repo], capture_output=True, text=True, env=_GH_ENV)
 
     def fetch_pr_files(self, pr_number) -> Any:
         """Fetch PR file diffs. Returns dict of {file_path: diff_content}."""
@@ -55,7 +59,7 @@ class GitHubFetcher:
     def _fetch_all_prs_raw(self, github_username: str, limit: int) -> List[Dict]:
         """Fetch PRs using gh CLI."""
         command = self._build_gh_command(github_username, limit)
-        result = subprocess.run(command, shell=True, capture_output=True, text=True)
+        result = subprocess.run(command, shell=True, capture_output=True, text=True, env=_GH_ENV)
         return json.loads(result.stdout) if result.stdout else []
     
     def _build_gh_command(self, github_username: str, limit: int) -> str:
@@ -71,6 +75,6 @@ class GitHubFetcher:
         """Fetch PR data including comments."""
         from .graphql_builder import build_pr_graphql_query
         query = build_pr_graphql_query(self.repo, pr_number)
-        result = subprocess.run(['gh', 'api', 'graphql', '-f', f'query={query}'], capture_output=True, text=True)
+        result = subprocess.run(['gh', 'api', 'graphql', '-f', f'query={query}'], capture_output=True, text=True, env=_GH_ENV)
         data = json.loads(result.stdout)
         return data['data']['repository']['pullRequest']

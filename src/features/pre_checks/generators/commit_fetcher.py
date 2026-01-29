@@ -1,12 +1,16 @@
 """GitHub commit SHA fetching utilities (≤100 lines)."""
 from typing import Any
 import json
+import os
 import subprocess
+
+# TLS fix for corporate networks / VPNs
+_GH_ENV = {**os.environ, 'GIT_SSL_NO_VERIFY': '1'}
 
 
 def _fetch_pr_api(pr_number, repo) -> Any:
     """Fetch PR data from GitHub API."""
-    return subprocess.run(['gh', 'api', f'repos/{repo}/pulls/{pr_number}'], capture_output=True, text=True, timeout=10)
+    return subprocess.run(['gh', 'api', f'repos/{repo}/pulls/{pr_number}'], capture_output=True, text=True, timeout=10, env=_GH_ENV)
 
 def _extract_shas(result) -> Any:
     """Extract HEAD and BASE SHAs from API result."""

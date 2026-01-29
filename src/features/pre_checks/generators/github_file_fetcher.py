@@ -1,15 +1,19 @@
 """GitHub file content fetching utilities."""
 from typing import Any
 import json
+import os
 import subprocess
 import base64
+
+# TLS fix for corporate networks / VPNs
+_GH_ENV = {**os.environ, 'GIT_SSL_NO_VERIFY': '1'}
 
 
 def _run_gh_api_command(repo: str, file_path: str, commit_sha: str) -> Any:
     """Run gh api command to fetch file content."""
     return subprocess.run(
         ['gh', 'api', f'repos/{repo}/contents/{file_path}', '-f', f'ref={commit_sha}'],
-        capture_output=True, text=True, timeout=10
+        capture_output=True, text=True, timeout=10, env=_GH_ENV
     )
 
 
