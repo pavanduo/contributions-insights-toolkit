@@ -38,4 +38,4 @@ class HTMLBuilder:
         """Prepare data for Jinja2 template."""
         stats = build_basic_stats(ctx)
         tier_data, accept_data, pr_data, pr_comments_data = self._build_all_data_components(ctx, stats)
-        return {'username': ctx.username, 'repo': self.repo, **stats, **tier_data, **accept_data, 'acceptable': ctx.acceptable, 'unacceptable': ctx.unacceptable, 'tier_dist': ctx.tier_dist, 'ai_count': ctx.ai_count, 'pr_data': pr_data, 'pr_comments_json': __import__('json').dumps(pr_comments_data)}
+        return {'username': ctx.username, 'repo': self.repo, **stats, **tier_data, **accept_data, 'acceptable': ctx.acceptable, 'unacceptable': ctx.unacceptable, 'acceptable_count': ctx.acceptable, 'unacceptable_count': ctx.unacceptable, 'tier_dist': ctx.tier_dist, 'ai_count': ctx.ai_count, 'pr_data': pr_data, 'pr_comments_json': json.dumps(pr_comments_data), 'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M')}
