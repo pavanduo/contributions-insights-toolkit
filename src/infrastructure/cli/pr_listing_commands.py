@@ -4,12 +4,12 @@ from pathlib import Path
 from src.services.core.validation import ValidationService
 from .orchestrator_loader import load_orchestrator
 
-@click.command('list-prs')
+@click.command('analyse-prs')
 @click.argument('username')
-def list_prs(username: str) -> None:
-    """List all PRs with comment statistics."""
+def analyse_prs(username: str) -> None:
+    """Analyse PR feedback received from code reviews."""
     ValidationService.validate_username(username)
-    click.echo(f"\n📊 Listing PRs for {username}...")
+    click.echo(f"\n📊 Analysing PRs for {username}...")
     _try_generate_pr_listing(username)
 
 @click.command('analyze-reviews')
@@ -32,9 +32,9 @@ def _show_pr_listing_result(username: str) -> None:
     """Show PR listing generation result."""
     output_path = Path('output') / username / 'pr_listing.html'
     if output_path.exists():
-        click.echo(f"✅ PR breakdown generated: {output_path}")
+        click.echo(f"✅ PR listing generated: {output_path}")
     else:
-        click.echo("❌ Failed to generate PR breakdown")
+        click.echo("❌ Failed to generate PR listing")
 
 def _try_generate_code_review(username: str) -> None:
     """Try to generate code review analysis, handle errors."""

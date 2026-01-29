@@ -1,7 +1,7 @@
 """CLI Commands - Main entry point."""
 import click
 from src.domain.models.init_config import InitConfig
-from src.infrastructure.cli.pr_listing_commands import list_prs, analyze_reviews
+from src.infrastructure.cli.pr_listing_commands import analyse_prs, analyze_reviews
 from src.infrastructure.cli.code_review_checklist_command import generate_pre_checks
 
 @click.group()
@@ -26,7 +26,7 @@ def init(repo, period, users, pr_compare, jira_compare, ranking, email, token, j
     init_impl(config)
 
 # Register commands
-cli.add_command(list_prs)
+cli.add_command(analyse_prs)
 cli.add_command(analyze_reviews)
 cli.add_command(generate_pre_checks)
 
