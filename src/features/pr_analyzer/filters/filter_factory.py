@@ -5,7 +5,7 @@ from src.features.pr_analyzer.domain.quality_rules import (
     ACTIONABLE_KEYWORDS, ACKNOWLEDGMENT_PATTERNS, AI_SUMMARY_MARKERS
 )
 from src.features.pr_analyzer.domain.quality_thresholds import DEFAULT_THRESHOLDS
-from src.infrastructure.config.filter_config import BOT_AUTHORS, IGNORED_PATTERNS
+from src.features.pr_analyzer.domain.author_rules import BOT_AUTHORS, IGNORED_PATTERNS
 
 
 def create_default_filter() -> CommentFilter:
@@ -19,7 +19,7 @@ def _build_config() -> Dict:
 
 
 def _get_patterns() -> Dict:
-    """Get pattern configurations."""
+    """Get pattern configurations from domain."""
     return {
         'ignored_authors': BOT_AUTHORS, 'ignored_patterns': IGNORED_PATTERNS,
         'ack_patterns': ACKNOWLEDGMENT_PATTERNS, 'actionable_keywords': ACTIONABLE_KEYWORDS,
@@ -28,7 +28,7 @@ def _get_patterns() -> Dict:
 
 
 def _get_thresholds() -> Dict:
-    """Get threshold configurations."""
+    """Get threshold configurations from domain."""
     t = DEFAULT_THRESHOLDS
     return {
         'very_short_threshold': t.very_short, 'short_threshold': t.short,

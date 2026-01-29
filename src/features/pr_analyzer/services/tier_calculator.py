@@ -1,56 +1,38 @@
-"""
-Tier Calculator - Maximum Cohesion, SLAP compliant.
-
-All methods work with instance state.
-"""
-
+"""Tier Calculator - Uses domain business logic with caching."""
 from typing import Dict, Any
-from src.domain.models.quality_tier import QualityTier, TierLevel
-from src.infrastructure.config.tier_config import get_tier_for_count, get_tier_data
+from src.features.pr_analyzer.domain.tier_classifier import Tier, classify_pr
 
 
 class TierCalculator:
-    """
-    Calculates PR quality tiers with caching.
-    
-    High Cohesion: All methods use/modify cache.
-    SLAP: Single abstraction per method.
-    """
-    
+    """Calculates PR quality tiers with caching. Uses domain layer."""
+
     def __init__(self):
         """Initialize with empty cache."""
-        self._tier_cache = {}
-    
-    def calculate_tier(self, count: int) -> QualityTier:
-        """Calculate tier. SLAP: validate, get name, cache lookup."""
+        self._tier_cache: Dict[int, Tier] = {}
+
+    def calculate_tier(self, count: int) -> Tier:
+        """Calculate tier using domain. Validates and caches."""
         self._validate_count(count)
-        tier_name = get_tier_for_count(count)
-        return self._get_or_create_tier(tier_name)
-    
+        return self._get_or_calculate(count)
+
     def _validate_count(self, count: int) -> None:
         """Validate count is non-negative."""
         if count < 0:
             raise ValueError(f"Count cannot be negative: {count}")
-    
-    def _get_or_create_tier(self, tier_name: str) -> QualityTier:
-        """Get from cache or create new tier."""
-        if tier_name not in self._tier_cache:
-            self._tier_cache[tier_name] = self._create_tier(tier_name)
-        return self._tier_cache[tier_name]
-    
-    def _create_tier(self, tier_name: str) -> QualityTier:
-        """Create tier object. SLAP: get data, build object."""
-        data = get_tier_data(tier_name)
-        return self._build_tier_object(tier_name, data)
-    
-    def _build_tier_object(self, tier_name: str, data: Dict[str, Any]) -> QualityTier:
-        """Build QualityTier object from data."""
-        return QualityTier(
-            level=TierLevel[tier_name],
-            label=data['label'],
-            emoji=data['emoji'],
-            color=data['color'],
-            description=data['description'],
-            min_comments=data['min_comments'],
-            max_comments=data['max_comments'],
-        )
+
+    def _get_or_calculate(self, count: int) -> Tier:
+        """Get from cache or calculate using domain."""
+        if count not in self._tier_cache:
+            self._tier_cache[count] = classify_pr(count)
+        return self._tier_cache[count]
+
+    def get_tier_dict(self, count: int) -> Dict[str, Any]:
+        """Get tier as dictionary for templates."""
+        tier = self.calculate_tier(count)
+        return self._tier_to_dict(tier)
+
+    def _tier_to_dict(self, tier: Tier) -> Dict[str, Any]:
+        """Convert Tier dataclass to dict."""
+        return {'tier': tier.name, 'label': tier.label, 'color': tier.color,
+                'emoji': tier.emoji, 'description': tier.description,
+                'min_comments': tier.min_comments, 'max_comments': tier.max_comments}
