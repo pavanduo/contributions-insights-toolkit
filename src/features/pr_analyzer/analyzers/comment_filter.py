@@ -32,17 +32,26 @@ class CommentFilter:
 
     def _score_comment(self, c: Dict) -> Dict:
         """Score a comment's quality."""
-        body = (c.get('body') or '').strip()
-        s, f = self._calc(body, c.get('author', ''), c.get('type', ''))
+        s, f = self._calc(c)
         return {**c, 'score': s, 'filter_flags': f}
 
-    def _calc(self, body: str, author: str, ctype: str) -> tuple:
+    def _calc(self, c: Dict) -> tuple:
         """Calculate quality score."""
+        author = c.get('author', '')
+        if self._is_self_comment(c):
+            return 0, ['SELF_COMMENT']
         if self._is_bot(author):
             return 0, ['BOT_AUTHOR']
+        body = (c.get('body') or '').strip()
         if any(p.search(body.lower()) for p in self._re_ign):
             return 0, ['IGNORED_PATTERN']
-        return self._scorer.score(body, ctype)
+        return self._scorer.score(body, c.get('type', ''))
+
+    def _is_self_comment(self, c: Dict) -> bool:
+        """Check if comment author is the PR author."""
+        author = (c.get('author') or '').lower()
+        pr_author = (c.get('pr_author') or '').lower()
+        return author and pr_author and author == pr_author
 
     def _is_bot(self, author: str) -> bool:
         """Check if author is a bot."""
