@@ -1,6 +1,4 @@
-"""
-Metrics Calculator - Refactored for <15 lines per method
-"""
+"""Metrics Calculator - Computes comment and PR statistics."""
 
 from typing import Dict, List
 

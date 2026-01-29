@@ -1,4 +1,4 @@
-"""PR Breakdown CSS Styles (≤100 lines)"""
+"""PR Analyzer CSS Styles for dashboard tables and cards."""
 from .base_styles import BASE_STYLES, STATS_STYLES
 
 # Table styles

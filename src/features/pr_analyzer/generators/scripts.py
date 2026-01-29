@@ -1,4 +1,4 @@
-"""PR Breakdown JavaScript"""
+"""PR Analyzer JavaScript for interactive dashboard."""
 
 JAVASCRIPT = """
 <script>

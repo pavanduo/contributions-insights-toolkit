@@ -1,4 +1,4 @@
-"""PR Breakdown Base CSS Styles (≤100 lines)"""
+"""PR Analyzer Base CSS Styles."""
 
 # Base layout styles
 BASE_STYLES = """
